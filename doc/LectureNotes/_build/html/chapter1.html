@@ -60,6 +60,7 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapter1';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter1.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="2. Chapter 2: Elements of Probability Theory and Statistics" href="chapter2.html" />
@@ -203,7 +204,7 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
 <ul class="nav bd-sidenav">
@@ -213,17 +214,26 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Boltzmann Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Variational Autoencoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Diffusion Models and Normalizing Flows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Generative Adversarial Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="conclusions.html">18. Chapter 18: Concluding remarks and perspectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
 </ul>
 
     </div>
@@ -265,6 +275,21 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
 
 
 
@@ -376,7 +401,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors">1.2. Vectors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices-definitions-and-algebraic-operations">1.3. Matrices: definitions and algebraic operations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#special-matrix-types">1.4. Special matrix types</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-in-practice-numpy-blas-and-lapack">1.5. Arrays in practice: numpy, BLAS and LAPACK</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-in-practice-numpy-blas-and-lapack">1.5. Arrays in practice: NumPy, BLAS and LAPACK</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthonormal-bases-and-projections">1.6. Orthonormal bases and projections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthogonal-transformations">1.7. Orthogonal transformations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-with-respect-to-vectors-and-matrices">1.8. Derivatives with respect to vectors and matrices</a><ul class="nav section-nav flex-column">
@@ -441,14 +466,12 @@ document.write(`
 \newcommand{\Prob}{\mathrm{Prob}}
 \newcommand{\mean}[1]{\langle #1 \rangle}
 \]</div>
-<p>Machine learning is, to a remarkable extent, applied linear algebra.  A data
-set is a matrix, a model is very often a matrix acting on a vector, training a
-model means solving a linear system or descending along a gradient built from
-matrix products, and the two questions one asks most frequently of a data
-set – how many independent directions does it really contain, and which of
-them matter – are questions about the spectrum of a matrix.  This chapter
-assembles the linear algebra we shall need, in the order in which we shall
-need it, and it does so with an eye on the computer throughout.</p>
+<p>Many machine learning problems begin with a table of measurements.
+If two columns contain almost the same information, can we still determine
+the coefficient of each feature?  Can we discard a column without losing
+predictive power?  To answer the first question we shall study the singular
+values of the design matrix.  For the second we must also ask how the target
+varies along the corresponding directions.</p>
 <p>The chapter has two halves.  The first develops the algebraic language:
 vectors and matrices, orthogonality and projection, the calculus of
 derivatives with respect to vectors and matrices, the spectral decomposition
@@ -476,10 +499,11 @@ but it is the convention of Python, C++ and most other languages we shall
 write code in, and keeping the mathematics and the code in step is worth more
 than agreement with tradition.</p>
 <p>We use the standard shorthand symbols <span class="math notranslate nohighlight">\(\forall\)</span> (for all), <span class="math notranslate nohighlight">\(\Rightarrow\)</span>
-(implies) and <span class="math notranslate nohighlight">\(\equiv\)</span> (defined as), with <span class="math notranslate nohighlight">\(\mathbb{R}\)</span>, <span class="math notranslate nohighlight">\(\mathbb{I}\)</span> and
-<span class="math notranslate nohighlight">\(\mathbb{C}\)</span> denoting the real, integer and complex number fields.</p>
+(implies) and <span class="math notranslate nohighlight">\(\equiv\)</span> (defined as).  We write <span class="math notranslate nohighlight">\(\mathbb{R}\)</span> and
+<span class="math notranslate nohighlight">\(\mathbb{C}\)</span> for the fields of real and complex numbers and <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>
+for the ring of integers.</p>
 <p><strong>The data conventions of this book.</strong></p>
-<p>A supervised learning problem presents us with <span class="math notranslate nohighlight">\(n\)</span> observations, each
+<p>A supervised learning problem with a scalar response presents us with <span class="math notranslate nohighlight">\(n\)</span> observations, each
 described by <span class="math notranslate nohighlight">\(p\)</span> features (also called predictors, inputs or independent
 variables), together with <span class="math notranslate nohighlight">\(n\)</span> target values (outputs, responses or dependent
 variables).  We collect the features in the <em>design matrix</em></p>
@@ -530,12 +554,12 @@ cost nothing and we state them once and for all.</p>
 \[
 \bm{x}^{T}\bm{y} = \sum_{i=0}^{n-1} x_i y_i ,\tag{1.2}
 \]</div>
-<p>and for complex vectors
-<span class="math notranslate nohighlight">\(\bm{x}^{\dagger}\bm{x}=\sum_i x_i^* x_i=\|\bm{x}\|^2\)</span>.  The inner product is
-the single most heavily used operation in this book.  It computes a
-prediction, <span class="math notranslate nohighlight">\(\tilde{y}_i=\bm{x}_i^{T}\bm{\theta}\)</span>; it measures similarity
-between two observations; and, once both vectors are centred and scaled, it
-<em>is</em> the correlation coefficient between two features.</p>
+<p>and for complex vectors the inner product is <span class="math notranslate nohighlight">\(\bm{x}^{\dagger}\bm{y}\)</span>, so
+<span class="math notranslate nohighlight">\(\bm{x}^{\dagger}\bm{x}=\sum_i |x_i|^2\)</span>.  A prediction is an inner product,
+<span class="math notranslate nohighlight">\(\tilde y_i=\sum_j x_{ij}\theta_j\)</span>, using row <span class="math notranslate nohighlight">\(i\)</span> of the design matrix.
+For two nonconstant feature columns, subtract each column mean and divide
+each centred column by its Euclidean length.  The inner product of the
+resulting unit vectors is the Pearson correlation coefficient.</p>
 <p>The <em>outer product</em> of <span class="math notranslate nohighlight">\(\bm{y}\in\mathbb{R}^{n}\)</span> and
 <span class="math notranslate nohighlight">\(\bm{z}\in\mathbb{R}^{m}\)</span> is the <span class="math notranslate nohighlight">\(n\times m\)</span> matrix</p>
 <div class="math notranslate nohighlight">
@@ -544,28 +568,26 @@ between two observations; and, once both vectors are centred and scaled, it
   (\bm{y}\bm{z}^{T})_{ij} = y_i z_j ,\tag{1.3}
 \]</div>
 <p>with <span class="math notranslate nohighlight">\(\bm{y}\bm{z}^{\dagger}\)</span> and <span class="math notranslate nohighlight">\((\bm{y}\bm{z}^{\dagger})_{ij}=y_i z_j^{*}\)</span>
-in the complex case.  The outer product always has rank one, a fact we shall
-lean on heavily when we come to low-rank approximation in
-Section <em>Low-rank approximation</em>: every rank-one matrix is an outer product and
-every outer product has rank one.</p>
+in the complex case.  The outer product has rank one if both vectors are
+non-zero, since every column is a multiple of the same vector and at least
+one column is non-zero.  Otherwise its rank is zero.  Conversely, every
+rank-one matrix is an outer product (Section <em>Low-rank approximation</em>).</p>
 <p>The elementary vector operations are</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\begin{align*}
-\text{Addition / subtraction:}\quad
+\begin{aligned}
+  \text{Addition / subtraction:}\quad
       &amp;\bm{x} = \bm{y}\pm\bm{z} \;\Rightarrow\; x_i = y_i\pm z_i,\\
   \text{Scalar multiplication:}\quad
       &amp;\bm{x} = \gamma\bm{y} \;\Rightarrow\; x_i = \gamma y_i,\\
   \text{Hadamard (element-wise) product:}\quad
       &amp;\bm{x} = \bm{y}\circ\bm{z} \;\Rightarrow\; x_i = y_i z_i .
-\end{align*}
+\end{aligned}
 \end{split}\]</div>
-<p>The Hadamard product deserves a remark.  It looks like the least interesting
-operation on the list, and in classical linear algebra it very nearly is; but
-it is exactly what a neural network does when it applies an activation
-function element-wise, and it is what appears in the backpropagation
-equations of the chapter on neural networks when the chain rule is written in
-matrix form.</p>
+<p>In a neural network, applying an activation function <span class="math notranslate nohighlight">\(f\)</span> to each entry of
+<span class="math notranslate nohighlight">\(\bm{z}\)</span> gives <span class="math notranslate nohighlight">\(a_i=f(z_i)\)</span>.  The Hadamard product enters when we propagate
+a derivative backwards.  For a scalar cost <span class="math notranslate nohighlight">\(C\)</span>, the chain rule gives
+<span class="math notranslate nohighlight">\(\nabla_{\bm{z}}C=f'(\bm{z})\circ\nabla_{\bm{a}}C\)</span>.</p>
 </section>
 <section id="matrices-definitions-and-algebraic-operations">
 <h2><span class="section-number">1.3. </span>Matrices: definitions and algebraic operations<a class="headerlink" href="#matrices-definitions-and-algebraic-operations" title="Link to this heading">#</a></h2>
@@ -590,8 +612,8 @@ shall switch between them without warning.</p>
 <p>The fundamental algebraic operations are:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-\begin{align*}
-\text{Scalar multiplication:}\quad
+\begin{aligned}
+  \text{Scalar multiplication:}\quad
       &amp;\bm{A}=\gamma\bm{B} \;\Rightarrow\; a_{ij} = \gamma b_{ij},\\[2pt]
   \text{Addition:}\quad
       &amp;\bm{A}=\bm{B}\pm\bm{C} \;\Rightarrow\; a_{ij} = b_{ij}\pm c_{ij},\\[2pt]
@@ -603,7 +625,7 @@ shall switch between them without warning.</p>
           a_{ij} = \sum_{k} b_{ik}\,c_{kj},\\[2pt]
   \text{Transpose:}\quad
       &amp;\bm{A}=\bm{B}^{T} \;\Rightarrow\; a_{ij} = b_{ji}.
-\end{align*}
+\end{aligned}
 \end{split}\]</div>
 <p>Matrix multiplication is associative and distributive but <em>not</em>
 commutative; <span class="math notranslate nohighlight">\(\bm{A}\bm{B}\neq\bm{B}\bm{A}\)</span> in general, and a surprising
@@ -643,10 +665,9 @@ elementary matrices; (vi) zero is not an eigenvalue of <span class="math notrans
 our time near its boundary.  Condition (iv) fails exactly when one feature is
 a linear combination of the others – perfect multicollinearity – and
 condition (vi) then fails with it.  What makes the situation delicate in
-practice is that features are rarely <em>exactly</em> dependent; they are nearly
-dependent, so that the list technically holds while every quantity it
-guarantees is numerically worthless.  Section <em>Vector and matrix norms</em> makes that
-statement quantitative.</p>
+practice is that even when the columns are independent, a small perturbation
+can produce a large change in the fitted parameters.  We quantify this
+sensitivity in Section <em>Vector and matrix norms</em>.</p>
 </section>
 <section id="special-matrix-types">
 <h2><span class="section-number">1.4. </span>Special matrix types<a class="headerlink" href="#special-matrix-types" title="Link to this heading">#</a></h2>
@@ -686,18 +707,18 @@ book.</p>
 <p><em>Table 1.1: Important special matrix types and their defining properties.  For
 real matrices, Hermitian reduces to symmetric and unitary to orthogonal;
 these are the two cases we shall meet almost exclusively.</em></p>
-<p>Structured (sparse) matrices worth naming, because recognising one can change
+<p>Some common matrix structures are listed below.  Recognising one can change
 the cost of an algorithm by orders of magnitude:</p>
 <ul class="simple">
 <li><p><strong>Diagonal</strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(i\neq j\)</span>.</p></li>
 <li><p><strong>Upper/lower triangular</strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(i&gt;j\)</span> / <span class="math notranslate nohighlight">\(i&lt;j\)</span>.</p></li>
-<li><p><strong>Upper/lower Hessenberg</strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(i&gt;j+1\)</span> / <span class="math notranslate nohighlight">\(i&lt;j+1\)</span>.</p></li>
+<li><p><strong>Upper/lower Hessenberg</strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(i&gt;j+1\)</span> / <span class="math notranslate nohighlight">\(i&lt;j-1\)</span>.</p></li>
 <li><p><strong>Tridiagonal</strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(|i-j|&gt;1\)</span>.</p></li>
-<li><p><strong>Banded with bandwidth <span class="math notranslate nohighlight">\(p\)</span></strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(|i-j|&gt;p\)</span>.</p></li>
+<li><p><strong>Banded with half-bandwidth <span class="math notranslate nohighlight">\(p\)</span></strong>: <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> for <span class="math notranslate nohighlight">\(|i-j|&gt;p\)</span>.</p></li>
 <li><p>Block upper/lower triangular matrices, and more.</p></li>
 </ul>
 <p>Two classes deserve special mention because of the frequency with which they
-appear in what follows.  A <em>symmetric</em> matrix has real eigenvalues and an
+appear in what follows.  A real <em>symmetric</em> matrix has real eigenvalues and an
 orthonormal eigenbasis (Section <em>The spectral decomposition of symmetric matrices</em>); every covariance matrix,
 every kernel matrix and every matrix of the form <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> is
 symmetric.  A symmetric matrix is <em>positive semi-definite</em> if
@@ -712,15 +733,15 @@ guarantees that a quadratic loss has a unique minimum rather than a saddle.</p>
 <p>Sparsity is not merely a numerical
 convenience in machine learning; it is often the structure of the data itself.
 A bag-of-words document-term matrix, a one-hot encoding of a categorical
-variable with many levels, and the user-item matrix of a recommender system
+variable with many levels, and a mask indicating observed user-item ratings
 are all overwhelmingly zero.  Storing such a matrix densely can be the
 difference between a calculation that fits in memory and one that does not,
 and <code class="docutils literal notranslate"><span class="pre">scipy.sparse</span></code> exists for precisely this reason.  We return to the
-point in Section <em>Arrays in practice: numpy, BLAS and LAPACK</em>.</p>
+point in Section <em>Arrays in practice: NumPy, BLAS and LAPACK</em>.</p>
 </div>
 </section>
 <section id="arrays-in-practice-numpy-blas-and-lapack">
-<h2><span class="section-number">1.5. </span>Arrays in practice: numpy, BLAS and LAPACK<a class="headerlink" href="#arrays-in-practice-numpy-blas-and-lapack" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">1.5. </span>Arrays in practice: NumPy, BLAS and LAPACK<a class="headerlink" href="#arrays-in-practice-numpy-blas-and-lapack" title="Link to this heading">#</a></h2>
 <p>Before going further it is worth spending a few pages on how the objects of
 the preceding sections are actually represented in a program, because a
 certain number of otherwise mysterious performance results and error messages
@@ -737,12 +758,10 @@ singular value decomposition – and supersedes the older LINPACK and EISPACK
 packages.  Both are freely available from <code class="docutils literal notranslate"><span class="pre">netlib.org</span></code>, and both are
 shipped in heavily optimised vendor implementations (OpenBLAS, MKL,
 Accelerate) tuned to the cache hierarchy of the machine.</p>
-<p>The practical consequence is worth stating plainly.  When we write
-<code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">B</span></code> in numpy, we are calling a level-3 BLAS routine that has been
-tuned by specialists over decades; when we write the same product as a triple
-loop in Python, we are not.  The difference is routinely two to three orders
-of magnitude.  <em>Vectorise, and let the library do the work.</em>  For
-Python, <em>numpy</em> is the standard array package; for C++, <em>Armadillo</em>
+<p>For dense floating-point matrices, NumPy can dispatch <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">B</span></code> to
+a level-3 BLAS routine.  For large matrices this can be much faster than a
+triple loop in Python.  <em>Vectorise, and let the library do the work.</em>  For
+Python, <em>NumPy</em> is the standard array package; for C++, <em>Armadillo</em>
 provides a comparable interface with a syntax close to the mathematics, and
 both ultimately dispatch to BLAS and LAPACK.</p>
 <p><strong>Declaring arrays.</strong>
@@ -752,7 +771,8 @@ The standard import and a first vector:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>      <span class="c1"># n samples from N(0, 1)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>            <span class="c1"># n samples from N(0, 1)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
 <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>           <span class="c1"># explicit entries: x_0=1, x_1=2, x_2=3</span>
@@ -765,8 +785,8 @@ The standard import and a first vector:</p>
 elements is the sequence <span class="math notranslate nohighlight">\(x_0,x_1,\dots,x_{n-1}\)</span>, exactly as in
 Section <em>Notation and conventions</em>.</p>
 <p>A frequent source of confusion is the data type.  The array
-<code class="docutils literal notranslate"><span class="pre">np.array([4,</span> <span class="pre">7,</span> <span class="pre">8])</span></code> holds integers, and applying an integer-valued
-operation to it silently truncates.  Compare</p>
+<code class="docutils literal notranslate"><span class="pre">np.array([4,</span> <span class="pre">7,</span> <span class="pre">8])</span></code> holds integers.  Assigning a floating-point
+logarithm back to an element of this array truncates it towards zero.  Compare</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -784,8 +804,8 @@ operation to it silently truncates.  Compare</p>
 </div>
 </div>
 </div>
-<p>The second version is shorter, an order of magnitude faster, and correct.
-Numpy’s unary functions such as <code class="docutils literal notranslate"><span class="pre">np.log</span></code> are vectorised: the loop
+<p>The second version keeps the fractional parts of the logarithms.
+NumPy’s unary functions such as <code class="docutils literal notranslate"><span class="pre">np.log</span></code> are vectorised: the loop
 happens inside compiled code rather than in the interpreter.  We recommend
 using them in preference to the corresponding functions from Python’s
 <code class="docutils literal notranslate"><span class="pre">math</span></code> module throughout.</p>
@@ -800,10 +820,10 @@ arrays of a given shape:</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>                    <span class="c1"># first column  -- all rows, column 0</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:])</span>                    <span class="c1"># second row</span>
 
-<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">4</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>           <span class="c1"># all elements zero</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>            <span class="c1"># all elements one</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>       <span class="c1"># uniform on [0, 1)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>  <span class="c1"># uniform on [0, 1)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>                  <span class="c1"># identity matrix</span>
 </pre></div>
 </div>
@@ -811,7 +831,8 @@ arrays of a given shape:</p>
 </div>
 <p><strong>Row-major and column-major storage.</strong></p>
 <p>A matrix is a two-dimensional object stored in a one-dimensional memory.  C,
-C++ and numpy store it in <em>row-major</em> order, so that consecutive elements
+C and C++ use <em>row-major</em> order for built-in two-dimensional arrays.
+NumPy uses this order by default.  Consecutive elements
 of a row are adjacent in memory; Fortran, MATLAB and Armadillo use
 <em>column-major</em> order.  The distinction is invisible mathematically and
 very visible in a profiler: traversing an array along the direction in which
@@ -853,6 +874,10 @@ axis 0</em>:</p>
 </div>
 </div>
 </div>
+<p>Here each feature has non-zero variance.  A constant feature, such as an
+intercept column, should be excluded from the division.  The default
+<code class="docutils literal notranslate"><span class="pre">np.std</span></code> divides the sum of squared deviations by <span class="math notranslate nohighlight">\(n\)</span> before taking
+the square root.  Use <code class="docutils literal notranslate"><span class="pre">ddof=1</span></code> for the sample convention below.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">keepdims</span></code> argument controls whether the result keeps its
 orientation as a row or column, which matters as soon as the result is
 broadcast against the original array.  Getting the axis wrong is perhaps the
@@ -867,7 +892,7 @@ standard deviation over the full data set before splitting leaks information
 from the test set into the training procedure and produces optimistically
 biased estimates of the generalisation error.  We return to this in
 Chapter 2; it is mentioned here because the mistake is
-made at the level of two lines of numpy.</p>
+made at the level of two lines of NumPy.</p>
 </div>
 </section>
 <section id="orthonormal-bases-and-projections">
@@ -934,7 +959,7 @@ eigenvalue <span class="math notranslate nohighlight">\(1\)</span> is the dimens
 whole of ordinary least squares in one line.  Fitting <span class="math notranslate nohighlight">\(\bm{y}\)</span> with the linear
 model <span class="math notranslate nohighlight">\(\tilde{\bm{y}}=\bm{X}\bm{\theta}\)</span> means finding the point of the column
 space of <span class="math notranslate nohighlight">\(\bm{X}\)</span> closest to <span class="math notranslate nohighlight">\(\bm{y}\)</span>, that is projecting <span class="math notranslate nohighlight">\(\bm{y}\)</span> onto that
-column space.  The projector is the <em>hat matrix</em></p>
+column space.  For linearly independent columns the projector is the <em>hat matrix</em></p>
 <div class="math notranslate nohighlight">
 \[
 \bm{H} = \bm{X}\left(\bm{X}^{T}\bm{X}\right)^{-1}\bm{X}^{T},
@@ -943,11 +968,19 @@ column space.  The projector is the <em>hat matrix</em></p>
 Eq. (1.9), and which reduces to <span class="math notranslate nohighlight">\(\bm{Q}\bm{Q}^{T}\)</span> when the
 columns of <span class="math notranslate nohighlight">\(\bm{X}\)</span> have been orthonormalised.  By
 Eq. (1.10), <span class="math notranslate nohighlight">\(\mathrm{Tr}(\bm{H})=p\)</span>, the number of
-parameters – which is why the trace of the hat matrix appears as the
-effective number of degrees of freedom in model selection criteria, and why
-Ridge regression, whose hat matrix is not idempotent, is said to have a
-<em>fractional</em> number of degrees of freedom.  We derive all of this in
-Chapter 3.</p>
+independent columns.  For dependent columns take <span class="math notranslate nohighlight">\(\bm{Q}\)</span> to be any
+orthonormal basis matrix for the column space.  Then
+<span class="math notranslate nohighlight">\(\bm{H}=\bm{Q}\bm{Q}^{T}=\bm{X}\bm{X}^{+}\)</span> and its trace equals the rank.
+Even if several coefficient vectors minimise the loss, the fitted vector
+<span class="math notranslate nohighlight">\(\hat{\bm{y}}=\bm{H}\bm{y}\)</span> is unique.  Indeed, the residual is orthogonal
+to every vector in the column space, so Pythagoras gives</p>
+<div class="math notranslate nohighlight">
+\[
+\|\bm{y}-\bm{X}\bm{\theta}\|_2^2 =
+ \|\bm{y}-\hat{\bm{y}}\|_2^2+
+ \|\hat{\bm{y}}-\bm{X}\bm{\theta}\|_2^2 .
+\]</div>
+<p>We return to effective degrees of freedom in Section <em>Ridge regression through the singular value decomposition</em>.</p>
 </div>
 <p><strong>Gram-Schmidt and the QR decomposition.</strong></p>
 <p>Given a set of linearly independent columns
@@ -1009,24 +1042,19 @@ a reflection.</p>
 Applying an orthogonal matrix cannot amplify an error.  If <span class="math notranslate nohighlight">\(\bm{x}\)</span> carries a
 perturbation <span class="math notranslate nohighlight">\(\delta\bm{x}\)</span>, then <span class="math notranslate nohighlight">\(\bm{Q}(\bm{x}+\delta\bm{x})\)</span> carries the
 perturbation <span class="math notranslate nohighlight">\(\bm{Q}\delta\bm{x}\)</span>, of exactly the same length.  This is the
-reason why every stable algorithm in this chapter is built out of orthogonal
-transformations: the QR decomposition, the reduction to tridiagonal form, and
-the singular value decomposition all achieve their stability by using nothing
-but rotations and reflections.  An algorithm that instead forms
-<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span>, as we shall see in Section <em>The singular value decomposition</em>, throws away half
-of the available significant digits before it starts.</p>
+reason orthogonal transformations play a central role in QR, tridiagonal
+reduction and the SVD.  Forming <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> instead can magnify
+conditioning problems, as we shall see in Section <em>The singular value decomposition</em>.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
-<p>A change of orthonormal basis is a
-rotation of the feature space, and it leaves distances, and therefore any
-distance-based method, unchanged: <span class="math notranslate nohighlight">\(k\)</span>-nearest neighbours, <span class="math notranslate nohighlight">\(k\)</span>-means clustering
-and radial-basis-function kernels all give identical results before and after
-an orthogonal transformation of the features.  This is precisely why principal
-component analysis (Section <em>Principal component analysis</em>) is a <em>safe</em> preprocessing
-step: it rotates the data into a new orthonormal basis, but it does not
-distort the geometry.  Scaling the features, by contrast, is not an orthogonal
-transformation and does change the geometry – which is exactly why
-standardisation changes the answer that <span class="math notranslate nohighlight">\(k\)</span>-means returns.</p>
+<p>An orthogonal transformation preserves
+Euclidean distances.  Thus changing to a complete orthonormal basis of
+principal directions leaves the distances used by <span class="math notranslate nohighlight">\(k\)</span>-nearest neighbours
+unchanged.  If we discard components, the squared distance decreases by
+the sum of the squared differences along the discarded directions.  Two
+observations that differ only in those directions now coincide.
+Standardisation and whitening also change distances in general, since they
+rescale the axes.</p>
 </div>
 </section>
 <section id="derivatives-with-respect-to-vectors-and-matrices">
@@ -1090,14 +1118,14 @@ immediately.  Take <span class="math notranslate nohighlight">\(\bm{y}\)</span> 
      \dfrac{\partial\alpha}{\partial x_0} &amp; \cdots &amp;
      \dfrac{\partial\alpha}{\partial x_{n-1}}
    \end{bmatrix}
-  \qquad\text{(\emph{numerator} layout).}\tag{1.17}
+  \qquad\text{(numerator layout).}\tag{1.17}
 \]</div>
 <p>This is the convention that follows naturally from the Jacobian, it is the one
 used in the lecture notes accompanying this book, and it is the one we shall
 use in the derivations that follow.</p>
 <p>The gradient, on the other hand, is conventionally a <em>column</em> vector, so
 that it can be subtracted from the parameter vector in a gradient-descent
-step.  That is the <em>denominator</em> layout,</p>
+step.  That is the denominator layout,</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \nabla_{\bm{x}}\alpha
@@ -1107,7 +1135,7 @@ step.  That is the <em>denominator</em> layout,</p>
       \vdots \\[2pt]
       \dfrac{\partial\alpha}{\partial x_{n-1}}
     \end{bmatrix}
-  \qquad\text{(\emph{denominator} layout).}\tag{1.18}
+  \qquad\text{(denominator layout).}\tag{1.18}
 \end{equation*}\]</div>
 <p>The two differ by a transpose and by nothing else.  Neither is more correct
 than the other; what is fatal is to mix them inside a single calculation, and
@@ -1386,10 +1414,14 @@ stationarity condition becomes</p>
   \hat{\bm{\theta}}_{\mathrm{ridge}}
    = \left(\bm{X}^{T}\bm{X}+\lambda\bm{I}\right)^{-1}\bm{X}^{T}\bm{y},\tag{1.42}
 \]</div>
-<p>with <span class="math notranslate nohighlight">\(\bm{I}\)</span> the <span class="math notranslate nohighlight">\(p\times p\)</span> identity.  Had we retained the factor <span class="math notranslate nohighlight">\(1/n\)</span> in
-the first term, <span class="math notranslate nohighlight">\(\lambda\)</span> would appear as <span class="math notranslate nohighlight">\(n\lambda\)</span> here; the two
-conventions differ only in how the penalty parameter is scaled, and one must
-simply know which is in force.  The penalty has added <span class="math notranslate nohighlight">\(\lambda\)</span> to every
+<p>where <span class="math notranslate nohighlight">\(\bm{I}\)</span> is the <span class="math notranslate nohighlight">\(p\times p\)</span> identity and the inverse exists for
+<span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> or full column rank.  We penalise every coefficient here.
+To leave an intercept unpenalised, centre the features and targets before
+fitting the slopes and recover the intercept from the means.
+For a loss written as mean squared error plus
+<span class="math notranslate nohighlight">\(\lambda_{\rm mean}\|\bm{\theta}\|_2^2\)</span>, multiply the entire loss by <span class="math notranslate nohighlight">\(n\)</span>.
+The parameter in Eq. (1.42) is then
+<span class="math notranslate nohighlight">\(\lambda=n\lambda_{\rm mean}\)</span>.  The penalty has added <span class="math notranslate nohighlight">\(\lambda\)</span> to every
 eigenvalue of <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span>, which makes the matrix positive definite for
 any <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> however dependent the columns of <span class="math notranslate nohighlight">\(\bm{X}\)</span> may be.  This one
 line explains most of what Ridge regression does, and
@@ -1409,14 +1441,18 @@ Eq. (1.38),</p>
        \left(\bm{y}-\bm{X}\bm{\theta}\right)\right]
    = \frac{2}{n}\bm{X}^{T}\bm{X},\tag{1.43}
 \]</div>
-<p>so that, up to the factor <span class="math notranslate nohighlight">\(2/n\)</span>, the Hessian of the mean squared error is</p>
+<p>so that the Hessians for the mean squared error and for half the residual
+sum of squares, respectively, are</p>
 <div class="math notranslate nohighlight">
 \[
-\boxed{\;\bm{H} = \bm{X}^{T}\bm{X}. \;}\tag{1.44}
+\boxed{\;\nabla^2 C = \frac{2}{n}\bm{H},\qquad
+    \bm{H} = \bm{X}^{T}\bm{X}.\;}\tag{1.44}
 \]</div>
-<p>Three observations follow, and each will be taken up later in the book.</p>
+<p>Here <span class="math notranslate nohighlight">\(\bm{H}\)</span> denotes a <span class="math notranslate nohighlight">\(p\times p\)</span> curvature matrix.  The hat matrix in
+Section <em>Orthonormal bases and projections</em> acts on observations and is <span class="math notranslate nohighlight">\(n\times n\)</span>.
+Three observations follow.</p>
 <p>First, the Hessian decides the nature of the optimisation problem.  A twice
-differentiable function is convex precisely when its Hessian is positive
+differentiable function on an open convex domain is convex precisely when its Hessian is positive
 semi-definite everywhere, and strictly convex when the Hessian is positive
 definite.  By the argument of Section <em>Special matrix types</em>,
 <span class="math notranslate nohighlight">\(\bm{z}^{T}\bm{X}^{T}\bm{X}\bm{z}=\|\bm{X}\bm{z}\|_2^{2}\ge0\)</span> for every
@@ -1426,14 +1462,11 @@ global minimum.  It is <em>strictly</em> convex, and the minimum therefore
 unique, exactly when <span class="math notranslate nohighlight">\(\bm{X}\bm{z}=\bm{0}\)</span> implies <span class="math notranslate nohighlight">\(\bm{z}=\bm{0}\)</span>, that is
 when the columns of <span class="math notranslate nohighlight">\(\bm{X}\)</span> are linearly independent.  This is the sense in
 which linear regression is an easy problem and the neural networks of later
-chapters, whose Hessians are indefinite, are not.</p>
-<p>Second, the Hessian is, aside from the factor <span class="math notranslate nohighlight">\(1/n\)</span> and the centring, the
-covariance matrix of Section <em>The covariance matrix</em>.  The matrix that describes
-the spread of the data and the matrix that describes the curvature of the cost
-function are the same object, which is why the principal component analysis of
-Section <em>Principal component analysis</em> and the conditioning of a regression fit are so closely
-related.</p>
-<p>Third, the inverse Hessian governs the uncertainty of the fitted parameters.
+chapters, whose loss functions can have indefinite Hessians, are not.</p>
+<p>Second, if the columns have been centred, Eq. (1.58) gives
+<span class="math notranslate nohighlight">\(\nabla^2 C=2(n-1)\bm{\Sigma}/n\)</span>.  A principal direction with small
+variance is therefore a direction of small curvature in the loss.</p>
+<p>Third, for full column rank the inverse Hessian governs the uncertainty of the fitted parameters.
 We shall show in Chapter 2 that
 <span class="math notranslate nohighlight">\(\var(\hat{\bm{\theta}})=\sigma^{2}(\bm{X}^{T}\bm{X})^{-1}\)</span> for
 independent noise of variance <span class="math notranslate nohighlight">\(\sigma^{2}\)</span>: a flat direction of the cost
@@ -1449,7 +1482,7 @@ Eq. (1.38) says as an algorithm rather than as an equation.
 Written as <span class="math notranslate nohighlight">\(\nabla C = -(2/n)\bm{X}^{T}\bm{w}\)</span> with <span class="math notranslate nohighlight">\(\bm{w}\)</span> the residual, it
 states that the gradient is obtained by one matrix-vector product to form the
 residual and a second, with the transpose, to propagate it back to the
-parameters.  Neither product requires the Hessian <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> to be
+parameters.  Neither product requires the Gram matrix <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> to be
 formed or stored.  This is why gradient descent scales to design matrices for
 which the normal equations are entirely out of reach, and it is the same
 observation that makes the iterative methods of Section <em>Iterative methods for linear systems</em>
@@ -1467,22 +1500,26 @@ equations – are almost always expressed through the trace, because
 <span class="math notranslate nohighlight">\(\mathrm{Tr}\)</span> turns a matrix into a scalar without choosing a component.  With
 the shape convention (1.20) the results we need are</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
+\[
 \frac{\partial}{\partial\bm{X}}\mathrm{Tr}\left(\bm{X}\bm{A}\right)
-    &amp;= \bm{A}^{T},
-  \\[4pt]
-  \frac{\partial}{\partial\bm{X}}\mathrm{Tr}\left(\bm{X}^{T}\bm{A}\right)
-    &amp;= \bm{A},
-  \\[4pt]
-  \frac{\partial}{\partial\bm{X}}\mathrm{Tr}\left(\bm{X}^{T}\bm{X}\right)
-    &amp;= 2\bm{X},
-  \\[4pt]
-  \frac{\partial}{\partial\bm{X}}\mathrm{Tr}
+    = \bm{A}^{T},\tag{1.45}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial}{\partial\bm{X}}\mathrm{Tr}\left(\bm{X}^{T}\bm{A}\right)
+    = \bm{A},\tag{1.46}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial}{\partial\bm{X}}\mathrm{Tr}\left(\bm{X}^{T}\bm{X}\right)
+    = 2\bm{X},\tag{1.47}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial}{\partial\bm{X}}\mathrm{Tr}
     \left(\bm{X}^{T}\bm{A}\bm{X}\right)
-    &amp;= \left(\bm{A}+\bm{A}^{T}\right)\bm{X} .
-\end{align}
-\end{split}\]</div>
+    = \left(\bm{A}+\bm{A}^{T}\right)\bm{X} .\tag{1.48}
+\]</div>
 <p>Each follows from writing the trace as a double sum and differentiating one
 entry.  For Eq. (1.45), for instance,
 <span class="math notranslate nohighlight">\(\mathrm{Tr}(\bm{X}\bm{A})=\sum_{k,l}x_{kl}a_{lk}\)</span>, so
@@ -1494,7 +1531,8 @@ and Eq. (1.47) as the matrix analogue of
 <span class="math notranslate nohighlight">\(\|\bm{X}\|_F^2=\mathrm{Tr}(\bm{X}^{T}\bm{X})\)</span> of
 Section <em>The Frobenius norm as a trace</em>, the latter is the single derivative behind every
 Frobenius-norm minimisation we shall meet.  Two further results are needed
-occasionally, and we record them without proof:</p>
+occasionally, and we record them without proof.  Assume <span class="math notranslate nohighlight">\(\bm{A}\)</span> is invertible, with positive
+determinant for the real logarithm, and <span class="math notranslate nohighlight">\(\bm{B}\)</span> is fixed.</p>
 <div class="math notranslate nohighlight">
 \[
 \frac{\partial}{\partial\bm{A}}\ln\Det{A} = \left(\bm{A}^{-1}\right)^{T},
@@ -1558,9 +1596,7 @@ is when</p>
 \]</div>
 <p>the characteristic polynomial.  For a general matrix the eigenvalues may be
 complex and the eigenvectors need not be independent.  For a real
-<em>symmetric</em> matrix – and every matrix whose spectrum we shall actually
-want in this book is symmetric – the situation is as favourable as it could
-possibly be:</p>
+<em>symmetric</em> matrix the spectral theorem gives three properties:</p>
 <ol class="arabic simple">
 <li><p>all eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> are <em>real</em>;</p></li>
 <li><p>eigenvectors belonging to distinct eigenvalues are <em>orthogonal</em>;</p></li>
@@ -1584,9 +1620,8 @@ real.  For the second, let <span class="math notranslate nohighlight">\(\bm{A}\b
 <p>so <span class="math notranslate nohighlight">\((\lambda_1-\lambda_2)\bm{v}_2^{T}\bm{v}_1=0\)</span> and the inner product must
 vanish.</p>
 <p><strong>The decomposition.</strong>
-Collect the orthonormal eigenvectors as the columns of an orthogonal matrix
-<span class="math notranslate nohighlight">\(\bm{Q}=[\bm{v}_0\;\bm{v}_1\;\cdots\;\bm{v}_{n-1}]\)</span> and the eigenvalues in the
-diagonal matrix <span class="math notranslate nohighlight">\(\bm{\Lambda}=\mathrm{diag}(\lambda_0,\dots,\lambda_{n-1})\)</span>.
+Let <span class="math notranslate nohighlight">\(\bm{Q}\)</span> contain the orthonormal eigenvectors as columns and let
+<span class="math notranslate nohighlight">\(\bm{\Lambda}=\mathrm{diag}(\lambda_0,\dots,\lambda_{n-1})\)</span>.
 The <span class="math notranslate nohighlight">\(n\)</span> eigenvalue equations written side by side are
 <span class="math notranslate nohighlight">\(\bm{A}\bm{Q}=\bm{Q}\bm{\Lambda}\)</span>, and multiplying from the right by
 <span class="math notranslate nohighlight">\(\bm{Q}^{T}\)</span> gives the <em>spectral decomposition</em></p>
@@ -1638,7 +1673,7 @@ the quantity plotted in every scree plot.  We develop this properly in
 Section <em>Principal component analysis</em>, having first obtained it more stably from the singular
 value decomposition.</p>
 </div>
-<p><img alt="Six hundred samples from a Gaussian with covariance bmSigmabiglbeginsm" src="_images/pca_principal_axes.png" /></p>
+<p><img alt="Six hundred samples from a Gaussian with covariance bmSigmabiglbeginsm" src="../BookML/BookFigures/chapter01_linear_algebra/pca_principal_axes.png" /></p>
 <p><em>Figure 1.1: Six hundred samples from a Gaussian with covariance <span class="math notranslate nohighlight">\(\bm{\Sigma}=\bigl(\begin{smallmatrix}3&amp;2\\2&amp;2\end{smallmatrix}\bigr)\)</span>, with the two eigenvectors of the sample covariance matrix drawn as arrows of length proportional to <span class="math notranslate nohighlight">\(\sqrt{\lambda_i}\)</span>.  The principal directions are orthogonal because <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span> is symmetric, Section <em>The spectral decomposition of symmetric matrices</em>.</em></p>
 </section>
 <section id="the-covariance-matrix">
@@ -1664,7 +1699,7 @@ matrix <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span>.  For t
   \end{bmatrix},
 \end{split}\]</div>
 <p>with the variances on the diagonal and the covariances off it.  The divisor
-<span class="math notranslate nohighlight">\(n-1\)</span> rather than <span class="math notranslate nohighlight">\(n\)</span> makes the estimate unbiased when the means have
+<span class="math notranslate nohighlight">\(n-1\)</span> rather than <span class="math notranslate nohighlight">\(n\)</span> makes the estimate unbiased for independent, identically distributed observations when the means have
 themselves been estimated from the same data; it is what
 <code class="docutils literal notranslate"><span class="pre">numpy.cov</span></code> uses, and the distinction matters only for small <span class="math notranslate nohighlight">\(n\)</span>.  A
 fuller discussion belongs to Chapter 2; here we are
@@ -1683,9 +1718,10 @@ semi-definite, since
 <span class="math notranslate nohighlight">\(\bm{z}^{T}\bm{X}_c^{T}\bm{X}_c\bm{z}=\|\bm{X}_c\bm{z}\|_2^2\ge0\)</span> for every
 <span class="math notranslate nohighlight">\(\bm{z}\)</span>; and by Section <em>The spectral decomposition of symmetric matrices</em> it therefore has real
 non-negative eigenvalues and an orthonormal eigenbasis.  It is singular
-exactly when some linear combination of the centred features vanishes
-identically, which is to say when the features are exactly collinear, and it
-is nearly singular when they are nearly collinear.  Note also that
+exactly when a non-trivial linear combination of the centred columns
+vanishes.  Centring makes the rows sum to zero, so
+<span class="math notranslate nohighlight">\(\mathrm{rank}(\bm{X}_c)\le\min(n-1,p)\)</span>.  In particular, the sample
+covariance is singular whenever <span class="math notranslate nohighlight">\(p\ge n\)</span>.  Note also that
 <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span> differs from <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> of the normal
 equations (1.39) only by the centring and the factor
 <span class="math notranslate nohighlight">\(1/(n-1)\)</span>: the matrix that governs the accuracy of a regression fit and the
@@ -1696,15 +1732,15 @@ the inner products between <em>observations</em> rather than between features.
 It is the <em>Gram matrix</em>, and when the inner product is replaced by a
 kernel function it becomes the kernel matrix on which support vector machines
 and Gaussian processes are built.  Sections <em>The singular value decomposition</em> and <em>Principal component analysis</em>
-will show that these two matrices carry exactly the same spectral
-information, which is why one may always work with whichever of <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(n\)</span> is
-smaller.</p>
+show that <span class="math notranslate nohighlight">\(\bm{X}_c\bm{X}_c^{T}\)</span> and <span class="math notranslate nohighlight">\(\bm{X}_c^{T}\bm{X}_c\)</span> share their
+non-zero eigenvalues.  Divide these by <span class="math notranslate nohighlight">\(n-1\)</span> to obtain the non-zero
+eigenvalues of the sample covariance.</p>
 <p><strong>Correlation and whitening.</strong>
-Dividing each covariance by the two corresponding standard deviations gives
+For features of non-zero variance, dividing each covariance by the two corresponding standard deviations gives
 the correlation matrix, <span class="math notranslate nohighlight">\(\rho_{jk}=\sigma_{jk}/\sqrt{\sigma_{jj}\sigma_{kk}}\)</span>,
 with unit diagonal and entries in <span class="math notranslate nohighlight">\([-1,1]\)</span>.  Correlation is covariance made
 scale-free, and it is what one should inspect when features are measured in
-different units.  Going further, the transformation</p>
+different units.  For positive definite covariance, the transformation</p>
 <div class="math notranslate nohighlight">
 \[
 \bm{Z} = \bm{X}_c\,\bm{\Sigma}^{-1/2}\tag{1.59}
@@ -1715,17 +1751,21 @@ Eq. (1.56) it is computed from the spectral
 decomposition of <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span>.  It is also where near-collinearity takes its
 revenge, since <span class="math notranslate nohighlight">\(\bm{\Sigma}^{-1/2}\)</span> divides by <span class="math notranslate nohighlight">\(\sqrt{\lambda_i}\)</span> and a tiny
 eigenvalue amplifies whatever noise happens to lie along that direction.
-Section <em>Rank, the pseudoinverse and ill-conditioned design matrices</em> explains what to do instead.</p>
+For singular covariance we can whiten in the retained subspace.  If
+<span class="math notranslate nohighlight">\(\bm{V}_q\)</span> contains <span class="math notranslate nohighlight">\(q\)</span> eigenvectors with positive eigenvalues in
+<span class="math notranslate nohighlight">\(\bm{\Lambda}_q\)</span>, then <span class="math notranslate nohighlight">\(\bm{Z}_q=\bm{X}_c\bm{V}_q\bm{\Lambda}_q^{-1/2}\)</span>
+satisfies <span class="math notranslate nohighlight">\(\bm{Z}_q^T\bm{Z}_q/(n-1)=\bm{I}_q\)</span>.</p>
 <p>The following code constructs three correlated variables and extracts the
 spectrum of their covariance matrix.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
-<span class="n">y</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>      <span class="c1"># strongly correlated with x</span>
-<span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
 
 <span class="c1"># np.cov expects variables in rows, so stack the three vectors vertically</span>
 <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">))</span>
@@ -1741,9 +1781,8 @@ spectrum of their covariance matrix.</p>
 </div>
 <p>Note the use of <code class="docutils literal notranslate"><span class="pre">np.linalg.eigh</span></code> rather than <code class="docutils literal notranslate"><span class="pre">np.linalg.eig</span></code>.
 The former exploits symmetry, returns real eigenvalues in ascending order and
-guarantees orthonormal eigenvectors; the latter treats the matrix as general,
-does none of these things, and is both slower and less accurate.  Whenever a
-matrix is known to be symmetric, say so.</p>
+returns an orthonormal eigenbasis.  The general routine makes no such
+guarantee for repeated eigenvalues.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
 <p>The eigenvalues printed by the code
@@ -1764,22 +1803,19 @@ we need a way of measuring how large the resulting error is.  The second is
 one of <em>cost</em>: a design matrix may have <span class="math notranslate nohighlight">\(10^{6}\)</span> rows, or a kernel matrix
 <span class="math notranslate nohighlight">\(10^{5}\)</span> rows and as many columns, and an algorithm whose work grows as <span class="math notranslate nohighlight">\(n^3\)</span>
 is then simply not available to us.</p>
-<p>These two questions are not academic in machine learning; they are the
-subject.  A regression problem whose features are nearly collinear will
-produce parameter estimates that swing wildly under a perturbation of the data
-too small to see, and no amount of statistical sophistication will repair
-that – it is a property of the matrix.  A method that requires the
-factorisation of an <span class="math notranslate nohighlight">\(n\times n\)</span> matrix is unusable on a data set with a
-million observations, however elegant its derivation.</p>
+<p>For example, nearly collinear features can make least-squares coefficients
+sensitive to small perturbations even if the predictions change very little.
+We shall see this in Section <em>Rank, the pseudoinverse and ill-conditioned design matrices</em>.  With a million
+observations, even storing a dense square matrix of pairwise similarities
+would require about eight terabytes in double precision.</p>
 <p>The remainder of this chapter is devoted to these two questions.  We first
 introduce the norms with which errors are measured and the condition number
 that quantifies sensitivity, then develop the direct (elimination) methods for
 linear systems, their iterative alternatives, and the algorithms for the
 eigenvalue problem.  We close with the singular value decomposition, which
 answers simultaneously the questions of rank, of least squares, of compression
-and of principal components.  All programs are written in Python; the
-complete, runnable versions are collected in the <code class="docutils literal notranslate"><span class="pre">BookPrograms</span></code>
-directory.</p>
+and of principal components.  The Python listings are collected in the
+<code class="docutils literal notranslate"><span class="pre">BookPrograms</span></code> directory.</p>
 <p>Throughout we keep the convention of Section <em>Notation and conventions</em> that indices
 run from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(n-1\)</span>, so that the mathematical formulae and the Python code
 carry the same indices.</p>
@@ -1796,17 +1832,19 @@ carry the same indices.</p>
 <p>The three cases we shall need are <span class="math notranslate nohighlight">\(p=1\)</span>, <span class="math notranslate nohighlight">\(p=2\)</span> and the limit
 <span class="math notranslate nohighlight">\(p\rightarrow\infty\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
-\|\bm{x}\|_1 &amp;= |x_0|+|x_1|+\dots+|x_{n-1}|,
-  \\
-  \|\bm{x}\|_2 &amp;=
+\[
+\|\bm{x}\|_1 = |x_0|+|x_1|+\dots+|x_{n-1}|,\tag{1.61}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\|\bm{x}\|_2 =
      \left(|x_0|^2+\dots+|x_{n-1}|^2\right)^{1/2}
-     =\left(\bm{x}^{T}\bm{x}\right)^{1/2},
-  \\
-  \|\bm{x}\|_{\infty} &amp;= \max_{0\le i\le n-1} |x_i| .
-\end{align}
-\end{split}\]</div>
+     =\left(\bm{x}^{T}\bm{x}\right)^{1/2},\tag{1.62}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\|\bm{x}\|_{\infty} = \max_{0\le i\le n-1} |x_i| .\tag{1.63}
+\]</div>
 <p>The <span class="math notranslate nohighlight">\(2\)</span>-norm is the one we have been using implicitly: it is the square root
 of the inner product of Section <em>Vectors</em>, and it is the ordinary
 Euclidean length.</p>
@@ -1825,8 +1863,7 @@ zero and Ridge merely shrinks them – is entirely a statement about the
 geometry of the unit balls of the two norms, as we show in
 Chapter 3.</p>
 <p>Two inequalities follow from the definitions and will be used repeatedly.  The
-first is the Cauchy-Schwarz inequality, valid for any two vectors in an inner
-product space,</p>
+first is the Cauchy-Schwarz inequality, valid here written for real vectors,</p>
 <div class="math notranslate nohighlight">
 \[
 \left|\bm{x}^{T}\bm{y}\right| \le
@@ -2033,36 +2070,37 @@ system.  In the <span class="math notranslate nohighlight">\(2\)</span>-norm and
 \kappa_2(\bm{A}) =
     \frac{\max_i |\lambda_i|}{\min_i |\lambda_i|},\tag{1.77}
 \]</div>
-<p>so a matrix is ill-conditioned exactly when it has eigenvalues of very
-different magnitude, that is, when it is close to being singular.  As a rule
-of thumb, if <span class="math notranslate nohighlight">\(\kappa\approx 10^{k}\)</span> one loses about <span class="math notranslate nohighlight">\(k\)</span> significant digits.</p>
+<p>so for a nonsingular symmetric matrix a large spread in absolute
+eigenvalues implies sensitivity.  For general matrices use singular values.
+A condition number near <span class="math notranslate nohighlight">\(10^k\)</span> can cost up to about <span class="math notranslate nohighlight">\(k\)</span> decimal digits.</p>
 <p>Figure 1.2 makes the point concrete for the polynomial
 design matrix we shall fit in Chapter 3.  The condition number of
-<span class="math notranslate nohighlight">\(\bm{X}\)</span> itself grows exponentially with the degree, and that of
-<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> grows as its square, so that by degree eight the normal
-equations already have a condition number exceeding
-<span class="math notranslate nohighlight">\(1/\varepsilon_{\mathrm{mach}}\)</span> – at which point double precision retains no
-correct digits at all.  Nothing is wrong with the mathematics; the difficulty
-is entirely one of representation, and it is the reason the least-squares
-routines of Chapter 3 avoid forming the product.</p>
-<p><img alt="Condition number of the Vandermonde matrix of a polynomial fit to 100 " src="_images/vandermonde_conditioning.png" /></p>
-<p><em>Figure 1.2: Condition number of the Vandermonde matrix of a polynomial fit to <span class="math notranslate nohighlight">\(100\)</span> points on <span class="math notranslate nohighlight">\([0,1]\)</span>, against the polynomial degree.  Squaring the matrix squares the condition number, Eq. (1.118); the dashed line marks the reciprocal of the machine epsilon, beyond which no significant digits survive.</em></p>
+the monomial design grows rapidly.  With 100 equally spaced points,
+<span class="math notranslate nohighlight">\(\kappa_2(\bm{X})^2\)</span> rises from <span class="math notranslate nohighlight">\(4.47\times10^{14}\)</span> at degree ten to
+<span class="math notranslate nohighlight">\(1.45\times10^{16}\)</span> at degree eleven.  This crosses
+<span class="math notranslate nohighlight">\(1/\varepsilon_{\rm mach}\simeq4.50\times10^{15}\)</span> in double precision.
+Near this threshold even the computed condition number of the rounded
+Gram matrix can be unreliable.  Estimate it from the singular values of
+<span class="math notranslate nohighlight">\(\bm{X}\)</span> instead.</p>
+<p><img alt="Condition number of the Vandermonde matrix of a polynomial fit to 100 " src="../BookML/BookFigures/chapter01_linear_algebra/vandermonde_conditioning.png" /></p>
+<p><em>Figure 1.2: Condition number of the Vandermonde matrix of a polynomial fit to <span class="math notranslate nohighlight">\(100\)</span> points on <span class="math notranslate nohighlight">\([0,1]\)</span>, against the polynomial degree.  Forming the Gram matrix in exact arithmetic squares the condition number, Eq. (1.118); the dashed line marks the reciprocal of the machine epsilon, beyond which no correct digits are guaranteed in the worst case.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
-<p>Ill-conditioning is the numerical name
-for multicollinearity.  If two features are strongly correlated, the matrix
-<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> of the normal equations (1.39) has a
-small eigenvalue, its condition number is large, and the fitted coefficients
-become enormous and of opposite sign – the model compensates one feature
-against the other, and a change in the data too small to notice moves the
-coefficients by a great deal.  Two remarks follow.  First, the damage is done
-before any statistics is involved; it is visible in <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})\)</span> alone.
-Second, Eq. (1.42) shows what the Ridge penalty does about
-it: adding <span class="math notranslate nohighlight">\(\lambda\)</span> to every eigenvalue changes the condition number from
+<p>Multicollinearity is one cause of
+ill-conditioning.  For two nearly identical columns a large positive
+coefficient on one can cancel a large negative coefficient on the other.
+Differences in units can also cause ill-conditioning even for orthogonal
+columns.  Equation (1.42) shows how Ridge helps with
+both problems.
+Adding <span class="math notranslate nohighlight">\(\lambda\)</span> to every eigenvalue changes the condition number from
 <span class="math notranslate nohighlight">\(\lambda_{\max}/\lambda_{\min}\)</span> to
-<span class="math notranslate nohighlight">\((\lambda_{\max}+\lambda)/(\lambda_{\min}+\lambda)\)</span>, which is smaller for
+<span class="math notranslate nohighlight">\((\lambda_{\max}+\lambda)/(\lambda_{\min}+\lambda)\)</span>, which decreases for unequal extreme eigenvalues and
 every <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span>.  Regularisation is, among other things, a numerical
-conditioning device.</p>
+conditioning device.  For the mean squared error a Hessian eigenvalue
+<span class="math notranslate nohighlight">\(h&gt;0\)</span> gives a gradient descent error multiplier <span class="math notranslate nohighlight">\(1-\gamma h\)</span> at learning
+rate <span class="math notranslate nohighlight">\(\gamma\)</span>.  Contraction in every positive-curvature direction requires
+<span class="math notranslate nohighlight">\(0&lt;\gamma&lt;2/h_{\max}\)</span>.  This explains why a small eigenvalue slows
+convergence even when the learning rate is stable.</p>
 </div>
 </section>
 </section>
@@ -2086,11 +2124,10 @@ produced the normal equations</p>
 <p>which is Eq. (1.78) with <span class="math notranslate nohighlight">\(\bm{A}=\bm{X}^{T}\bm{X}\)</span> of size
 <span class="math notranslate nohighlight">\(p\times p\)</span> and <span class="math notranslate nohighlight">\(\bm{w}=\bm{X}^{T}\bm{y}\)</span>.  Fitting a linear model is solving
 a linear system, and the properties of that system – its size, its symmetry,
-its conditioning – decide which of the algorithms below is appropriate.  The
-same structure recurs throughout: the interpolation coefficients of a spline,
-the dual coefficients of a kernel ridge regression, the Newton step of an
-optimisation method and the update of a Gaussian process posterior are all
-solutions of a linear system with a symmetric positive definite matrix.</p>
+its conditioning – decide which of the algorithms below is appropriate.
+Full column rank makes the normal matrix positive definite.  So does a
+positive Ridge penalty on all coefficients.  A general Newton step also
+involves a linear system, but its Hessian can be indefinite.</p>
 <p><strong>The elimination.</strong>
 The idea of Gaussian elimination is to use the first equation to eliminate
 <span class="math notranslate nohighlight">\(x_0\)</span> from the remaining <span class="math notranslate nohighlight">\(n-1\)</span> equations, then the new second equation to
@@ -2123,30 +2160,41 @@ cubic scaling is the reason direct methods become unusable for the large
 problems of Section <em>Iterative methods for linear systems</em>.</p>
 <p><strong>Pivoting.</strong></p>
 <p>The derivation assumed <span class="math notranslate nohighlight">\(a_{00}\ne0\)</span>, and more generally that no pivot element
-vanishes.  Even a small pivot is dangerous, since dividing by it amplifies
-rounding errors.  Suppose the first division produces <span class="math notranslate nohighlight">\(-10^{-7}\)</span> where the
-original entry was of order one: we are then adding <span class="math notranslate nohighlight">\(10^{7}+1\)</span>, and in single
-precision the result is <span class="math notranslate nohighlight">\(10^{7}\)</span>.  The information carried by the small entry
-has been destroyed.  The cure is <em>partial pivoting</em>: before eliminating
-column <span class="math notranslate nohighlight">\(k\)</span> we search the column for the element of largest absolute value and
-interchange rows so that this element becomes the pivot.  Row interchanges do
-not alter the solution, and they keep all multipliers bounded by unity.  In
-practice one always pivots.</p>
-<p>The following class implements the algorithm.</p>
+vanishes.  A pivot small compared with the entries below it produces
+large multipliers.  For example, adding <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(10^8\)</span> in single precision
+can leave the stored value unchanged.  With <em>partial pivoting</em> we
+choose the largest absolute entry among rows <span class="math notranslate nohighlight">\(k,\ldots,n-1\)</span> of column <span class="math notranslate nohighlight">\(k\)</span>
+and interchange rows, including the right-hand side.  Every multiplier
+then has magnitude at most one.</p>
+<p>The examples below accept real square matrices and vector right-hand
+sides.  They check for zero pivots, including the last one.  A non-zero
+pivot alone gives no guarantee of good conditioning.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">GaussianElimination</span><span class="p">(</span><span class="n">DirectSolver</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">class</span> <span class="nc">GaussianElimination</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Gaussian elimination with partial pivoting.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expected a square matrix&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;empty system&quot;</span><span class="p">)</span>
 
     <span class="k">def</span> <span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span>
         <span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>                 <span class="c1"># the elimination destroys its input</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">n</span><span class="p">,):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expected a vector of length n&quot;</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>            <span class="c1"># forward elimination</span>
             <span class="c1"># partial pivoting: use the largest element in the column</span>
             <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">]))</span>
-            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1.0e-14</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">M</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">(</span><span class="s2">&quot;matrix is singular&quot;</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">p</span> <span class="o">!=</span> <span class="n">k</span><span class="p">:</span>
                 <span class="n">M</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">]]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]]</span>
@@ -2156,6 +2204,8 @@ practice one always pivots.</p>
                 <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">k</span><span class="p">:]</span> <span class="o">-=</span> <span class="n">factor</span> <span class="o">*</span> <span class="n">M</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">:]</span>
                 <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-=</span> <span class="n">factor</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
 
+        <span class="k">if</span> <span class="n">M</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">(</span><span class="s2">&quot;matrix is singular&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_back_substitute</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
@@ -2166,6 +2216,12 @@ practice one always pivots.</p>
         <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
             <span class="n">x</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">-</span> <span class="n">U</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">:]</span> <span class="o">@</span> <span class="n">x</span><span class="p">[</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="n">U</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">x</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">GaussianElimination</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;solution:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2205,8 +2261,10 @@ writes</p>
     0      &amp; 0      &amp; 0      &amp; u_{33}
   \end{bmatrix} .\tag{1.83}
 \end{equation*}\]</div>
-<p>The factorisation exists whenever <span class="math notranslate nohighlight">\(\bm{A}\)</span> is non-singular and, with the
-normalisation <span class="math notranslate nohighlight">\(l_{ii}=1\)</span>, it is unique.  Multiplying out the first column
+<p>For a nonsingular matrix, unpivoted LU with <span class="math notranslate nohighlight">\(l_{ii}=1\)</span> exists uniquely
+when all leading principal minors are non-zero.  Nonsingularity alone
+does not suffice, as the zero first pivot in the preceding example shows.
+Multiplying out the first column
 gives <span class="math notranslate nohighlight">\(a_{00}=u_{00}\)</span> and <span class="math notranslate nohighlight">\(a_{j0}=l_{j0}u_{00}\)</span>, which determines <span class="math notranslate nohighlight">\(u_{00}\)</span> and
 the multipliers <span class="math notranslate nohighlight">\(l_{j0}\)</span>.  The second column then gives <span class="math notranslate nohighlight">\(u_{01}\)</span>, <span class="math notranslate nohighlight">\(u_{11}\)</span> and
 <span class="math notranslate nohighlight">\(l_{j1}\)</span>, and so on: at every stage the unknowns are determined by quantities
@@ -2226,7 +2284,7 @@ product of its diagonal elements,</p>
 the only sensible way of computing a determinant numerically; expanding in
 minors would cost <span class="math notranslate nohighlight">\(\bigO(n!)\)</span> operations.</p>
 <p><strong>Solving the system.</strong>
-Writing <span class="math notranslate nohighlight">\(\bm{A}\bm{x}=\bm{L}\bm{U}\bm{x}=\bm{w}\)</span> and introducing the
+Writing <span class="math notranslate nohighlight">\(\bm{P}\bm{A}\bm{x}=\bm{L}\bm{U}\bm{x}=\bm{P}\bm{w}\)</span> and introducing the
 intermediate vector <span class="math notranslate nohighlight">\(\bm{y}=\bm{U}\bm{x}\)</span>, the problem splits into two
 triangular systems,</p>
 <div class="math notranslate nohighlight">
@@ -2240,9 +2298,9 @@ triangular systems,</p>
 <p>each costing only <span class="math notranslate nohighlight">\(\bigO(n^2)\)</span> operations.  This is the decisive advantage of
 LU over plain elimination: the expensive <span class="math notranslate nohighlight">\(\bigO(n^3)\)</span> factorisation is
 performed once, after which any number of right-hand sides can be treated
-cheaply.  In a cross-validation loop, or when refitting a model with several
-different targets on the same features, this is the difference between one
-factorisation and a dozen.</p>
+cheaply.  For several targets on the same features we can reuse the
+factors.  Changing the training fold generally changes the matrix, so the
+factorisation must then be recomputed.</p>
 <p><strong>The inverse, and why not to compute it.</strong>
 Column <span class="math notranslate nohighlight">\(j\)</span> of <span class="math notranslate nohighlight">\(\bm{A}^{-1}\)</span> is the solution of <span class="math notranslate nohighlight">\(\bm{A}\bm{x}=\bm{e}_j\)</span>, where
 <span class="math notranslate nohighlight">\(\bm{e}_j\)</span> is the <span class="math notranslate nohighlight">\(j\)</span>th unit vector.  The inverse therefore costs one
@@ -2255,8 +2313,19 @@ solving it directly is both faster and more accurate than forming
 <code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> or, better still, <code class="docutils literal notranslate"><span class="pre">np.linalg.lstsq</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">LUDecomposition</span><span class="p">(</span><span class="n">DirectSolver</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">class</span> <span class="nc">LUDecomposition</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Doolittle LU factorisation with partial pivoting, P A = L U.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expected a square matrix&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;empty system&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_factorize</span><span class="p">()</span>
 
     <span class="k">def</span> <span class="nf">_factorize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span>
@@ -2266,7 +2335,7 @@ solving it directly is both faster and more accurate than forming
 
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">LU</span><span class="p">[</span><span class="n">k</span><span class="p">:,</span> <span class="n">k</span><span class="p">]))</span>
-            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">LU</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1.0e-14</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">LU</span><span class="p">[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">(</span><span class="s2">&quot;matrix is singular&quot;</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">p</span> <span class="o">!=</span> <span class="n">k</span><span class="p">:</span>
                 <span class="n">LU</span><span class="p">[[</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">]]</span> <span class="o">=</span> <span class="n">LU</span><span class="p">[[</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">]]</span>
@@ -2281,7 +2350,10 @@ solving it directly is both faster and more accurate than forming
 
     <span class="k">def</span> <span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Solve A x = b in two steps: L y = P b, then U x = y.&quot;&quot;&quot;</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="bp">self</span><span class="o">.</span><span class="n">perm</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">,):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expected a vector of length n&quot;</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">perm</span><span class="p">]</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>                    <span class="c1"># forward, L has unit diagonal</span>
             <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-=</span> <span class="bp">self</span><span class="o">.</span><span class="n">LU</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="n">i</span><span class="p">]</span> <span class="o">@</span> <span class="n">y</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span>
@@ -2292,6 +2364,14 @@ solving it directly is both faster and more accurate than forming
 
     <span class="k">def</span> <span class="nf">determinant</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sign</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">LU</span><span class="p">))</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<span class="n">lu</span> <span class="o">=</span> <span class="n">LUDecomposition</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">]):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">lu</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;solution:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">lu</span><span class="o">.</span><span class="n">determinant</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -2305,20 +2385,21 @@ factorisation</p>
 \]</div>
 <p>with <span class="math notranslate nohighlight">\(\bm{L}\)</span> lower triangular.  The elements follow from</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
-L_{ii} &amp;= \left(A_{ii}-\sum_{k=0}^{i-1}L_{ik}^2\right)^{1/2},
-  \\
-  L_{ji} &amp;= \frac{1}{L_{ii}}
+\[
+L_{ii} = \left(A_{ii}-\sum_{k=0}^{i-1}L_{ik}^2\right)^{1/2},\tag{1.87}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+L_{ji} = \frac{1}{L_{ii}}
             \left(A_{ji}-\sum_{k=0}^{i-1}L_{ik}L_{jk}\right),
-            \qquad j=i+1,\dots,n-1 .
-\end{align}
-\end{split}\]</div>
+            \qquad j=i+1,\dots,n-1 .\tag{1.88}
+\]</div>
 <p>The algorithm costs half of a general LU factorisation, and since the pivots
 <span class="math notranslate nohighlight">\(L_{ii}\)</span> are guaranteed positive there is no need for pivoting at all.  The
-square root in Eq. (1.87) also provides the cheapest available
-test of positive definiteness: if the argument turns negative, the matrix is
-not positive definite.</p>
+square root in Eq. (1.87) gives a practical test.  In
+exact arithmetic a non-positive argument rules out positive definiteness.
+In floating-point arithmetic a nearly singular positive definite matrix
+may also fail this test.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
 <p>Cholesky is the workhorse of every
@@ -2345,10 +2426,10 @@ Eq. (1.42) under another name.</p>
 produce the exact answer in a finite, known number of operations.  Their cost,
 however, grows as <span class="math notranslate nohighlight">\(n^3\)</span>, and they require the matrix to be stored.  Iterative
 methods take the opposite view.  We start from a guess and improve it until
-the change falls below a tolerance.  The matrix enters only through the
-product <span class="math notranslate nohighlight">\(\bm{A}\bm{x}\)</span>, so a matrix that is sparse, or that is never formed at
-all but only applied, costs nothing extra.  This is the reason iterative
-methods, and not the direct ones, are what one uses for large-scale problems.</p>
+the residual <span class="math notranslate nohighlight">\(\bm{b}-\bm{A}\bm{x}\)</span> is sufficiently small.  Jacobi and
+Gauss-Seidel use individual matrix entries.  Conjugate gradients can work
+with a routine that computes only <span class="math notranslate nohighlight">\(\bm{A}\bm{x}\)</span>, which often allows us
+to avoid storing the matrix altogether.</p>
 <p>We split the matrix as</p>
 <div class="math notranslate nohighlight">
 \[
@@ -2372,8 +2453,13 @@ x_i^{(k+1)} = \frac{1}{a_{ii}}
 \]</div>
 <p>Every component of the new iterate is computed from the old ones only, so all
 <span class="math notranslate nohighlight">\(n\)</span> updates are independent and the method parallelises trivially.  It
-converges whenever <span class="math notranslate nohighlight">\(\bm{A}\)</span> is strictly diagonally dominant or symmetric
-positive definite.</p>
+converges for strictly row diagonally dominant matrices.  More generally,
+convergence for every initial guess requires and is guaranteed by a
+spectral radius below one for <span class="math notranslate nohighlight">\(-\bm{D}^{-1}(\bm{L}+\bm{U})\)</span>.
+Positive definiteness alone does not suffice.  Take a <span class="math notranslate nohighlight">\(3\times3\)</span> matrix
+with ones on the diagonal and <span class="math notranslate nohighlight">\(0.6\)</span> elsewhere.  Its eigenvalues are
+<span class="math notranslate nohighlight">\(2.2,0.4,0.4\)</span>, yet a Jacobi error proportional to <span class="math notranslate nohighlight">\((1,1,1)^T\)</span> is
+multiplied by <span class="math notranslate nohighlight">\(-1.2\)</span> at each step.</p>
 <p><strong>Gauss-Seidel.</strong></p>
 <p>Nothing forces us to wait: the components <span class="math notranslate nohighlight">\(x_0^{(k+1)},\dots,x_{i-1}^{(k+1)}\)</span>
 are already available when we compute <span class="math notranslate nohighlight">\(x_i^{(k+1)}\)</span>.  Using them immediately
@@ -2384,9 +2470,9 @@ x_i^{(k+1)} = \frac{1}{a_{ii}}
      \left(b_i - \sum_{j&lt;i} a_{ij}x_j^{(k+1)}
                 - \sum_{j&gt;i} a_{ij}x_j^{(k)}\right).\tag{1.92}
 \]</div>
-<p>This is forward substitution applied to the splitting, and it typically halves
-the number of iterations.  The price is that the sweep is now inherently
-sequential.  Readers who have met coordinate descent for the Lasso will
+<p>This sweep uses forward substitution and converges for symmetric positive
+definite matrices.  The dependence on freshly updated entries makes the
+usual sweep sequential.  Readers familiar with coordinate descent will
 recognise the pattern: update one coordinate at a time, using the most recent
 values of all the others.</p>
 <p><strong>Successive over-relaxation.</strong></p>
@@ -2443,7 +2529,7 @@ orthogonal with respect to the inner product defined by <span class="math notran
 \[
 \bm{p}_i^{T}\bm{A}\bm{p}_j = 0, \qquad i\ne j .\tag{1.97}
 \]</div>
-<p>The eigenvectors of <span class="math notranslate nohighlight">\(\bm{A}\)</span> are an example, since
+<p>The orthonormal eigenvectors of <span class="math notranslate nohighlight">\(\bm{A}\)</span> are an example, since
 <span class="math notranslate nohighlight">\(\bm{v}_i^{T}\bm{A}\bm{v}_j=\lambda_j\bm{v}_i^{T}\bm{v}_j\)</span> vanishes for
 <span class="math notranslate nohighlight">\(i\neq j\)</span>; but the whole point of the method is that we shall construct
 conjugate directions without knowing any eigenvectors.  A set of <span class="math notranslate nohighlight">\(n\)</span> mutually
@@ -2475,34 +2561,72 @@ projected out,</p>
 the inner product defined by <span class="math notranslate nohighlight">\(\bm{A}\)</span>.  Remarkably, the new direction is
 automatically conjugate to <em>all</em> previous ones, not merely the last, so
 the recursion needs to store only a handful of vectors.</p>
+<p>To connect this formula with the code, set <span class="math notranslate nohighlight">\(\bm{r}_k=\bm{b}-\bm{A}\bm{x}_k\)</span>.
+Minimising along <span class="math notranslate nohighlight">\(\bm{p}_k\)</span> gives
+<span class="math notranslate nohighlight">\(\alpha_k=\bm{p}_k^T\bm{r}_k/(\bm{p}_k^T\bm{A}\bm{p}_k)\)</span>.
+The residual is orthogonal to all previous search directions, so the
+numerator equals <span class="math notranslate nohighlight">\(\bm{r}_k^T\bm{r}_k\)</span>.  Substituting
+<span class="math notranslate nohighlight">\(\alpha_k\bm{A}\bm{p}_k=\bm{r}_k-\bm{r}_{k+1}\)</span> into
+Eq. (1.100) and using orthogonality of successive residuals
+gives the positive coefficient
+<span class="math notranslate nohighlight">\(\|\bm{r}_{k+1}\|_2^2/\|\bm{r}_k\|_2^2\)</span> used below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">conjugate_gradient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.0e-10</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">def</span> <span class="nf">conjugate_gradient</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1.0e-10</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Solve A x = b for symmetric positive definite A.</span>
 
 <span class="sd">    A may be a matrix or any callable implementing the product A @ v,</span>
-<span class="sd">    which is what makes the method usable when A is never formed.</span>
+<span class="sd">    The stopping test uses the absolute Euclidean residual norm.</span>
+<span class="sd">    The default iteration limit is ten times the system dimension.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">matvec</span> <span class="o">=</span> <span class="n">A</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">A</span> <span class="o">@</span> <span class="n">v</span><span class="p">)</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">tol</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;expected a vector and positive tolerance&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+        <span class="n">matvec</span> <span class="o">=</span> <span class="n">A</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;incompatible matrix shape&quot;</span><span class="p">)</span>
+        <span class="k">def</span> <span class="nf">matvec</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">A</span> <span class="o">@</span> <span class="n">v</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">x0</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">b</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;x0 and b must have the same shape&quot;</span><span class="p">)</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">matvec</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">rsold</span> <span class="o">=</span> <span class="n">r</span> <span class="o">@</span> <span class="n">r</span>
-
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">maxiter</span> <span class="ow">or</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">rsold</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">x</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">n</span> <span class="k">if</span> <span class="n">maxiter</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">maxiter</span><span class="p">):</span>
         <span class="n">Ap</span> <span class="o">=</span> <span class="n">matvec</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-        <span class="n">alpha</span> <span class="o">=</span> <span class="n">rsold</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">@</span> <span class="n">Ap</span><span class="p">)</span>
+        <span class="n">curvature</span> <span class="o">=</span> <span class="n">p</span> <span class="o">@</span> <span class="n">Ap</span>
+        <span class="k">if</span> <span class="n">curvature</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">(</span><span class="s2">&quot;non-positive curvature&quot;</span><span class="p">)</span>
+        <span class="n">alpha</span> <span class="o">=</span> <span class="n">rsold</span> <span class="o">/</span> <span class="n">curvature</span>
         <span class="n">x</span> <span class="o">+=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">p</span>
         <span class="n">r</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">Ap</span>
         <span class="n">rsnew</span> <span class="o">=</span> <span class="n">r</span> <span class="o">@</span> <span class="n">r</span>
-        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">rsnew</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
-            <span class="k">break</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">rsnew</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">matvec</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="n">tol</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">x</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">b</span> <span class="o">-</span> <span class="n">matvec</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># restart if roundoff has accumulated</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="n">rsold</span> <span class="o">=</span> <span class="n">r</span> <span class="o">@</span> <span class="n">r</span>
+            <span class="k">continue</span>
         <span class="n">p</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="p">(</span><span class="n">rsnew</span> <span class="o">/</span> <span class="n">rsold</span><span class="p">)</span> <span class="o">*</span> <span class="n">p</span>        <span class="c1"># Fletcher-Reeves update</span>
         <span class="n">rsold</span> <span class="o">=</span> <span class="n">rsnew</span>
 
-    <span class="k">return</span> <span class="n">x</span>
+    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;residual tolerance not reached&quot;</span><span class="p">)</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">])</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">conjugate_gradient</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">v</span><span class="p">),</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;intercept and slope:&quot;</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2515,17 +2639,15 @@ difference between a feasible computation and an impossible one, and it is the
 same matrix-free idea that makes stochastic gradient descent practical.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
-<p>The convergence of conjugate gradient is
-governed by <span class="math notranslate nohighlight">\(\sqrt{\kappa_2(\bm{A})}\)</span>, whereas that of steepest descent is
-governed by <span class="math notranslate nohighlight">\(\kappa_2(\bm{A})\)</span> itself; the square root is the whole advantage.
-Since <span class="math notranslate nohighlight">\(\kappa_2(\bm{X}^{T}\bm{X})=\kappa_2(\bm{X})^2\)</span>, applying conjugate
-gradient to the normal equations restores exactly the conditioning one loses
-by forming them.  Preconditioning – solving <span class="math notranslate nohighlight">\(\bm{M}^{-1}\bm{A}\bm{x} =
-\bm{M}^{-1}\bm{b}\)</span> for some cheaply invertible <span class="math notranslate nohighlight">\(\bm{M}\)</span> that approximates
-<span class="math notranslate nohighlight">\(\bm{A}\)</span> – pushes this further, and the simplest choice, <span class="math notranslate nohighlight">\(\bm{M}=\bm{D}\)</span>,
-amounts to rescaling each feature by its standard deviation.  Feature
-standardisation, which we introduced in Section <em>Arrays in practice: numpy, BLAS and LAPACK</em> as a
-statistical convention, is also a preconditioner.</p>
+<p>With full column rank, the usual
+conjugate gradient error bound involves <span class="math notranslate nohighlight">\(\sqrt{\kappa_2(\bm{X}^T\bm{X})}
+=\kappa_2(\bm{X})\)</span>.  Matrix-free products save storage but leave the
+normal matrix’s condition number unchanged.  Preconditioning changes the
+system.  For example, let <span class="math notranslate nohighlight">\(\bm{D}\)</span> be the diagonal matrix formed from the diagonal of
+<span class="math notranslate nohighlight">\(\bm{A}=\bm{X}^T\bm{X}\)</span>.  Solving with
+<span class="math notranslate nohighlight">\(\bm{D}^{-1/2}\bm{A}\bm{D}^{-1/2}\)</span> amounts to normalising each column
+of <span class="math notranslate nohighlight">\(\bm{X}\)</span> to unit length.  For centred data this agrees with feature
+standardisation up to a common factor.</p>
 </div>
 </section>
 <section id="the-algebraic-eigenvalue-problem">
@@ -2566,7 +2688,7 @@ matrix <span class="math notranslate nohighlight">\(\bm{S}\)</span> such that</p
     = \mathrm{diag}(\lambda_0,\lambda_1,\dots,\lambda_{n-1}) \equiv \bm{D},\tag{1.103}
 \]</div>
 <p>and the <span class="math notranslate nohighlight">\(j\)</span>th column of <span class="math notranslate nohighlight">\(\bm{S}\)</span> is the eigenvector belonging to
-<span class="math notranslate nohighlight">\(\lambda_j\)</span> [golub1996].  More generally, <span class="math notranslate nohighlight">\(\bm{B}\)</span> is a similarity
+<span class="math notranslate nohighlight">\(\lambda_j\)</span> [golub1996].  More generally, <span class="math notranslate nohighlight">\(\bm{B}\)</span> is an orthogonal similarity
 transform of <span class="math notranslate nohighlight">\(\bm{A}\)</span> if</p>
 <div class="math notranslate nohighlight">
 \[
@@ -2604,7 +2726,7 @@ network centrality.  Assume <span class="math notranslate nohighlight">\(\bm{A}\
 \[
 \bm{b}_0 = c_0\bm{v}_0 + c_1\bm{v}_1 + \dots + c_{n-1}\bm{v}_{n-1},\tag{1.107}
 \]</div>
-<p>and applying <span class="math notranslate nohighlight">\(\bm{A}\)</span> repeatedly gives</p>
+<p>and, provided <span class="math notranslate nohighlight">\(c_0\ne0\)</span>, applying <span class="math notranslate nohighlight">\(\bm{A}\)</span> repeatedly gives</p>
 <div class="math notranslate nohighlight">
 \[
 \bm{A}^{k}\bm{b}_0
@@ -2623,9 +2745,10 @@ eigenvalue by the Rayleigh quotient</p>
 \mu_k = \frac{\bm{b}_k^{T}\bm{A}\bm{b}_k}
                {\bm{b}_k^{T}\bm{b}_k},\tag{1.109}
 \]</div>
-<p>we obtain a method that converges geometrically with ratio
-<span class="math notranslate nohighlight">\(|\lambda_1/\lambda_0|\)</span>.  When the two largest eigenvalues are close,
-convergence is correspondingly slow.</p>
+<p>we obtain convergence in direction, up to sign for a negative dominant
+eigenvalue.  Ordering by decreasing magnitude, the directional error is
+of order <span class="math notranslate nohighlight">\(|\lambda_1/\lambda_0|^k\)</span> or smaller.  With <span class="math notranslate nohighlight">\(c_0=0\)</span> the iteration
+cannot recover the missing direction in exact arithmetic.</p>
 <p>The power method has two obvious weaknesses: it gives only one eigenpair, and
 it discards the information contained in the intermediate vectors
 <span class="math notranslate nohighlight">\(\bm{b}_0,\bm{A}\bm{b}_0,\dots,\bm{A}^{k-1}\bm{b}_0\)</span>.  Removing the second
@@ -2659,11 +2782,9 @@ symmetric matrix, a finite sequence of <em>Householder reflections</em>,</p>
   \qquad \bm{H}^{T}=\bm{H}=\bm{H}^{-1},\tag{1.110}
 \]</div>
 <p>each of which zeroes all but one entry of a column below the diagonal, brings
-<span class="math notranslate nohighlight">\(\bm{A}\)</span> to tridiagonal form in <span class="math notranslate nohighlight">\(\bigO(n^3)\)</span> operations; an iterative QR or QL
-sweep with shifts then drives the off-diagonal elements to zero, and converges
-cubically.  This two-stage strategy – a finite orthogonal reduction followed
-by an iterative sweep on the reduced matrix – is what LAPACK implements and
-what <code class="docutils literal notranslate"><span class="pre">numpy.linalg.eigh</span></code> calls.  Jacobi’s method of successive plane
+<span class="math notranslate nohighlight">\(\bm{A}\)</span> to tridiagonal form in <span class="math notranslate nohighlight">\(\bigO(n^3)\)</span> operations.  The reduced
+problem can then be solved by shifted QR iteration or by divide and
+conquer.  Jacobi’s method of successive plane
 rotations, which attacks the full matrix directly, is the historically older
 alternative and remains attractive on parallel hardware.</p>
 <p>We shall use the library routines throughout.  It is worth knowing what they
@@ -2683,21 +2804,21 @@ It has <span class="math notranslate nohighlight">\(n\)</span> rows and <span cl
 numbers to agree.  For rectangular matrices we need a decomposition that does
 not require squareness, and preferably one that does not require
 diagonalisability either.</p>
-<p>Recall that a square matrix can be diagonalised if and only if it is
-<em>normal</em>, that is if <span class="math notranslate nohighlight">\(\bm{X}\bm{X}^{T}=\bm{X}^{T}\bm{X}\)</span>.  Not every
-matrix satisfies this.  The simplest counterexample is</p>
+<p>Diagonalisation by a change of basis requires a full set of independent
+eigenvectors.  Requiring an <em>orthonormal</em> eigenbasis over the complex
+numbers is stronger and is equivalent to normality,
+<span class="math notranslate nohighlight">\(\bm{X}\bm{X}^{\dagger}=\bm{X}^{\dagger}\bm{X}\)</span>.  Consider</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \bm{X} = \begin{bmatrix} 1 &amp; -1\\ 1 &amp; -1\end{bmatrix},\tag{1.111}
 \end{equation*}\]</div>
-<p>whose determinant vanishes and for which
-<span class="math notranslate nohighlight">\(\bm{X}\bm{X}^{T}\neq\bm{X}^{T}\bm{X}\)</span>.  It is <em>defective</em>: it cannot be
-diagonalised, and it has no inverse.  A data set with two perfectly
-anticorrelated features produces exactly this matrix, so the case is not
-pathological but routine.</p>
+<p>which is non-zero but satisfies <span class="math notranslate nohighlight">\(\bm{X}^2=\bm{0}\)</span>.  Its only eigenvalue
+is zero, and its eigenvectors span just the line <span class="math notranslate nohighlight">\(x_0=x_1\)</span>.  It is
+therefore <em>defective</em>.  Singularity alone would not establish this,
+as the diagonal matrix <span class="math notranslate nohighlight">\(\mathrm{diag}(1,0)\)</span> illustrates.</p>
 <p>The singular value decomposition has no such restriction.</p>
 <p><strong>The theorem.</strong>
-Any <span class="math notranslate nohighlight">\(n\times p\)</span> matrix <span class="math notranslate nohighlight">\(\bm{X}\)</span>, real or complex, square or rectangular, can
+Any <span class="math notranslate nohighlight">\(n\times p\)</span> real matrix <span class="math notranslate nohighlight">\(\bm{X}\)</span>, square or rectangular, can
 be written</p>
 <div class="math notranslate nohighlight">
 \[
@@ -2715,7 +2836,8 @@ diagonal, on which sit the <em>singular values</em></p>
 \]</div>
 <p>The columns of <span class="math notranslate nohighlight">\(\bm{U}\)</span> are the <em>left</em> singular vectors and the columns
 of <span class="math notranslate nohighlight">\(\bm{V}\)</span> the <em>right</em> singular vectors.  The decomposition always
-exists.  For the defective matrix of Eq. (1.111) it reads</p>
+exists.  For complex data use unitary factors and replace
+<span class="math notranslate nohighlight">\(\bm{V}^{T}\)</span> by <span class="math notranslate nohighlight">\(\bm{V}^{\dagger}\)</span>.  For the defective matrix of Eq. (1.111) it reads</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \bm{X}
@@ -2729,8 +2851,9 @@ all is decomposed without difficulty, and the vanishing singular value states
 plainly what the determinant only hinted at: the two columns carry one
 direction of information between them.</p>
 <p><strong>Geometry.</strong>
-Equation (1.112) says that every linear map is a rotation, followed
-by a scaling along the new axes, followed by another rotation.  The singular
+Equation (1.112) separates two orthogonal changes of coordinates
+(which may include reflections) from a rectangular diagonal map that
+scales, drops or pads coordinates.  The singular
 values are the scale factors, and <span class="math notranslate nohighlight">\(\|\bm{X}\|_2=\sigma_0\)</span>, which is the
 statement of Section <em>Vector and matrix norms</em> that the induced <span class="math notranslate nohighlight">\(2\)</span>-norm measures the
 largest stretching a matrix can produce.  For a design matrix the picture is
@@ -2749,7 +2872,7 @@ Eq. (1.112) and the orthogonality of <span class="math notranslate nohighlight">
    \equiv \bm{V}\tilde{\bm{\Sigma}}^{2}\bm{V}^{T},\tag{1.115}
 \]</div>
 <p>where <span class="math notranslate nohighlight">\(\tilde{\bm{\Sigma}}\)</span> is the <span class="math notranslate nohighlight">\(p\times p\)</span> diagonal matrix of singular
-values.  Multiplying from the right by <span class="math notranslate nohighlight">\(\bm{V}\)</span> gives</p>
+values padded with zeros if <span class="math notranslate nohighlight">\(p&gt;n\)</span>.  Multiplying from the right by <span class="math notranslate nohighlight">\(\bm{V}\)</span> gives</p>
 <div class="math notranslate nohighlight">
 \[
 \left(\bm{X}^{T}\bm{X}\right)\bm{v}_i = \sigma_i^2\,\bm{v}_i ,\tag{1.116}
@@ -2779,24 +2902,23 @@ If <span class="math notranslate nohighlight">\(n&gt;p\)</span> the last <span c
 rows of zeros in <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span>, gives the economy-size decomposition, in which
 <span class="math notranslate nohighlight">\(\bm{U}\)</span> is <span class="math notranslate nohighlight">\(n\times p\)</span> and <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span> is <span class="math notranslate nohighlight">\(p\times p\)</span>.  If <span class="math notranslate nohighlight">\(p&gt;n\)</span> one keeps
 instead the first <span class="math notranslate nohighlight">\(n\)</span> columns of <span class="math notranslate nohighlight">\(\bm{V}\)</span>.  Nothing is lost and both storage
-and work are reduced; this is <code class="docutils literal notranslate"><span class="pre">full_matrices=False</span></code> in numpy, and it
+and work are reduced; this is <code class="docutils literal notranslate"><span class="pre">full_matrices=False</span></code> in NumPy, and it
 is what one should almost always ask for.</p>
 <p><strong>How not to compute it.</strong>
 Equation (1.116) suggests an algorithm: form
 <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span>, diagonalise it with the machinery of
 Section <em>What library routines actually do</em>, take square roots.  This is mathematically
-correct and numerically poor.  From Eq. (1.77) the condition
-number of the product is the square of that of <span class="math notranslate nohighlight">\(\bm{X}\)</span>,</p>
+correct but potentially inaccurate.  For full column rank the eigenvalues
+of the Gram matrix are the squared singular values, so</p>
 <div class="math notranslate nohighlight">
 \[
 \kappa_2(\bm{X}^{T}\bm{X}) = \kappa_2(\bm{X})^{2},\tag{1.118}
 \]</div>
-<p>so half of the available significant digits are destroyed before the
-eigenvalue solver is even called.  Table 1.2 shows the damage
-for a <span class="math notranslate nohighlight">\(60\times 12\)</span> matrix constructed with singular values spread
-logarithmically between <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(10^{-7}\)</span>: the direct SVD returns all twelve
-to machine precision, the detour through <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> loses seven
-digits on the smallest.</p>
+<p>and the worst-case loss of decimal digits can double.
+Table 1.2 shows selected values for a <span class="math notranslate nohighlight">\(60\times12\)</span> matrix
+with prescribed singular values from <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(10^{-7}\)</span>.  The final column
+gives the relative error of the Gram route in one run.  Rounding depends
+on the implementation.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Exact <span class="math notranslate nohighlight">\(\sigma_i\)</span></strong></p></th>
@@ -2836,23 +2958,18 @@ digits on the smallest.</p>
 </div>
 <p><em>Table 1.2: Singular values of a <span class="math notranslate nohighlight">\(60\times12\)</span> matrix with
 <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})=10^{7}\)</span>, computed directly and through the eigenvalues of
-<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span>, for which <span class="math notranslate nohighlight">\(\kappa_2=10^{14}\)</span>.  Forming the product costs
-roughly half the significant digits.</em></p>
-<p>The stable algorithm never forms the product.  It reduces <span class="math notranslate nohighlight">\(\bm{X}\)</span> to
-bidiagonal form by Householder reflectors, Eq. (1.110),
-applied alternately from the left and the right, and then runs an implicitly
-shifted QR sweep on the bidiagonal matrix.  This is the Golub-Kahan algorithm,
-and it is what <code class="docutils literal notranslate"><span class="pre">numpy.linalg.svd</span></code> calls through LAPACK.</p>
-<p>Figure 1.3 shows the same comparison graphically.  The
-singular values computed directly by the Golub-Kahan algorithm lie on the exact
-values over the whole range of thirteen orders of magnitude, while those
-obtained as square roots of the eigenvalues of <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> peel away
-from the truth once <span class="math notranslate nohighlight">\(\sigma_i\)</span> falls below about <span class="math notranslate nohighlight">\(\sqrt{\varepsilon}\sigma_0\)</span>.
-The failure is not gradual in any useful sense: precisely the small singular
-values, which are the ones we consult in order to detect near-collinearity, are
-the ones destroyed.</p>
-<p><img alt="Singular values of a 60times12 matrix constructed with sigmai spread l" src="_images/singular_values_accuracy.png" /></p>
-<p><em>Figure 1.3: Singular values of a <span class="math notranslate nohighlight">\(60\times12\)</span> matrix constructed with <span class="math notranslate nohighlight">\(\sigma_i\)</span> spread logarithmically between <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(10^{-7}\)</span>.  The direct SVD reproduces all twelve; forming <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> first loses the smallest, as anticipated by Table 1.2.</em></p>
+<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span>, for which <span class="math notranslate nohighlight">\(\kappa_2=10^{14}\)</span>.  The smallest
+singular value is the most sensitive in this example.</em></p>
+<p>A direct SVD can reduce <span class="math notranslate nohighlight">\(\bm{X}\)</span> to bidiagonal form using Householder
+reflectors from the left and right, then solve the smaller structured
+problem by QR iteration or divide and conquer.
+In Figure 1.3 the two results nearly coincide on a
+logarithmic scale.  The table reveals a relative error of about
+<span class="math notranslate nohighlight">\(3\times10^{-4}\)</span> in the smallest singular value from the Gram matrix.
+When <span class="math notranslate nohighlight">\(\sigma_i\)</span> approaches <span class="math notranslate nohighlight">\(\sqrt{\varepsilon_{\rm mach}}\sigma_0\)</span>,
+its square can be comparable to roundoff in the Gram matrix.</p>
+<p><img alt="Singular values of a 60times12 matrix constructed with sigmai spread l" src="../BookML/BookFigures/chapter01_linear_algebra/singular_values_accuracy.png" /></p>
+<p><em>Figure 1.3: Singular values of a <span class="math notranslate nohighlight">\(60\times12\)</span> matrix constructed with <span class="math notranslate nohighlight">\(\sigma_i\)</span> spread logarithmically between <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(10^{-7}\)</span>.  Differences near the lower end are easier to see numerically, as anticipated by Table 1.2.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
 <p>Equation (1.118) is the
@@ -2861,7 +2978,7 @@ equations (1.39) is a poor idea whenever the features
 are at all collinear.  Forming <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> squares the condition
 number, so a design matrix with <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})=10^{8}\)</span> – unremarkable for
 a polynomial fit of modest degree – yields a system with <span class="math notranslate nohighlight">\(\kappa_2=10^{16}\)</span>,
-at which point double precision retains nothing.  This is why
+at which point double precision can lose all meaningful digits.  This is why
 <code class="docutils literal notranslate"><span class="pre">numpy.linalg.lstsq</span></code>, and <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code> in
 <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>,
 do not solve the normal equations at all.  They use the SVD, or a QR
@@ -2877,16 +2994,17 @@ the SVD reads it off immediately: it is the number of non-zero singular
 values.  In floating-point arithmetic one asks instead for the
 <em>numerical rank</em>, the number of singular values above a threshold,
 typically <span class="math notranslate nohighlight">\(\max(n,p)\,\varepsilon\,\sigma_0\)</span> with <span class="math notranslate nohighlight">\(\varepsilon\)</span> the machine
-precision.  A design matrix is rank deficient when some feature is an exact
-linear combination of others, and near rank deficient – which is the
-practically dangerous case – when it nearly is.  The condition number of
+precision.  Write <span class="math notranslate nohighlight">\(q=\mathrm{rank}(\bm{X})\)</span> and <span class="math notranslate nohighlight">\(r=\min(n,p)\)</span>.
+Full column rank means <span class="math notranslate nohighlight">\(q=p\)</span>, whereas full row rank means <span class="math notranslate nohighlight">\(q=n\)</span>.
+The condition number of
 Section <em>Vector and matrix norms</em> is likewise a statement about singular values,</p>
 <div class="math notranslate nohighlight">
 \[
 \kappa_2(\bm{X}) = \frac{\sigma_0}{\sigma_{r-1}} ,\tag{1.119}
 \]</div>
-<p>which is infinite exactly when <span class="math notranslate nohighlight">\(\bm{X}\)</span> is singular.  The SVD thus not only
-detects near-singularity, it quantifies it.</p>
+<p>with the convention <span class="math notranslate nohighlight">\(\kappa_2=\infty\)</span> when <span class="math notranslate nohighlight">\(q&lt;r\)</span>.  A wide matrix can
+have full row rank and finite condition number even though its columns are
+dependent and <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> is singular.</p>
 <p><strong>The Moore-Penrose pseudoinverse.</strong>
 When <span class="math notranslate nohighlight">\(\bm{X}^{-1}\)</span> does not exist – and for a rectangular design matrix it
 never does – or exists but is useless because <span class="math notranslate nohighlight">\(\bm{X}\)</span> is nearly singular,
@@ -2900,12 +3018,10 @@ replacing every non-zero singular value by its reciprocal, <em>leaving the
 zeros as zeros</em>.  In practice one treats as zero every singular value below
 some <span class="math notranslate nohighlight">\(\varepsilon_{\mathrm{cut}}\sigma_0\)</span>.  Inverting a singular value of
 <span class="math notranslate nohighlight">\(10^{-13}\)</span> would amplify the rounding noise in the corresponding direction by
-<span class="math notranslate nohighlight">\(10^{13}\)</span>; discarding it simply declares that the data contain no information
-about that direction, which is the truth.</p>
+<span class="math notranslate nohighlight">\(10^{13}\)</span>.  Discarding the direction trades sensitivity for potential bias.</p>
 <p><strong>Least squares through the pseudoinverse.</strong>
-The pseudoinverse is not merely a formal device.  Substituting the SVD into
-the normal equations (1.39) and using
-Eq. (1.115),</p>
+First suppose <span class="math notranslate nohighlight">\(\bm{X}\)</span> has full column rank.  Substituting the SVD into
+the normal equations (1.39) gives</p>
 <div class="math notranslate nohighlight">
 \[
 \bm{\theta}
@@ -2913,13 +3029,21 @@ Eq. (1.115),</p>
    = \bm{V}\tilde{\bm{\Sigma}}^{-2}\bm{V}^{T}
      \bm{V}\bm{\Sigma}^{T}\bm{U}^{T}\bm{y}
    = \bm{V}\bm{\Sigma}^{+}\bm{U}^{T}\bm{y}
-   = \bm{X}^{+}\bm{y},\tag{1.121}
+   = \bm{X}^{+}\bm{y}.\tag{1.121}
 \]</div>
-<p>so the least-squares estimator <em>is</em> the pseudoinverse applied to the
-targets.  Written componentwise this reads</p>
+<p>For arbitrary rank, write <span class="math notranslate nohighlight">\(\bm{z}=\bm{V}^T\bm{\theta}\)</span> and
+<span class="math notranslate nohighlight">\(\bm{c}=\bm{U}^T\bm{y}\)</span>.  Orthogonal invariance gives</p>
 <div class="math notranslate nohighlight">
 \[
-\bm{\theta} = \sum_{i=0}^{r-1}
+\|\bm{y}-\bm{X}\bm{\theta}\|_2^2
+ =\sum_{i=0}^{q-1}(c_i-\sigma_i z_i)^2+\sum_{i=q}^{n-1}c_i^2.
+\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(z_i=c_i/\sigma_i\)</span> for <span class="math notranslate nohighlight">\(i&lt;q\)</span>.  The remaining coordinates do not
+affect the fit.  Setting them to zero minimises <span class="math notranslate nohighlight">\(\|\bm{z}\|_2\)</span> and hence
+<span class="math notranslate nohighlight">\(\|\bm{\theta}\|_2\)</span>.  The minimum-norm least-squares solution is</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{\theta} = \bm{X}^{+}\bm{y} = \sum_{i=0}^{q-1}
      \frac{\bm{u}_i^{T}\bm{y}}{\sigma_i}\,\bm{v}_i ,\tag{1.122}
 \]</div>
 <p>which repays careful reading.  The fit is a sum over directions in feature
@@ -2948,7 +3072,11 @@ and often sensible answer, and it does so without any special-case logic.</p>
 
 <span class="sd">    Returns the coefficients, the singular values, and the numerical rank.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">rcond</span><span class="p">)</span> <span class="ow">or</span> <span class="n">rcond</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invalid singular value cutoff&quot;</span><span class="p">)</span>
     <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;empty design matrix&quot;</span><span class="p">)</span>
     <span class="n">keep</span> <span class="o">=</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="n">rcond</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                 <span class="c1"># numerical rank</span>
     <span class="n">theta</span> <span class="o">=</span> <span class="p">(</span><span class="n">Vt</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">s</span><span class="p">[</span><span class="n">keep</span><span class="p">]))</span> <span class="o">@</span> <span class="p">(</span><span class="n">U</span><span class="p">[:,</span> <span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">y</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">theta</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">keep</span><span class="p">))</span>
@@ -2959,33 +3087,34 @@ and often sensible answer, and it does so without any special-case logic.</p>
 <span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>
 <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span> <span class="o">+</span> <span class="mf">1.0e-6</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)])</span>
-<span class="n">y</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">x2</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">x2</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
 
 <span class="n">theta</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">rank</span> <span class="o">=</span> <span class="n">lstsq_svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;singular values:&quot;</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;condition number:&quot;</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;numerical rank:&quot;</span><span class="p">,</span> <span class="n">rank</span><span class="p">)</span>
+<span class="n">short</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">lstsq_svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="mf">1.e-5</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">coef</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">theta</span><span class="p">,</span> <span class="n">rank</span><span class="p">),</span> <span class="p">(</span><span class="n">short</span><span class="p">,</span> <span class="n">q</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;rank, coefficient norm, training RMSE:&quot;</span><span class="p">,</span>
+          <span class="n">k</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coef</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">X</span> <span class="o">@</span> <span class="n">coef</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RMS change in predictions:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">X</span> <span class="o">@</span> <span class="p">(</span><span class="n">theta</span><span class="o">-</span><span class="n">short</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>The three singular values of this design matrix span some seven orders of
-magnitude, and the coefficients returned by an untruncated fit are enormous
-and mutually cancelling.  Truncating the smallest singular value returns a
-rank-two fit whose predictions are essentially identical and whose
-coefficients are of order unity.  Nothing has been lost: the third feature
-never carried independent information.</p>
+<p>Here the target depends on the first two features.  The third contains
+their sum plus independent noise of scale <span class="math notranslate nohighlight">\(10^{-6}\)</span>.  Compare the
+coefficient norms and training errors for the two cutoffs.  The rank-two
+fit drops a direction in which the full fit uses large, nearly cancelling
+coefficients.  Its predictions on these observations change very little.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
-<p>It is worth being explicit about what
-the truncation threshold buys.  Keeping a direction with a tiny singular value
-adds a term to Eq. (1.122) with an enormous coefficient,
-which fits the noise in the training data and generalises catastrophically.
-Discarding it introduces a small bias and a large reduction in variance.  The
-threshold is therefore not a numerical detail but a hyperparameter, chosen by
-the same cross-validation that chooses <span class="math notranslate nohighlight">\(\lambda\)</span> in Ridge regression, and the
-bias-variance trade-off of Chapter 2 is visible here in
-its purest algebraic form.</p>
+<p>For fixed design and independent
+noise with common variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>, the coefficient along
+<span class="math notranslate nohighlight">\(\bm{v}_i\)</span> has variance <span class="math notranslate nohighlight">\(\sigma^2/\sigma_i^2\)</span> for <span class="math notranslate nohighlight">\(i&lt;q\)</span>.  Removing this
+direction eliminates that variance but introduces bias if the true
+coefficient is non-zero.  A cutoff chosen to control roundoff is distinct
+from one chosen for prediction.  Choose the latter by validation on
+training folds and reserve the test set for final evaluation.</p>
 </div>
 </section>
 <section id="low-rank-approximation">
@@ -2994,9 +3123,9 @@ its purest algebraic form.</p>
 sum</p>
 <div class="math notranslate nohighlight">
 \[
-\bm{X} = \sum_{k=0}^{r-1}\sigma_k\,\bm{u}_k\bm{v}_k^{T}\tag{1.123}
+\bm{X} = \sum_{k=0}^{q-1}\sigma_k\,\bm{u}_k\bm{v}_k^{T}\tag{1.123}
 \]</div>
-<p>after <span class="math notranslate nohighlight">\(\chi\)</span> terms gives a matrix <span class="math notranslate nohighlight">\(\bm{X}_{\chi}\)</span> of rank <span class="math notranslate nohighlight">\(\chi\)</span>.  Note the
+<p>after <span class="math notranslate nohighlight">\(0\le\chi\le q\)</span> terms gives a matrix <span class="math notranslate nohighlight">\(\bm{X}_{\chi}\)</span> of rank <span class="math notranslate nohighlight">\(\chi\)</span>.  Note the
 form of the summands: each is an outer product, and by
 Section <em>Vectors</em> each therefore has rank one.  The SVD writes an
 arbitrary matrix as a weighted sum of rank-one pieces, ordered by importance.</p>
@@ -3009,34 +3138,35 @@ norm, and that the error it makes is</p>
   \qquad
   \|\bm{X}-\bm{X}_{\chi}\|_F^2 = \sum_{k\ge\chi}\sigma_k^2 .\tag{1.124}
 \]</div>
-<p>No cleverer choice of <span class="math notranslate nohighlight">\(\chi\)</span> vectors exists.  If the singular values decay
+<p>Set <span class="math notranslate nohighlight">\(\sigma_q=0\)</span> at the endpoint.  If the singular values decay
 quickly, a matrix with <span class="math notranslate nohighlight">\(np\)</span> entries is captured by <span class="math notranslate nohighlight">\(\chi(n+p+1)\)</span> numbers, and
 the second of Eqs. (1.124) together with
 Eq. (1.74) says precisely how much has been given up:
 the fraction of the squared Frobenius norm retained is
 <span class="math notranslate nohighlight">\(\sum_{k&lt;\chi}\sigma_k^2/\sum_k\sigma_k^2\)</span>.</p>
-<p><img alt="Rank-chi truncations of a 256times256 array, Eq. 1.123.  A single oute" src="_images/low_rank_approximation.png" /></p>
-<p><em>Figure 1.4: Rank-<span class="math notranslate nohighlight">\(\chi\)</span> truncations of a <span class="math notranslate nohighlight">\(256\times256\)</span> array, Eq. (1.123).  A single outer product already captures the gross structure; twenty terms are visually indistinguishable from the original while storing eight per cent of the numbers.</em></p>
-<p>The two panels of Figures 1.4 and 1.5 should
-be read together.  The reconstructions show what is seen; the spectrum shows
-why.  The singular values fall by three orders of magnitude within the first
-twenty indices, so the cumulative fraction of <span class="math notranslate nohighlight">\(\|\bm{A}\|_F^2\)</span> reaches <span class="math notranslate nohighlight">\(0.999\)</span>
-long before the rank is exhausted, and Eq. (1.124) guarantees
-that no other rank-<span class="math notranslate nohighlight">\(\chi\)</span> matrix does better.  Whether a given data matrix
-admits such a truncation is a question about its singular value spectrum and
-about nothing else.</p>
-<p><img alt="Singular value spectrum of the array of Figure 1.4 left axis, logarith" src="_images/singular_value_spectrum.png" /></p>
+<p><img alt="Truncations of a 256times256 array.  At chi20 the factors store 202562" src="../BookML/BookFigures/chapter01_linear_algebra/low_rank_approximation.png" /></p>
+<p><em>Figure 1.4: Truncations of a <span class="math notranslate nohighlight">\(256\times256\)</span> array.  At <span class="math notranslate nohighlight">\(\chi=20\)</span> the factors store <span class="math notranslate nohighlight">\(20(256+256+1)\)</span> numbers, about <span class="math notranslate nohighlight">\(15.7\%\)</span> of the original count. For this particular array even <span class="math notranslate nohighlight">\(\chi=5\)</span> suffices to reach roundoff.</em></p>
+<p>Why does the error in Figure 1.4 drop so quickly?
+The array is the sum of two Gaussian peaks and a sinusoidal pattern.
+Each term factors into a function of the row times a function of the
+column.  The rank is therefore at most three in exact arithmetic.
+The tiny tail in Figure 1.5 reflects roundoff.
+For a measured image the decay is usually more gradual.  The discarded
+squared singular values still give the exact squared reconstruction error.</p>
+<p><img alt="Singular value spectrum of the array of Figure 1.4 left axis, logarith" src="../BookML/BookFigures/chapter01_linear_algebra/singular_value_spectrum.png" /></p>
 <p><em>Figure 1.5: Singular value spectrum of the array of Figure 1.4 (left axis, logarithmic) and the cumulative fraction of <span class="math notranslate nohighlight">\(\|\bm{A}\|_F^2\)</span> retained by a rank-<span class="math notranslate nohighlight">\(k\)</span> truncation (right axis).</em></p>
 <p>The theorem is the mathematical justification for a large part of applied
 machine learning.  Compressing an image means truncating the SVD of its pixel
 matrix.  Latent semantic analysis means truncating the SVD of a document-term
 matrix, so that documents and words are both represented in a <span class="math notranslate nohighlight">\(\chi\)</span>-dimensional
-space of “topics”.  A recommender system means approximating a sparse
+space of “topics”.  One approach to recommendation approximates a partially observed
 user-item matrix <span class="math notranslate nohighlight">\(\bm{R}\)</span> by a product <span class="math notranslate nohighlight">\(\bm{W}\bm{H}\)</span> of low rank, the
 <span class="math notranslate nohighlight">\(\chi\)</span> retained directions being interpreted as latent tastes; the objective
 <span class="math notranslate nohighlight">\(\|\bm{R}-\bm{W}\bm{H}\|_F^2\)</span> is the Frobenius-norm minimisation of
 Section <em>The Frobenius norm as a trace</em>, and when all entries are observed its solution is
-exactly Eq. (1.123) truncated.  And, as the next section shows,
+given by truncating Eq. (1.123).  With missing ratings, we
+usually sum the loss only over observed entries, and this closed form no
+longer applies.  As the next section shows,
 principal component analysis is the same construction applied to the centred
 design matrix.</p>
 <div class="cell docutils container">
@@ -3044,15 +3174,22 @@ design matrix.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="k">def</span> <span class="nf">truncated_svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">chi</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Best rank-chi approximation to X, with the retained variance.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the approximation and fraction of squared norm retained.&quot;&quot;&quot;</span>
     <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chi</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">chi</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invalid rank&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;retained fraction undefined for zero matrix&quot;</span><span class="p">)</span>
     <span class="n">X_chi</span> <span class="o">=</span> <span class="p">(</span><span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">chi</span><span class="p">]</span> <span class="o">*</span> <span class="n">s</span><span class="p">[:</span><span class="n">chi</span><span class="p">])</span> <span class="o">@</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">chi</span><span class="p">]</span>
     <span class="n">retained</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="n">chi</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">X_chi</span><span class="p">,</span> <span class="n">retained</span>
 
-<span class="c1"># Storage: n*p entries become chi*(n + p + 1)</span>
-<span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">chi</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="mi">40</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;compression ratio:&quot;</span><span class="p">,</span> <span class="n">chi</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">chi</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;fraction stored:&quot;</span><span class="p">,</span> <span class="n">chi</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
+<span class="n">approx</span><span class="p">,</span> <span class="n">retained</span> <span class="o">=</span> <span class="n">truncated_svd</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;retained fraction:&quot;</span><span class="p">,</span> <span class="n">retained</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">approx</span><span class="p">),</span> <span class="mf">1.</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3124,22 +3261,34 @@ the ones a scree plot is used to inspect – are the first casualties.</p>
 <span class="sd">    Returns the scores T, the principal directions V, and the explained</span>
 <span class="sd">    variance ratio of each component.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">Xc</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                  <span class="c1"># centre each feature</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;need two observations and at least one feature&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">X</span> <span class="o">==</span> <span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;no variance to explain&quot;</span><span class="p">)</span>
+    <span class="n">Xc</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">U</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">Xc</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
     <span class="n">explained</span> <span class="o">=</span> <span class="n">s</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">k</span> <span class="o">=</span> <span class="n">n_components</span> <span class="k">if</span> <span class="n">n_components</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;invalid component count&quot;</span><span class="p">)</span>
     <span class="n">T</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">s</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>                         <span class="c1"># scores = Xc @ V</span>
     <span class="k">return</span> <span class="n">T</span><span class="p">,</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">explained</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[[</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]],</span> <span class="n">size</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="n">T</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">ratios</span> <span class="o">=</span> <span class="n">pca</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;explained variance fractions:&quot;</span><span class="p">,</span> <span class="n">ratios</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">T</span> <span class="o">@</span> <span class="n">V</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Two practical remarks.  Centring is not optional: without it the first
-principal component points at the mean of the data and says nothing about
-their variability.  Scaling, on the other hand, is a genuine choice.  Because
-variance has units, a feature measured in millimetres will dominate one
-measured in metres purely through its numerical size; standardising every
+<p>Two practical remarks.  Without centring, the second moment includes
+the outer product of the mean with itself.  A large mean can then dominate
+the first direction.  Scaling is a separate choice.  Changing one feature
+from metres to millimetres multiplies its variance by <span class="math notranslate nohighlight">\(10^6\)</span>.
+Standardising each nonconstant
 feature to unit variance before the decomposition performs PCA on the
 correlation matrix instead of the covariance matrix.  Neither is universally
 right, but the choice must be made deliberately, and it must be made using
@@ -3163,7 +3312,7 @@ the chapter on dimensionality reduction.</p>
 <p>We close the chapter by returning to the regularised normal
 equations (1.42) with the SVD in hand, because the
 combination explains in two lines what Ridge regression does.</p>
-<p>Substituting <span class="math notranslate nohighlight">\(\bm{X}=\bm{U}\bm{\Sigma}\bm{V}^{T}\)</span> into
+<p>For <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span>, substituting the full decomposition <span class="math notranslate nohighlight">\(\bm{X}=\bm{U}\bm{\Sigma}\bm{V}^{T}\)</span> into
 <span class="math notranslate nohighlight">\((\bm{X}^{T}\bm{X}+\lambda\bm{I})\bm{\theta}=\bm{X}^{T}\bm{y}\)</span> and using
 <span class="math notranslate nohighlight">\(\bm{I}=\bm{V}\bm{V}^{T}\)</span> gives
 <span class="math notranslate nohighlight">\(\bm{V}(\tilde{\bm{\Sigma}}^2+\lambda\bm{I})\bm{V}^{T}\bm{\theta} =
@@ -3171,7 +3320,7 @@ combination explains in two lines what Ridge regression does.</p>
 <div class="math notranslate nohighlight">
 \[
 \bm{\theta}_{\mathrm{ridge}}
-   = \sum_{i=0}^{r-1}
+   = \sum_{i=0}^{q-1}
      \frac{\sigma_i}{\sigma_i^{2}+\lambda}
      \left(\bm{u}_i^{T}\bm{y}\right)\bm{v}_i .\tag{1.129}
 \]</div>
@@ -3195,27 +3344,26 @@ Eq. (1.122) was dividing by a dangerously small number.</p>
 <span class="math notranslate nohighlight">\(\tilde{\bm{y}}=\bm{X}\bm{\theta}_{\mathrm{ridge}}\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[
-\tilde{\bm{y}} = \sum_{i}
+\tilde{\bm{y}} = \sum_{i=0}^{q-1}
     \frac{\sigma_i^{2}}{\sigma_i^{2}+\lambda}
     \left(\bm{u}_i^{T}\bm{y}\right)\bm{u}_i ,\tag{1.131}
 \]</div>
-<p>so the Ridge hat matrix is not a projector: its eigenvalues are the shrinkage
-factors rather than zeros and ones, and its trace,</p>
+<p>so for <span class="math notranslate nohighlight">\(q&gt;0\)</span> and <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span> the Ridge hat matrix is not a projector.
+Its non-zero eigenvalues are strictly between zero and one.  Its trace,</p>
 <div class="math notranslate nohighlight">
 \[
-\mathrm{df}(\lambda) = \sum_{i}
+\mathrm{df}(\lambda) = \sum_{i=0}^{q-1}
     \frac{\sigma_i^{2}}{\sigma_i^{2}+\lambda},\tag{1.132}
 \]</div>
-<p>decreases smoothly from <span class="math notranslate nohighlight">\(p\)</span> at <span class="math notranslate nohighlight">\(\lambda=0\)</span> towards zero as
+<p>has limit <span class="math notranslate nohighlight">\(q=\mathrm{rank}(\bm{X})\)</span> as <span class="math notranslate nohighlight">\(\lambda\downarrow0\)</span> and tends to zero as
 <span class="math notranslate nohighlight">\(\lambda\to\infty\)</span>.  This is the <em>effective degrees of freedom</em> promised
-in the notebox of Section <em>Orthonormal bases and projections</em>, and it makes precise the intuition
+in the discussion of Section <em>Orthonormal bases and projections</em>, and it makes precise the intuition
 that a regularised model is “smaller” than an unregularised one without
 having fewer parameters.</p>
 <p>Truncated SVD regression, by contrast, replaces <span class="math notranslate nohighlight">\(1/\sigma_i\)</span> by zero below a
-cutoff and leaves it alone above: a hard threshold where Ridge applies a soft
-one.  The two are the same idea applied with different degrees of politeness,
-and both are, in the end, statements about the singular values of the design
-matrix.  We take up the statistical consequences – the bias each introduces,
+cutoff and leaves it alone above.  Ridge shrinks continuously, with a
+factor of one half when <span class="math notranslate nohighlight">\(\lambda=\sigma_i^2\)</span>.  We take up the statistical
+consequences – the bias each introduces,
 the variance each removes, and how to choose <span class="math notranslate nohighlight">\(\lambda\)</span> – in
 Chapter 3.</p>
 </section>
@@ -3228,54 +3376,25 @@ model is a matrix acting on a parameter vector, fitting is projection onto a
 column space, differentiating a cost function is matrix calculus, and the
 structure of a data set is the spectrum of its covariance matrix.  The
 numerical sections supply the means of extracting numbers from that language.</p>
-<p>Three dividing lines are worth keeping in mind.  The first separates direct
-from iterative methods.  Direct methods – Gaussian elimination, LU, Cholesky,
-the Householder-based eigenvalue and SVD routines – deliver the complete
-answer in a fixed <span class="math notranslate nohighlight">\(\bigO(n^3)\)</span> number of operations and require the matrix to
-be stored.  Iterative methods – Jacobi, Gauss-Seidel, over-relaxation,
-conjugate gradient, the Krylov eigensolvers – deliver an approximation that
-improves with each step and require only the action of the matrix on a vector.
-Every large-scale method in this book, gradient descent included, lives on the
-second side of that line.</p>
-<p>The second line separates well-conditioned from ill-conditioned problems.  The
-condition number <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})=\sigma_0/\sigma_{r-1}\)</span> is a property of the
-data, not of the algorithm, and it decides how much of the input precision
-survives.  Since <span class="math notranslate nohighlight">\(\kappa_2(\bm{X}^{T}\bm{X})=\kappa_2(\bm{X})^2\)</span>, an algorithm
-that forms the normal equations pays twice; this is why the least-squares
-routines one should actually call are built on the QR decomposition or the
-SVD.</p>
-<p>The third line is the one drawn by the singular value decomposition, and it is
-of a different kind.  It separates the part of a problem that carries
-information from the part that does not.  The same list of singular values
-tells us the numerical rank of a design matrix, how far a set of features is
-from collinearity, how much of the variance a <span class="math notranslate nohighlight">\(\chi\)</span>-dimensional projection
-retains, how well a recommender matrix can be factorised, and how strongly
-Ridge regression will shrink each direction.
-Sections <em>The singular value decomposition</em>-<em>Ridge regression through the singular value decomposition</em> are five readings of one
-decomposition, and the thread connecting them –
-Eq. (1.124), that truncating the singular values is the best
-approximation of its rank – runs through the rest of this book.</p>
-<p>The complete programs are collected in <code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">direct_solvers.py</span></code> – Gaussian elimination, LU and Cholesky,
-with determinants and inverses.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">iterative_solvers.py</span></code> – Jacobi, Gauss-Seidel,
-over-relaxation and the conjugate gradient method, in both a
-matrix-based and a matrix-free form.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">eigenvalues.py</span></code> – the power method, inverse iteration and
-the Rayleigh quotient, together with the timing comparisons against
-the LAPACK routines quoted in Section <em>What library routines actually do</em>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">svd_tools.py</span></code> – the singular value decomposition applied to
-rank determination, the pseudoinverse, truncated least squares,
-low-rank approximation, principal component analysis and Ridge
-regression, including the collinear design matrix of
-Section <em>Rank, the pseudoinverse and ill-conditioned design matrices</em> and the accuracy comparison of
-Table 1.2.</p></li>
-</ul>
-<p>Each file runs as a script and reproduces the numbers quoted in this chapter.
-An executable version of the same material, in which the reader can vary the
-parameters, is available as a Jupyter notebook in the accompanying
-Jupyter-book.</p>
+<p>Return to the two questions at the beginning of the chapter.  If two
+columns are nearly identical, the corresponding difference direction
+changes the predictions very little.  Least squares can therefore give
+poorly determined coefficients even when fitted values are stable.
+QR and the SVD help us compute the fit accurately.  They cannot supply
+information missing from the observations.</p>
+<p>Can we discard that direction?  For reconstruction we can calculate the
+price exactly from Eq. (1.124).  For prediction we must
+also consider the target.  A small singular value need not mean a small
+projection of <span class="math notranslate nohighlight">\(\bm{y}\)</span> onto the corresponding left singular vector.
+Comparing validation errors for truncated SVD, Ridge and the full fit
+helps us decide how much of the variation to keep.</p>
+<p>The twelve Python listings are in <code class="docutils literal notranslate"><span class="pre">BookPrograms</span></code> under
+<code class="docutils literal notranslate"><span class="pre">chapter01_linear_algebra</span></code>.  Listings 1–6 introduce arrays and
+sample covariance.  Listings 7–9 solve linear systems by elimination,
+pivoted LU and conjugate gradients.  Listings 10–12 illustrate least
+squares, compression and PCA.  The same examples appear in
+<code class="docutils literal notranslate"><span class="pre">chapter1.ipynb</span></code> in the Jupyter Book.  The figures can be reproduced
+with <code class="docutils literal notranslate"><span class="pre">ch01_figures.py</span></code> in <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code>.</p>
 </section>
 <section id="exercises">
 <h2><span class="section-number">1.24. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
@@ -3333,13 +3452,12 @@ need not even have the same dimensions.
 =\mathrm{Tr}(\bm{A}\bm{A}^{T})\)</span>.
 (c) Show that <span class="math notranslate nohighlight">\(\|\bm{Q}\bm{A}\|_F=\|\bm{A}\|_F\)</span> for orthogonal <span class="math notranslate nohighlight">\(\bm{Q}\)</span>.</p></li>
 <li><p><strong>Conditioning in practice (numerical).</strong>
-Build a design matrix whose columns are <span class="math notranslate nohighlight">\(1,x,x^2,\dots,x^{d-1}\)</span> for <span class="math notranslate nohighlight">\(100\)</span>
-points <span class="math notranslate nohighlight">\(x\)</span> equally spaced on <span class="math notranslate nohighlight">\([0,1]\)</span> – the Vandermonde matrix of a
-polynomial fit.
-(a) Compute <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})\)</span> for <span class="math notranslate nohighlight">\(d=2,4,\dots,14\)</span> and plot it on a
-logarithmic scale.
-(b) For which <span class="math notranslate nohighlight">\(d\)</span> does <span class="math notranslate nohighlight">\(\kappa_2(\bm{X}^{T}\bm{X})\)</span> exceed <span class="math notranslate nohighlight">\(1/\varepsilon\)</span>?
-(c) Repeat with the columns rescaled to unit norm, and comment.</p></li>
+Sample 100 equally spaced points on <span class="math notranslate nohighlight">\([0,1]\)</span>.  Use the monomials of
+degrees zero through <span class="math notranslate nohighlight">\(d\)</span> as the columns of <span class="math notranslate nohighlight">\(\bm{X}\)</span>.
+(a) Plot <span class="math notranslate nohighlight">\(\kappa_2(\bm{X})\)</span> for <span class="math notranslate nohighlight">\(d=1,\dots,14\)</span> on a logarithmic scale.
+(b) When does its square first exceed <span class="math notranslate nohighlight">\(1/\varepsilon_{\rm mach}\)</span>?
+Compare with the condition number of the computed Gram matrix.
+(c) Repeat with columns of unit norm.  Explain any differences.</p></li>
 <li><p><strong>Least squares three ways (numerical).</strong>
 For the collinear design matrix of Section <em>Rank, the pseudoinverse and ill-conditioned design matrices</em>, compute
 <span class="math notranslate nohighlight">\(\bm{\theta}\)</span> in three ways: (a) by solving the normal equations with
@@ -3374,11 +3492,10 @@ algebra elements that we shall use throughout the course, and as a first
 encounter with the least-squares problem that occupies
 Chapter 3.</p>
 <p><strong>Exercise 1: orthogonal transformations and invariance.</strong>
-It is common in data analysis to express the data in a new basis.  Principal
-component analysis, the discrete Fourier transform and the whitening
-transformation of Eq. (1.59) are all of this kind, and in each
-case the change of basis is described by an orthogonal (or, for complex data,
-unitary) matrix.</p>
+A full PCA basis gives an orthogonal change of coordinates, and the
+discrete Fourier transform is unitary with the appropriate normalisation.
+Whitening in Eq. (1.59) also rescales coordinates.
+Which transformations preserve distances?</p>
 <p>Assume that <span class="math notranslate nohighlight">\(\bm{Q}\)</span> is orthogonal with dimension <span class="math notranslate nohighlight">\(n\times n\)</span> and matrix
 elements <span class="math notranslate nohighlight">\(q_{ij}\)</span>, and that <span class="math notranslate nohighlight">\(\{\bm{\phi}_{\lambda}\}\)</span> is an orthonormal basis
 of <span class="math notranslate nohighlight">\(\mathbb{R}^{n}\)</span> which diagonalises a symmetric matrix <span class="math notranslate nohighlight">\(\bm{O}\)</span>,</p>
@@ -3387,13 +3504,64 @@ of <span class="math notranslate nohighlight">\(\mathbb{R}^{n}\)</span> which di
 \bm{O}\bm{\phi}_{\lambda} = o_{\lambda}\bm{\phi}_{\lambda} .\tag{1.133}
 \]</div>
 <p>Define a new set of vectors by <span class="math notranslate nohighlight">\(\bm{\psi}_p=\bm{Q}\bm{\phi}_p\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Write down the defining properties of orthogonal and unitary
+matrices, and show that <span class="math notranslate nohighlight">\(\Det{Q}=\pm1\)</span>.</p></li>
+<li><p>Write down the properties of symmetric (and Hermitian) matrices,
+and prove that their eigenvalues are real.</p></li>
+<li><p>Show that the new set <span class="math notranslate nohighlight">\(\{\bm{\psi}_p\}\)</span> is orthonormal as well,
+and that consequently distances and angles between data points are
+unchanged by the transformation.</p></li>
+<li><p>Show that the eigenvalues of the transformed matrix
+<span class="math notranslate nohighlight">\(\bm{Q}^{T}\bm{O}\bm{Q}\)</span> are the same as those of <span class="math notranslate nohighlight">\(\bm{O}\)</span>.</p></li>
+<li><p>A colleague proposes to rescale a data set by
+multiplying each feature by a constant of their choosing, and argues
+that this cannot change the result of a <span class="math notranslate nohighlight">\(k\)</span>-nearest-neighbours
+classifier because it is “just a change of basis”.  Explain, using
+the distance criterion above, why they are mistaken.</p></li>
+</ol>
 <p><strong>Exercise 2: the normal equations.</strong>
 Consider the linear model <span class="math notranslate nohighlight">\(\tilde{\bm{y}}=\bm{X}\bm{\theta}\)</span> with
 <span class="math notranslate nohighlight">\(\bm{X}\in\mathbb{R}^{n\times p}\)</span> and the cost function
 <span class="math notranslate nohighlight">\(C(\bm{\theta})=\|\bm{y}-\bm{X}\bm{\theta}\|_2^{2}\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Expand <span class="math notranslate nohighlight">\(C(\bm{\theta})\)</span> as in Eq. (1.40), being
+explicit about why <span class="math notranslate nohighlight">\(\bm{y}^{T}\bm{X}\bm{\theta}\)</span> and
+<span class="math notranslate nohighlight">\(\bm{\theta}^{T}\bm{X}^{T}\bm{y}\)</span> may be combined.</p></li>
+<li><p>Differentiate with respect to <span class="math notranslate nohighlight">\(\bm{\theta}\)</span> and derive the normal
+equations (1.39).</p></li>
+<li><p>Compute the Hessian and state the condition under which the
+stationary point is a unique minimum.</p></li>
+<li><p>Show that the residual <span class="math notranslate nohighlight">\(\bm{y}-\bm{X}\bm{\theta}\)</span> at the optimum is
+orthogonal to every column of <span class="math notranslate nohighlight">\(\bm{X}\)</span>, and interpret this
+geometrically using Eq. (1.8).</p></li>
+<li><p>Assuming full column rank, show that the fitted values are <span class="math notranslate nohighlight">\(\tilde{\bm{y}}=\bm{H}\bm{y}\)</span> with
+<span class="math notranslate nohighlight">\(\bm{H}=\bm{X}(\bm{X}^{T}\bm{X})^{-1}\bm{X}^{T}\)</span>, and verify that
+<span class="math notranslate nohighlight">\(\bm{H}\)</span> is symmetric and idempotent with <span class="math notranslate nohighlight">\(\mathrm{Tr}(\bm{H})=p\)</span>.</p></li>
+</ol>
 <p><strong>Exercise 3: the SVD and rank.</strong>
 Let <span class="math notranslate nohighlight">\(\bm{X}=\bm{U}\bm{\Sigma}\bm{V}^{T}\)</span> be the singular value decomposition
 of an <span class="math notranslate nohighlight">\(n\times p\)</span> matrix.</p>
+<ol class="arabic simple">
+<li><p>Show that the columns of <span class="math notranslate nohighlight">\(\bm{V}\)</span> are eigenvectors of
+<span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> with eigenvalues <span class="math notranslate nohighlight">\(\sigma_i^{2}\)</span>, and that the
+columns of <span class="math notranslate nohighlight">\(\bm{U}\)</span> are eigenvectors of <span class="math notranslate nohighlight">\(\bm{X}\bm{X}^{T}\)</span> with the
+same non-zero eigenvalues.</p></li>
+<li><p>Deduce that <span class="math notranslate nohighlight">\(\|\bm{X}\|_2=\sigma_0\)</span> and
+<span class="math notranslate nohighlight">\(\|\bm{X}\|_F^{2}=\sum_i\sigma_i^{2}\)</span>.</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(\bm{X}^{+}\bm{y}\)</span> with <span class="math notranslate nohighlight">\(\bm{X}^{+}\)</span> given by
+Eq. (1.120) reproduces the least-squares solution
+whenever <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}\)</span> is invertible.</p></li>
+<li><p>Using Eq. (1.122), explain what goes wrong when
+one singular value is very small, and what the Ridge shrinkage factor
+of Eq. (1.130) does about it.</p></li>
+<li><p>(Numerical.)  Take a <span class="math notranslate nohighlight">\(256\times256\)</span> greyscale image, compute its
+SVD, and plot the reconstruction error <span class="math notranslate nohighlight">\(\|\bm{X}-\bm{X}_{\chi}\|_F\)</span>
+against <span class="math notranslate nohighlight">\(\chi\)</span> together with the prediction of
+Eq. (1.124).  At what <span class="math notranslate nohighlight">\(\chi\)</span> does the image become
+visually indistinguishable from the original, and what compression
+ratio does that correspond to?</p></li>
+</ol>
 </section>
 </section>
 </section>
@@ -3466,7 +3634,7 @@ of an <span class="math notranslate nohighlight">\(n\times p\)</span> matrix.</p
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors">1.2. Vectors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices-definitions-and-algebraic-operations">1.3. Matrices: definitions and algebraic operations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#special-matrix-types">1.4. Special matrix types</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-in-practice-numpy-blas-and-lapack">1.5. Arrays in practice: numpy, BLAS and LAPACK</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-in-practice-numpy-blas-and-lapack">1.5. Arrays in practice: NumPy, BLAS and LAPACK</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthonormal-bases-and-projections">1.6. Orthonormal bases and projections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orthogonal-transformations">1.7. Orthogonal transformations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-with-respect-to-vectors-and-matrices">1.8. Derivatives with respect to vectors and matrices</a><ul class="nav section-nav flex-column">

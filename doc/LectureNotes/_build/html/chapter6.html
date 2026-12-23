@@ -60,9 +60,10 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapter6';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter6.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting" href="chapter7.html" />
+    <link rel="next" title="7. Chapter 7: Decision Trees and Ensemble Methods" href="chapter7.html" />
     <link rel="prev" title="5. Chapter 5: Logistic Regression" href="chapter5.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -203,7 +204,7 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Chapter 6: Support Vector Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
 <ul class="nav bd-sidenav">
@@ -213,17 +214,26 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Boltzmann Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Variational Autoencoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Diffusion Models and Normalizing Flows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Generative Adversarial Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="conclusions.html">18. Chapter 18: Concluding remarks and perspectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
 </ul>
 
     </div>
@@ -265,6 +275,21 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
 
 
 
@@ -428,11 +453,13 @@ principle: among all boundaries that separate the classes, choose the one that
 stands as far as possible from the data.  This is the <em>maximum margin</em>
 idea, and it leads to a strikingly different mathematical apparatus –
 constrained optimisation, Lagrange duality, and the kernel trick that lets a
-linear method draw non-linear boundaries at almost no extra cost.</p>
+linear classifier in feature space draw curved boundaries in input space.
+The price of storing all pairwise kernel values grows quadratically with the
+number of observations.</p>
 <p>The chapter is also where a promise made in Chapter 4 comes
 due.  There we developed unconstrained methods, gradient descent and its
-descendants.  The SVM problem is constrained, and no amount of gradient
-descent will respect an inequality.  We shall therefore derive the dual
+descendants.  The SVM problem is constrained, and an ordinary gradient
+step need not preserve feasibility.  We shall therefore derive the dual
 problem, see that it is a quadratic program, and – rather than reach for a
 library – construct a solver for it from scratch.  The algorithm we build,
 sequential minimal optimisation, is the one that made support vector machines
@@ -446,11 +473,9 @@ to the other.  The difficulty, immediately apparent from any picture of
 separable data, is that there are infinitely many such hyperplanes.  Which
 should we choose?</p>
 <p>The support vector machine answers: the one with the <em>maximum margin</em>,
-the largest distance to the nearest data points of either class.  Maximising
-the margin provides a reinforcement, so that future data points can be
-classified with more confidence: a boundary that passes close to a training
-point will misclassify a new point drawn slightly to the other side of it,
-while a boundary in the middle of a wide corridor has room to spare.</p>
+the largest distance to the nearest data points of either class.  For a linear classifier, a perturbation of Euclidean norm smaller than
+the distance to the boundary cannot change the predicted class. This is a
+geometric guarantee in the chosen units. It gives no class probability.</p>
 <p>Figure 6.1 shows the solution for two well-separated classes.
 The solid line is the decision boundary, the dashed lines are the margin
 hyperplanes <span class="math notranslate nohighlight">\(\bm{w}^{T}\bm{x}+b=\pm1\)</span>, and the circled points are those with
@@ -459,13 +484,13 @@ The circled points lie exactly on the dashed lines, which is the content of the
 complementary slackness condition (6.19); and there are only three of
 them out of sixty, so fifty-seven of the observations could be deleted without
 moving the boundary at all.</p>
-<p><img alt="The maximum-margin hyperplane for two separable classes.  Dashed lines" src="_images/max_margin_support_vectors.png" /></p>
+<p><img alt="The maximum-margin hyperplane for two separable classes.  Dashed lines" src="../BookML/BookFigures/chapter06_support_vector_machines/max_margin_support_vectors.png" /></p>
 <p><em>Figure 6.1: The maximum-margin hyperplane for two separable classes.  Dashed lines are the margin hyperplanes <span class="math notranslate nohighlight">\(\bm{w}^{T}\bm{x}+b=\pm1\)</span>, separated by <span class="math notranslate nohighlight">\(2/\|\bm{w}\|\)</span>; circled points are the support vectors, the only observations entering Eq. (6.16).</em></p>
 <p><strong>The geometry.</strong>
 Following the conventions of Chapter 1, define the function</p>
 <div class="math notranslate nohighlight">
 \[
-f(\bm{x}) = \bm{w}^{T}\bm{x} + b = 0,\tag{6.1}
+f(\bm{x}) = \bm{w}^{T}\bm{x} + b,\qquad \bm{w}\ne\bm{0},\tag{6.1}
 \]</div>
 <p>whose zero set is the hyperplane <span class="math notranslate nohighlight">\(L\)</span> separating the classes.  Any two points
 <span class="math notranslate nohighlight">\(\bm{x}_1\)</span> and <span class="math notranslate nohighlight">\(\bm{x}_2\)</span> lying on <span class="math notranslate nohighlight">\(L\)</span> satisfy
@@ -483,7 +508,9 @@ Eq. (6.1),</p>
 magnitude how far away it is.  Throughout this chapter we label the classes
 <span class="math notranslate nohighlight">\(y_i\in\{-1,+1\}\)</span> rather than <span class="math notranslate nohighlight">\(\{0,1\}\)</span>, which is the convention that makes
 the algebra of margins clean: the product <span class="math notranslate nohighlight">\(y_i f(\bm{x}_i)\)</span> is then positive
-exactly when the point is correctly classified.</p>
+for a correct classification away from the boundary. We assign a zero
+score to <span class="math notranslate nohighlight">\(+1\)</span> when predicting, but count a tie as a violation when training
+the perceptron.</p>
 </section>
 <section id="a-first-attempt-and-why-it-fails">
 <h2><span class="section-number">6.2. </span>A first attempt, and why it fails<a class="headerlink" href="#a-first-attempt-and-why-it-fails" title="Link to this heading">#</a></h2>
@@ -494,36 +521,34 @@ points,</p>
 \[
 C(\bm{w},b) = -\sum_{i\in M} y_i\left(\bm{w}^{T}\bm{x}_i+b\right),\tag{6.3}
 \]</div>
-<p>where a point is counted as misclassified when <span class="math notranslate nohighlight">\(y_i=+1\)</span> but
-<span class="math notranslate nohighlight">\(\bm{w}^{T}\bm{x}_i+b&lt;0\)</span>, or the reverse.  Each term in the sum is positive
-for a misclassified point, so the cost measures the total extent of the
-errors.  Differentiating,</p>
+<p>where <span class="math notranslate nohighlight">\(M\)</span> contains all indices with <span class="math notranslate nohighlight">\(y_i f(\bm{x}_i)\le0\)</span>. Equivalently
+each observation contributes <span class="math notranslate nohighlight">\(\max(0,-y_i f(\bm{x}_i))\)</span>. At a tie the loss
+vanishes but we choose the subgradient of the active linear branch. Away
+from ties the derivatives are</p>
 <div class="math notranslate nohighlight">
 \[
 \frac{\partial C}{\partial b} = -\sum_{i\in M}y_i,
   \qquad
   \frac{\partial C}{\partial\bm{w}} = -\sum_{i\in M}y_i\bm{x}_i,\tag{6.4}
 \]</div>
-<p>and we may descend with any method of Chapter 4,</p>
+<p>giving the batch descent step</p>
 <div class="math notranslate nohighlight">
 \[
-b \leftarrow b + \gamma\frac{\partial C}{\partial b},
+b \leftarrow b - \gamma\frac{\partial C}{\partial b},
   \qquad
-  \bm{w} \leftarrow \bm{w} + \gamma\frac{\partial C}{\partial\bm{w}},\tag{6.5}
+  \bm{w} \leftarrow \bm{w} - \gamma\frac{\partial C}{\partial\bm{w}},\tag{6.5}
 \]</div>
-<p>with <span class="math notranslate nohighlight">\(\gamma\)</span> the familiar learning rate.  This is the <em>perceptron</em>
-algorithm, and the framework is that of logistic regression in
-Chapter 5.</p>
-<p>It works, after a fashion, and its defects are instructive.  If the data are
-separable it converges to <em>some</em> separating hyperplane, but which one
-depends on the initialisation and the order of the updates – the algorithm
-stops as soon as <span class="math notranslate nohighlight">\(M\)</span> is empty, wherever that happens to be, so it will happily
-return a boundary grazing the data.  When the gap between the classes is small
-it may need very many iterations.  And if the data are <em>not</em> separable
-the set <span class="math notranslate nohighlight">\(M\)</span> never empties and the iteration does not converge at all.</p>
-<p>The maximum-margin formulation fixes all three defects at once: the solution
-is unique, it is characterised by a clean optimisation problem, and the soft
-version of Section <em>The soft margin</em> handles non-separable data gracefully.</p>
+<p>with learning rate <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span>. The online <em>perceptron</em> visits one
+observation at a time. Whenever <span class="math notranslate nohighlight">\(y_i f(\bm{x}_i)\le0\)</span>, it adds
+<span class="math notranslate nohighlight">\(\gamma y_i\bm{x}_i\)</span> to <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(\gamma y_i\)</span> to <span class="math notranslate nohighlight">\(b\)</span>. Check the sign
+by substituting these increments into the signed score of the same point.
+It increases by <span class="math notranslate nohighlight">\(\gamma(\|\bm{x}_i\|^2+1)\)</span>. Starting at zero would leave
+us stuck if we ignored ties, since even the zero classifier has zero loss.</p>
+<p>On finite, strictly separable data, repeated passes with a fixed positive
+step find a separator after finitely many updates. Its location depends on
+the order of presentation and it may graze a training point. With overlapping
+classes there may be no pass without updates. The next section makes the
+choice of separator explicit, and Section <em>The soft margin</em> allows violations.</p>
 </section>
 <section id="the-maximum-margin-problem">
 <h2><span class="section-number">6.3. </span>The maximum-margin problem<a class="headerlink" href="#the-maximum-margin-problem" title="Link to this heading">#</a></h2>
@@ -543,7 +568,7 @@ Eq. (6.2), the condition reads</p>
   \qquad\text{or}\qquad
   y_i\left(\bm{w}^{T}\bm{x}_i+b\right) \ge M\|\bm{w}\| .\tag{6.7}
 \]</div>
-<p>Now comes the step that makes the problem tractable.  Equation (6.1)
+<p>Now comes the step that makes the problem tractable.  The zero set of Eq. (6.1)
 is unchanged if <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are both multiplied by a positive constant, so
 the pair <span class="math notranslate nohighlight">\((\bm{w},b)\)</span> is determined only up to scale and we are free to fix
 that scale however we like.  Choosing <span class="math notranslate nohighlight">\(\|\bm{w}\|=1/M\)</span> turns the right-hand
@@ -556,28 +581,30 @@ side of Eq. (6.7) into unity, and the problem becomes</p>
   y_i\left(\bm{w}^{T}\bm{x}_i+b\right)\ge 1 \quad\forall\, i . \;}\tag{6.8}
 \]</div>
 <p>The margin is now the inverse of the norm: since <span class="math notranslate nohighlight">\(M=1/\|\bm{w}\|\)</span> and the
-corridor extends by <span class="math notranslate nohighlight">\(M\)</span> on each side, the total width between the two classes
+corridor extends by <span class="math notranslate nohighlight">\(M\)</span> on each side, the width between the margin hyperplanes
 is <span class="math notranslate nohighlight">\(2/\|\bm{w}\|\)</span>.  Maximising the margin is therefore minimising the norm,
 and the factor <span class="math notranslate nohighlight">\(\tfrac12\)</span> is inserted purely so that the derivative comes out
 clean.</p>
 <p>Equation (6.8) is a <em>convex</em> problem – a quadratic
-objective with linear inequality constraints – so by
-Section <em>Convexity</em> it has a unique global minimum.  But the methods
-of Chapter 4 cannot be applied directly, because they know
-nothing of constraints.  We need Lagrange multipliers.</p>
+objective with linear inequality constraints. Convexity makes any local
+minimum global. Strict convexity in <span class="math notranslate nohighlight">\(\bm{w}\)</span> fixes the optimal normal
+uniquely. For strictly separable data with both classes present, the
+intercept is also fixed. If there were room to move the boundary, we could
+centre it between the two closest class projections and then reduce the norm
+while keeping all constraints feasible. The multipliers introduced below
+need not be unique.</p>
 </section>
 <section id="a-reminder-on-lagrange-multipliers">
 <h2><span class="section-number">6.4. </span>A reminder on Lagrange multipliers<a class="headerlink" href="#a-reminder-on-lagrange-multipliers" title="Link to this heading">#</a></h2>
-<p>Consider a function <span class="math notranslate nohighlight">\(f(x,y,z)\)</span> of three independent variables.  For <span class="math notranslate nohighlight">\(f\)</span> to be
-extremal we require <span class="math notranslate nohighlight">\(df=0\)</span>, and since</p>
+<p>Consider a function <span class="math notranslate nohighlight">\(f(x,y,z)\)</span> of three independent variables.  At a differentiable interior extremum we require <span class="math notranslate nohighlight">\(df=0\)</span>, and since</p>
 <div class="math notranslate nohighlight">
 \[
 df = \frac{\partial f}{\partial x}dx
      + \frac{\partial f}{\partial y}dy
      + \frac{\partial f}{\partial z}dz,\tag{6.9}
 \]</div>
-<p>a necessary and sufficient condition is that all three partial derivatives
-vanish.</p>
+<p>all three partial derivatives must vanish. This necessary condition also
+holds at saddle points, for example at the origin of <span class="math notranslate nohighlight">\(f=x^2-y^2+z^2\)</span>.</p>
 <p>In many problems, however, the variables are subject to constraints and are no
 longer independent.  In principle one could use each constraint to eliminate a
 variable and proceed with a smaller independent set.  Lagrange’s method is the
@@ -592,7 +619,7 @@ problem.</p>
         + \frac{\partial\phi}{\partial y}dy
         + \frac{\partial\phi}{\partial z}dz = 0 .\tag{6.10}
 \]</div>
-<p>We may no longer set the three partial derivatives of <span class="math notranslate nohighlight">\(f\)</span> separately to zero,
+<p>Assume <span class="math notranslate nohighlight">\(\partial\phi/\partial z\ne0\)</span> locally. We may no longer set the three partial derivatives of <span class="math notranslate nohighlight">\(f\)</span> separately to zero,
 because only two of the variables are independent: if <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> are chosen
 freely then <span class="math notranslate nohighlight">\(dz\)</span> is determined.  But since <span class="math notranslate nohighlight">\(d\phi=0\)</span>, we may add <span class="math notranslate nohighlight">\(\lambda\,d\phi\)</span>
 to <span class="math notranslate nohighlight">\(df\)</span> for any multiplier <span class="math notranslate nohighlight">\(\lambda\)</span> without changing anything,</p>
@@ -620,7 +647,7 @@ as independent.</p>
 <p>For <em>inequality</em> constraints of the form <span class="math notranslate nohighlight">\(\phi\ge0\)</span> the situation is
 richer, and the conditions that replace Eq. (6.12)
 are the Karush-Kuhn-Tucker conditions, which we shall meet in
-Eq. (6.19).  The essential addition is that a multiplier belonging
+Eq. (6.19).  For minimisation we use <span class="math notranslate nohighlight">\(\mathcal{L}=f-\lambda\phi\)</span>. A multiplier belonging
 to an inequality must be non-negative, and that it vanishes whenever its
 constraint is satisfied strictly – a constraint that is not binding exerts no
 force.</p>
@@ -636,20 +663,21 @@ constraints of Eq. (6.8) and form the Lagrangian</p>
    - \sum_{i=1}^{n}\lambda_i
      \left[y_i\left(\bm{w}^{T}\bm{x}_i+b\right)-1\right].\tag{6.13}
 \]</div>
-<p>The sign is chosen so that violating a constraint – making the bracket
-negative – increases <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>, which is what a penalty should do.</p>
+<p>With this sign, a negative bracket lets us increase <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> without
+bound by increasing the corresponding multiplier. For a feasible point the
+maximum over non-negative multipliers equals the primal objective.</p>
 <p>Differentiating with respect to the primal variables, using
 Eqs. (1.25) and (1.28) from
 Section <em>Four worked examples</em>,</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
-\frac{\partial\mathcal{L}}{\partial b} &amp;= -\sum_{i}\lambda_iy_i = 0,
-  \\
-  \frac{\partial\mathcal{L}}{\partial\bm{w}}
-   &amp;= \bm{w} - \sum_{i}\lambda_iy_i\bm{x}_i = 0 .
-\end{align}
-\end{split}\]</div>
+\[
+\frac{\partial\mathcal{L}}{\partial b} = -\sum_{i}\lambda_iy_i = 0,\tag{6.14}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\mathcal{L}}{\partial\bm{w}}
+   = \bm{w} - \sum_{i}\lambda_iy_i\bm{x}_i = 0 .\tag{6.15}
+\]</div>
 <p>The second is worth pausing over.  It says</p>
 <div class="math notranslate nohighlight">
 \[
@@ -708,17 +736,22 @@ consequences are the heart of the method:</p>
 margin and we must have <span class="math notranslate nohighlight">\(\lambda_i=0\)</span>: it contributes nothing to
 Eq. (6.16).</p></li>
 </ul>
-<p>The points with <span class="math notranslate nohighlight">\(\lambda_i&gt;0\)</span> are the <em>support vectors</em>.  They are the
-points closest to the boundary, they alone define the margin, and they alone
-appear in the solution.  Every other point could be deleted from the training
-set without changing the answer – a property no other method in this book
-possesses, and the source of the name.</p>
-<p>The reader may recognise a foreshadowing.  In Section <em>Gradients, the Hessian and convexity</em>
-we observed that the logistic Hessian <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{W}\bm{X}\)</span> has weights
-<span class="math notranslate nohighlight">\(p_i(1-p_i)\)</span> which vanish for confidently classified points, so that the fit
-is controlled by points near the boundary.  The support vector machine takes
-that tendency to its limit: distant points are not merely down-weighted but
-discarded exactly.</p>
+<p>We call points with <span class="math notranslate nohighlight">\(\lambda_i&gt;0\)</span> <em>support vectors</em>. The converse
+of the first implication need not hold. Duplicate a point on the margin
+and split its original multiplier between the copies. Any non-negative
+split, including a zero share, leaves the normal and dual objective unchanged.</p>
+<p>Why can we trust the dual? For feasible primal variables and non-negative
+multipliers the Lagrangian is at most the primal objective. Minimising over
+the primal variables therefore gives a lower bound. Strict separation allows
+us to rescale the scores so that every constraint is strict. Slater’s
+condition then gives equality of the optimal primal and dual values.
+Deleting zero-multiplier observations preserves this certificate, since
+the remaining primal solution stays feasible and the dual value is unchanged.</p>
+<p>For comparison, the magnitude of the logistic loss derivative with respect
+to the score is <span class="math notranslate nohighlight">\(\sigma(-y_i f_i)\)</span>. It approaches zero for large positive
+margins and one for large negative margins. The logistic Hessian weight
+<span class="math notranslate nohighlight">\(p_i(1-p_i)\)</span> is small at both extremes. Small curvature alone therefore
+does not imply a small contribution to the gradient.</p>
 <p><strong>Matrix form.</strong>
 Collecting <span class="math notranslate nohighlight">\(\bm{\lambda}=[\lambda_1,\dots,\lambda_n]\)</span> and
 <span class="math notranslate nohighlight">\(\bm{y}=[y_1,\dots,y_n]\)</span>, minimising the negative of
@@ -751,7 +784,7 @@ using <span class="math notranslate nohighlight">\(1/y_i=y_i\)</span>.  In float
 vectors rather than trusting a single one,</p>
 <div class="math notranslate nohighlight">
 \[
-b = \frac{1}{N_s}\sum_{j\in N_s}
+b = \frac{1}{N_s}\sum_{j:\lambda_j&gt;0}
       \left(y_j - \sum_{i=1}^{n}\lambda_iy_i\bm{x}_i^{T}\bm{x}_j\right).\tag{6.21}
 \]</div>
 <p>A new observation is then classified by</p>
@@ -775,13 +808,15 @@ margin, at a price.</p>
 \[
 y_i\left(\bm{w}^{T}\bm{x}_i+b\right) \ge 1-\xi_i .\tag{6.23}
 \]</div>
-<p>The value <span class="math notranslate nohighlight">\(\xi_i\)</span> measures the amount by which point <span class="math notranslate nohighlight">\(i\)</span> falls on the wrong
+<p>At the minimum with <span class="math notranslate nohighlight">\(C&gt;0\)</span>, each slack takes its smallest feasible value.
+Then <span class="math notranslate nohighlight">\(\xi_i\)</span> measures the amount by which point <span class="math notranslate nohighlight">\(i\)</span> falls on the wrong
 side of <em>its</em> margin.  A point with <span class="math notranslate nohighlight">\(\xi_i=0\)</span> is correctly placed; one
-with <span class="math notranslate nohighlight">\(0&lt;\xi_i&lt;1\)</span> is inside the margin but still correctly classified; and
+with <span class="math notranslate nohighlight">\(0&lt;\xi_i&lt;1\)</span> is inside the margin but still correctly classified; at <span class="math notranslate nohighlight">\(\xi_i=1\)</span> the score is zero, and
 <span class="math notranslate nohighlight">\(\xi_i&gt;1\)</span> means an outright misclassification.  Bounding <span class="math notranslate nohighlight">\(\sum_i\xi_i\)</span>
 therefore bounds the total margin violation, and in particular bounds the
 number of misclassifications.</p>
-<p>The optimisation problem becomes: minimise</p>
+<p>We minimise <span class="math notranslate nohighlight">\(\tfrac12\|\bm{w}\|^2+C\sum_i\xi_i\)</span> subject to
+Eq. (6.23) and <span class="math notranslate nohighlight">\(\xi_i\ge0\)</span>. Its Lagrangian is</p>
 <div class="math notranslate nohighlight">
 \[
 \mathcal{L} = \frac{1}{2}\bm{w}^{T}\bm{w}
@@ -833,37 +868,43 @@ replace the constraint <span class="math notranslate nohighlight">\(\lambda_i\ge
 <p>and combining them classifies every training point into exactly three cases,
 which is the most useful summary of the whole construction:</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(\lambda_i=0\)</span>: the point is strictly outside the margin,
-<span class="math notranslate nohighlight">\(y_if(\bm{x}_i)&gt;1\)</span>, and is irrelevant to the solution.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lambda_i=0\)</span>: the point satisfies <span class="math notranslate nohighlight">\(y_if(\bm{x}_i)\ge1\)</span> and
+contributes nothing to the expansion. Equality is possible.</p></li>
 <li><p><span class="math notranslate nohighlight">\(0&lt;\lambda_i&lt;C\)</span>: then <span class="math notranslate nohighlight">\(\gamma_i&gt;0\)</span>, so <span class="math notranslate nohighlight">\(\xi_i=0\)</span>, and the point lies
 exactly on the margin, <span class="math notranslate nohighlight">\(y_if(\bm{x}_i)=1\)</span>.  These are the <em>free</em>
 support vectors, and Eq. (6.21) should use them.</p></li>
 <li><p><span class="math notranslate nohighlight">\(\lambda_i=C\)</span>: then <span class="math notranslate nohighlight">\(\gamma_i=0\)</span> and <span class="math notranslate nohighlight">\(\xi_i\)</span> may be positive – the
-point is inside the margin or misclassified.  These are the
+point satisfies <span class="math notranslate nohighlight">\(y_if(\bm{x}_i)\le1\)</span>, including equality.  These are the
 <em>bound</em> support vectors.</p></li>
 </ul>
+<p><strong>What if there is no free support vector?.</strong>
+Take a negative observation at <span class="math notranslate nohighlight">\(x=-1\)</span> and a positive one at <span class="math notranslate nohighlight">\(x=1\)</span>.
+The equality constraint gives <span class="math notranslate nohighlight">\(\lambda_1=\lambda_2=a\)</span>, and the dual
+objective is <span class="math notranslate nohighlight">\(2a-2a^2\)</span>. Hence <span class="math notranslate nohighlight">\(a=\min(C,1/2)\)</span> and <span class="math notranslate nohighlight">\(w=2a\)</span>.
+At <span class="math notranslate nohighlight">\(C=1/4\)</span> both multipliers are at their upper bound. Their two
+inequalities require <span class="math notranslate nohighlight">\(w-b\le1\)</span> and <span class="math notranslate nohighlight">\(w+b\le1\)</span>, so every
+<span class="math notranslate nohighlight">\(b\in[-1/2,1/2]\)</span> is optimal. At <span class="math notranslate nohighlight">\(b=0\)</span> both slacks equal <span class="math notranslate nohighlight">\(1/2\)</span> and the
+primal and dual values both equal <span class="math notranslate nohighlight">\(3/8\)</span>. At either endpoint one bound
+point lies exactly on the margin. Averaging over free vectors would
+divide by zero here.</p>
 <div class="tip admonition">
-<p class="admonition-title">Machine learning connection</p>
-<p>The parameter <span class="math notranslate nohighlight">\(C\)</span> plays the role that
-<span class="math notranslate nohighlight">\(1/\lambda\)</span> played in Ridge regression, and the correspondence is exact rather
-than analogical, as Section <em>The primal view: the hinge loss</em> will show.  A small <span class="math notranslate nohighlight">\(C\)</span> tolerates
-many violations and buys a wide margin – high bias, low variance in the
-language of Section <em>The bias-variance tradeoff</em> – while a large <span class="math notranslate nohighlight">\(C\)</span> insists on
-classifying the training data and produces a narrow margin that tracks
-individual points.  As always, <span class="math notranslate nohighlight">\(C\)</span> is chosen by the cross-validation of
-Section <em>Cross-validation</em> and never by looking at the test set.  One
-diagnostic is worth knowing: the fraction of training points that are support
-vectors is a rough upper bound on the leave-one-out error rate, since deleting
-a non-support vector provably changes nothing.  A model in which almost every
-point is a support vector is a model that has learned very little.</p>
+<p class="admonition-title">Choosing the penalty</p>
+<p>A smaller <span class="math notranslate nohighlight">\(C\)</span> makes individual violations
+cheaper. Even a very large <span class="math notranslate nohighlight">\(C\)</span> cannot separate contradictory labels at
+the same input. Count support vectors to estimate prediction cost. A large
+count can reflect overlap or a short kernel length scale. Compare validation
+errors before drawing conclusions about generalisation. The familiar
+leave-one-out bound uses a fixed learning rule for which deleting a
+non-support vector preserves the classifier. Refitting a scaler or tuning
+<span class="math notranslate nohighlight">\(C\)</span> again can change that classifier.</p>
 </div>
 <p>Figure 6.2 shows the effect of <span class="math notranslate nohighlight">\(C\)</span> on genuinely overlapping
 classes.  At <span class="math notranslate nohighlight">\(C=0.01\)</span> violations are cheap, the margin is wide, and a large
 fraction of the data lies inside it as bound support vectors; at <span class="math notranslate nohighlight">\(C=10\)</span> the
 margin is narrow and supported by fewer points.  The decision boundary itself
-barely moves, which is the usual finding: <span class="math notranslate nohighlight">\(C\)</span> controls the confidence with
-which the boundary is drawn far more than its location.</p>
-<p><img alt="Soft-margin solutions for three values of C on overlapping classes.  C" src="_images/soft_margin_C.png" /></p>
+barely moves in this example. With a different distribution of outliers,
+its location and orientation can change substantially.</p>
+<p><img alt="Soft-margin solutions for three values of C on overlapping classes.  C" src="../BookML/BookFigures/chapter06_support_vector_machines/soft_margin_C.png" /></p>
 <p><em>Figure 6.2: Soft-margin solutions for three values of <span class="math notranslate nohighlight">\(C\)</span> on overlapping classes.  Circled points are support vectors.  Decreasing <span class="math notranslate nohighlight">\(C\)</span> widens the margin and admits more violations, in accordance with the three KKT cases of Section <em>The soft margin</em>.</em></p>
 </section>
 <section id="kernels-and-non-linearity">
@@ -872,7 +913,7 @@ which the boundary is drawn far more than its location.</p>
 Section <em>The linear model and the design matrix</em>, we can gain flexibility by expanding the
 features – replacing <span class="math notranslate nohighlight">\(\bm{x}\)</span> by <span class="math notranslate nohighlight">\(\bm{z}=\phi(\bm{x})\)</span> for some map <span class="math notranslate nohighlight">\(\phi\)</span>
 into a higher-dimensional space, and separating linearly there.  A boundary
-that is linear in <span class="math notranslate nohighlight">\(\bm{z}\)</span> is curved in <span class="math notranslate nohighlight">\(\bm{x}\)</span>.</p>
+that is linear in <span class="math notranslate nohighlight">\(\bm{z}\)</span> can be curved in <span class="math notranslate nohighlight">\(\bm{x}\)</span>.</p>
 <p>The simplest illustration is one-dimensional.  Take nine points on a line with
 the two outer groups in one class and the middle group in the other; no single
 threshold separates them.  Now map <span class="math notranslate nohighlight">\(x\mapsto(x,x^{2})\)</span> into the plane.  The
@@ -917,8 +958,7 @@ objective (6.17) becomes</p>
 <p>identical in form, with the constraints and the recovery of <span class="math notranslate nohighlight">\(b\)</span> unchanged.
 The only new work is computing <span class="math notranslate nohighlight">\(\bm{z}_i^{T}\bm{z}_j\)</span>.  Doing that literally
 means constructing every <span class="math notranslate nohighlight">\(\phi(\bm{x}_i)\)</span> and taking inner products in the
-larger space – feasible here, prohibitive for a map into a thousand
-dimensions, and impossible for one into infinitely many.</p>
+larger space – feasible here, potentially costly for a very large expansion, and impossible for one into infinitely many.</p>
 <p><strong>The kernel trick.</strong>
 Define the <em>kernel</em></p>
 <div class="math notranslate nohighlight">
@@ -969,16 +1009,23 @@ matrix in Eq. (6.20) simply acquires entries
 <span class="math notranslate nohighlight">\(K(\bm{x},\bm{y})=\exp\left(-\gamma\|\bm{x}-\bm{y}\|^{2}\right)\)</span>.</p></li>
 <li><p>Sigmoid: <span class="math notranslate nohighlight">\(K(\bm{x},\bm{y})=\tanh(\gamma\,\bm{x}^{T}\bm{y}+r)\)</span>.</p></li>
 </ul>
-<p>A natural worry is whether an arbitrary function of two arguments corresponds
-to any feature map at all.  <em>Mercer’s theorem</em> answers it: if <span class="math notranslate nohighlight">\(K\)</span> is
-symmetric, continuous, and such that the matrix with entries
-<span class="math notranslate nohighlight">\(K(\bm{x}_i,\bm{x}_j)\)</span> is positive semi-definite for every finite set of
-points, then there exists a map <span class="math notranslate nohighlight">\(\phi\)</span>, possibly into a space of very high or
-infinite dimension, with
-<span class="math notranslate nohighlight">\(K(\bm{x}_i,\bm{x}_j)=\phi(\bm{x}_i)^{T}\phi(\bm{x}_j)\)</span>.  We may therefore use
-<span class="math notranslate nohighlight">\(K\)</span> knowing that <span class="math notranslate nohighlight">\(\phi\)</span> exists, without ever knowing what it is.  Some
-frequently used kernels – the sigmoid among them – fail Mercer’s conditions
-for some parameter values and nevertheless work acceptably in practice.</p>
+<p>For real kernels, symmetry and positive semidefiniteness of every finite
+Gram matrix are necessary and sufficient for a Hilbert space feature map.
+Necessity follows from</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{c}^T\bm{K}\bm{c}=\left\|\sum_i c_i\phi(\bm{x}_i)\right\|^2\ge0.
+\]</div>
+<p>For sufficiency, take formal linear combinations of kernel sections,
+use this quadratic form for the squared norm, identify differences of
+zero norm and complete the space. Mercer’s theorem gives a related
+eigenfunction expansion under additional assumptions, for example for
+continuous positive semidefinite kernels on a compact domain with an
+appropriate full-support measure. For the polynomial kernel take integer
+<span class="math notranslate nohighlight">\(d\ge1\)</span> and <span class="math notranslate nohighlight">\(\gamma,r\ge0\)</span>. For the Gaussian take <span class="math notranslate nohighlight">\(\gamma&gt;0\)</span>.
+The sigmoid can fail the test. With <span class="math notranslate nohighlight">\(r&lt;0\)</span>, <span class="math notranslate nohighlight">\(K(\bm0,\bm0)&lt;0\)</span>, impossible
+for a squared norm. Checking one sample can disprove validity but cannot
+prove it for all inputs.</p>
 <p>The Gaussian kernel deserves a remark, because it is the default choice and
 its feature map is infinite-dimensional.  Expanding the exponential in a power
 series produces terms of every polynomial degree, so the RBF kernel
@@ -987,7 +1034,11 @@ higher-order ones progressively down-weighted.  The parameter <span class="math 
 the length scale over which two points are considered similar: a large
 <span class="math notranslate nohighlight">\(\gamma\)</span> makes <span class="math notranslate nohighlight">\(K\)</span> decay rapidly, so each support vector influences only its
 immediate neighbourhood and the boundary becomes highly flexible; a small
-<span class="math notranslate nohighlight">\(\gamma\)</span> makes the kernel nearly constant and the boundary nearly linear.
+<span class="math notranslate nohighlight">\(\gamma\)</span> makes the kernel nearly constant and the scores can become nearly constant.
+At distance <span class="math notranslate nohighlight">\(1/\sqrt{\gamma}\)</span> the similarity equals <span class="math notranslate nohighlight">\(e^{-1}\)</span>. Changing
+metres to centimetres multiplies squared distances by <span class="math notranslate nohighlight">\(10^4\)</span>, so preserving
+this kernel requires dividing <span class="math notranslate nohighlight">\(\gamma\)</span> by <span class="math notranslate nohighlight">\(10^4\)</span> when all coordinates
+are rescaled together. Fit any standardisation inside each training fold.
 Together with <span class="math notranslate nohighlight">\(C\)</span> this gives two hyperparameters, and they interact, so the
 cross-validated search of Section <em>Cross-validation</em> should be a
 two-dimensional grid.</p>
@@ -1010,30 +1061,29 @@ primal, as in Section <em>The primal view: the hinge loss</em>, or to approximat
 <p>Figure 6.3 shows the same data separated by three kernels.  The
 linear kernel cannot represent the crescent boundary and misclassifies a large
 fraction; the cubic polynomial and the Gaussian both succeed, the latter
-producing a boundary that follows the data closely.  Note the support vector
-counts printed above each panel: the polynomial kernel achieves the higher
-accuracy with twenty support vectors while the Gaussian needs more than twice
-as many, which by the argument of Section <em>The soft margin</em> suggests the
-polynomial model is the better matched of the two.</p>
-<p><img alt="Decision functions for three kernels on the moons data, all fitted wit" src="_images/kernel_decision_boundaries.png" /></p>
+producing a boundary that follows the data closely.  The panels show training accuracy. The cubic model uses fewer support
+vectors here, but also uses <span class="math notranslate nohighlight">\(C=5\)</span> compared with <span class="math notranslate nohighlight">\(C=1\)</span> for the linear
+and Gaussian fits. The plot alone cannot identify the best predictor on
+new data.</p>
+<p><img alt="Decision functions for three kernels on the moons data, all fitted wit" src="../BookML/BookFigures/chapter06_support_vector_machines/kernel_decision_boundaries.png" /></p>
 <p><em>Figure 6.3: Decision functions for three kernels on the moons data, all fitted with the solver of Section <em>Implementation</em>.  Solid contour: the boundary; dashed: the <span class="math notranslate nohighlight">\(\pm1\)</span> margins; circles: support vectors.  Colour shows the value of Eq. (6.33) before the sign is taken.</em></p>
 </section>
 </section>
 <section id="the-quadratic-programme">
 <h2><span class="section-number">6.8. </span>The quadratic programme<a class="headerlink" href="#the-quadratic-programme" title="Link to this heading">#</a></h2>
 <p>Collecting the results, the problem we must solve is</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
-&amp;\min_{\bm{\lambda}}\quad
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\begin{aligned}
+  &amp;\min_{\bm{\lambda}}\quad
     \frac{1}{2}\bm{\lambda}^{T}\bm{P}\bm{\lambda} + \bm{q}^{T}\bm{\lambda},
-    \nonumber\\
+    \\
   &amp;\text{subject to}\quad
     \bm{G}\bm{\lambda}\preceq\bm{h}
     \quad\wedge\quad
     \bm{A}\bm{\lambda}=f,
-\end{align}
-\end{split}\]</div>
+\end{aligned}\tag{6.34}
+\end{equation*}\]</div>
 <p>with <span class="math notranslate nohighlight">\(P_{ij}=y_iy_jK(\bm{x}_i,\bm{x}_j)\)</span>, <span class="math notranslate nohighlight">\(\bm{q}=-\mathbb{1}\)</span>,
 <span class="math notranslate nohighlight">\(\bm{A}=\bm{y}^{T}\)</span> and <span class="math notranslate nohighlight">\(f=0\)</span>.  The box
 constraints (6.26) split into <span class="math notranslate nohighlight">\(-\lambda_i\le0\)</span> and
@@ -1121,7 +1171,7 @@ Writing <span class="math notranslate nohighlight">\(K_{ij}=K(\bm{x}_i,\bm{x}_j)
 \]</div>
 <p>which is <span class="math notranslate nohighlight">\(\le0\)</span> because <span class="math notranslate nohighlight">\(K_{11}-2K_{12}+K_{22}=\|\phi(\bm{x}_1)-\phi(\bm{x}_2)\|^{2}\ge0\)</span>
 by Eq. (6.30).  The objective is therefore concave along the
-line and has a unique maximum.  Setting the first derivative to zero and
+line. For <span class="math notranslate nohighlight">\(\eta&lt;0\)</span> the maximum is unique.  Setting the first derivative to zero and
 expressing the result in terms of the prediction errors</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1136,9 +1186,18 @@ E_i = f(\bm{x}_i)-y_i,
   \lambda_2^{\mathrm{new}} = \lambda_2^{\mathrm{old}}
     - \frac{y_2\left(E_1-E_2\right)}{\eta} . \;}\tag{6.42}
 \]</div>
-<p>Since <span class="math notranslate nohighlight">\(\eta&lt;0\)</span>, the step moves <span class="math notranslate nohighlight">\(\lambda_2\)</span> opposite to <span class="math notranslate nohighlight">\(y_2(E_1-E_2)\)</span>, which
-is the direction of increasing <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>.  Clipping to the feasible
-interval,</p>
+<p>To check the sign, let <span class="math notranslate nohighlight">\(d\)</span> be the change in <span class="math notranslate nohighlight">\(\lambda_2\)</span>. The exact
+change in the dual is</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta\mathcal{L} = y_2(E_1-E_2)d+\tfrac12\eta d^2 .
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\eta&lt;0\)</span> the step has the same sign as <span class="math notranslate nohighlight">\(y_2(E_1-E_2)\)</span>. For
+<span class="math notranslate nohighlight">\(\eta=0\)</span> the objective is affine. Choose <span class="math notranslate nohighlight">\(H\)</span> for positive slope and
+<span class="math notranslate nohighlight">\(L\)</span> for negative slope, keeping the old value for zero slope. For example,
+two identical inputs with opposite labels have <span class="math notranslate nohighlight">\(\eta=0\)</span> and dual value
+<span class="math notranslate nohighlight">\(2a\)</span> for equal multipliers <span class="math notranslate nohighlight">\(a\)</span>. Skipping this pair would miss <span class="math notranslate nohighlight">\(a=C\)</span>.
+For negative curvature we clip to the feasible interval,</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{equation*}
 \lambda_2^{\mathrm{clip}} =
@@ -1190,15 +1249,15 @@ r_i&lt;-\epsilon \ \text{ and } \ \lambda_i&lt;C,
 <p>for a tolerance <span class="math notranslate nohighlight">\(\epsilon\)</span>.  The outer loop alternates between sweeping all
 points and sweeping only the free support vectors – the latter being where
 the action is, since bound multipliers tend to stay bound – and terminates
-when a full sweep over all points produces no change, at which point the KKT
-conditions hold everywhere and we have the solution.  Given a violating <span class="math notranslate nohighlight">\(i\)</span>,
-the second index <span class="math notranslate nohighlight">\(j\)</span> is chosen to maximise <span class="math notranslate nohighlight">\(|E_i-E_j|\)</span>, since by
-Eq. (6.42) the step length is proportional to that difference.</p>
+when a full sweep makes no change or the work budget runs out. Neither
+event certifies convergence by itself. Check the largest remaining KKT
+violation explicitly. For a violating <span class="math notranslate nohighlight">\(i\)</span> we first try a free <span class="math notranslate nohighlight">\(j\)</span> with
+large <span class="math notranslate nohighlight">\(|E_i-E_j|\)</span>. The curvature and the box limits also affect the
+gain, so we try other partners if necessary.</p>
 </section>
 <section id="implementation">
 <h2><span class="section-number">6.10. </span>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">#</a></h2>
-<p>We now write the solver.  It is short, it uses nothing beyond
-<code class="docutils literal notranslate"><span class="pre">numpy</span></code>, and every line corresponds to an equation above.</p>
+<p>We implement the solver with <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and Python standard library tools.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -1214,7 +1273,7 @@ Eq. (6.42) the step length is proportional to that difference.</p>
 
 <span class="k">def</span> <span class="nf">rbf_kernel</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Gaussian kernel, computed through the identity</span>
-<span class="sd">    ||x - z||^2 = ||x||^2 + ||z||^2 - 2 x.z  (Section 1.vectors).&quot;&quot;&quot;</span>
+<span class="sd">    ||x - z||^2 = ||x||^2 + ||z||^2 - 2 x.z.&quot;&quot;&quot;</span>
     <span class="n">d2</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">X</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">Z</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span>
           <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">Z</span><span class="o">.</span><span class="n">T</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">d2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
@@ -1222,19 +1281,29 @@ Eq. (6.42) the step length is proportional to that difference.</p>
 </div>
 </div>
 </div>
-<p>The kernel matrix is computed once and cached, as are the errors <span class="math notranslate nohighlight">\(E_i\)</span>; both
-are the standard economies.</p>
+<p>We cache the kernel matrix. After changing two multipliers, only two
+columns and the intercept shift are needed to update all errors,</p>
+<div class="math notranslate nohighlight">
+\[
+E_k\leftarrow E_k+y_i\Delta\lambda_i K_{ki}
+      +y_j\Delta\lambda_j K_{kj}+\Delta b .
+\]</div>
+<p>This costs <span class="math notranslate nohighlight">\(\bigO(n)\)</span> per accepted pair. At the end we recompute all
+errors from the full matrix to check convergence independently of the cache.
+The iteration budget counts candidate indices examined, including those
+that need no update.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">SVC</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Support vector classifier trained by sequential minimal optimisation.</span>
 
-<span class="sd">    Solves the dual (6.dualkernel) subject to the box constraints</span>
-<span class="sd">    (6.boxconstraints), using the analytic two-variable update (6.smoupdate).</span>
+<span class="sd">    Each iteration examines one candidate multiplier.</span>
 <span class="sd">    Labels must be -1 and +1.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="n">linear_kernel</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">10000</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="n">linear_kernel</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">100000</span><span class="p">,</span>
+                 <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">=</span> <span class="n">C</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">kernel</span> <span class="o">=</span> <span class="n">kernel</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="o">=</span> <span class="n">tol</span>
@@ -1247,7 +1316,7 @@ are the standard economies.</p>
         <span class="n">C</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">E</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">E_</span>
         <span class="n">li</span><span class="p">,</span> <span class="n">lj</span> <span class="o">=</span> <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lam</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
 
-        <span class="c1"># Bounds L and H, Eqs. (6.boundsdiff) and (6.boundssame)</span>
+        <span class="c1"># Bounds on the second multiplier</span>
         <span class="k">if</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">!=</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
             <span class="n">L</span><span class="p">,</span> <span class="n">H</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lj</span> <span class="o">-</span> <span class="n">li</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">C</span> <span class="o">+</span> <span class="n">lj</span> <span class="o">-</span> <span class="n">li</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -1255,50 +1324,55 @@ are the standard economies.</p>
         <span class="k">if</span> <span class="n">L</span> <span class="o">&gt;=</span> <span class="n">H</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
 
-        <span class="n">eta</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">K</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>        <span class="c1"># Eq. (6.eta)</span>
-        <span class="k">if</span> <span class="n">eta</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="mf">1e-12</span><span class="p">:</span>                              <span class="c1"># degenerate, skip</span>
-            <span class="k">return</span> <span class="kc">False</span>
-
-        <span class="n">lj_new</span> <span class="o">=</span> <span class="n">lj</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">eta</span>       <span class="c1"># Eq. (6.smoupdate)</span>
-        <span class="n">lj_new</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">lj_new</span><span class="p">))</span>                <span class="c1"># Eq. (6.clip)</span>
+        <span class="n">eta</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">K</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+        <span class="n">slope</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">eta</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">lj_new</span> <span class="o">=</span> <span class="n">lj</span> <span class="o">-</span> <span class="n">slope</span> <span class="o">/</span> <span class="n">eta</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># Compare both endpoints, including coincident inputs.</span>
+            <span class="k">def</span> <span class="nf">gain</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+                <span class="n">d</span> <span class="o">=</span> <span class="n">z</span> <span class="o">-</span> <span class="n">lj</span>
+                <span class="k">return</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">eta</span> <span class="o">*</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">lj_new</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">lj</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">H</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">gain</span><span class="p">)</span>
+        <span class="n">lj_new</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">lj_new</span><span class="p">))</span>
         <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">+</span> <span class="n">lj</span> <span class="o">+</span> <span class="mf">1e-10</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">False</span>
-        <span class="n">li_new</span> <span class="o">=</span> <span class="n">li</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj</span> <span class="o">-</span> <span class="n">lj_new</span><span class="p">)</span>      <span class="c1"># Eq. (6.smopartner)</span>
+        <span class="n">li_new</span> <span class="o">=</span> <span class="n">li</span> <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj</span> <span class="o">-</span> <span class="n">lj_new</span><span class="p">)</span>
 
         <span class="n">b1</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">b_</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">li_new</span> <span class="o">-</span> <span class="n">li</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span>
-              <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>        <span class="c1"># Eq. (6.b1)</span>
+              <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
         <span class="n">b2</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">b_</span> <span class="o">-</span> <span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">li_new</span> <span class="o">-</span> <span class="n">li</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
-              <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>        <span class="c1"># Eq. (6.b2)</span>
-        <span class="k">if</span> <span class="mf">1e-8</span> <span class="o">&lt;</span> <span class="n">li_new</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="mf">1e-8</span><span class="p">:</span>
+              <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">&lt;</span> <span class="n">li_new</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">:</span>
             <span class="n">b_new</span> <span class="o">=</span> <span class="n">b1</span>
-        <span class="k">elif</span> <span class="mf">1e-8</span> <span class="o">&lt;</span> <span class="n">lj_new</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="mf">1e-8</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">&lt;</span> <span class="n">lj_new</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">:</span>
             <span class="n">b_new</span> <span class="o">=</span> <span class="n">b2</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">b_new</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">b1</span> <span class="o">+</span> <span class="n">b2</span><span class="p">)</span>
 
+        <span class="bp">self</span><span class="o">.</span><span class="n">E_</span> <span class="o">+=</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">li_new</span> <span class="o">-</span> <span class="n">li</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span>
+                    <span class="o">+</span> <span class="n">y</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">lj_new</span> <span class="o">-</span> <span class="n">lj</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">b_new</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">b_</span><span class="p">)</span>
         <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">lam</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">li_new</span><span class="p">,</span> <span class="n">lj_new</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">b_</span> <span class="o">=</span> <span class="n">b_new</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">E_</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">K_</span> <span class="o">@</span> <span class="p">(</span><span class="n">lam</span> <span class="o">*</span> <span class="n">y</span><span class="p">))</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b_</span> <span class="o">-</span> <span class="n">y</span>   <span class="c1"># refresh the cache</span>
         <span class="k">return</span> <span class="kc">True</span>
 
     <span class="c1"># ---------- choose the partner for a violating index ----------</span>
     <span class="k">def</span> <span class="nf">_examine</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
         <span class="n">y</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span>
         <span class="n">r</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">E_</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-        <span class="n">violates</span> <span class="o">=</span> <span class="p">((</span><span class="n">r</span> <span class="o">&lt;</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="ow">and</span> <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="ow">or</span>
-                    <span class="p">(</span><span class="n">r</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="ow">and</span> <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">))</span>   <span class="c1"># Eq. (6.kktviolation)</span>
+        <span class="n">violates</span> <span class="o">=</span> <span class="p">((</span><span class="n">r</span> <span class="o">&lt;</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="ow">and</span> <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span> <span class="ow">or</span>
+                    <span class="p">(</span><span class="n">r</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="ow">and</span> <span class="n">lam</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">violates</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
 
-        <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">lam</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lam</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">lam</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lam</span> <span class="o">&lt;</span> <span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">free</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>                       <span class="c1"># heuristic: maximise |E_i - E_j|</span>
             <span class="n">j</span> <span class="o">=</span> <span class="n">free</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">E_</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">E_</span><span class="p">[</span><span class="n">free</span><span class="p">]))]</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_take_step</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
                 <span class="k">return</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">free</span><span class="p">):</span>   <span class="c1"># then any free multiplier</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng_</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">free</span><span class="p">):</span>   <span class="c1"># then any free multiplier</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_take_step</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
                 <span class="k">return</span> <span class="kc">True</span>
-        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)):</span>  <span class="c1"># then anything at all</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng_</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)):</span>  <span class="c1"># then anything at all</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_take_step</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
                 <span class="k">return</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="kc">False</span>
@@ -1307,6 +1381,14 @@ are the standard economies.</p>
     <span class="k">def</span> <span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">),)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected finite X and one label per row&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Both labels -1 and +1 are required&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">C</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Use a positive finite C and positive tolerance&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1e-10</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">*</span> <span class="mf">1e-8</span><span class="p">)</span>
         <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">X_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_</span> <span class="o">=</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span>
@@ -1321,9 +1403,11 @@ are the standard economies.</p>
             <span class="k">if</span> <span class="n">examine_all</span><span class="p">:</span>
                 <span class="n">index_set</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>                              <span class="c1"># only the free support vectors</span>
-                <span class="n">index_set</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">)</span>
-                                     <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">index_set</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>
+                                     <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">index_set</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">it</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_iter</span><span class="p">:</span>
+                    <span class="k">break</span>
                 <span class="n">num_changed</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_examine</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
                 <span class="n">it</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="n">examine_all</span><span class="p">:</span>
@@ -1331,19 +1415,29 @@ are the standard economies.</p>
             <span class="k">elif</span> <span class="n">num_changed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">examine_all</span> <span class="o">=</span> <span class="kc">True</span>
 
-        <span class="n">sv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&gt;</span> <span class="mf">1e-8</span>
+        <span class="c1"># Recompute from scratch to check the incremental cache.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">E_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">K_</span> <span class="o">@</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b_</span> <span class="o">-</span> <span class="n">y</span>
+        <span class="n">sv</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">y</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">E_</span>
+        <span class="n">up</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">C</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">violation_</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="n">up</span><span class="p">],</span> <span class="n">initial</span><span class="o">=</span><span class="mf">0.</span><span class="p">),</span>
+                              <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">sv</span><span class="p">],</span> <span class="n">initial</span><span class="o">=</span><span class="mf">0.</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">converged_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">violation_</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tol</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">converged_</span><span class="p">:</span>
+            <span class="kn">import</span> <span class="nn">warnings</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;Check KKT residual or increase max_iter&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">sv_</span> <span class="o">=</span> <span class="n">sv</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">X_sv</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_sv</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_sv</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">sv</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">sv</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">lam_</span><span class="p">[</span><span class="n">sv</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_iter_</span> <span class="o">=</span> <span class="n">it</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span> <span class="nf">decision_function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Eq. (6.kernelclassify) without the sign.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return scores before thresholding.&quot;&quot;&quot;</span>
         <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">kernel</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">X_sv</span><span class="p">)</span> <span class="o">@</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lam_sv</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_sv</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b_</span>
 
     <span class="k">def</span> <span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">decision_function</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1351,8 +1445,7 @@ are the standard economies.</p>
 <p>Note that <span class="math notranslate nohighlight">\(\bm{w}\)</span> never appears.  For a linear kernel it can be recovered
 from Eq. (6.16) as <code class="docutils literal notranslate"><span class="pre">(lam_sv</span> <span class="pre">*</span> <span class="pre">y_sv)</span> <span class="pre">&#64;</span> <span class="pre">X_sv</span></code>, but
 for the RBF kernel it does not exist as a finite vector and the sum over
-support vectors in <code class="docutils literal notranslate"><span class="pre">decision_function</span></code> is the only representation
-available.</p>
+support vectors in <code class="docutils literal notranslate"><span class="pre">decision_function</span></code> is the representation used here.</p>
 </section>
 <section id="verifying-the-solver">
 <h2><span class="section-number">6.11. </span>Verifying the solver<a class="headerlink" href="#verifying-the-solver" title="Link to this heading">#</a></h2>
@@ -1365,14 +1458,12 @@ a library, we verify the mathematics.</p>
 <span class="kn">from</span> <span class="nn">sklearn.datasets</span> <span class="kn">import</span> <span class="n">make_blobs</span><span class="p">,</span> <span class="n">make_moons</span>
 <span class="kn">from</span> <span class="nn">sklearn.svm</span> <span class="kn">import</span> <span class="n">SVC</span> <span class="k">as</span> <span class="n">SklearnSVC</span>
 
-<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-
 <span class="c1"># --- a separable linear problem ---</span>
 <span class="n">X</span><span class="p">,</span> <span class="n">y01</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">y01</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">SVC</span><span class="p">(</span><span class="n">C</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="n">linear_kernel</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-<span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">lam_sv</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">y_sv</span><span class="p">)</span> <span class="o">@</span> <span class="n">model</span><span class="o">.</span><span class="n">X_sv</span>            <span class="c1"># Eq. (6.wfromlambda)</span>
+<span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">lam_sv</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">y_sv</span><span class="p">)</span> <span class="o">@</span> <span class="n">model</span><span class="o">.</span><span class="n">X_sv</span>
 
 <span class="n">reference</span> <span class="o">=</span> <span class="n">SklearnSVC</span><span class="p">(</span><span class="n">C</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ours    w =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">&quot; b =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">b_</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
@@ -1382,7 +1473,7 @@ a library, we verify the mathematics.</p>
 </div>
 </div>
 </div>
-<p>The two agree to about <span class="math notranslate nohighlight">\(3\times10^{-4}\)</span> in <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(8\times10^{-4}\)</span> in
+<p>The two agree within <span class="math notranslate nohighlight">\(3\times10^{-4}\)</span> per component of <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(8\times10^{-4}\)</span> in
 <span class="math notranslate nohighlight">\(b\)</span>, the difference being the finite KKT tolerance.  More telling is the
 direct check of the conditions themselves.</p>
 <div class="cell docutils container">
@@ -1404,27 +1495,33 @@ direct check of the conditions themselves.</p>
 
 <span class="n">dual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">lam</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">lam</span> <span class="o">*</span> <span class="n">y</span><span class="p">,</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">model</span><span class="o">.</span><span class="n">K_</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dual objective: </span><span class="si">{</span><span class="n">dual</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;bound points: max y f = </span><span class="si">%.4f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">margin</span><span class="p">[</span><span class="n">lam</span> <span class="o">&gt;=</span> <span class="n">model</span><span class="o">.</span><span class="n">C</span> <span class="o">-</span> <span class="mf">1e-8</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">SklearnSVC</span><span class="p">(</span><span class="n">C</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="s2">&quot;rbf&quot;</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+<span class="n">v</span><span class="p">[</span><span class="n">ref</span><span class="o">.</span><span class="n">support_</span><span class="p">]</span> <span class="o">=</span> <span class="n">ref</span><span class="o">.</span><span class="n">dual_coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;reference dual: </span><span class="si">%.6f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">v</span> <span class="o">@</span> <span class="n">model</span><span class="o">.</span><span class="n">K_</span> <span class="o">@</span> <span class="n">v</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;accuracy, agreement:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">==</span> <span class="n">y</span><span class="p">),</span>
+      <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">==</span> <span class="n">ref</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)))</span>
 </pre></div>
 </div>
 </div>
 </div>
 <p>The output is</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">free</span> <span class="n">support</span> <span class="n">vectors</span><span class="p">:</span> <span class="o">|</span><span class="n">y</span> <span class="n">f</span> <span class="o">-</span> <span class="mi">1</span><span class="o">|</span> <span class="nb">max</span> <span class="o">=</span> <span class="mf">8.95e-05</span>
-<span class="k">lambda</span> <span class="o">=</span> <span class="mi">0</span> <span class="n">points</span><span class="p">:</span>    <span class="nb">min</span> <span class="n">y</span> <span class="n">f</span> <span class="o">=</span> <span class="mf">1.0002</span>
-<span class="n">equality</span> <span class="n">constraint</span><span class="p">:</span>  <span class="nb">sum</span> <span class="n">lam</span> <span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="mf">8.88e-16</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">free</span> <span class="n">support</span> <span class="n">vectors</span><span class="p">:</span> <span class="o">|</span><span class="n">y</span> <span class="n">f</span> <span class="o">-</span> <span class="mi">1</span><span class="o">|</span> <span class="nb">max</span> <span class="o">=</span> <span class="mf">9.65e-05</span>
+<span class="k">lambda</span> <span class="o">=</span> <span class="mi">0</span> <span class="n">points</span><span class="p">:</span>    <span class="nb">min</span> <span class="n">y</span> <span class="n">f</span> <span class="o">=</span> <span class="mf">1.0004</span>
+<span class="n">equality</span> <span class="n">constraint</span><span class="p">:</span>  <span class="nb">sum</span> <span class="n">lam</span> <span class="n">y</span> <span class="o">=</span> <span class="mf">4.44e-16</span>
 <span class="n">dual</span> <span class="n">objective</span><span class="p">:</span> <span class="mf">27.790313</span>
+<span class="n">bound</span> <span class="n">points</span><span class="p">:</span> <span class="nb">max</span> <span class="n">y</span> <span class="n">f</span> <span class="o">=</span> <span class="mf">0.9938</span>
+<span class="n">reference</span> <span class="n">dual</span><span class="p">:</span> <span class="mf">27.790313</span>
+<span class="n">accuracy</span><span class="p">,</span> <span class="n">agreement</span><span class="p">:</span> <span class="mf">0.98</span> <span class="mf">1.0</span>
 </pre></div>
 </div>
-<p>Every condition of Section <em>The soft margin</em> holds.  The free support
-vectors sit on the margin to five decimal places; the points with vanishing
-multipliers all satisfy <span class="math notranslate nohighlight">\(y_if(\bm{x}_i)\ge1\)</span>, so none has been wrongly
-excluded; and the equality constraint holds to machine precision, as it must,
-since Eq. (6.44) enforces it exactly at every step.  The dual
-objective agrees with the value <span class="math notranslate nohighlight">\(27.790310\)</span> obtained from
-<code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>’s multipliers to six significant figures – our value
-being very slightly the larger, as it should be for a maximisation.  On this
-data set both classifiers reach <span class="math notranslate nohighlight">\(98\%\)</span> training accuracy and agree on every
-single prediction.</p>
+<p>The free vectors meet the <span class="math notranslate nohighlight">\(10^{-4}\)</span> tolerance. The zero and upper-bound
+groups obey opposite inequalities, so we check the minimum of one and
+the maximum of the other. The equality residual is at roundoff level.
+Both dual values round to the same six decimal places, and the classifiers
+agree on every training prediction. This checks the implementation on
+one problem. Estimating prediction error requires fresh data.</p>
 <p><strong>The soft margin in action.</strong>
 Repeating on deliberately overlapping classes shows what <span class="math notranslate nohighlight">\(C\)</span> controls.</p>
 <div class="cell docutils container">
@@ -1437,33 +1534,28 @@ Repeating on deliberately overlapping classes shows what <span class="math notra
     <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">lam_sv</span> <span class="o">*</span> <span class="n">m</span><span class="o">.</span><span class="n">y_sv</span><span class="p">)</span> <span class="o">@</span> <span class="n">m</span><span class="o">.</span><span class="n">X_sv</span>
     <span class="n">at_bound</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">lam_</span> <span class="o">&gt;</span> <span class="n">C</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">))</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;C=</span><span class="si">{</span><span class="n">C</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}</span><span class="s2"> n_sv=</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">sv_</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> (at bound </span><span class="si">{</span><span class="n">at_bound</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2">)  &quot;</span>
-          <span class="sa">f</span><span class="s2">&quot;margin=</span><span class="si">{</span><span class="mi">2</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  &quot;</span>
+          <span class="sa">f</span><span class="s2">&quot;width=</span><span class="si">{</span><span class="mi">2</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">  &quot;</span>
           <span class="sa">f</span><span class="s2">&quot;accuracy=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="o">=</span><span class="mf">0.01</span>   <span class="n">n_sv</span><span class="o">=</span> <span class="mi">48</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">46</span><span class="p">)</span>  <span class="n">margin</span><span class="o">=</span> <span class="mf">5.0478</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8750</span>
-<span class="n">C</span><span class="o">=</span><span class="mf">0.1</span>    <span class="n">n_sv</span><span class="o">=</span> <span class="mi">32</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">29</span><span class="p">)</span>  <span class="n">margin</span><span class="o">=</span> <span class="mf">3.4275</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
-<span class="n">C</span><span class="o">=</span><span class="mf">1.0</span>    <span class="n">n_sv</span><span class="o">=</span> <span class="mi">29</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">26</span><span class="p">)</span>  <span class="n">margin</span><span class="o">=</span> <span class="mf">3.0133</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
-<span class="n">C</span><span class="o">=</span><span class="mf">10.0</span>   <span class="n">n_sv</span><span class="o">=</span> <span class="mi">28</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">25</span><span class="p">)</span>  <span class="n">margin</span><span class="o">=</span> <span class="mf">2.9851</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">C</span><span class="o">=</span><span class="mf">0.01</span>   <span class="n">n_sv</span><span class="o">=</span> <span class="mi">48</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">46</span><span class="p">)</span>  <span class="n">width</span><span class="o">=</span> <span class="mf">5.0478</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8750</span>
+<span class="n">C</span><span class="o">=</span><span class="mf">0.1</span>    <span class="n">n_sv</span><span class="o">=</span> <span class="mi">32</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">29</span><span class="p">)</span>  <span class="n">width</span><span class="o">=</span> <span class="mf">3.4275</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
+<span class="n">C</span><span class="o">=</span><span class="mf">1.0</span>    <span class="n">n_sv</span><span class="o">=</span> <span class="mi">29</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">26</span><span class="p">)</span>  <span class="n">width</span><span class="o">=</span> <span class="mf">3.0133</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
+<span class="n">C</span><span class="o">=</span><span class="mf">10.0</span>   <span class="n">n_sv</span><span class="o">=</span> <span class="mi">28</span> <span class="p">(</span><span class="n">at</span> <span class="n">bound</span>  <span class="mi">25</span><span class="p">)</span>  <span class="n">width</span><span class="o">=</span> <span class="mf">2.9851</span>  <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.8833</span>
 </pre></div>
 </div>
 <p>The support vector counts match <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> exactly for every <span class="math notranslate nohighlight">\(C\)</span>.
 Reading the table, a small <span class="math notranslate nohighlight">\(C\)</span> makes violations cheap, so many points sit
 inside a wide margin and most multipliers are at the bound; increasing <span class="math notranslate nohighlight">\(C\)</span>
 raises the price of a violation, so the margin narrows and fewer points
-support it.  The training accuracy barely moves, because these classes
-genuinely overlap and no linear boundary can do better – which is the
-situation the soft margin was invented for.</p>
-<p>One caveat about reproducibility.  The partner-selection heuristic of
-Section <em>Sequential minimal optimisation</em> falls back on a random permutation when the free
-multipliers offer no improvement, so the iterate path – and hence the last
-few digits of the margin, and occasionally the count of bound multipliers by
-one – depends on the seed.  The solution itself does not: the dual objective
-and the predictions are reproducible, because the problem is convex and the
-optimum unique.  The table above was produced with <code class="docutils literal notranslate"><span class="pre">np.random.seed(0)</span></code>
-set immediately before the loop.</p>
+support it.  The training accuracy barely moves, although the width changes considerably. Hinge loss also penalises
+correct classifications inside the margin, which accuracy cannot detect.</p>
+<p>We use a local random generator seeded with zero at each fit. Changing
+the partner order can change the last digits and, for a singular Gram
+matrix, the allocation of multipliers. Compare objective values and KKT
+residuals before comparing individual coefficients.</p>
 <p><strong>The kernel trick, verified.</strong>
 The identity (6.31) can be checked directly.</p>
 <div class="cell docutils container">
@@ -1472,7 +1564,7 @@ The identity (6.31) can be checked directly.</p>
 <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">phi</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">@</span> <span class="n">phi</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>      <span class="c1"># 0.9148995105  0.9148995105</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">@</span> <span class="n">phi</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">a</span> <span class="o">@</span> <span class="n">b</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>      <span class="c1"># explicit and implicit inner products</span>
 </pre></div>
 </div>
 </div>
@@ -1480,8 +1572,8 @@ The identity (6.31) can be checked directly.</p>
 <p>On the moons data a cubic polynomial kernel with <span class="math notranslate nohighlight">\(C=5\)</span> reaches <span class="math notranslate nohighlight">\(99.5\%\)</span>
 training accuracy with only <span class="math notranslate nohighlight">\(20\)</span> support vectors, identical to
 <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> in both figures – a more compact model than the RBF
-kernel needed, because the true boundary happens to be well matched by a
-low-order polynomial.</p>
+kernel needed on this sample. Repeat the comparison after tuning both
+kernels on the same validation folds.</p>
 </section>
 <section id="the-primal-view-the-hinge-loss">
 <h2><span class="section-number">6.12. </span>The primal view: the hinge loss<a class="headerlink" href="#the-primal-view-the-hinge-loss" title="Link to this heading">#</a></h2>
@@ -1499,9 +1591,12 @@ into the primal objective eliminates the slack variables and leaves an
    + \frac{1}{n}\sum_{i=1}^{n}
      \max\left(0,\ 1-y_i\left(\bm{w}^{T}\bm{x}_i+b\right)\right), \;}\tag{6.48}
 \]</div>
-<p>where <span class="math notranslate nohighlight">\(\lambda\)</span> is proportional to <span class="math notranslate nohighlight">\(1/C\)</span>.  The function
+<p>where <span class="math notranslate nohighlight">\(\lambda=1/(nC)\)</span> because we divided the original objective by
+<span class="math notranslate nohighlight">\(nC\)</span>. This scalar <span class="math notranslate nohighlight">\(\lambda\)</span> is distinct from the dual multipliers
+<span class="math notranslate nohighlight">\(\lambda_i\)</span>. If we duplicate every row and want to keep the same mean-loss
+problem, we must halve <span class="math notranslate nohighlight">\(C\)</span>.  The function
 <span class="math notranslate nohighlight">\(\max(0,1-y f)\)</span> is the <em>hinge loss</em>: zero once the point is correctly
-classified with margin at least one, and growing linearly thereafter.</p>
+classified with margin at least one, and growing linearly as the margin falls below one.</p>
 <p>Equation (6.48) should look familiar.  It is a loss plus
 an <span class="math notranslate nohighlight">\(\ell_2\)</span> penalty – precisely the structure of Ridge regression in
 Eq. (3.43) and of penalised logistic regression in
@@ -1534,52 +1629,71 @@ beyond the margin, so points that are comfortably correct exert none at all –
 which is why the SVM does.  This is the same fact we derived from the KKT
 conditions in Section <em>The dual problem</em>, now visible in the loss function itself.</p>
 <p>Figure 6.4 draws the three losses of the table together with the
-misclassification loss they are all trying to approximate.  All three are
-convex upper bounds on the step function, which is what makes them tractable
-surrogates.  They differ in two respects that matter.  Only the hinge loss is
-exactly zero for <span class="math notranslate nohighlight">\(yf&gt;1\)</span>, which produces the support vectors; and the squared
-loss is the only one that <em>increases</em> for large positive margin, penalising
-a point for being classified too well, which is why it is a poor choice for
-classification.</p>
-<p><img alt="The hinge, logistic and squared losses as functions of the margin yf, " src="_images/loss_functions.png" /></p>
-<p><em>Figure 6.4: The hinge, logistic and squared losses as functions of the margin <span class="math notranslate nohighlight">\(yf\)</span>, with the <span class="math notranslate nohighlight">\(0/1\)</span> misclassification loss they bound.  Only the hinge vanishes identically beyond <span class="math notranslate nohighlight">\(yf=1\)</span>; only the squared loss grows again for large positive margin.</em></p>
+misclassification loss they are all trying to approximate.  Write <span class="math notranslate nohighlight">\(t=yf\)</span>. For <span class="math notranslate nohighlight">\(t\le0\)</span> both <span class="math notranslate nohighlight">\((1-t)^2\)</span> and <span class="math notranslate nohighlight">\(\max(0,1-t)\)</span>
+are at least one. The natural-log logistic loss is only <span class="math notranslate nohighlight">\(\ln 2\)</span> at zero.
+Dividing it by <span class="math notranslate nohighlight">\(\ln 2\)</span> gives an upper bound on the error indicator, but
+also changes its weight relative to a fixed penalty. We plot the unscaled
+loss. Squared loss grows again for <span class="math notranslate nohighlight">\(t&gt;1\)</span>, whereas the hinge stays zero.</p>
+<p><img alt="The hinge, logistic and squared losses as functions of the margin yf, " src="../BookML/BookFigures/chapter06_support_vector_machines/loss_functions.png" /></p>
+<p><em>Figure 6.4: The hinge, logistic and squared losses as functions of the margin <span class="math notranslate nohighlight">\(yf\)</span>, with the <span class="math notranslate nohighlight">\(0/1\)</span> misclassification loss for comparison.  Only the hinge vanishes identically beyond <span class="math notranslate nohighlight">\(yf=1\)</span>; only the squared loss grows again for large positive margin.</em></p>
 <p><strong>Solving the primal directly.</strong>
 Because Eq. (6.48) is unconstrained, the methods of
 Chapter 4 apply after all.  The hinge is not differentiable at
 the kink, but it is convex and possesses a subgradient everywhere, which is
-enough.  The resulting algorithm, Pegasos, is stochastic gradient descent with
-the learning rate schedule <span class="math notranslate nohighlight">\(\gamma_t=1/(\lambda t)\)</span> of
-Eq. (4.35).</p>
+enough.  We use a Pegasos-style stochastic subgradient method with
+<span class="math notranslate nohighlight">\(\gamma_t=1/(\lambda t)\)</span>. At <span class="math notranslate nohighlight">\(y_if_i=1\)</span> we choose zero for the loss
+subgradient. The penalty still shrinks <span class="math notranslate nohighlight">\(\bm{w}\)</span> and never shrinks <span class="math notranslate nohighlight">\(b\)</span>.
+This variant reshuffles the data, includes a free intercept and omits
+projection onto the norm ball. We check its finite-run objective directly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 
 <span class="k">def</span> <span class="nf">pegasos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">lmbda</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Primal SVM by stochastic subgradient descent on Eq. (6.hingeobjective).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Unprojected stochastic subgradient method with a free intercept.&quot;&quot;&quot;</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">rng</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rng</span>
     <span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="n">t</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="n">gamma</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">lmbda</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>                  <span class="c1"># Eq. (4.timedecay)</span>
+            <span class="n">gamma</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="n">lmbda</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>            <span class="c1"># inside the margin</span>
                 <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">lmbda</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
                 <span class="n">b</span> <span class="o">+=</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
             <span class="k">else</span><span class="p">:</span>                                    <span class="c1"># outside: only the penalty</span>
                 <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">lmbda</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span>
     <span class="k">return</span> <span class="n">w</span><span class="p">,</span> <span class="n">b</span>
+
+<span class="c1"># Compare objectives on the same standardised training data.</span>
+<span class="kn">from</span> <span class="nn">sklearn.datasets</span> <span class="kn">import</span> <span class="n">make_blobs</span>
+<span class="kn">from</span> <span class="nn">sklearn.svm</span> <span class="kn">import</span> <span class="n">SVC</span> <span class="k">as</span> <span class="n">SklearnSVC</span>
+<span class="kn">from</span> <span class="nn">sklearn.preprocessing</span> <span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">make_blobs</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">centers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cluster_std</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">labels</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">reg</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">SklearnSVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">,</span> <span class="n">C</span><span class="o">=</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">*</span><span class="n">reg</span><span class="p">),</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">report</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">margins</span> <span class="o">=</span> <span class="n">y</span> <span class="o">*</span> <span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">w</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">margins</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%.6f</span><span class="s2"> </span><span class="si">%.4f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">reg</span> <span class="o">*</span> <span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">loss</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">margins</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)))</span>
+
+<span class="n">report</span><span class="p">(</span><span class="o">*</span><span class="n">pegasos</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">reg</span><span class="p">))</span>
+<span class="n">report</span><span class="p">(</span><span class="n">ref</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ref</span><span class="o">.</span><span class="n">intercept_</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>On the standardised overlapping blobs above with <span class="math notranslate nohighlight">\(\lambda=0.01\)</span>, Pegasos
-reaches an objective of <span class="math notranslate nohighlight">\(0.255097\)</span> against <span class="math notranslate nohighlight">\(0.255064\)</span> for the dual solution
+<p>On the standardised overlapping blobs above with <span class="math notranslate nohighlight">\(\lambda=0.01\)</span>, the iteration
+reaches an objective of <span class="math notranslate nohighlight">\(0.255097\)</span> against <span class="math notranslate nohighlight">\(0.255061\)</span> for the dual solution
 computed by <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> – agreement to four decimal places – with
 identical training accuracy.  The two formulations solve the same problem.</p>
 <p>Which to prefer is decided by the shape of the data, and the criterion is the
 one that has recurred throughout this book.  The dual has <span class="math notranslate nohighlight">\(n\)</span> variables and
-needs the <span class="math notranslate nohighlight">\(n\times n\)</span> kernel matrix, so it suits problems with few samples,
+in our implementation stores the <span class="math notranslate nohighlight">\(n\times n\)</span> kernel matrix, so it suits problems with few samples,
 many features, and a non-linear boundary.  The primal has <span class="math notranslate nohighlight">\(p+1\)</span> variables and
 touches one sample at a time, so it suits problems with very many samples and
 a linear boundary.  For text classification with a million documents and a
@@ -1610,7 +1724,9 @@ method from the other two – sparsity – and shows that the property is a
 consequence of the loss function alone.</p>
 <section id="the-common-problem">
 <h3><span class="section-number">6.13.1. </span>The common problem<a class="headerlink" href="#the-common-problem" title="Link to this heading">#</a></h3>
-<p>All three methods solve</p>
+<p>To isolate the loss, we now omit the separate intercept for all three
+models and use a <em>sum</em> of losses with <span class="math notranslate nohighlight">\(\lambda&gt;0\)</span>. Thus <span class="math notranslate nohighlight">\(C=1/\lambda\)</span>
+for the hinge, and squared loss includes a factor <span class="math notranslate nohighlight">\(1/2\)</span>. All three methods solve</p>
 <div class="math notranslate nohighlight">
 \[
 \min_{f\in\mathcal{H}}\;
@@ -1621,21 +1737,23 @@ consequence of the loss function alone.</p>
 Section <em>Why the same trick works for any loss: the representer theorem</em>, and differ only in <span class="math notranslate nohighlight">\(L\)</span>.  With labels
 <span class="math notranslate nohighlight">\(y_i\in\{-1,+1\}\)</span> as in this chapter:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align}
-L_{\mathrm{sq}}(y,f)    &amp;= \tfrac12\left(y-f\right)^{2}
-    &amp;&amp; \text{kernel Ridge regression, Section~Kernel methods: regression without coordinates},
-  \\
-  L_{\mathrm{log}}(y,f)   &amp;= \ln\!\left(1+e^{-yf}\right)
-    &amp;&amp; \text{kernel logistic regression, Section~Kernel logistic regression},
-  \\
-  L_{\mathrm{hinge}}(y,f) &amp;= \max\left(0,\,1-yf\right)
-    &amp;&amp; \text{the support vector machine, Eq.~(6.48)}.
-\end{align}
-\end{split}\]</div>
+\[
+L_{\mathrm{sq}}(y,f)    = \tfrac12\left(y-f\right)^{2}
+    \qquad \text{kernel Ridge regression, Section~Kernel methods: regression without coordinates},\tag{6.50}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+L_{\mathrm{log}}(y,f)   = \ln\!\left(1+e^{-yf}\right)
+    \qquad \text{kernel logistic regression, Section~Kernel logistic regression},\tag{6.51}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+L_{\mathrm{hinge}}(y,f) = \max\left(0,\,1-yf\right)
+    \qquad \text{the support vector machine, Eq.~(6.48)}.\tag{6.52}
+\]</div>
 <p>By Theorem 3.12 all three minimisers have the form
 <span class="math notranslate nohighlight">\(f=\sum_j\alpha_jk(\bm{x}_j,\cdot)\)</span>, so all three produce a prediction rule of
-exactly the shape (6.33).  The only thing that can
+the form of Eq. (6.33) with <span class="math notranslate nohighlight">\(b=0\)</span> after thresholding.  The only thing that can
 distinguish them is the vector <span class="math notranslate nohighlight">\(\bm{\alpha}\)</span>, and there is a single formula for
 it.</p>
 <div class="important admonition">
@@ -1649,9 +1767,11 @@ f^{\star}(\cdot) = \sum_{i=1}^{n}\alpha_i\,k(\bm{x}_i,\cdot),
   \qquad
   \alpha_i = -\frac{L'_i}{\lambda} .\tag{6.53}
 \]</div>
-<p>If <span class="math notranslate nohighlight">\(L\)</span> is convex but not differentiable, the same holds with <span class="math notranslate nohighlight">\(L'_i\)</span> any element
-of the subdifferential <span class="math notranslate nohighlight">\(\partial L(y_i,f^{\star}(\bm{x}_i))\)</span>, in the sense of
-Eq. (3.65).</p>
+<p>For finite convex non-differentiable losses there exists a simultaneous
+choice of subgradients <span class="math notranslate nohighlight">\(L'_i\in\partial L(y_i,f^{\star}(\bm{x}_i))\)</span>
+that satisfies this identity. Arbitrarily choosing each subgradient
+independently need not work. For a singular Gram matrix the displayed
+representation need not be unique.</p>
 </div>
 <div class="note admonition">
 <p class="admonition-title">Proof</p>
@@ -1670,11 +1790,11 @@ the subdifferential of the loss and the gradient of the penalty.
 \qed</p>
 </div>
 <p>Equation (6.53) is short and it settles everything.  The
-weight a training point receives in the final predictor is the derivative of
-the loss at that point, divided by the penalty.  A point on which the loss is
+weight a training point receives in the final predictor is the negative loss
+derivative divided by the penalty.  A point on which the loss is
 locally flat receives no weight at all.  Applying it in turn:</p>
 <p><strong>Squared loss.</strong>
-<span class="math notranslate nohighlight">\(L'=f-y\)</span>, so <span class="math notranslate nohighlight">\(\alpha_i=(y_i-f_i)/\lambda\)</span>: the coefficient is the residual.
+<span class="math notranslate nohighlight">\(L'=f-y\)</span>, so <span class="math notranslate nohighlight">\(\alpha_i=(y_i-f_i)/\lambda\)</span>: the coefficient is the scaled residual.
 Substituting into <span class="math notranslate nohighlight">\(\bm{f}=\bm{K}\bm{\alpha}\)</span> gives
 <span class="math notranslate nohighlight">\(\bm{K}\bm{\alpha}=\bm{y}-\lambda\bm{\alpha}\)</span>, that is
 <span class="math notranslate nohighlight">\((\bm{K}+\lambda\bm{I})\bm{\alpha}=\bm{y}\)</span>, which is
@@ -1695,19 +1815,20 @@ so <em>no</em> coefficient vanishes.</p>
   \qquad
   y_i\alpha_i \in \left[0,\tfrac{1}{\lambda}\right]\ \text{ if }y_if_i=1 .\tag{6.55}
 \]</div>
-<p>The hinge loss is the only one of the three that is exactly zero on an open
-set, so its derivative is exactly zero there, so its coefficients are exactly
-zero there.  <em>That is the entire origin of the support vectors.</em>  The
-points with <span class="math notranslate nohighlight">\(\alpha_i\neq0\)</span> are precisely those with <span class="math notranslate nohighlight">\(y_if_i\le1\)</span> – inside the
-margin or misclassified – which is the characterisation
-Section <em>The dual problem</em> obtained from the Karush-Kuhn-Tucker conditions, and the
-bound <span class="math notranslate nohighlight">\(y_i\alpha_i\le1/\lambda\)</span> is the box constraint <span class="math notranslate nohighlight">\(\lambda_i\le C\)</span> of
-Eq. (6.26) with <span class="math notranslate nohighlight">\(C=1/\lambda\)</span>.</p>
+<p>The hinge loss has zero derivative throughout <span class="math notranslate nohighlight">\(y_if_i&gt;1\)</span>. Every point
+strictly below one carries the full magnitude <span class="math notranslate nohighlight">\(1/\lambda\)</span>. At equality
+the subgradient permits zero, an intermediate magnitude or the full
+magnitude, consistent with Section <em>The soft margin</em>. The box bound
+is <span class="math notranslate nohighlight">\(y_i\alpha_i\le1/\lambda=C\)</span>. With a separate unpenalised intercept,
+stationarity in <span class="math notranslate nohighlight">\(b\)</span> would also require <span class="math notranslate nohighlight">\(\sum_i\alpha_i=0\)</span>.</p>
 </section>
 <section id="the-three-measured-together">
 <h3><span class="section-number">6.13.2. </span>The three, measured together<a class="headerlink" href="#the-three-measured-together" title="Link to this heading">#</a></h3>
-<p>The program \verb!three_losses.py! fits all three to the same eighty points
-with the same Gaussian kernel and the same <span class="math notranslate nohighlight">\(\lambda=1\)</span>, and checks
+<p>The program <code class="docutils literal notranslate"><span class="pre">three_losses.py</span></code> draws eighty points uniformly in
+<span class="math notranslate nohighlight">\([-2.5,2.5]^2\)</span>. The positive class has squared radius below three,
+and each training label is flipped independently with probability <span class="math notranslate nohighlight">\(0.05\)</span>.
+It fits all three methods
+with a Gaussian kernel (<span class="math notranslate nohighlight">\(\gamma=0.5\)</span>) and the same <span class="math notranslate nohighlight">\(\lambda=1\)</span>, and checks
 Eq. (6.53) directly.  The hinge problem is solved as the
 box-constrained quadratic programme obtained by writing
 <span class="math notranslate nohighlight">\(\alpha_i=y_i\beta_i/\lambda\)</span>, which is the dual of
@@ -1716,10 +1837,10 @@ Eq. (6.49) carries no unpenalised intercept; the solver
 certifies itself by the duality gap:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">primal</span> <span class="n">value</span>  <span class="mf">26.4874425949</span>
   <span class="n">dual</span> <span class="n">value</span>    <span class="mf">26.4874425949</span>
-  <span class="n">duality</span> <span class="n">gap</span>   <span class="mf">1.528e-13</span>
+  <span class="n">duality</span> <span class="n">gap</span>   <span class="mf">1.563e-13</span>
 </pre></div>
 </div>
-<p>The theorem then holds to machine precision for all three:</p>
+<p>The observed coefficient discrepancies are below <span class="math notranslate nohighlight">\(10^{-12}\)</span>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>   <span class="n">loss</span>          <span class="n">L</span><span class="s1">&#39;(y,f)                      predicted alpha        max |alpha - predicted|</span>
    <span class="n">squared</span>       <span class="n">f</span> <span class="o">-</span> <span class="n">y</span>                        <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">f</span><span class="p">)</span><span class="o">/</span><span class="k">lambda</span>        <span class="mf">1.332e-15</span>
    <span class="n">logistic</span>      <span class="o">-</span><span class="n">y</span> <span class="n">sigma</span><span class="p">(</span><span class="o">-</span><span class="n">y</span> <span class="n">f</span><span class="p">)</span>               <span class="n">y</span> <span class="n">sigma</span><span class="p">(</span><span class="o">-</span><span class="n">y</span> <span class="n">f</span><span class="p">)</span><span class="o">/</span><span class="k">lambda</span>  <span class="mf">1.468e-13</span>
@@ -1741,8 +1862,9 @@ of the theorem.</p>
 <p>Eighty of eighty for the two smooth losses, forty-four of eighty for the hinge.
 The largest coefficient of the support vector machine is exactly
 <span class="math notranslate nohighlight">\(1.0000=1/\lambda\)</span>, which is the upper bound in
-Eq. (6.55) attained at the misclassified points, and no such
-bound constrains the other two.  Varying the penalty:</p>
+Eq. (6.55) attained whenever <span class="math notranslate nohighlight">\(y_if_i&lt;1\)</span>. Logistic coefficients
+also obey <span class="math notranslate nohighlight">\(|\alpha_i|&lt;1/\lambda\)</span> at finite scores. Squared-loss
+coefficients can vanish at zero residual. We now vary the penalty.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>     <span class="k">lambda</span>    <span class="n">SVM</span> <span class="n">non</span><span class="o">-</span><span class="n">zeros</span>   <span class="n">ridge</span> <span class="n">non</span><span class="o">-</span><span class="n">zeros</span>   <span class="n">logistic</span> <span class="n">non</span><span class="o">-</span><span class="n">zeros</span>
        <span class="mf">0.10</span>              <span class="mi">24</span>                  <span class="mi">80</span>                     <span class="mi">80</span>
        <span class="mf">1.00</span>              <span class="mi">44</span>                  <span class="mi">80</span>                     <span class="mi">80</span>
@@ -1750,31 +1872,30 @@ bound constrains the other two.  Varying the penalty:</p>
      <span class="mf">100.00</span>              <span class="mi">80</span>                  <span class="mi">80</span>                     <span class="mi">80</span>
 </pre></div>
 </div>
-<p>The sparsity of the support vector machine is not fixed but bought: a large
-penalty flattens <span class="math notranslate nohighlight">\(f\)</span>, more points fall inside the margin <span class="math notranslate nohighlight">\(y_if_i\le1\)</span>, and more
-coefficients switch on.  In the limit of a very heavy penalty every point is a
-support vector and the advantage disappears entirely.  The other two are dense
-at every penalty, as Theorem 6.1 says they must be.</p>
-<p>Finally, the three fitted functions are not very different:</p>
+<p>Here the number of support vectors rises as the penalty increases.
+This trend need not be monotone for every data set. The smooth models
+are dense in all four runs.</p>
+<p>Finally we evaluate all three classifiers on 2000 independent points
+drawn uniformly from the same square, using the clean disc labels.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>   <span class="n">method</span>                    <span class="n">test</span> <span class="n">accuracy</span>   <span class="n">agreement</span> <span class="k">with</span> <span class="n">SVM</span>
    <span class="n">kernel</span> <span class="n">ridge</span>                      <span class="mf">0.9025</span>               <span class="mf">0.9800</span>
    <span class="n">kernel</span> <span class="n">logistic</span>                   <span class="mf">0.8760</span>               <span class="mf">0.9635</span>
    <span class="n">support</span> <span class="n">vector</span> <span class="n">machine</span>            <span class="mf">0.8825</span>               <span class="mf">1.0000</span>
 </pre></div>
 </div>
-<p>Three methods, three losses, one penalty, one representation, decision
-boundaries agreeing on the large majority of the plane – and one of them
-built from a little over half the data.  The choice among them is a choice of
-what to pay for: a closed form and a single linear solve (squared error), a
-calibrated probability (logistic), or a sparse predictor (hinge).</p>
+<p>Kernel Ridge agrees with the SVM on 1960 test points and kernel
+logistic regression on 1927. Agreement measures similarity of decisions,
+whereas accuracy compares decisions with the clean labels. Logistic
+regression supplies a probability estimate whose calibration can be checked
+on held-out data. The SVM score alone is not a probability.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
 <p>Theorem 6.1 is a
 good example of a result that is worth more than the sum of its applications.
 It says that in a kernel method the loss function does not merely decide
 <em>how well</em> the fit tolerates an error; it decides <em>which observations
-appear in the answer at all</em>.  A loss that is flat somewhere yields a sparse
-representation, and one that is not, does not.  That principle generalises
+appear in the answer at all</em>.  A flat interval permits exact zeros for all observations whose scores
+fall in its interior.  That principle generalises
 beyond the three cases here – <span class="math notranslate nohighlight">\(\epsilon\)</span>-insensitive regression is flat in a
 band around zero and gives sparse support vectors for a regression problem, for
 exactly this reason – and it is a useful thing to know when reading a proposal
@@ -1793,63 +1914,48 @@ Eq. (6.8).</p>
 <p>Lagrange duality then does something remarkable.  Eliminating the primal
 variables produces Eq. (6.17), in which the data appear
 only through inner products, the number of variables is the number of samples,
-and the KKT conditions show that most multipliers vanish.  The surviving
-points – the support vectors – are the only ones that matter; every other
-point could be deleted without changing the answer.  Slack variables extend
+and the KKT conditions allow many multipliers to vanish.
+Only nonzero multipliers enter the kernel expansion. Slack variables extend
 this to overlapping classes and, remarkably, change nothing in the dual but
 the addition of a ceiling <span class="math notranslate nohighlight">\(\lambda_i\le C\)</span>.</p>
 <p>Because only inner products appear, they can be replaced by a kernel, and
-Mercer’s theorem guarantees that any symmetric positive semi-definite kernel
+the feature map construction guarantees that any symmetric positive semi-definite kernel
 corresponds to some feature map.  We thereby separate data linearly in a space
 we never construct, possibly of infinite dimension, at the cost of evaluating
 a function of two arguments.</p>
 <p>The dual is a quadratic programme, and rather than call a library we derived
 and built a solver.  Sequential minimal optimisation exploits the fact that
-the equality constraint forces multipliers to be changed in pairs, so the
+the equality constraint prevents changing a single multiplier, so the
 smallest possible subproblem has two variables, one of them eliminated by the
 constraint – and a one-dimensional concave quadratic can be maximised in
 closed form, Eq. (6.42).  The whole algorithm is analytic
 updates plus a selection heuristic, it never needs a matrix factorisation, and
 the implementation of Section <em>Implementation</em> reproduces
 <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> to six significant figures in the dual objective while
-satisfying every KKT condition to five decimal places.</p>
+meeting the <span class="math notranslate nohighlight">\(10^{-4}\)</span> KKT tolerance on the moons data.</p>
 <p>Finally, eliminating the slack variables in the primal revealed the hinge
 loss and placed the SVM in a family: Ridge regression, logistic regression and
 the support vector machine are one model with one penalty and three losses.
-The hinge loss is the only one of the three that is exactly zero for
-well-classified points, which is the entire origin of sparsity in the support
+The hinge loss is the only one of the three that vanishes for all
+signed margins above one, which is the entire origin of sparsity in the support
 vectors.</p>
 <p>Section <em>One penalty, three losses</em> turned that remark into
 Theorem 6.1, which holds for the kernel forms of all three
 methods and gives the coefficients of any of them in one line,
-<span class="math notranslate nohighlight">\(\alpha_i=-L'_i/\lambda\)</span>.  The weight a training point carries is the
-derivative of the loss at that point.  A loss that is flat on an open set has
+<span class="math notranslate nohighlight">\(\alpha_i=-L'_i/\lambda\)</span>.  The coefficient is the negative loss derivative divided by <span class="math notranslate nohighlight">\(\lambda\)</span>.  A loss that is flat on an open set has
 zero derivative there and therefore zero coefficients; the hinge is the only
 one of the three that is, and the support vectors follow.  Measured on eighty
-points with the same kernel and the same penalty, the formula holds to between
-<span class="math notranslate nohighlight">\(10^{-13}\)</span> and machine zero for all three losses, the support vector machine
-retains forty-four coefficients and the other two retain all eighty, and the
-three decision boundaries agree on more than ninety-six per cent of the plane.</p>
-<p>The complete programs are collected in <code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms</span></code>:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">three_losses.py</span></code> – kernel ridge regression, kernel logistic
-regression and the support vector machine fitted to the same data with
-the same kernel, the hinge problem solved as a box-constrained
-quadratic programme and certified by its duality gap, and
-Theorem 6.1 checked for all three.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">svm_smo.py</span></code> – the <code class="docutils literal notranslate"><span class="pre">SVC</span></code> class of
-Section <em>Implementation</em> with the linear, polynomial and Gaussian
-kernels, and the KKT verification of Section <em>Verifying the solver</em>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">svm_examples.py</span></code> – the separable blobs, the effect of <span class="math notranslate nohighlight">\(C\)</span> on
-overlapping classes, the moons data with polynomial and RBF kernels,
-and the decision-boundary plots.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">svm_pegasos.py</span></code> – the primal subgradient solver of
-Section <em>The primal view: the hinge loss</em>, with the comparison of the primal and dual
-objectives.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">losses.py</span></code> – the squared, logistic and hinge losses plotted
-together, reproducing the table of Section <em>The primal view: the hinge loss</em>.</p></li>
-</ul>
-<p>Each file runs as a script and reproduces the numbers quoted in this chapter.</p>
+points with the same kernel and the same penalty, the derivative check away from kinks
+gives discrepancies below <span class="math notranslate nohighlight">\(10^{-12}\)</span>. The SVM retains forty-four
+coefficients. Both smooth models retain all eighty and each agrees with
+the SVM on more than <span class="math notranslate nohighlight">\(96\%\)</span> of the clean test sample.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">BookPrograms/chapter06_support_vector_machines</span></code>,
+listing 01 illustrates the feature map, 02 defines the kernels and 03
+implements SMO. Listings 04–07 check the solver and the kernel identity.
+Listing 08 compares primal and dual fits. The companion
+<code class="docutils literal notranslate"><span class="pre">three_losses.py</span></code> writes the tables of Section <em>One penalty, three losses</em>
+to <code class="docutils literal notranslate"><span class="pre">three_losses.txt</span></code>. Run <code class="docutils literal notranslate"><span class="pre">BookFigures/ch06_figures.py</span></code>
+to regenerate the four figures.</p>
 </section>
 <section id="exercises">
 <h2><span class="section-number">6.15. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
@@ -1872,11 +1978,11 @@ Lagrangian (6.13).
 (b) Substitute back and obtain the dual (6.17), being
 explicit about how the term in <span class="math notranslate nohighlight">\(b\)</span> disappears.
 (c) Show that the matrix <span class="math notranslate nohighlight">\(P_{ij}=y_iy_j\bm{x}_i^{T}\bm{x}_j\)</span> is positive
-semi-definite, and hence that the dual is convex.</p></li>
+semi-definite, and hence that maximising the concave dual is a convex optimisation problem.</p></li>
 <li><p><strong>A two-point problem.</strong>
 Take <span class="math notranslate nohighlight">\(\bm{x}_1=(0,0)\)</span> with <span class="math notranslate nohighlight">\(y_1=-1\)</span> and <span class="math notranslate nohighlight">\(\bm{x}_2=(2,0)\)</span> with <span class="math notranslate nohighlight">\(y_2=+1\)</span>.
 (a) Write out the dual and solve it by hand for <span class="math notranslate nohighlight">\(\lambda_1\)</span> and <span class="math notranslate nohighlight">\(\lambda_2\)</span>.
-(b) Recover <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, and verify that the margin is <span class="math notranslate nohighlight">\(2/\|\bm{w}\|\)</span>
+(b) Recover <span class="math notranslate nohighlight">\(\bm{w}\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, and verify that the full width is <span class="math notranslate nohighlight">\(2/\|\bm{w}\|\)</span>
 and equals the distance between the points.
 (c) Confirm your answer with the code of Section <em>Implementation</em>.</p></li>
 <li><p><strong>The three KKT cases.</strong>
@@ -1911,7 +2017,8 @@ compare the number of iterations to convergence;
 free multipliers, and report what happens to the dual objective.</p></li>
 <li><p><strong>Hyperparameters (numerical).</strong>
 On the moons data, perform a two-dimensional cross-validated grid search
-over <span class="math notranslate nohighlight">\(C\)</span> and the RBF <span class="math notranslate nohighlight">\(\gamma\)</span>.
+over <span class="math notranslate nohighlight">\(C\)</span> and the RBF <span class="math notranslate nohighlight">\(\gamma\)</span> on the training set. Fit the scaler
+inside each fold and keep the test set for one final evaluation.
 (a) Plot the validation accuracy as a heat map.
 (b) Plot the number of support vectors over the same grid, and comment on
 the relation between that number and the generalisation error.
@@ -1930,11 +2037,11 @@ Section <em>Maximum likelihood and the cross-entropy</em>.</p></li>
 <h3><span class="section-number">6.15.2. </span>Project-style exercise: building a support vector machine<a class="headerlink" href="#project-style-exercise-building-a-support-vector-machine" title="Link to this heading">#</a></h3>
 <p><strong>Part a: the linear separable case.</strong>
 Implement the hard-margin SVM by writing the dual and solving it with your own
-SMO, taking <span class="math notranslate nohighlight">\(C\)</span> very large.  Test on two well-separated Gaussian blobs.  Plot
+SMO, increasing <span class="math notranslate nohighlight">\(C\)</span> until all positive multipliers are free.  Test on two well-separated Gaussian blobs.  Plot
 the decision boundary, both margin hyperplanes, and the support vectors
 circled.  Verify that exactly the circled points have <span class="math notranslate nohighlight">\(\lambda_i&gt;0\)</span>, and that
-deleting any other point leaves the solution unchanged – this last check is
-the definition of a support vector and is worth performing explicitly.</p>
+deleting any other point leaves the solution unchanged. Duplicate a support vector and
+explain why deleting one copy can preserve the solution.</p>
 <p><strong>Part b: the soft margin.</strong>
 Move the blobs together until they overlap.  Sweep <span class="math notranslate nohighlight">\(C\)</span> over several orders of
 magnitude and, for each, record the margin, the number of free and bound
@@ -1953,14 +2060,16 @@ Section <em>Measuring the quality of a classifier</em> on a test set used once.<
 <p><strong>Part e: comparison.</strong>
 On the Wisconsin breast cancer data of Section <em>The Wisconsin breast cancer data</em>, compare
 your SVM against the logistic regression of Chapter 5.
-Compare accuracy, AUC, the number of support vectors, and the training time.
+Use malignancy (label 0) as positive and orient both scores accordingly.
+Compare accuracy, AUC, SVM support count and training time.
 Which would you deploy, and why?  Note that the SVM produces no probabilities;
 discuss what is lost thereby and what could be done about it.</p>
 <p><strong>Part f: primal against dual.</strong>
 Implement Pegasos as in Section <em>The primal view: the hinge loss</em> and verify that it reaches the
-same objective as your dual solver on a linear problem.  Then time both as the
-number of samples grows from <span class="math notranslate nohighlight">\(10^{2}\)</span> to <span class="math notranslate nohighlight">\(10^{5}\)</span>, and as the number of
-features grows over the same range.  Plot the two scalings and identify the
+same objective as your dual solver on a linear problem.  Before timing, estimate the memory needed for a double-precision
+Gram matrix. At <span class="math notranslate nohighlight">\(n=10^5\)</span> this matrix alone needs <span class="math notranslate nohighlight">\(80\)</span> GB. Vary <span class="math notranslate nohighlight">\(n\)</span>
+and <span class="math notranslate nohighlight">\(p\)</span> separately and restrict each run to available memory. Distinguish
+measured times from extrapolations. Plot the two scalings and identify the
 regime in which each formulation should be preferred.</p>
 </section>
 </section>
@@ -2010,7 +2119,7 @@ regime in which each formulation should be preferred.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">7. </span>Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Chapter 7: Decision Trees and Ensemble Methods</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

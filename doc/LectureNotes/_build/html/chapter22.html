@@ -1,0 +1,1651 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences &#8212; Applied Data Analysis and Machine Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapter22';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter22.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="23. Chapter 23: From Reinforcement Learning to AI Agents" href="chapter23.html" />
+    <link rel="prev" title="21. Chapter 21: Deep Reinforcement Learning" href="chapter21.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Applied Data Analysis and Machine Learning - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Applied Data Analysis and Machine Learning - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Machine Learning and the Physical Sciences
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="schedule.html">Course setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teachers.html">Teachers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textbooks.html">Textbooks</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Mathematical and statistical basis with essential computational elements</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter1.html">1. Chapter 1: Linear Algebra for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2.html">2. Chapter 2: Elements of Probability Theory and Statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter3.html">3. Chapter 3: Linear Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter8.html">8. Chapter 8: Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter9.html">9. Chapter 9: Neural Networks for Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter10.html">10. Chapter 10: Convolutional Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chapter22.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beliefs-bandits-and-regret">22.1. Beliefs, bandits and regret</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibrating-a-pulse-with-a-shared-physical-model">22.2. Calibrating a pulse with a shared physical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posterior-sampling-for-markov-decision-processes">22.3. Posterior sampling for Markov decision processes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-belief-as-state">22.4. The belief as state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uncertainty-with-networks-ensembles">22.5. Uncertainty with networks: ensembles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantum-devices">22.6. Quantum devices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-landscapes-and-records">22.7. Fields, landscapes and records</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-heated-rod-with-bounded-power">22.7.1. A heated rod with bounded power</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-start-the-next-simulation">22.7.2. Where to start the next simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-from-records">22.7.3. Learning from records</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-map-of-the-methods">22.8. A map of the methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">22.9. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">22.10. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">22.10.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-exercise-on-pulse-calibration">22.10.2. Project exercise on pulse calibration</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-22-bayesian-reinforcement-learning-and-applications-in-the-physical-sciences">
+<h1><span class="section-number">22. </span>Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences<a class="headerlink" href="#chapter-22-bayesian-reinforcement-learning-and-applications-in-the-physical-sciences" title="Link to this heading">#</a></h1>
+<!-- Macro definitions for MathJax, mirroring book.tex -->
+<div class="math notranslate nohighlight">
+\[
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\Det}[1]{|\boldsymbol{#1}|}
+\newcommand{\bigO}{\mathcal{O}}
+\newcommand{\var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\mean}[1]{\langle #1 \rangle}
+\]</div>
+<p>Suppose we have one hundred shots on a device. Should we spend the
+next shot on the pulse that has worked best so far, or on a pulse that
+would tell us more about the device? The answer can change when we have
+only one shot left. In Chapters 19 to 21
+we explored by randomizing actions or sampling from a policy. Here we ask
+what the resulting information is worth.</p>
+<p>A <em>belief</em> is a probability distribution conditional on the data
+available to the agent. It may describe a fixed unknown parameter, such as
+a Rabi frequency, or a hidden state that changes during the experiment,
+such as the error pattern in a register. We use Bayes’ rule
+(Chapter 2) to update it. Information has decision
+value when we can use it to improve a later choice. That improvement must
+justify the immediate cost of acquiring the information.</p>
+<p>The first half of the chapter develops this idea.  Section <em>Beliefs, bandits and regret</em>
+studies the smallest problem in which it matters, the multi-armed bandit,
+and Section <em>Calibrating a pulse with a shared physical model</em> shows how much we gain by using a shared
+physical model when calibrating a pulse.
+Section <em>Posterior sampling for Markov decision processes</em> extends posterior sampling from bandits to
+Markov decision processes, Section <em>The belief as state</em> makes the belief
+the state of the decision problem and solves two small problems exactly, and
+Section <em>Uncertainty with networks: ensembles</em> asks what remains of all this for a neural
+network.  The second half applies the methods of this part of the book to problems
+from the physical sciences: quantum devices in Section <em>Quantum devices</em>, and the control
+of a field, the sampling of a rugged energy landscape and learning from
+records in Section <em>Fields, landscapes and records</em>.  Section <em>A map of the methods</em>
+closes the four chapters on reinforcement learning with a map of the
+methods.</p>
+<p>We distinguish exact solutions from numerical references and from
+estimates based on repeated trials. The examples accompany Weeks 7–10
+of FYS4425/9425 at the University of Oslo [fys4425slides].
+The tutorial of Russo and
+coworkers [russo2018] and the survey of Ghavamzadeh and
+coworkers [ghavamzadeh2015] cover the Bayesian methods in depth.
+Section <em>Summary and the programs</em> describes how to reproduce the experiments.</p>
+<section id="beliefs-bandits-and-regret">
+<h2><span class="section-number">22.1. </span>Beliefs, bandits and regret<a class="headerlink" href="#beliefs-bandits-and-regret" title="Link to this heading">#</a></h2>
+<p>Consider a single unknown probability <span class="math notranslate nohighlight">\(\theta\)</span>, the probability that a
+measurement gives the result 1.  Before any data we describe what we know
+by a prior density, and the Beta distribution is the convenient choice
+because it is conjugate to the Bernoulli likelihood
+(Chapter 2),</p>
+<div class="math notranslate nohighlight">
+\[
+\theta\sim\mathrm{Beta}(a_0,b_0)
+  \quad\Longrightarrow\quad
+  \theta\mid s\ \text{successes},\ f\ \text{failures}
+  \sim\mathrm{Beta}(a_0+s,\,b_0+f) .\tag{22.1}
+\]</div>
+<p>Seven successes in ten trials starting from a uniform prior give
+<span class="math notranslate nohighlight">\(\mathrm{Beta}(8,4)\)</span>, with mean <span class="math notranslate nohighlight">\(0.667\)</span> and equal-tailed <span class="math notranslate nohighlight">\(95\%\)</span> credible
+interval <span class="math notranslate nohighlight">\([0.390,0.891]\)</span>. Does the next outcome become predictable as
+we learn <span class="math notranslate nohighlight">\(\theta\)</span>? Write <span class="math notranslate nohighlight">\(D\)</span> for the data and <span class="math notranslate nohighlight">\(m=a/(a+b)\)</span> for the
+posterior mean. For the next Bernoulli outcome <span class="math notranslate nohighlight">\(Y\)</span> the law of total
+variance gives</p>
+<div class="math notranslate nohighlight">
+\[
+\underbrace{m(1-m)}_{\mathrm{Var}(Y\mid D)}
+  =\underbrace{\mathbb E[\theta(1-\theta)\mid D]}_{\text{aleatoric}}
+   +\underbrace{\frac{m(1-m)}{a+b+1}}_{\text{epistemic}} .
+\]</div>
+<p>Only the second term measures uncertainty about the parameter.
+For a fixed interior <span class="math notranslate nohighlight">\(\theta\)</span> this term tends to zero, while individual
+trials remain random. A noisy arm can be very well understood.</p>
+<p>In a <em>bandit</em> we choose one of <span class="math notranslate nohighlight">\(K\)</span> arms with fixed unknown success
+probabilities <span class="math notranslate nohighlight">\(\mu_1,\dots,\mu_K\)</span>. Each pull gives both a reward and
+information, but only for the selected arm unless the model links arms.
+For the choices <span class="math notranslate nohighlight">\(A_1,\dots,A_T\)</span> we measure the cumulative mean reward
+gap, often called <em>pseudo-regret</em>,</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{Regret}_T=\sum_{t=1}^{T}\bigl(\mu^*-\mu_{A_t}\bigr),
+  \qquad \mu^*=\max_a\mu_a ,\tag{22.2}
+\]</div>
+<p>This quantity is random because the choices depend on earlier outcomes.
+If <span class="math notranslate nohighlight">\(Y_t\)</span> is the observed reward, conditioning on the history and the
+chosen arm gives <span class="math notranslate nohighlight">\(\mathbb E[\mathrm{Regret}_T]=T\mu^*-\mathbb E[\sum_t Y_t]\)</span>.
+The realized difference <span class="math notranslate nohighlight">\(T\mu^*-\sum_t Y_t\)</span> can be negative, whereas
+Eq. (22.2) is nonnegative. What growth rate can we achieve?</p>
+<div class="important admonition">
+<p class="admonition-title">Theorem 22.1 (Lai and Robbins [lai1985])</p>
+<p>For independent Bernoulli arms with means in <span class="math notranslate nohighlight">\((0,1)\)</span>, suppose the rule
+has expected regret <span class="math notranslate nohighlight">\(o(T^\alpha)\)</span> for every <span class="math notranslate nohighlight">\(\alpha&gt;0\)</span> on every fixed
+instance. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\liminf_{T\to\infty}\frac{\mathbb{E}[\mathrm{Regret}_T]}{\ln T}
+  \;\ge\;\sum_{a:\,\mu_a&lt;\mu^*}
+  \frac{\mu^*-\mu_a}{\mathrm{KL}(\mu_a\,\Vert\,\mu^*)} ,\tag{22.3}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathrm{KL}(p\Vert q)=p\ln(p/q)+(1-p)\ln[(1-p)/(1-q)]\)</span> is the
+Kullback-Leibler divergence between two Bernoulli distributions.</p>
+</div>
+<p>The underlying argument compares two instances differing only in arm
+<span class="math notranslate nohighlight">\(a\)</span>. To rule out an alternative in which this arm is best, a successful
+rule must collect evidence from that arm. The asymptotic lower bound on
+its expected pull count, divided by <span class="math notranslate nohighlight">\(\ln T\)</span>, is
+<span class="math notranslate nohighlight">\(1/\mathrm{KL}(\mu_a\Vert\mu^*)\)</span>. Similar means require more samples.
+The theorem gives no numerical lower bound at a specified finite <span class="math notranslate nohighlight">\(T\)</span>.</p>
+<p>We compare five rules.  All keep the counts of successes and failures of
+each arm, and differ in the score by which they choose:</p>
+<ul class="simple">
+<li><p><em>greedy:</em> the largest posterior mean;</p></li>
+<li><p><em><span class="math notranslate nohighlight">\(\varepsilon\)</span>-greedy:</em> the same, and a random arm with
+probability <span class="math notranslate nohighlight">\(\varepsilon=0.1\)</span>;</p></li>
+<li><p><em>UCB1</em> [auer2002]: the empirical mean plus a bonus
+<span class="math notranslate nohighlight">\(\sqrt{2\ln t/N_a}\)</span>, where <span class="math notranslate nohighlight">\(N_a\)</span> is the number of pulls of the
+arm. Untried arms get infinite priority, in index order.</p></li>
+<li><p><em>Bayes-UCB</em> [kaufmann2012] uses a random first arm,
+then the posterior quantile <span class="math notranslate nohighlight">\(1-1/t\)</span>.</p></li>
+<li><p><em>Thompson sampling</em> [thompson1933]: draw one sample
+from the posterior of every arm and pull the arm with the largest
+sample.</p></li>
+</ul>
+<p>UCB1 and Bayes-UCB use optimistic scores. With independent continuous
+posteriors, Thompson sampling selects each arm with its posterior
+probability of being best. The following code uses one row per run. The first
+example locates the companion programs in this checkout. To test the
+rule, we compare an arm with seven successes in ten pulls against an
+untried arm. Before running the code, estimate how often Thompson
+sampling will select the first arm.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">from</span> <span class="nn">scipy.stats</span> <span class="kn">import</span> <span class="n">beta</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="s2">&quot;BookPrograms/chapter22_bayesian_and_applications&quot;</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="k">if</span> <span class="s2">&quot;__file__&quot;</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">():</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">programs</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span> <span class="k">for</span> <span class="n">parent</span> <span class="ow">in</span> <span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="o">*</span><span class="n">root</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;BookML&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;bandits.py&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">programs</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">programs</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">choose</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">successes</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">prior</span><span class="o">=</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">epsilon</span><span class="o">=</span><span class="mf">0.1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The arm for every run in round t (t = 1, 2, ...).  successes and</span>
+<span class="sd">    counts have the shape [runs, arms].&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;greedy&quot;</span><span class="p">,</span> <span class="s2">&quot;eps-greedy&quot;</span><span class="p">,</span> <span class="s2">&quot;ucb1&quot;</span><span class="p">,</span> <span class="s2">&quot;bayes-ucb&quot;</span><span class="p">,</span> <span class="s2">&quot;thompson&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;unknown bandit method&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">epsilon</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;require round t &gt;= 1 and epsilon in [0, 1]&quot;</span><span class="p">)</span>
+    <span class="n">runs</span><span class="p">,</span> <span class="n">arms</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">prior</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">successes</span><span class="p">,</span> <span class="n">prior</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">counts</span> <span class="o">-</span> <span class="n">successes</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;thompson&quot;</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;bayes-ucb&quot;</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">beta</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">t</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">runs</span><span class="p">,</span> <span class="n">arms</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;ucb1&quot;</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">successes</span> <span class="o">/</span> <span class="n">counts</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">counts</span><span class="p">)</span>
+        <span class="n">score</span><span class="p">[</span><span class="n">counts</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>                      <span class="c1"># every arm once</span>
+    <span class="k">else</span><span class="p">:</span>                                                <span class="c1"># greedy, eps-greedy</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">a</span> <span class="o">/</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+    <span class="c1"># Tiny jitter breaks finite ties. Unvisited UCB1 arms tie at infinity,</span>
+    <span class="c1"># so argmax initializes them in index order.</span>
+    <span class="n">arm</span> <span class="o">=</span> <span class="p">(</span><span class="n">score</span> <span class="o">+</span> <span class="mf">1e-9</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="n">runs</span><span class="p">,</span> <span class="n">arms</span><span class="p">)))</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;eps-greedy&quot;</span><span class="p">:</span>
+        <span class="n">explore</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">epsilon</span>
+        <span class="n">arm</span><span class="p">[</span><span class="n">explore</span><span class="p">]</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">arms</span><span class="p">,</span> <span class="n">explore</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">arm</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Credible interval&quot;</span><span class="p">,</span> <span class="n">beta</span><span class="o">.</span><span class="n">ppf</span><span class="p">([</span><span class="mf">0.025</span><span class="p">,</span> <span class="mf">0.975</span><span class="p">],</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">wins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">pulls</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">arm</span> <span class="o">=</span> <span class="n">choose</span><span class="p">(</span><span class="s2">&quot;thompson&quot;</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="n">wins</span><span class="p">,</span> <span class="n">pulls</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>
+<span class="c1"># Against an independent uniform draw, P(first wins) = E[theta].</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First arm&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">arm</span> <span class="o">==</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">&quot;theory&quot;</span><span class="p">,</span> <span class="mi">8</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a sampled first-arm probability <span class="math notranslate nohighlight">\(x\)</span>, the second arm’s uniform draw
+is smaller with probability <span class="math notranslate nohighlight">\(x\)</span>. Averaging over <span class="math notranslate nohighlight">\(x\)</span> gives the mean of
+<span class="math notranslate nohighlight">\(\mathrm{Beta}(8,4)\)</span>, or <span class="math notranslate nohighlight">\(8/12\)</span>.</p>
+<p>For five arms with the probabilities <span class="math notranslate nohighlight">\(0.15\)</span>, <span class="math notranslate nohighlight">\(0.30\)</span>, <span class="math notranslate nohighlight">\(0.45\)</span>, <span class="math notranslate nohighlight">\(0.55\)</span> and
+<span class="math notranslate nohighlight">\(0.60\)</span>, and 1000 independent runs of 5000 rounds each, the program prints</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">rule</span>         <span class="n">mean</span> <span class="n">regret</span>   <span class="n">largest</span>   <span class="n">on</span> <span class="n">the</span> <span class="n">best</span> <span class="n">arm</span>
+  <span class="n">greedy</span>            <span class="mf">188.1</span>    <span class="mf">1498.5</span>        <span class="mf">52.0</span><span class="o">%</span>
+  <span class="n">eps</span><span class="o">-</span><span class="n">greedy</span>        <span class="mf">141.4</span>     <span class="mf">537.6</span>        <span class="mf">75.5</span><span class="o">%</span>
+  <span class="n">ucb1</span>              <span class="mf">175.7</span>     <span class="mf">242.2</span>        <span class="mf">66.2</span><span class="o">%</span>
+  <span class="n">bayes</span><span class="o">-</span><span class="n">ucb</span>          <span class="mf">55.6</span>     <span class="mf">287.8</span>        <span class="mf">86.5</span><span class="o">%</span>
+  <span class="n">thompson</span>           <span class="mf">51.5</span>     <span class="mf">289.5</span>        <span class="mf">87.7</span><span class="o">%</span>
+  <span class="n">Lai</span><span class="o">-</span><span class="n">Robbins</span> <span class="n">constant</span> <span class="mf">15.67</span><span class="p">,</span> <span class="n">c</span> <span class="n">ln</span> <span class="n">T</span> <span class="o">=</span> <span class="mf">133.5</span>
+</pre></div>
+</div>
+<p>The last column is the mean fraction of pulls on the best arm.
+Figure 22.1 shows why the distribution matters.
+For greedy play the median regret is only <span class="math notranslate nohighlight">\(10.4\)</span>, yet in 478 of 1000 runs
+a suboptimal arm receives the most pulls. In the worst run the agent
+pulls the <span class="math notranslate nohighlight">\(0.30\)</span> arm 4990 times. The <span class="math notranslate nohighlight">\(\varepsilon\)</span>-greedy rule continues
+to explore even after finding the best arm. Since the average arm pays
+<span class="math notranslate nohighlight">\(0.41\)</span>, uniform exploration alone contributes
+<span class="math notranslate nohighlight">\(5000(0.1)(0.60-0.41)=95\)</span> expected regret. UCB1 uses a conservative
+bonus. Both posterior-based exploration rules fall below <span class="math notranslate nohighlight">\(133.5\)</span>, the
+asymptotic coefficient times <span class="math notranslate nohighlight">\(\ln(5000)\)</span>, consistent with
+Theorem 22.1.</p>
+<p><img alt="Five rules on a bandit with five arms, 1000 runs. a The mean regret of" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_bandit.png" /></p>
+<p><em>Figure 22.1: Five rules on a bandit with five arms, 1000 runs. <strong>(a)</strong> The mean regret of Eq. (22.2) against the number of rounds.  <strong>(b)</strong> The regret of the single runs after 5000 rounds, sorted separately for each rule. The long upper tail for greedy play raises its mean well above its median.</em></p>
+</section>
+<section id="calibrating-a-pulse-with-a-shared-physical-model">
+<h2><span class="section-number">22.2. </span>Calibrating a pulse with a shared physical model<a class="headerlink" href="#calibrating-a-pulse-with-a-shared-physical-model" title="Link to this heading">#</a></h2>
+<p>How can a shot at one duration inform us about every other duration?
+For a qubit driven at Rabi frequency <span class="math notranslate nohighlight">\(\Omega\)</span> with fluctuating detuning
+<span class="math notranslate nohighlight">\(\Delta\)</span>, the probability of excitation after time <span class="math notranslate nohighlight">\(\tau\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+p(\tau;\Omega)=\mathbb{E}_\Delta\Bigl[\frac{\Omega^2}{W^2}
+  \sin^2\frac{W\tau}{2}\Bigr],\qquad W^2=\Omega^2+\Delta^2 .\tag{22.4}
+\]</div>
+<p>Each device has a fixed <span class="math notranslate nohighlight">\(\Omega\)</span> drawn uniformly from <span class="math notranslate nohighlight">\([1.6,2.4]\)</span>.
+On each shot <span class="math notranslate nohighlight">\(\Delta\)</span> is independently uniform on <span class="math notranslate nohighlight">\([-0.6,0.6]\)</span>.
+We choose one of 17 durations from <span class="math notranslate nohighlight">\(0.8\)</span> to <span class="math notranslate nohighlight">\(2.4\)</span> in steps of <span class="math notranslate nohighlight">\(0.1\)</span>.
+The sweep tries each duration 20 times and then selects by cumulative
+success count. An alternative is Thompson sampling with 17 independent
+Beta posteriors.</p>
+<p>We can instead connect all durations through Eq. (22.4).
+Start with equal weights <span class="math notranslate nohighlight">\(w_j\)</span> on 161 grid points <span class="math notranslate nohighlight">\(\Omega_j\)</span> and average
+over 201 detunings. After observing <span class="math notranslate nohighlight">\(y\in\{0,1\}\)</span> at duration <span class="math notranslate nohighlight">\(\tau\)</span>,
+write <span class="math notranslate nohighlight">\(p_j=p(\tau;\Omega_j)\)</span> and update</p>
+<div class="math notranslate nohighlight">
+\[
+w'_j=\frac{w_jp_j^y(1-p_j)^{1-y}}
+              {\sum_k w_kp_k^y(1-p_k)^{1-y}} .
+\]</div>
+<p>Greedy maximizes <span class="math notranslate nohighlight">\(\sum_j w_j p_j\)</span> over durations. Thompson sampling
+draws <span class="math notranslate nohighlight">\(j\)</span> with probability <span class="math notranslate nohighlight">\(w_j\)</span> and maximizes <span class="math notranslate nohighlight">\(p_j\)</span>. We average regret
+and posterior standard deviation over 1000 devices after 1000 shots each.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">sweep</span><span class="p">,</span> <span class="mi">20</span> <span class="n">shots</span> <span class="n">each</span>           <span class="mf">90.7</span>
+  <span class="n">Thompson</span><span class="p">,</span> <span class="mi">17</span> <span class="n">arms</span>              <span class="mf">30.8</span>
+  <span class="n">greedy</span><span class="p">,</span> <span class="n">model</span>                  <span class="mf">12.4</span>   <span class="n">std</span> <span class="n">of</span> <span class="n">Omega</span> <span class="mf">0.113</span>
+  <span class="n">Thompson</span><span class="p">,</span> <span class="n">model</span>                 <span class="mf">7.2</span>   <span class="n">std</span> <span class="n">of</span> <span class="n">Omega</span> <span class="mf">0.050</span>
+</pre></div>
+</div>
+<p>The last row means <span class="math notranslate nohighlight">\(7.2\)</span> <em>additional</em> expected failures relative
+to always using the best available duration for each device. Even that
+duration can fail. Sharing information across arms accounts for much of
+the reduction from <span class="math notranslate nohighlight">\(30.8\)</span> to <span class="math notranslate nohighlight">\(7.2\)</span> (Figure 22.2).
+The comparison assumes that the detuning distribution is correctly
+specified.</p>
+<p>Why does the greedy model learn <span class="math notranslate nohighlight">\(\Omega\)</span> more slowly? For <span class="math notranslate nohighlight">\(0&lt;p&lt;1\)</span>,
+differentiating the Bernoulli log likelihood gives the score
+<span class="math notranslate nohighlight">\((y-p)\partial_\Omega p/[p(1-p)]\)</span>. Its mean square, the Fisher
+information per shot, is</p>
+<div class="math notranslate nohighlight">
+\[
+I_\Omega(\tau)=\frac{(\partial_\Omega p)^2}{p(1-p)} .
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(\Omega=2\)</span> the grid calculation gives <span class="math notranslate nohighlight">\(p\simeq0.969\)</span> and
+<span class="math notranslate nohighlight">\(I_\Omega\simeq0.31\)</span> at <span class="math notranslate nohighlight">\(\tau=1.5\)</span>. At <span class="math notranslate nohighlight">\(\tau=2\)</span> the success probability
+falls to <span class="math notranslate nohighlight">\(0.781\)</span> while the information rises to <span class="math notranslate nohighlight">\(3.17\)</span>. Maximizing the
+response with respect to duration concerns <span class="math notranslate nohighlight">\(\partial_\tau p\)</span>. Sensitivity
+to the unknown frequency concerns a different derivative. Thompson
+sampling trades off these effects indirectly through the posterior.</p>
+<p><img alt="Calibrating a pi pulse as a bandit problem.  a The excitation probabil" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_calibration.png" /></p>
+<p><em>Figure 22.2: Calibrating a <span class="math notranslate nohighlight">\(\pi\)</span> pulse as a bandit problem.  <strong>(a)</strong> The excitation probability of Eq. (22.4) against the pulse length for several Rabi frequencies; the 17 arms are the marked pulse lengths. <strong>(b)</strong> The mean regret of four strategies over 1000 devices. <strong>(c)</strong> The posterior standard deviation of the Rabi frequency for the two strategies which use the model.</em></p>
+</section>
+<section id="posterior-sampling-for-markov-decision-processes">
+<h2><span class="section-number">22.3. </span>Posterior sampling for Markov decision processes<a class="headerlink" href="#posterior-sampling-for-markov-decision-processes" title="Link to this heading">#</a></h2>
+<p>A bandit has no state.  In a Markov decision process the unknown is the
+model, and an exploring action has consequences which last for the rest of
+the episode.  Thompson sampling extends to this case as <em>posterior
+sampling for reinforcement learning</em> [strens2000,osband2013]:</p>
+<ol class="arabic simple">
+<li><p>keep a posterior over the transition probabilities;</p></li>
+<li><p>before each episode, draw one complete model from it;</p></li>
+<li><p>solve this model by dynamic programming
+(Section <em>Dynamic programming</em>) and follow its optimal policy for the
+whole episode;</p></li>
+<li><p>update the posterior with the transitions which were observed.</p></li>
+</ol>
+<p>The agent commits to one hypothesis for a whole episode.  This is what
+distinguishes the method from random actions: if the sampled model says
+that a region which has not been visited is good, the policy goes there
+with purpose, step after step, and finds out.  Exploration of this kind is
+called <em>deep</em>.</p>
+<p>For each live state–action pair we assume a known set of possible
+successors. We put an independent Dirichlet prior with one pseudocount
+per allowed cell on that row. Other cells retain zero probability.
+After observing counts <span class="math notranslate nohighlight">\(N(s,a,s')\)</span> the posterior on this support is</p>
+<div class="math notranslate nohighlight">
+\[
+p(\cdot\mid s,a)\sim\mathrm{Dirichlet}\bigl(1+N(s,a,\cdot)\bigr) .\tag{22.5}
+\]</div>
+<p>We apply the method to the slippery frozen lake of
+Section <em>A finite horizon</em>.  The agent knows the map and that a move ends
+in the cell itself or in a neighbor; it does not know the probabilities.
+It is compared with an agent which plans with the posterior mean of the
+model, and with the Q-learning of Section <em>Control: SARSA, Q-learning and Expected SARSA</em>, over 20
+seeds and 1000 episodes per seed.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">best</span> <span class="n">probability</span> <span class="n">of</span> <span class="n">success</span> <span class="mf">0.744</span>
+  <span class="n">method</span>               <span class="n">success</span><span class="p">,</span> <span class="mi">301</span><span class="o">-</span><span class="mi">1000</span>   <span class="n">regret</span>
+  <span class="n">posterior</span> <span class="n">sampling</span>               <span class="mf">0.728</span>     <span class="mf">54.5</span>
+  <span class="n">posterior</span> <span class="n">mean</span>                   <span class="mf">0.607</span>    <span class="mf">154.5</span>
+  <span class="n">Q</span><span class="o">-</span><span class="n">learning</span>                       <span class="mf">0.133</span>    <span class="mf">638.5</span>
+</pre></div>
+</div>
+<p>The known-model optimum is a success probability for one episode.
+The second column averages observed success over episodes 301–1000.
+The last column subtracts the observed number of successes over
+<em>all</em> 1000 episodes from 1000 times the optimum, then averages
+over seeds. This sample estimate includes outcome noise.
+Posterior sampling comes within two percentage points of the optimum
+on the later episodes. For posterior-mean planning the shortfall ranges
+from 6 to 532 successes (Figure 22.3). An early poor estimate
+may prevent a return visit. The model-free baseline learns a stationary
+Q-table with <span class="math notranslate nohighlight">\(\varepsilon=0.1\)</span>, whereas the planners know the map and
+use the remaining horizon. The comparison therefore changes both the
+exploration rule and the information used for planning.</p>
+<p><img alt="The frozen lake with unknown transition probabilities. a The share of " src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_lake.png" /></p>
+<p><em>Figure 22.3: The frozen lake with unknown transition probabilities. <strong>(a)</strong> The share of the episodes which reach the goal, in a window of 50 episodes, as the mean of 20 seeds; the dotted line is the optimum for the true model. <strong>(b)</strong> Estimated shortfalls in successes for the 20 seeds and their mean.</em></p>
+</section>
+<section id="the-belief-as-state">
+<h2><span class="section-number">22.4. </span>The belief as state<a class="headerlink" href="#the-belief-as-state" title="Link to this heading">#</a></h2>
+<p>Can we improve on Thompson sampling if we know how many decisions
+remain? In a <em>Bayes-adaptive</em> Markov decision process [duff2002]
+we augment the observed physical state with the posterior over the
+unknown model. The posterior predictive distribution supplies transition
+probabilities and Bayes’ rule updates the belief. With hidden physical
+states we can maintain a joint belief over state and model. In a bandit
+only the posterior and the remaining horizon matter. Planning in this
+space accounts for how today’s observation affects tomorrow’s reward.</p>
+<p>The smallest example is a decision with the option to look first.  A
+hidden binary quantity <span class="math notranslate nohighlight">\(H\)</span> is fixed during an episode, and the agent holds
+the belief <span class="math notranslate nohighlight">\(b=P(H=\text{right})\)</span>.  It may commit to one side, with reward
+<span class="math notranslate nohighlight">\(+1\)</span> if it is correct and <span class="math notranslate nohighlight">\(-1\)</span> if not, or pay a cost <span class="math notranslate nohighlight">\(c\)</span> for the reading of
+a symmetric sensor which reports the correct side with probability <span class="math notranslate nohighlight">\(q\)</span>.
+Readings are independent conditional on <span class="math notranslate nohighlight">\(H\)</span>. For a possible reading,</p>
+<div class="math notranslate nohighlight">
+\[
+b'=\frac{q\,b}{q\,b+(1-q)(1-b)}\quad\text{if the sensor says right},\tag{22.6}
+\]</div>
+<p>and correspondingly for the other reading.  With <span class="math notranslate nohighlight">\(k\)</span> readings still
+allowed, the value of a belief satisfies</p>
+<div class="math notranslate nohighlight">
+\[
+V_k(b)=\max\Bigl\{\,\vert2b-1\vert,\;
+  -c+\sum_{o}P(o\mid b)\,V_{k-1}(b'_o)\Bigr\},
+  \qquad V_0(b)=\vert2b-1\vert ,\tag{22.7}
+\]</div>
+<p>where the first entry is the expected reward of committing to the more
+likely side.  The program is this equation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sense</span><span class="p">(</span><span class="n">belief</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Probability that the sensor says &quot;right&quot;, and the two beliefs after</span>
+<span class="sd">    the reading (Bayes&#39; rule).&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">belief</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">accuracy</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;belief and accuracy must be probabilities&quot;</span><span class="p">)</span>
+    <span class="n">p_right</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="n">belief</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">belief</span><span class="p">)</span>
+    <span class="n">p_left</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span> <span class="o">*</span> <span class="n">belief</span> <span class="o">+</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">belief</span><span class="p">)</span>
+    <span class="c1"># The posterior on a zero-probability branch is immaterial to the value.</span>
+    <span class="n">after_right</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="n">belief</span> <span class="o">/</span> <span class="n">p_right</span> <span class="k">if</span> <span class="n">p_right</span> <span class="k">else</span> <span class="n">belief</span>
+    <span class="n">after_left</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">accuracy</span><span class="p">)</span> <span class="o">*</span> <span class="n">belief</span> <span class="o">/</span> <span class="n">p_left</span> <span class="k">if</span> <span class="n">p_left</span> <span class="k">else</span> <span class="n">belief</span>
+    <span class="k">return</span> <span class="n">p_right</span><span class="p">,</span> <span class="n">after_right</span><span class="p">,</span> <span class="n">after_left</span>
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">solve_belief</span><span class="p">(</span><span class="n">belief</span><span class="p">,</span> <span class="n">readings</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mf">0.76</span><span class="p">,</span> <span class="n">cost</span><span class="o">=</span><span class="mf">0.08</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Value and best action for a belief with `readings` sensor readings</span>
+<span class="sd">    still allowed: the Bellman equation on the belief.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">belief</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">accuracy</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;belief and accuracy must be probabilities&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">readings</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="n">readings</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">cost</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;require a nonnegative integer budget and a finite nonnegative cost&quot;</span><span class="p">)</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;left&quot;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">belief</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">belief</span> <span class="o">-</span> <span class="mi">1</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">readings</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">p_right</span><span class="p">,</span> <span class="n">b_right</span><span class="p">,</span> <span class="n">b_left</span> <span class="o">=</span> <span class="n">sense</span><span class="p">(</span><span class="n">belief</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">)</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">&quot;sense&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">cost</span>
+                            <span class="o">+</span> <span class="n">p_right</span> <span class="o">*</span> <span class="n">solve_belief</span><span class="p">(</span><span class="n">b_right</span><span class="p">,</span> <span class="n">readings</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">,</span> <span class="n">cost</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                            <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">solve_belief</span><span class="p">(</span><span class="n">b_left</span><span class="p">,</span> <span class="n">readings</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">accuracy</span><span class="p">,</span> <span class="n">cost</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="c1"># Commit on a numerical tie, including when the losses are asymmetric.</span>
+    <span class="n">action</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">readings</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">options</span><span class="p">[</span><span class="s2">&quot;sense&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">options</span><span class="p">[</span><span class="n">action</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1e-14</span><span class="p">:</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="s2">&quot;sense&quot;</span>
+    <span class="k">return</span> <span class="n">options</span><span class="p">[</span><span class="n">action</span><span class="p">],</span> <span class="n">action</span>
+
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">solve_belief</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">solve_belief</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">0.44</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>At <span class="math notranslate nohighlight">\(b=0.5\)</span> immediate commitment has value zero. Following one reading
+gives <span class="math notranslate nohighlight">\(2q-1=0.52\)</span> for <span class="math notranslate nohighlight">\(q=0.76\)</span>. This is the gross <em>value of
+information</em>. After paying <span class="math notranslate nohighlight">\(c=0.08\)</span> the net gain is <span class="math notranslate nohighlight">\(0.44\)</span>.
+For one reading, choosing the reported side pays <span class="math notranslate nohighlight">\(0.44\)</span> for either true
+side. Comparing with <span class="math notranslate nohighlight">\(\vert 2b-1\vert\)</span> gives strict preference for
+sensing on <span class="math notranslate nohighlight">\((0.28,0.72)\)</span>. We commit on ties.</p>
+<p>After the first reading from <span class="math notranslate nohighlight">\(b=0.5\)</span> we are at <span class="math notranslate nohighlight">\(0.24\)</span> or <span class="math notranslate nohighlight">\(0.76\)</span>, both
+outside this interval. A budget of two readings therefore gives the same
+value as one. With a third reading available we can resolve a disagreement.
+The value rises to <span class="math notranslate nohighlight">\(0.521\)</span>, and the sensing region extends approximately
+from <span class="math notranslate nohighlight">\(0.16\)</span> to <span class="math notranslate nohighlight">\(0.84\)</span> (Figure 22.4).</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition 22.2</p>
+<p>The value <span class="math notranslate nohighlight">\(V_k(b)\)</span> of Eq. (22.7) is a convex function
+of the belief. A free extra observation which leaves the budget <span class="math notranslate nohighlight">\(k\)</span>
+unchanged cannot reduce the expected value.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>Fix a policy tree specifying what to do after each observation history.
+Let <span class="math notranslate nohighlight">\(g_L\)</span> and <span class="math notranslate nohighlight">\(g_R\)</span> be its expected net rewards conditional on the two
+possible hidden states. The tree has value <span class="math notranslate nohighlight">\((1-b)g_L+bg_R\)</span>, affine in
+<span class="math notranslate nohighlight">\(b\)</span>. Taking the maximum over all trees with at most <span class="math notranslate nohighlight">\(k\)</span> readings gives
+a convex, piecewise affine function. Since the average posterior equals
+the prior, <span class="math notranslate nohighlight">\(\sum_o P(o\mid b)b'_o=b\)</span>, Jensen’s inequality gives
+<span class="math notranslate nohighlight">\(\sum_o P(o\mid b)V_k(b'_o)\ge V_k(b)\)</span>.</p>
+</div>
+<p>Information can only help a decision maker who is free to ignore it, and
+the proposition is the general form of this statement for partially
+observed problems [kaelbling1998].  What limits its use is its cost.</p>
+<p><img alt="Sensing before committing.  a The value of a belief with 0 to 3 readin" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_sensing.png" /></p>
+<p><em>Figure 22.4: Sensing before committing.  <strong>(a)</strong> The value of a belief with 0 to 3 readings allowed, for a sensor which is right with probability <span class="math notranslate nohighlight">\(0.76\)</span> and costs <span class="math notranslate nohighlight">\(0.08\)</span>; the value is convex, Proposition 22.2.  <strong>(b)</strong> The interval of beliefs in which a reading is the optimal action, against the cost of a reading, for three accuracies of the sensor and three readings allowed.</em></p>
+<p>For two Bernoulli arms with independent uniform priors, let <span class="math notranslate nohighlight">\(D\)</span> be the
+four counts of successes and failures, and <span class="math notranslate nohighlight">\(m_a=(1+s_a)/(2+s_a+f_a)\)</span>.
+Let <span class="math notranslate nohighlight">\(D_a^+\)</span> and <span class="math notranslate nohighlight">\(D_a^-\)</span> increment the corresponding success or failure
+count. With <span class="math notranslate nohighlight">\(h\)</span> pulls remaining and <span class="math notranslate nohighlight">\(V_0=0\)</span>, conditioning on one pull gives</p>
+<div class="math notranslate nohighlight">
+\[
+Q_h(D,a)=m_a[1+V_{h-1}(D_a^+)]+(1-m_a)V_{h-1}(D_a^-),
+ \qquad V_h(D)=\max_a Q_h(D,a).
+\]</div>
+<p>With one pull left we maximize <span class="math notranslate nohighlight">\(m_a\)</span>. With several pulls left the two
+continuation values matter. For example, after 25 successes and five
+failures on one arm we compare its mean <span class="math notranslate nohighlight">\(26/32\)</span> with <span class="math notranslate nohighlight">\(1/2\)</span> for a fresh arm.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">belief</span> <span class="kn">import</span> <span class="n">bayes_optimal</span>
+
+<span class="k">for</span> <span class="n">horizon</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
+    <span class="n">values</span><span class="p">,</span> <span class="n">actions</span> <span class="o">=</span> <span class="n">bayes_optimal</span><span class="p">(</span><span class="n">horizon</span><span class="p">)</span>
+    <span class="n">tested</span><span class="p">,</span> <span class="n">fresh</span> <span class="o">=</span> <span class="n">actions</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">][:,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">horizon</span> <span class="o">-</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;pulls left&quot;</span><span class="p">,</span> <span class="n">tested</span><span class="p">,</span> <span class="n">fresh</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">fresh</span> <span class="o">&gt;</span> <span class="n">tested</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">horizon</span> <span class="o">==</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">del</span> <span class="n">values</span><span class="p">,</span> <span class="n">actions</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>With 70 pulls left the fresh arm wins narrowly, <span class="math notranslate nohighlight">\(57.286\)</span> expected
+future successes against <span class="math notranslate nohighlight">\(57.274\)</span>. To compare policies across devices,
+average regret over the prior. A decision maker who knows both means
+earns <span class="math notranslate nohighlight">\(2T/3\)</span> on average, since <span class="math notranslate nohighlight">\(P(\max_a\mu_a\le x)=x^2\)</span> on <span class="math notranslate nohighlight">\([0,1]\)</span>.
+Subtract the policy’s expected successes from this benchmark.
+The first two rows below use dynamic programming, the others simulation.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">rounds</span> <span class="n">T</span>       <span class="mi">10</span>     <span class="mi">20</span>     <span class="mi">50</span>    <span class="mi">100</span>    <span class="mi">200</span>    <span class="mi">300</span>
+  <span class="n">optimal</span>     <span class="mf">0.645</span>  <span class="mf">0.902</span>  <span class="mf">1.337</span>  <span class="mf">1.748</span>  <span class="mf">2.239</span>  <span class="mf">2.566</span>
+  <span class="n">greedy</span>      <span class="mf">0.661</span>  <span class="mf">0.968</span>  <span class="mf">1.672</span>  <span class="mf">2.691</span>  <span class="mf">4.606</span>  <span class="mf">6.472</span>
+  <span class="n">thompson</span>    <span class="mf">0.975</span>  <span class="mf">1.424</span>  <span class="mf">2.156</span>  <span class="mf">2.818</span>  <span class="mf">3.589</span>  <span class="mf">4.087</span>
+  <span class="n">bayes</span><span class="o">-</span><span class="n">ucb</span>   <span class="mf">0.661</span>  <span class="mf">0.957</span>  <span class="mf">1.502</span>  <span class="mf">2.056</span>  <span class="mf">2.783</span>  <span class="mf">3.291</span>
+  <span class="n">ucb1</span>        <span class="mf">1.073</span>  <span class="mf">1.819</span>  <span class="mf">3.533</span>  <span class="mf">5.601</span>  <span class="mf">8.589</span> <span class="mf">10.845</span>
+</pre></div>
+</div>
+<p>Thompson sampling is not optimal.  For 300 rounds its Bayesian regret is
+<span class="math notranslate nohighlight">\(4.1\)</span> where the optimum is <span class="math notranslate nohighlight">\(2.6\)</span>, and Bayes-UCB is closer.  The optimal
+rule knows how many rounds are left: it explores an unknown arm early, when
+what it learns can be used many times, and stops exploring near the end.
+The number of nonnegative four-count vectors with sum at most <span class="math notranslate nohighlight">\(T\)</span> is
+<span class="math notranslate nohighlight">\(\binom{T+4}{4}\)</span>, including terminal states. This gives about 4.6 million
+states at <span class="math notranslate nohighlight">\(T=100\)</span> and 349 million at <span class="math notranslate nohighlight">\(T=300\)</span>. The program can discard
+old layers if it needs only the initial value. The growth in the number
+of states motivates simpler exploration rules.</p>
+</section>
+<section id="uncertainty-with-networks-ensembles">
+<h2><span class="section-number">22.5. </span>Uncertainty with networks: ensembles<a class="headerlink" href="#uncertainty-with-networks-ensembles" title="Link to this heading">#</a></h2>
+<p>A corridor has positions 0 through 7. Reaching 7 pays one. Walking
+advances one position at cost <span class="math notranslate nohighlight">\(0.04\)</span>. A jump advances two at cost
+<span class="math notranslate nohighlight">\(0.025\)</span> with probability <span class="math notranslate nohighlight">\(p\)</span>, and otherwise moves back one at cost
+<span class="math notranslate nohighlight">\(0.18\)</span>. Positions are clipped to the corridor. We plan with discount
+<span class="math notranslate nohighlight">\(\gamma=0.98\)</span> and report undiscounted reward minus costs.
+To see when jumping first becomes attractive at 0, let <span class="math notranslate nohighlight">\(W_i\)</span> be the
+discounted value of walking from <span class="math notranslate nohighlight">\(i\)</span>. Compare <span class="math notranslate nohighlight">\(W_0\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[
+p(-0.025+\gamma W_2)+(1-p)(-0.18+\gamma W_0).
+\]</div>
+<p>Equality gives <span class="math notranslate nohighlight">\(p\simeq0.73746\)</span>. The first grid point favoring a jump
+is <span class="math notranslate nohighlight">\(0.738\)</span>. The threshold depends on position and discounting.</p>
+<p>Starting from <span class="math notranslate nohighlight">\(\mathrm{Beta}(2,2)\)</span>, planning at the posterior mean
+never yields a jump. The agent collects no evidence about <span class="math notranslate nohighlight">\(p\)</span> and scores
+<span class="math notranslate nohighlight">\(1-7(0.04)=0.720\)</span>. Instead we can plan once per episode with a posterior
+sample, or with the mean plus 1.8 standard deviations capped at one.
+At <span class="math notranslate nohighlight">\(p=0.85\)</span> these rules average <span class="math notranslate nohighlight">\(0.776\)</span> and <span class="math notranslate nohighlight">\(0.780\)</span> over episodes
+21–200, close to the simulated known-model score of <span class="math notranslate nohighlight">\(0.779\)</span>.
+At <span class="math notranslate nohighlight">\(p=0.45\)</span> they average 14.1 and 11.5 failed jumps over 200 episodes.</p>
+<p>For neural networks, an <em>ensemble</em> [lakshminarayanan2017]
+provides a practical measure of disagreement. Five Q-networks for the
+oscillator (Section <em>Deep Q-networks</em>) start with different weights
+and draw their own minibatches from a shared replay buffer.
+For exploration we follow a randomly chosen member for an entire
+episode [osband2016]. An optimistic alternative adds one sample
+standard deviation to each action’s mean score and maximizes this sum.
+For evaluation we act greedily with respect to the average action values. At a test state <span class="math notranslate nohighlight">\(s\)</span>, define</p>
+<div class="math notranslate nohighlight">
+\[
+v_j=\max_a Q_j(s,a),\qquad
+ \bar v=\frac1K\sum_j v_j,\qquad
+ d^2=\frac1{K-1}\sum_j(v_j-\bar v)^2,\quad K=5 .
+\]</div>
+<p>We compare <span class="math notranslate nohighlight">\(\bar v\)</span> with an interpolated dynamic-programming grid value
+at <span class="math notranslate nohighlight">\(t=0\)</span>. Averaging maxima can give a larger value than maximizing the
+average. Neither is a measured policy return.</p>
+<p>Table 22.1 uses member sampling and the archived PyTorch 2.15 runs.
+After 120 batches, only <span class="math notranslate nohighlight">\(29\%\)</span> of the test states fall within two
+spreads of the grid reference. Members can share systematic errors.
+After 600 batches the discrepancy is small on the starting distribution
+but grows at <span class="math notranslate nohighlight">\(1.8\le |x|\le2.4\)</span>, outside the range of training starts
+and still inside the reference grid (Figure 22.5).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Batches</p></th>
+<th class="head"><p>States</p></th>
+<th class="head"><p>Return</p></th>
+<th class="head"><p>Error</p></th>
+<th class="head"><p>Spread</p></th>
+<th class="head"><p>Covered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>120</p></td>
+<td><p>starting region</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.515\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.138\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.053\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(29\%\)</span> (<span class="math notranslate nohighlight">\(2\%\)</span> to <span class="math notranslate nohighlight">\(73\%\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>600</p></td>
+<td><p>starting region</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.498\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.009\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.019\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>600</p></td>
+<td><p>outside it</p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.309\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.100\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(54\%\)</span> (<span class="math notranslate nohighlight">\(13\%\)</span> to <span class="math notranslate nohighlight">\(100\%\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 22.1: An ensemble of five Q-networks for the oscillator, compared with
+interpolated grid values at <span class="math notranslate nohighlight">\(t=0\)</span>. We report the return of the
+greedy policy of the mean on test starts, the root-mean-square discrepancy
+of <span class="math notranslate nohighlight">\(\bar v\)</span>, mean spread <span class="math notranslate nohighlight">\(d\)</span>, and fraction with <span class="math notranslate nohighlight">\(|\bar v-V_{\rm grid}|&lt;2d\)</span>
+(mean of three seeds, with the range of the seeds in parentheses).</em></p>
+<p><img alt="An ensemble of Q-networks as a measure of uncertainty. a The mean esti" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_ensemble.png" /></p>
+<p><em>Figure 22.5: An ensemble of Q-networks as a measure of uncertainty. <strong>(a)</strong> The mean estimate of the return, its spread over the five members and the return which the policy collects, during training. <strong>(b)</strong> Absolute discrepancy from the interpolated grid value against ensemble spread, inside and outside the starting region. Points above the line are states where the error exceeds two spreads.</em></p>
+<div class="tip admonition">
+<p class="admonition-title">How much does a spread tell us?</p>
+<p>The five members share
+data, architecture and a bootstrapping procedure. Their predictions
+are correlated. There is no reason to expect a two-spread interval to
+cover <span class="math notranslate nohighlight">\(95\%\)</span> of cases. Measure coverage on representative test states,
+check sensitivity to grid resolution, and repeat with different seeds.
+A narrow spread alone gives little assurance about an unfamiliar state.</p>
+</div>
+</section>
+<section id="quantum-devices">
+<h2><span class="section-number">22.6. </span>Quantum devices<a class="headerlink" href="#quantum-devices" title="Link to this heading">#</a></h2>
+<p>In the following three simulations a classical agent designs a circuit,
+selects a pulse or decodes a sequence of parity measurements
+[bukov2018,fosel2018]. The information available differs sharply.
+A simulator supplies state vectors, a pulse experiment returns noisy
+estimates of performance, and the decoder must infer errors that it
+never observes directly.</p>
+<p><strong>Circuits.</strong>   Three qubits on a line start in
+<span class="math notranslate nohighlight">\(\vert000\rangle\)</span>, and an action appends one of ten gates: a Hadamard or a
+phase gate on one qubit, or a controlled-NOT between neighbors.  The task
+is to reach a target state with as few gates as possible.  With this set of
+gates exactly 1080 states can be reached, and a breadth-first search gives
+the shortest circuit to each of them; no state needs more than ten gates.
+States differing only by a global phase share a table entry. Each gate
+costs <span class="math notranslate nohighlight">\(0.02\)</span> and reaching the target pays an additional one. We truncate
+rollouts after twelve gates and bootstrap on the last unsuccessful move.
+A strict finite-horizon formulation would include the remaining budget.</p>
+<p>After 4000 episodes all five seeds give a three-gate preparation of the
+Greenberger–Horne–Zeilinger state. In a separate test with up to eight
+targets per distance, final greedy policies find shortest circuits for
+all 19 sampled targets at distances one to three. At distances four to
+nine they reach 47 of 48 targets, 34 by a shortest circuit. They miss
+all eight at distance ten. Only two spare gates remain for detours at
+that distance. Success at an earlier episode need not survive training.</p>
+<p><strong>A robust pulse.</strong>  We seek a three-segment approximation to
+the <span class="math notranslate nohighlight">\(X\)</span> gate. For angles <span class="math notranslate nohighlight">\(\theta_k\)</span>, phases <span class="math notranslate nohighlight">\(\phi_k\)</span>, fractional amplitude
+error <span class="math notranslate nohighlight">\(\epsilon\)</span> and detuning <span class="math notranslate nohighlight">\(\delta\)</span> in units of the nominal Rabi
+frequency, the segment and the gate fidelity are</p>
+<div class="math notranslate nohighlight">
+\[
+U_k=\exp\!\left[-\frac{i\theta_k}{2}
+ ((1+\epsilon)(X\cos\phi_k+Y\sin\phi_k)+\delta Z)\right],
+ \qquad F=\frac{|\mathrm{tr}(X^\dagger U_3U_2U_1)|^2}{4}.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(\epsilon=0\)</span> we average <span class="math notranslate nohighlight">\(1-F\)</span> over detunings uniform on <span class="math notranslate nohighlight">\([-0.3,0.3]\)</span>.
+The plain <span class="math notranslate nohighlight">\(\pi\)</span> pulse gives <span class="math notranslate nohighlight">\(0.0294\)</span> and the analytic composite pulse
+CORPSE [cummins2003] gives <span class="math notranslate nohighlight">\(0.00094\)</span>. A Gaussian search proposes
+six parameters, clips the angles to <span class="math notranslate nohighlight">\([0,2.5\pi]\)</span> and evaluates all 16
+proposals in a batch at the same random detuning. We draw a fresh
+detuning for each update to model slow drift. The update uses the score direction
+of Section <em>Continuous actions</em>, standardized rewards within each
+batch and a decreasing exploration width.</p>
+<p>Starting at the plain pulse gives little improvement. From twelve random
+starts two runs reach <span class="math notranslate nohighlight">\(0.0020\)</span> and <span class="math notranslate nohighlight">\(0.0023\)</span>. The best run improves on
+the plain pulse by a factor of about fourteen, with a total angle of
+<span class="math notranslate nohighlight">\(409^\circ\)</span>, about half that of CORPSE (Figure 22.6).</p>
+<p><strong>What does one reward cost?.</strong>  At fixed detuning, choose a
+uniform random eigenstate of <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(Y\)</span> or <span class="math notranslate nohighlight">\(Z\)</span> with either sign on each
+trial. Test whether the output passes the projection onto the ideal
+output. To see why this works, write the relative unitary up to phase
+as <span class="math notranslate nohighlight">\(aI-i\mathbf b\cdot\boldsymbol{\sigma}\)</span> with real coefficients
+and <span class="math notranslate nohighlight">\(a^2+|\mathbf b|^2=1\)</span>. Then <span class="math notranslate nohighlight">\(F=a^2\)</span> and the pass probability on
+axis <span class="math notranslate nohighlight">\(j\)</span> is <span class="math notranslate nohighlight">\(a^2+b_j^2\)</span>. Averaging gives <span class="math notranslate nohighlight">\(p=(1+2F)/3\)</span>.
+For <span class="math notranslate nohighlight">\(K\sim\mathrm{Binomial}(N,p)\)</span>, <span class="math notranslate nohighlight">\(\widehat F=(3K/N-1)/2\)</span> is unbiased
+with standard deviation <span class="math notranslate nohighlight">\(1.5\sqrt{p(1-p)/N}\)</span>, about <span class="math notranslate nohighlight">\(0.027\)</span> at
+<span class="math notranslate nohighlight">\(F=0.97\)</span> and <span class="math notranslate nohighlight">\(N=60\)</span>. This assumes independent random inputs, ideal
+preparation and readout, and the same detuning for all <span class="math notranslate nohighlight">\(N\)</span> trials.</p>
+<p>On a simulated device with <span class="math notranslate nohighlight">\(\epsilon=0.05\)</span> the selected pulse gives
+<span class="math notranslate nohighlight">\(0.00924\)</span>. Each update with 16 proposals costs <span class="math notranslate nohighlight">\(16\times60=960\)</span> shots.
+Averaging five seeds with separately annealed schedules of 10 and 50
+updates gives <span class="math notranslate nohighlight">\(0.00466\)</span> and <span class="math notranslate nohighlight">\(0.00228\)</span> after 9600 and <span class="math notranslate nohighlight">\(48\,000\)</span> shots.
+The Week 9 learning curve instead takes checkpoints within a 100-update
+schedule, so the exploration widths at the same shot count differ.</p>
+<p><img alt="A pulse which is robust against an unknown detuning. a The infidelity," src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_pulses.png" /></p>
+<p><em>Figure 22.6: A pulse which is robust against an unknown detuning. <strong>(a)</strong> The infidelity, averaged over the detuning, during a policy gradient from twelve random starting pulses; most runs stay on the plateau of the plain pulse. The two best runs are highlighted.  <strong>(b)</strong> The infidelity against the detuning for the plain pulse, the composite pulse CORPSE, the best learned pulse and a multistart numerical search; the shaded band is the training range. Values below <span class="math notranslate nohighlight">\(10^{-6}\)</span> fall outside the logarithmic scale.</em></p>
+<p><strong>Decoding.</strong>   The three-qubit repetition code protects one bit
+against bit flips.  In every round each qubit flips with probability
+<span class="math notranslate nohighlight">\(p=0.02\)</span>, two parity checks, the <em>syndrome</em>, are measured, and each of
+them is reported wrongly with probability <span class="math notranslate nohighlight">\(q\)</span>; the decoder may then flip
+one qubit.  The decoder never sees the error itself, so this is a partially
+observed decision problem in the sense of Section <em>The belief as state</em>.
+For error pattern <span class="math notranslate nohighlight">\(e\)</span>, the ideal syndrome is
+<span class="math notranslate nohighlight">\((e_1\oplus e_2,e_2\oplus e_3)\)</span>. Independent flips and readout errors
+define a transition matrix <span class="math notranslate nohighlight">\(T\)</span> and a likelihood <span class="math notranslate nohighlight">\(L_s(e)\)</span>. Given a row
+belief <span class="math notranslate nohighlight">\(b\)</span>, predict <span class="math notranslate nohighlight">\(bT\)</span>, multiply by <span class="math notranslate nohighlight">\(L_s\)</span> and normalize. A correction
+with mask <span class="math notranslate nohighlight">\(m\)</span> then permutes the probabilities by <span class="math notranslate nohighlight">\(e\mapsto e\oplus m\)</span>.
+The filter flips the most probable erroneous qubit if its marginal exceeds
+one half. This minimizes the immediate expected number of wrong bits
+among the allowed actions.</p>
+<p>We compare no correction, lookup from the latest report, waiting for
+a repeat, filtering, and a learned Q-table using the last two reports
+and the intervening action. During training a majority error ends the
+episode and a single residual error incurs a smaller penalty. Evaluation
+on independent noise sequences tests only the <em>final</em> majority
+after 30 rounds. The table gives percentages over <span class="math notranslate nohighlight">\(100\,000\)</span> trials per
+entry, with Monte Carlo standard error at most <span class="math notranslate nohighlight">\(0.16\)</span> percentage points
+for a fixed decoder.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">syndrome</span> <span class="n">error</span>    <span class="mf">0.0</span>   <span class="mf">0.02</span>   <span class="mf">0.05</span>    <span class="mf">0.1</span>    <span class="mf">0.2</span>
+  <span class="n">none</span>             <span class="mf">28.5</span>   <span class="mf">28.5</span>   <span class="mf">28.5</span>   <span class="mf">28.5</span>   <span class="mf">28.5</span>
+  <span class="n">lookup</span>            <span class="mf">3.4</span>   <span class="mf">12.3</span>   <span class="mf">25.2</span>   <span class="mf">40.5</span>   <span class="mf">49.8</span>
+  <span class="n">repeat</span>            <span class="mf">8.6</span>    <span class="mf">9.2</span>   <span class="mf">10.8</span>   <span class="mf">15.4</span>   <span class="mf">28.3</span>
+  <span class="nb">filter</span>            <span class="mf">3.4</span>    <span class="mf">9.1</span>   <span class="mf">10.7</span>   <span class="mf">13.9</span>   <span class="mf">19.5</span>
+  <span class="n">learned</span>           <span class="mf">3.4</span>   <span class="mf">10.7</span>   <span class="mf">12.6</span>   <span class="mf">14.9</span>   <span class="mf">25.3</span>
+</pre></div>
+</div>
+<p>Without corrections each bit has odd flip parity after <span class="math notranslate nohighlight">\(n\)</span> rounds
+with probability <span class="math notranslate nohighlight">\(r=[1-(1-2p)^n]/2\)</span>. Independence gives a majority
+error with probability <span class="math notranslate nohighlight">\(3r^2-2r^3\)</span>, or <span class="math notranslate nohighlight">\(28.60\%\)</span> here. This explains the
+first row. At <span class="math notranslate nohighlight">\(q=0.10\)</span>, reacting to every report does worse than leaving
+the register alone (Figure 22.7).</p>
+<p>Why does the learned table sometimes act immediately on <span class="math notranslate nohighlight">\(11\)</span>?
+After <span class="math notranslate nohighlight">\(00\)</span> and no correction it acts on <span class="math notranslate nohighlight">\(11\)</span> but waits on <span class="math notranslate nohighlight">\(01\)</span>.
+From a clean register, a false <span class="math notranslate nohighlight">\(11\)</span> requires two wrong syndrome bits,
+while a false <span class="math notranslate nohighlight">\(01\)</span> needs only one. We can check the first-round posterior
+by summing over all eight patterns, including double flips.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">qec</span> <span class="kn">import</span> <span class="n">PATTERNS</span><span class="p">,</span> <span class="n">transition_matrix</span><span class="p">,</span> <span class="n">likelihood</span>
+
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">transition_matrix</span><span class="p">(</span><span class="mf">0.02</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">likelihood</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)[</span><span class="n">s</span><span class="p">]</span>
+    <span class="n">marginal</span> <span class="o">=</span> <span class="p">(</span><span class="n">weights</span> <span class="o">/</span> <span class="n">weights</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">@</span> <span class="n">PATTERNS</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">02b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">marginal</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">marginal</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">s</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The probability that qubit 3 is wrong after <span class="math notranslate nohighlight">\(01\)</span> is <span class="math notranslate nohighlight">\(0.274\)</span>, whereas
+qubit 2 after <span class="math notranslate nohighlight">\(11\)</span> has probability <span class="math notranslate nohighlight">\(0.793\)</span>. These are first-round
+probabilities. Later the prior depends on the entire history, which
+the short Q-table retains only in part.</p>
+<p><img alt="Five decoders for the three-qubit repetition code with a flip probabil" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_qec.png" /></p>
+<p><em>Figure 22.7: Five decoders for the three-qubit repetition code with a flip probability of <span class="math notranslate nohighlight">\(0.02\)</span> per round.  <strong>(a)</strong> Logical failures after 30 rounds against the probability of a wrong syndrome bit. <strong>(b)</strong> Logical failures against the number of rounds for a syndrome error of <span class="math notranslate nohighlight">\(0.05\)</span>.</em></p>
+</section>
+<section id="fields-landscapes-and-records">
+<h2><span class="section-number">22.7. </span>Fields, landscapes and records<a class="headerlink" href="#fields-landscapes-and-records" title="Link to this heading">#</a></h2>
+<p>Three further examples mark the edges of the method: a state which is a
+field, a simulation which is too expensive to explore at random, and a
+problem in which the agent may not act at all.</p>
+<section id="a-heated-rod-with-bounded-power">
+<h3><span class="section-number">22.7.1. </span>A heated rod with bounded power<a class="headerlink" href="#a-heated-rod-with-bounded-power" title="Link to this heading">#</a></h3>
+<p>The temperature <span class="math notranslate nohighlight">\(u(x,t)\)</span> of a rod follows the heat equation with a heater
+whose power <span class="math notranslate nohighlight">\(a(t)\)</span> is the action,</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial u}{\partial t}=\kappa\frac{\partial^2u}{\partial x^2}
+  +b(x)\,a(t),\qquad u(0,t)=u(1,t)=0 .\tag{22.8}
+\]</div>
+<p>The rod starts cold. With <span class="math notranslate nohighlight">\(\kappa=0.1\)</span>, an implicit Euler step on
+39 interior points gives <span class="math notranslate nohighlight">\(u_{t+1}=Au_t+Ba_t\)</span>. The target <span class="math notranslate nohighlight">\(u^*\)</span> is the
+steady profile for unit power. We take <span class="math notranslate nohighlight">\(\Delta x=1/40\)</span>, <span class="math notranslate nohighlight">\(\Delta t=0.02\)</span>,
+<span class="math notranslate nohighlight">\(0\le a_t\le4\)</span> and minimize</p>
+<div class="math notranslate nohighlight">
+\[
+J=\Delta t\sum_{t=0}^{99}\left[
+ \Delta x\sum_{i=1}^{39}(u_{i,t+1}-u^*_i)^2+0.01(a_t-1)^2\right].
+\]</div>
+<p>Holding <span class="math notranslate nohighlight">\(a_t=1\)</span> costs <span class="math notranslate nohighlight">\(0.1662\)</span>. Without power bounds the full-field
+linear-quadratic regulator of Section <em>A bound from linear control theory</em> costs <span class="math notranslate nohighlight">\(0.06631\)</span>.
+To check the bounds independently, stack the fields into one vector
+<span class="math notranslate nohighlight">\(M\mathbf a\)</span>, where the blocks of <span class="math notranslate nohighlight">\(M\)</span> are powers of <span class="math notranslate nohighlight">\(A\)</span> times <span class="math notranslate nohighlight">\(B\)</span>.
+This gives a strictly convex quadratic in the 100 powers. Its derivative
+must vanish at free components, be nonnegative at zero and nonpositive
+at four. These conditions are sufficient here.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">rod</span> <span class="kn">import</span> <span class="n">box_reference</span>
+
+<span class="n">free</span><span class="p">,</span> <span class="n">bounded</span><span class="p">,</span> <span class="n">power</span><span class="p">,</span> <span class="n">residual</span> <span class="o">=</span> <span class="n">box_reference</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Costs&quot;</span><span class="p">,</span> <span class="n">free</span><span class="p">,</span> <span class="n">bounded</span><span class="p">,</span> <span class="s2">&quot;first powers&quot;</span><span class="p">,</span> <span class="n">power</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">free</span> <span class="o">&lt;</span> <span class="n">bounded</span> <span class="ow">and</span> <span class="n">residual</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">power</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="mi">4</span><span class="p">)</span> <span class="ow">and</span> <span class="n">power</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">4</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The bounded minimum is <span class="math notranslate nohighlight">\(0.06727\)</span>. The first three powers are four,
+followed by <span class="math notranslate nohighlight">\(3.787\)</span>. Clipping the feedback happens to give the same
+trajectory in this example. Clipping alone offers no such guarantee
+in general.</p>
+<p>What can we do with only five noisy sensors? One episode with varying
+power supplies 99 adjacent pairs of sensor readings to fit a linear
+model. Designing feedback for this model gives mean cost <span class="math notranslate nohighlight">\(0.0674\)</span> on
+the solver. Direct search for a feedback gain reaches <span class="math notranslate nohighlight">\(0.0673\)</span> after
+160 episodes. The simple dynamics make model fitting economical here.</p>
+<p>Now impose a temperature limit of <span class="math notranslate nohighlight">\(1.05\)</span>. The full-field reference
+above reaches <span class="math notranslate nohighlight">\(1.153\)</span>. A <em>safety filter</em> reduces power to constrain
+the predicted next reading at <span class="math notranslate nohighlight">\(x=0.2\)</span> whenever feasible. With models
+fitted to five episodes and no margin, all 20 fits violate the physical
+limit under the same evaluation noise. At step 26 of one run the peak is
+<span class="math notranslate nohighlight">\(1.071\)</span> at <span class="math notranslate nohighlight">\(x=0.225\)</span>, while the field at <span class="math notranslate nohighlight">\(x=0.2\)</span> is <span class="math notranslate nohighlight">\(1.055\)</span> and the
+noisy reading there is <span class="math notranslate nohighlight">\(1.056\)</span>. A margin of <span class="math notranslate nohighlight">\(0.03\)</span> prevents violations
+in these tests at cost <span class="math notranslate nohighlight">\(0.0688\)</span> (Figure 22.8).</p>
+<p>During policy search the proposed gains vary much more. Over five seeds
+the mean numbers of unsafe episodes out of 640 are 579 without a
+constraint, 48 with a penalty and 188 with a filter margin of <span class="math notranslate nohighlight">\(0.03\)</span>.
+At margin <span class="math notranslate nohighlight">\(0.05\)</span> we observe none. The margin needed during exploration
+can exceed the one that worked for the fitted controller.</p>
+<p><img alt="A limit on the temperature of the rod.  a The highest temperature in t" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_safety.png" /></p>
+<p><em>Figure 22.8: A limit on the temperature of the rod.  <strong>(a)</strong> The highest temperature in the rod against time for the clipped full-field feedback, and behind a safety filter with margins of 0 and <span class="math notranslate nohighlight">\(0.03\)</span>; the filter with no margin exceeds the limit which it was given.  <strong>(b)</strong> The cost during a model-free search for a feedback gain, without a constraint, with a penalty, and behind the filter with a margin of <span class="math notranslate nohighlight">\(0.05\)</span>.</em></p>
+<div class="tip admonition">
+<p class="admonition-title">Which temperature is constrained?</p>
+<p>A penalty discourages a
+violation. A feasible one-step filter bounds a prediction at one sensor.
+To guarantee a limit over the entire rod one would also need bounds on
+spatial variation, prediction errors and measurement noise, as well as
+a feasible action at future steps. Zero observed violations in a finite
+test cannot establish those conditions.</p>
+</div>
+</section>
+<section id="where-to-start-the-next-simulation">
+<h3><span class="section-number">22.7.2. </span>Where to start the next simulation<a class="headerlink" href="#where-to-start-the-next-simulation" title="Link to this heading">#</a></h3>
+<p>Consider a particle moving between three wells separated by barriers
+of <span class="math notranslate nohighlight">\(10\,k_BT\)</span>. The mean passage time from the left well to the right
+one is about <span class="math notranslate nohighlight">\(1.52\)</span> million steps. We can afford 400 trajectories of
+200 steps. Where should we restart? Over 50 runs, continuing the previous
+trajectory finds 1.12 wells on average. Starting at a random visited site
+finds 2.50. Restarting at a visited site with the fewest recorded
+departures finds all three in every run.</p>
+<p>The resulting histogram describes the restart rule as well as the
+physics. For this Markov chain the conditional probability <span class="math notranslate nohighlight">\(P_{ij}\)</span> of
+a step from <span class="math notranslate nohighlight">\(i\)</span> to <span class="math notranslate nohighlight">\(j\)</span> is unchanged by choosing the start from past
+data. Count only genuine simulated transitions, omitting the artificial
+jumps at restarts. Estimate each row by
+<span class="math notranslate nohighlight">\(\widehat P_{ij}=N_{ij}/\sum_k N_{ik}\)</span>. For a reversible chain, detailed
+balance gives</p>
+<div class="math notranslate nohighlight">
+\[
+F_{i+1}-F_i=-k_BT\ln\frac{P_{i,i+1}}{P_{i+1,i}} .
+\]</div>
+<p>The estimate requires observations in both directions across each link.
+Sparse counts and the logarithm can produce finite-sample bias. In the
+budget scan from 200 to 800 trajectories the median error of the
+transition estimate falls from <span class="math notranslate nohighlight">\(0.76\)</span> to <span class="math notranslate nohighlight">\(0.36\)</span> in units of <span class="math notranslate nohighlight">\(k_BT\)</span>.
+The corresponding histogram errors are <span class="math notranslate nohighlight">\(0.99\)</span> and <span class="math notranslate nohighlight">\(1.06\)</span>.</p>
+</section>
+<section id="learning-from-records">
+<h3><span class="section-number">22.7.3. </span>Learning from records<a class="headerlink" href="#learning-from-records" title="Link to this heading">#</a></h3>
+<p>In a synthetic five-state treatment model each of eight steps offers
+three actions, no treatment, a low dose or a high dose. Recovery and
+failure are absorbing. The return is one for recovery by the end and
+zero otherwise. The simulated logging policy achieves <span class="math notranslate nohighlight">\(0.543\)</span> and the
+known-model optimum <span class="math notranslate nohighlight">\(0.681\)</span>. The example separates two questions
+about logged data [levine2020].</p>
+<p><strong>How well would a given policy have performed?.</strong>
+For target policy <span class="math notranslate nohighlight">\(\pi\)</span>, logging policy <span class="math notranslate nohighlight">\(\mu\)</span>, recorded history <span class="math notranslate nohighlight">\(H_t\)</span>
+and return <span class="math notranslate nohighlight">\(G_i\)</span> on trajectory <span class="math notranslate nohighlight">\(i\)</span>, ordinary importance sampling uses</p>
+<div class="math notranslate nohighlight">
+\[
+w_i=\prod_{t\,\text{before absorption}}
+ \frac{\pi(A_{it}\mid H_{it})}{\mu(A_{it}\mid H_{it})},
+ \qquad \widehat V=\frac1n\sum_{i=1}^n w_iG_i .
+\]</div>
+<p>The product stops at the horizon if absorption has not occurred.
+With known propensities, support wherever the target can act and no
+unmeasured confounding given the history, the common transition factors
+cancel in the trajectory likelihood ratio. This gives an unbiased
+estimator for a fixed policy. For a deterministic target a single
+mismatch makes the entire weight zero.</p>
+<p>Only <span class="math notranslate nohighlight">\(10.5\%\)</span> of trajectories match the optimal policy throughout.
+Across 200 data sets of 1000 records, using the known probabilities
+gives mean and standard deviation <span class="math notranslate nohighlight">\(0.686\pm0.964\)</span>. Fitting the logging
+probabilities on the same records, as in Figure 22.9,
+gives <span class="math notranslate nohighlight">\(0.688\pm1.039\)</span> and loses the general unbiasedness guarantee.
+Self-normalization divides the weighted sum by <span class="math notranslate nohighlight">\(\sum_i w_i\)</span> and gives
+<span class="math notranslate nohighlight">\(0.768\pm0.161\)</span>. It is undefined if all weights vanish. Planning with a
+fitted transition model to evaluate the fixed policy gives
+<span class="math notranslate nohighlight">\(0.680\pm0.021\)</span>. The smaller spread relies on the model assumptions.</p>
+<p><strong>How well does a policy selected from the data perform?.</strong>
+With 30 records, optimizing the fitted model gives an estimated value of
+<span class="math notranslate nohighlight">\(0.739\)</span> but the selected policy achieves only <span class="math notranslate nohighlight">\(0.601\)</span> in the simulator.
+Selection favors chance overestimates (Section <em>What a Q-network believes</em>).
+A pessimistic rule that penalizes poorly sampled actions achieves
+<span class="math notranslate nohighlight">\(0.612\)</span>. With 1000 records the two values are <span class="math notranslate nohighlight">\(0.679\)</span> and <span class="math notranslate nohighlight">\(0.678\)</span>.
+The small difference illustrates why pessimism should be tested against
+a baseline across data budgets.</p>
+<p><img alt="Learning from the records of a treatment problem. a Three estimates of" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_offline.png" /></p>
+<p><em>Figure 22.9: Learning from the records of a treatment problem. <strong>(a)</strong> Three estimates of the value of the optimal policy from 1000 records, for 200 data sets: importance sampling, weighted importance sampling and a fitted model. The dotted line is the true value. <strong>(b)</strong> The true value of a policy learned from the records against their number, for the greedy and the pessimistic variant, with the value which the model of the greedy policy promised.</em></p>
+<p>Now suppose <span class="math notranslate nohighlight">\(30\%\)</span> of simulated patients have a persistent hidden
+frailty that affects both treatment and response. With <span class="math notranslate nohighlight">\(200\,000\)</span>
+observational records, a pooled transition model assigns value <span class="math notranslate nohighlight">\(0.281\)</span>
+to always giving the high dose. Fitting that same model to randomized
+actions gives <span class="math notranslate nohighlight">\(0.411\)</span>. The simulator value is <span class="math notranslate nohighlight">\(0.416\)</span>. Randomization
+breaks the dependence of treatment on frailty, yet pooling over the
+unobserved type can still make a state-only model inaccurate. In
+particular, the mix of types reaching a state can depend on the past.
+Collecting more records under the original logging policy cannot by
+itself justify a causal interpretation.</p>
+</section>
+</section>
+<section id="a-map-of-the-methods">
+<h2><span class="section-number">22.8. </span>A map of the methods<a class="headerlink" href="#a-map-of-the-methods" title="Link to this heading">#</a></h2>
+<p>The four chapters of this part introduced many methods, and the examples
+were chosen to show that none of them is the best one.  Which method fits
+is decided by a few questions about the problem, and
+Table 22.2 collects them.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Situation</p></th>
+<th class="head"><p>Method</p></th>
+<th class="head"><p>Section</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>model known, state small</p></td>
+<td><p>dynamic programming</p></td>
+<td><p><em>Dynamic programming</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>model linear, cost quadratic</p></td>
+<td><p>linear-quadratic regulator</p></td>
+<td><p><em>A bound from linear control theory</em></p></td>
+</tr>
+<tr class="row-even"><td><p>model unknown, state small</p></td>
+<td><p>Q-learning, SARSA</p></td>
+<td><p><em>Temporal-difference learning</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>model unknown but simple</p></td>
+<td><p>fit the model, then plan</p></td>
+<td><p><em>A heated rod with bounded power</em></p></td>
+</tr>
+<tr class="row-even"><td><p>state large, actions discrete</p></td>
+<td><p>deep Q-network</p></td>
+<td><p><em>Deep Q-networks</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>state large, actions continuous</p></td>
+<td><p>policy gradient, PPO</p></td>
+<td><p><em>Proximal policy optimization</em>, <em>Continuous actions</em></p></td>
+</tr>
+<tr class="row-even"><td><p>interaction expensive</p></td>
+<td><p>posterior sampling, optimism</p></td>
+<td><p><em>Beliefs, bandits and regret</em>, <em>Posterior sampling for Markov decision processes</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>state hidden</p></td>
+<td><p>belief as state, filter</p></td>
+<td><p><em>The belief as state</em>, <em>Quantum devices</em></p></td>
+</tr>
+<tr class="row-even"><td><p>parameters of the device unknown</p></td>
+<td><p>randomize, then adapt</p></td>
+<td><p><em>Quantum devices</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>temperature limit</p></td>
+<td><p>test a filter and its margin</p></td>
+<td><p><em>A heated rod with bounded power</em></p></td>
+</tr>
+<tr class="row-even"><td><p>only records, no interaction</p></td>
+<td><p>fitted model, pessimism</p></td>
+<td><p><em>Learning from records</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 22.2: The methods of Chapters 19
+to 22, by the situation in which they apply.</em></p>
+<p>Five questions are useful across these examples.</p>
+<p><em>What is the reference?</em> For a small model, compute a solution or
+a bound. For a numerical reference, report the discretization and check
+the effect of refining it.</p>
+<p><em>What does the agent observe?</em> A decoder sees noisy parities.
+Keeping a belief or a short history can change the preferred correction.</p>
+<p><em>How long can we use new information?</em> With one pull left we
+maximize the immediate mean reward. With 70 left it may pay to try an
+untested arm even against an estimated success probability above <span class="math notranslate nohighlight">\(0.8\)</span>.</p>
+<p><em>Which objective did we specify?</em> Reward shaping can alter the
+optimal policy unless it preserves the return ordering
+(Proposition 19.6). A sensor threshold and a bound
+on a field maximum are different objectives.</p>
+<p><em>Which physics can we use?</em> The shared Rabi response, the linear
+heat equation and the syndrome likelihood each reduce the data needed
+for a decision. Check the sensitivity to errors in these assumptions.</p>
+<p>The next chapter keeps the loop of observation, action and feedback and
+changes what stands in the place of the policy.</p>
+</section>
+<section id="summary-and-the-programs">
+<h2><span class="section-number">22.9. </span>Summary and the programs<a class="headerlink" href="#summary-and-the-programs" title="Link to this heading">#</a></h2>
+<p>The bandit measures the price of exploration in expected reward.
+Sharing the Rabi response across actions reduced mean calibration regret
+from <span class="math notranslate nohighlight">\(30.8\)</span> to <span class="math notranslate nohighlight">\(7.2\)</span> relative to independent-arm Thompson sampling.
+Posterior sampling in a Markov decision process commits to a sampled
+model for an episode. When feasible, planning directly in belief space
+values future information through Eq. (22.7).
+For a neural ensemble we can test whether disagreement predicts error
+on a reference problem.</p>
+<p>The physical examples distinguish what can be simulated, measured and
+inferred. In particular, an adaptive restart rule changes the distribution
+of visits, and an offline policy cannot gather missing evidence. Both
+cases require us to account for how the data were obtained.</p>
+<p>The programs are in the directory</p>
+<p>{<code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms/chapter22_bayesian_and_applications</span></code>}.</p>
+<p>The numbered examples also appear in the notebook</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc/LectureNotes/chapter22.ipynb</span></code>.</p>
+<p>Run the cells in order within the repository with NumPy and SciPy.
+The full experiments use the following modules.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bandits.py</span></code>, <code class="docutils literal notranslate"><span class="pre">calibration.py</span></code> and <code class="docutils literal notranslate"><span class="pre">psrl.py</span></code>
+– the Beta posterior and the five rules, the calibration of a
+pulse, and posterior sampling on the frozen lake
+(<code class="docutils literal notranslate"><span class="pre">frozenlake.py</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">belief.py</span></code> and <code class="docutils literal notranslate"><span class="pre">corridor.py</span></code> – the sensing problem,
+the Bayes-adaptive bandit and the corridor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ensemble_dqn.py</span></code> – the ensemble of Q-networks (PyTorch),
+with <code class="docutils literal notranslate"><span class="pre">dqn.py</span></code>, <code class="docutils literal notranslate"><span class="pre">oscillator.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dp_oscillator.py</span></code> of Chapter 21; and
+<code class="docutils literal notranslate"><span class="pre">gp.py</span></code>, a Gaussian process for one of the exercises.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">circuits.py</span></code>, <code class="docutils literal notranslate"><span class="pre">pulses.py</span></code> and <code class="docutils literal notranslate"><span class="pre">qec.py</span></code> –
+the three quantum examples.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rod.py</span></code>, <code class="docutils literal notranslate"><span class="pre">sampling.py</span></code> and <code class="docutils literal notranslate"><span class="pre">offline.py</span></code> –
+the heated rod, the adaptive sampling and the synthetic treatment model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exp_bandits.py</span></code>, <code class="docutils literal notranslate"><span class="pre">exp_beliefs.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">exp_quantum.py</span></code> and <code class="docutils literal notranslate"><span class="pre">exp_applications.py</span></code> – the
+experiments behind the figures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_chapter22.py</span></code> – runs the modules and the
+experiments and prints 18 blocks of output. The reference file
+<code class="docutils literal notranslate"><span class="pre">chapter22.txt</span></code> retains the PyTorch 2.15 ensemble results.
+Neural training depends on the software version and seed.
+The review directory includes a separate PyTorch 2.7.0 run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_quotes.py</span></code> – checks that the output and the
+listings in the chapter are those of the programs.</p></li>
+</ul>
+<p>Weeks 7–10 of FYS4425/9425 [fys4425slides] cover bandits and
+posterior sampling, belief states and ensembles, quantum applications,
+and the rod, landscape and records examples, respectively. The script
+<code class="docutils literal notranslate"><span class="pre">BookFigures/ch22_figures.py</span></code> generates the nine figures.</p>
+</section>
+<section id="exercises">
+<h2><span class="section-number">22.10. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="warm-up-exercises">
+<h3><span class="section-number">22.10.1. </span>Warm-up exercises<a class="headerlink" href="#warm-up-exercises" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Conjugacy.</strong>  Derive Eq. (22.1) from Bayes’
+rule.  For ten observations with seven successes, compute the
+posterior mean for the priors <span class="math notranslate nohighlight">\(\mathrm{Beta}(1,1)\)</span>,
+<span class="math notranslate nohighlight">\(\mathrm{Beta}(8,2)\)</span> and <span class="math notranslate nohighlight">\(\mathrm{Beta}(2,8)\)</span>. Repeat the same
+block of seven successes and three failures. After how many
+complete blocks is the range of the three means below <span class="math notranslate nohighlight">\(0.01\)</span>?</p></li>
+<li><p><strong>The constant of Lai and Robbins.</strong>  Compute the right-hand
+side of Eq. (22.3) for the five arms of
+Section <em>Beliefs, bandits and regret</em>.  Which arm contributes most, and
+why is it not the worst one?</p></li>
+<li><p><strong>Greedy and stuck.</strong>  For two arms with <span class="math notranslate nohighlight">\(\mu_1=0.6\)</span> and
+<span class="math notranslate nohighlight">\(\mu_2=0.5\)</span> and uniform priors, estimate by simulation the
+fraction of runs with no pulls of the first arm in rounds
+2501–5000. Vary the horizon. How does this fraction change with
+<span class="math notranslate nohighlight">\(\mathrm{Beta}(5,1)\)</span> as the prior for both arms?</p></li>
+<li><p><strong>The value of one reading.</strong>  Verify the value <span class="math notranslate nohighlight">\(0.440\)</span> of
+Section <em>The belief as state</em> by hand from
+Eqs. (22.6) and (22.7), and
+find the largest cost at which one reading is still worth taking
+at <span class="math notranslate nohighlight">\(b=0.5\)</span>.</p></li>
+<li><p><strong>Two readings.</strong>  Explain without calculation why a second
+reading adds nothing at <span class="math notranslate nohighlight">\(b=0.5\)</span> when the first one is free to be
+acted on, and why a third one does.</p></li>
+<li><p><strong>The margin.</strong>  Run <code class="docutils literal notranslate"><span class="pre">rod.py</span></code> with safety margins from
+0 to <span class="math notranslate nohighlight">\(0.05\)</span>.  Plot the highest temperature and the cost against
+the margin, and determine the smallest margin for which the limit
+holds in all 20 experiments.</p></li>
+<li><p><strong>Importance weights.</strong> Estimate the fraction of trajectories
+that agree with the optimal policy up to absorption or the horizon.
+Compute <span class="math notranslate nohighlight">\((\sum_i w_i)^2/\sum_i w_i^2\)</span> when defined and discuss why
+large weights reduce this effective sample size.</p></li>
+<li><p><strong>A Gaussian process as a model of uncertainty.</strong>  The
+module <code class="docutils literal notranslate"><span class="pre">gp.py</span></code> fits a Gaussian process to noisy values of a
+function and chooses the next point where the posterior standard
+deviation is largest.  Compare the error after 20 points with that
+of 20 random points, and test the calibration of the posterior as
+in Table 22.1.</p></li>
+<li><p><strong>Paired evaluations.</strong> At <span class="math notranslate nohighlight">\(q=0.05\)</span> run lookup, repeat and
+filter on identical flip and readout sequences. For each trial
+record the difference between the two failure indicators for
+repeat and filter. Estimate the standard error of their mean
+difference and compare it with an independent-sample calculation.
+Why does using the same noise for both test policies help, while
+reusing training noise during testing can be misleading?</p></li>
+<li><p><strong>What does the ensemble estimate?</strong> Prove that the mean
+of the member maxima is at least the maximum of the action means.
+Give a two-member, two-action example with strict inequality.
+When is equality possible? Explain why the gap between the two
+estimates need not measure the error of either one.</p></li>
+</ol>
+</section>
+<section id="project-exercise-on-pulse-calibration">
+<h3><span class="section-number">22.10.2. </span>Project exercise on pulse calibration<a class="headerlink" href="#project-exercise-on-pulse-calibration" title="Link to this heading">#</a></h3>
+<p>Before extending the model, reproduce the comparison of two durations
+in Section <em>Calibrating a pulse with a shared physical model</em>. We can differentiate the response
+with respect to <span class="math notranslate nohighlight">\(\Omega\)</span> using a centered difference. We use the same
+detuning grid on both sides to avoid sampling noise in the derivative.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">calibration</span> <span class="kn">import</span> <span class="n">excitation</span>
+
+<span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
+<span class="n">h</span> <span class="o">=</span> <span class="mf">1e-5</span>
+<span class="n">lower</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">excitation</span><span class="p">(</span><span class="n">tau</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span> <span class="o">-</span> <span class="n">h</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">h</span><span class="p">])</span>
+<span class="n">slope</span> <span class="o">=</span> <span class="p">(</span><span class="n">upper</span> <span class="o">-</span> <span class="n">lower</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">slope</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;duration, response, derivative, information&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">((</span><span class="n">tau</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">info</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">info</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Check convergence as <span class="math notranslate nohighlight">\(h\)</span> decreases. Next, change the number of detuning
+points. Which source of numerical error dominates? Explain why these
+two tests address different approximations.</p>
+<p>A device has two unknown parameters, the Rabi frequency <span class="math notranslate nohighlight">\(\Omega\)</span> and a
+constant detuning <span class="math notranslate nohighlight">\(\Delta_0\)</span>, and you have a budget of 500 shots to find
+the pulse length and the drive frequency which maximize the probability of inversion. Use <span class="math notranslate nohighlight">\(\Omega\)</span> uniform on <span class="math notranslate nohighlight">\([1.6,2.4]\)</span> and
+<span class="math notranslate nohighlight">\(\Delta_0\)</span> independently uniform on <span class="math notranslate nohighlight">\([-0.6,0.6]\)</span>. Combine the 17
+durations with offsets <span class="math notranslate nohighlight">\(u=-0.6,-0.3,0,0.3,0.6\)</span>. Replace <span class="math notranslate nohighlight">\(\Delta\)</span> by
+<span class="math notranslate nohighlight">\(\Delta_0-u\)</span>. Explain why a single offset leaves a sign ambiguity.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chapter21.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">21. </span>Chapter 21: Deep Reinforcement Learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chapter23.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">23. </span>Chapter 23: From Reinforcement Learning to AI Agents</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beliefs-bandits-and-regret">22.1. Beliefs, bandits and regret</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calibrating-a-pulse-with-a-shared-physical-model">22.2. Calibrating a pulse with a shared physical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#posterior-sampling-for-markov-decision-processes">22.3. Posterior sampling for Markov decision processes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-belief-as-state">22.4. The belief as state</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uncertainty-with-networks-ensembles">22.5. Uncertainty with networks: ensembles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quantum-devices">22.6. Quantum devices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fields-landscapes-and-records">22.7. Fields, landscapes and records</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-heated-rod-with-bounded-power">22.7.1. A heated rod with bounded power</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-start-the-next-simulation">22.7.2. Where to start the next simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-from-records">22.7.3. Learning from records</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-map-of-the-methods">22.8. A map of the methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">22.9. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">22.10. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">22.10.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-exercise-on-pulse-calibration">22.10.2. Project exercise on pulse calibration</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Morten Hjorth-Jensen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

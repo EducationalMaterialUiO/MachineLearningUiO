@@ -60,6 +60,7 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'intro';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/intro.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Course setting" href="schedule.html" />
@@ -204,7 +205,7 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
 <ul class="nav bd-sidenav">
@@ -214,17 +215,26 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Boltzmann Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Variational Autoencoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Diffusion Models and Normalizing Flows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Generative Adversarial Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="conclusions.html">18. Chapter 18: Concluding remarks and perspectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
 </ul>
 
     </div>
@@ -266,6 +276,21 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
 
 
 
@@ -375,9 +400,9 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applied-data-analysis-and-machine-learning-fys-stk3155-4155">Applied Data Analysis and Machine Learning — FYS-STK3155/4155</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-material-is-organised">How the material is organised</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-notebooks">Working with the notebooks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-and-background">Prerequisites and background</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-technologies">Required technologies</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-distributions">Python distributions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-python-libraries">Useful Python libraries</a></li>
 </ul>
 </li>
@@ -397,34 +422,64 @@ document.write(`
 <h1>Machine Learning and the Physical Sciences<a class="headerlink" href="#machine-learning-and-the-physical-sciences" title="Link to this heading">#</a></h1>
 <section id="applied-data-analysis-and-machine-learning-fys-stk3155-4155">
 <h2>Applied Data Analysis and Machine Learning — FYS-STK3155/4155<a class="headerlink" href="#applied-data-analysis-and-machine-learning-fys-stk3155-4155" title="Link to this heading">#</a></h2>
-<p>Welcome. This Jupyter-book is the executable companion to the textbook
-<em>Machine Learning and the Physical Sciences: From discriminative methods to
-generative methods and reinforcement learning</em>. It covers the same material as
-the printed book, chapter for chapter, with every program in a cell you can
-edit and run.</p>
-<p><strong>Start with the <a class="reference internal" href="introduction.html"><span class="std std-doc">Introduction</span></a>.</strong> It says what machine
-learning is taken to mean here, what the book aims to do, how the seventeen
-chapters fit together, which routes through them make sense, and what ethical
-obligations come with the material. Everything that used to be summarised on
-this page — the learning outcomes, the list of topics, the choice of
-programming language — is developed there properly.</p>
-<p>This page keeps only the practical matters: what you need to know beforehand,
-and what you need installed.</p>
+<p>This Jupyter Book accompanies <em>Machine Learning and the Physical Sciences</em>.
+The <a class="reference internal" href="introduction.html"><span class="std std-doc">Introduction</span></a> suggests reading routes and gives one
+question for each of the 24 chapters. In the <a class="reference internal" href="conclusions.html"><span class="std std-doc">concluding chapter</span></a>
+we return to the experiments and ask which checks to carry over to a new problem.</p>
 </section>
 <section id="how-the-material-is-organised">
 <h2>How the material is organised<a class="headerlink" href="#how-the-material-is-organised" title="Link to this heading">#</a></h2>
-<p>The book is in five parts. Part I builds the mathematical and statistical
-basis, Part II the classical methods of statistical learning, Part III deep
-learning, Part IV generative modelling, and Part V looks towards reinforcement
-learning. A closing chapter draws the whole together and says where these
-methods are being taken in the sciences.</p>
-<p>Each chapter develops the theory with the algebra shown, checks every result
-that can be checked numerically against a program printed in the text, and
-closes with a summary and a graded set of exercises. Every number quoted in
-the text is produced by one of those programs, and every figure is generated
-by running it, so anything here can be reproduced on a laptop in minutes.</p>
-<p>Alongside the chapters you will find the weekly lecture notebooks, the weekly
-exercise sets and the project descriptions for the current semester.</p>
+<p>The unnumbered introduction is followed by six parts.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Chapters</p></th>
+<th class="head"><p>Subject</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I</p></td>
+<td><p>1–2</p></td>
+<td><p><a class="reference internal" href="chapter1.html"><span class="std std-doc">Linear algebra</span></a>, probability and statistics</p></td>
+</tr>
+<tr class="row-odd"><td><p>II</p></td>
+<td><p>3–7</p></td>
+<td><p><a class="reference internal" href="chapter3.html"><span class="std std-doc">Linear regression</span></a>, optimisation, classification and ensembles</p></td>
+</tr>
+<tr class="row-even"><td><p>III</p></td>
+<td><p>8–14</p></td>
+<td><p><a class="reference internal" href="chapter8.html"><span class="std std-doc">Neural networks</span></a>, differential equations and deep learning architectures</p></td>
+</tr>
+<tr class="row-odd"><td><p>IV</p></td>
+<td><p>15–18</p></td>
+<td><p><a class="reference internal" href="chapter15.html"><span class="std std-doc">Generative methods</span></a>, from Boltzmann machines to adversarial training</p></td>
+</tr>
+<tr class="row-even"><td><p>V</p></td>
+<td><p>19–23</p></td>
+<td><p><a class="reference internal" href="chapter19.html"><span class="std std-doc">Reinforcement learning</span></a>, control, uncertainty and <a class="reference internal" href="chapter23.html"><span class="std std-doc">AI agents</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>VI</p></td>
+<td><p>24</p></td>
+<td><p><a class="reference internal" href="conclusions.html"><span class="std std-doc">Concluding remarks and perspectives</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You can also follow one experiment. For the seven-atom cluster, begin with
+the interaction in <a class="reference internal" href="chapter14.html"><span class="std std-doc">Chapter 14</span></a>. Compare numerical integration
+in <a class="reference internal" href="chapter9.html"><span class="std std-doc">Chapter 9</span></a>, recurrent prediction in <a class="reference internal" href="chapter11.html"><span class="std std-doc">Chapter 11</span></a>
+and attention in <a class="reference internal" href="chapter13.html"><span class="std std-doc">Chapter 13</span></a>. Which model would you choose
+to predict one step? What evidence would you need to trust a long trajectory?</p>
+</section>
+<section id="working-with-the-notebooks">
+<h2>Working with the notebooks<a class="headerlink" href="#working-with-the-notebooks" title="Link to this heading">#</a></h2>
+<p>The introduction and Chapter 24 are reading guides. The chapters in between
+include editable examples. For longer experiments, use the named scripts,
+supporting modules and recorded runs in <code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms</span></code> in the
+source repository. A short run can check your setup. For a numerical comparison,
+match the training budget, data split and evaluation procedure to those in the
+chapter. The figures are in <code class="docutils literal notranslate"><span class="pre">doc/BookML/BookFigures</span></code> and the citation keys
+refer to <code class="docutils literal notranslate"><span class="pre">doc/BookML/references.bib</span></code>.</p>
 </section>
 <section id="prerequisites-and-background">
 <h2>Prerequisites and background<a class="headerlink" href="#prerequisites-and-background" title="Link to this heading">#</a></h2>
@@ -451,50 +506,35 @@ such as <a class="reference external" href="https://github.com/">GitHub</a> or <
 is strongly recommended. If Git is new to you, this
 <a class="reference external" href="https://www.youtube.com/watch?v=RGOj5yH7evk">introduction</a> is a good starting
 point.</p>
-<p>We make extensive use of Python and its libraries. You can also use compiled
-languages such as C++, Rust, Julia or Fortran where speed matters — the book
-gives C++ and Fortran versions of several algorithms — but the focus of the
-lectures is on Python.</p>
-<p>If you have Python installed and are comfortable installing packages, the
-following will cover most of what is needed:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>ipython<span class="w"> </span>scikit-learn<span class="w"> </span>sympy<span class="w"> </span>pandas<span class="w"> </span>pillow
+<p>The examples use Python. Start with an environment for the course and
+install the packages needed by the example you want to run. The following
+command covers many of the introductory calculations.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>jupyterlab<span class="w"> </span>scikit-learn<span class="w"> </span>sympy<span class="w"> </span>pandas<span class="w"> </span>pillow
 </pre></div>
 </div>
-<p>On macOS we recommend installing <a class="reference external" href="https://brew.sh/">Homebrew</a> after Xcode, and
-then <code class="docutils literal notranslate"><span class="pre">brew</span> <span class="pre">install</span> <span class="pre">python3</span></code>. On Linux, <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt-get</span> <span class="pre">install</span> <span class="pre">python3</span></code> or the
-equivalent for your distribution.</p>
-<section id="python-distributions">
-<h3>Python distributions<a class="headerlink" href="#python-distributions" title="Link to this heading">#</a></h3>
-<p>If you would rather not set up dependencies and paths yourself,
-<a class="reference external" href="https://docs.anaconda.com/">Anaconda</a> is an open-source distribution of
-Python and R for large-scale data processing, predictive analytics and
-scientific computing, with package versions managed by <code class="docutils literal notranslate"><span class="pre">conda</span></code>.
-<a class="reference external" href="https://colab.research.google.com/">Google Colab</a> is a free Jupyter notebook
-environment that requires no setup at all and runs entirely in the cloud.</p>
-</section>
+<p>A local notebook server or a hosted environment can run the notebooks.
+When moving a notebook, bring along any data, figures and modules it uses
+and preserve the relative paths. Building the book itself is a separate
+task. The documentation dependencies are listed in <code class="docutils literal notranslate"><span class="pre">doc/LectureNotes/requirements.txt</span></code>.</p>
 <section id="useful-python-libraries">
 <h3>Useful Python libraries<a class="headerlink" href="#useful-python-libraries" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://www.numpy.org/">NumPy</a> — large multi-dimensional arrays and
 matrices, with a large collection of mathematical functions to operate on
-them. Used in every chapter.</p></li>
+them.</p></li>
 <li><p><a class="reference external" href="https://www.scipy.org/">SciPy</a> — algorithms for mathematics, science and
 engineering built on NumPy.</p></li>
 <li><p><a class="reference external" href="https://matplotlib.org/">Matplotlib</a> — 2D plotting, producing
-publication-quality figures. Every figure in this book is made with it.</p></li>
+publication-quality figures. Some diagrams in the book use TikZ.</p></li>
 <li><p><a class="reference external" href="https://pandas.pydata.org/">pandas</a> — data structures and data analysis
 tools for labelled tabular data.</p></li>
 <li><p><a class="reference external" href="https://scikit-learn.org/stable/">scikit-learn</a> — simple and efficient
-tools for machine learning and data mining; the reference implementation we
-compare our own code against in the classical chapters.</p></li>
-<li><p><a class="reference external" href="https://pytorch.org/">PyTorch</a> and
-<a class="reference external" href="https://www.tensorflow.org/">TensorFlow</a> — the two deep-learning
-frameworks. Chapters 10, 11, 13, 14, 15 and 17 each write the same model in
-both, and check the results against the implementation from scratch.</p></li>
-<li><p><a class="reference external" href="https://jax.readthedocs.io/en/latest/index.html">JAX</a> — composable
-transformations of Python and NumPy programs: automatic differentiation,
-vectorisation, parallelisation and just-in-time compilation. It has largely
-replaced <a class="reference external" href="https://github.com/HIPS/autograd">Autograd</a>.</p></li>
+tools for machine learning and reference implementations for comparisons.</p></li>
+<li><p><a class="reference external" href="https://pytorch.org/">PyTorch</a> and <a class="reference external" href="https://www.tensorflow.org/">TensorFlow</a>
+— frameworks used in selected neural network and generative examples.</p></li>
+<li><p><a class="reference external" href="https://jax.readthedocs.io/en/latest/index.html">JAX</a> — automatic differentiation,
+vectorisation and compilation for compatible functions. The graph network
+in Chapter 14 uses it to obtain forces from a learned energy.</p></li>
 <li><p><a class="reference external" href="https://www.sympy.org/en/index.html">SymPy</a> — symbolic mathematics, useful
 for checking a derivation by hand.</p></li>
 <li><p><a class="reference external" href="https://docs.xarray.dev/en/stable/">Xarray</a> — labelled multi-dimensional
@@ -506,10 +546,12 @@ arrays, convenient for scientific data sets.</p></li>
 <h2>Using and citing this material<a class="headerlink" href="#using-and-citing-this-material" title="Link to this heading">#</a></h2>
 <p>All source files, programs and figures are freely available. You are
 encouraged to use the code, modify it, and include it in publications, thesis
-work and your own lectures. If you find it useful, a reference is appreciated:
-M. Hjorth-Jensen, <em>Machine Learning and the Physical Sciences</em>, University of
+work and your own lectures. If you find it useful, a reference is appreciated.</p>
+<p>M. Hjorth-Jensen, <em>Machine Learning and the Physical Sciences</em>, University of
 Oslo.</p>
 </section>
+<div class="toctree-wrapper compound">
+</div>
 <div class="toctree-wrapper compound">
 </div>
 <div class="toctree-wrapper compound">
@@ -583,9 +625,9 @@ Oslo.</p>
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applied-data-analysis-and-machine-learning-fys-stk3155-4155">Applied Data Analysis and Machine Learning — FYS-STK3155/4155</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-material-is-organised">How the material is organised</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-notebooks">Working with the notebooks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-and-background">Prerequisites and background</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#required-technologies">Required technologies</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-distributions">Python distributions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-python-libraries">Useful Python libraries</a></li>
 </ul>
 </li>

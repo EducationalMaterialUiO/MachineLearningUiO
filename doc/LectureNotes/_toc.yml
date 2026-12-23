@@ -42,26 +42,30 @@ parts:
       - file: chapter11.ipynb  # Recurrent neural networks
       - file: chapter12.ipynb  # Autoencoders
       - file: chapter13.ipynb  # Transformers
+      - file: chapter14.ipynb  # Graph neural networks
 
   - caption: Generative Methods
     numbered: true
     chapters:
-      - file: chapter14.ipynb  # Boltzmann machines
-      - file: chapter15.ipynb  # Variational autoencoders
-      - file: chapter16.ipynb  # Diffusion models and normalizing flows
-      - file: chapter17.ipynb  # Generative adversarial networks
+      - file: chapter15.ipynb  # Boltzmann machines
+      - file: chapter16.ipynb  # Variational autoencoders
+      - file: chapter17.ipynb  # Diffusion models and normalizing flows
+      - file: chapter18.ipynb  # Generative adversarial networks
+
+  - caption: Reinforcement Learning
+    numbered: true
+    chapters:
+      - file: chapter19.ipynb  # Foundations of reinforcement learning
+      - file: chapter20.ipynb  # Policy gradient methods
+      - file: chapter21.ipynb  # Deep reinforcement learning
+      - file: chapter22.ipynb  # Bayesian reinforcement learning and applications
+      - file: chapter23.ipynb  # From reinforcement learning to AI agents
 
   - caption: Concluding remarks and perspectives
     numbered: true
     chapters:
       - file: conclusions.ipynb
 
-# Still to come, matching the remaining part of book.tex:
-#   - caption: Reinforcement Learning
-#     numbered: true
-#     chapters:
-#       - file: chapter18.ipynb
-#
 #  - caption: Projects
 #    numbered: false
 #    chapters:

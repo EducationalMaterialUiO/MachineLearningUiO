@@ -60,6 +60,7 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'introduction';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/introduction.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="1. Chapter 1: Linear Algebra for Machine Learning" href="chapter1.html" />
@@ -203,7 +204,7 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
 <ul class="nav bd-sidenav">
@@ -213,17 +214,26 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Boltzmann Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Variational Autoencoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Diffusion Models and Normalizing Flows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Generative Adversarial Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="conclusions.html">18. Chapter 18: Concluding remarks and perspectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
 </ul>
 
     </div>
@@ -265,6 +275,21 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
 
 
 
@@ -373,15 +398,16 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-a-small-and-probably-biased-introduction">Machine learning, a small and probably biased introduction</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-frequentist-approach-to-data-analysis">A frequentist approach to data analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediction-inference-and-causation">Prediction, inference and causation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-good-model">What is a good model?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aims-and-learning-outcomes">Aims and learning outcomes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-structure-of-this-book">The structure of this book</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-the-mathematical-and-statistical-basis">Part I: the mathematical and statistical basis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-classical-methods">Part II: classical methods</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iii-deep-learning">Part III: deep learning</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iv-generative-methods">Part IV: generative methods</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-v-and-the-concluding-chapter">Part V and the concluding chapter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-the-mathematical-and-statistical-basis">Part I – the mathematical and statistical basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-classical-methods">Part II – classical methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iii-deep-learning">Part III – deep learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iv-generative-methods">Part IV – generative methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-v-reinforcement-learning">Part V – reinforcement learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-vi-and-the-concluding-chapter">Part VI and the concluding chapter</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-read-this-book">How to read this book</a></li>
@@ -412,304 +438,226 @@ document.write(`
 \newcommand{\Prob}{\mathrm{Prob}}
 \newcommand{\mean}[1]{\langle #1 \rangle}
 \]</div>
-<p>During the last two decades there has been a swift and remarkable development
-of machine learning techniques and algorithms, and their impact is felt not
-only in science and technology but also in the humanities, the social
-sciences, medicine and law – indeed in almost every discipline one can name.
-The applications are innumerable, from self-driving cars to the solution of
-high-dimensional differential equations or complicated quantum mechanical
-many-body problems.  Machine learning is perceived by many as one of the main
-disruptive technologies of our time.</p>
-<p>Statistics, data science and machine learning form central fields of research
-in modern science.  They describe how to learn and make predictions from data,
-and they allow us to extract correlations about physical processes and the
-underlying laws of motion from large data sets.  Such large data sets appear
-frequently in essentially all disciplines, from the traditional science,
-technology, mathematics and engineering fields to life science, law,
-educational research, the humanities and the social sciences.  It has become
-more and more common to see research projects on big data in, for example, the
-social sciences, where extracting patterns from complicated survey data is one
-of many research directions.  A solid grasp of data analysis and machine
-learning is thus becoming central to scientific computing in many fields, and
-competences within machine learning and scientific computing are strongly
-requested by many potential employers.  The latter can hardly be overstated:
-familiarity with machine learning has almost become a prerequisite for many of
-the most interesting employment opportunities, whether in bioinformatics, life
-science, physics or finance, in the private or the public sector.  This author
-has had several students who were hired on the basis of their skills in
-scientific computing and data science, often with only a marginal knowledge of
-machine learning itself.</p>
-<p>Machine learning is a subfield of computer science, and is closely related to
-computational statistics.  It evolved from the study of pattern recognition in
-artificial intelligence research, and has made contributions to tasks like
-computer vision, natural language processing and speech recognition.  Many of
-the methods we study here are, however, just as strongly rooted in basic
-mathematics and physics.  A restricted Boltzmann machine is a spin system in
-thermal equilibrium; a diffusion model is a discretised stochastic
-differential equation; a convolutional layer is a discrete convolution, with
-all the Fourier theory that goes with it; and the algorithm that trains all of
-them is the chain rule.  This is not a coincidence, and the reader who comes
-to the subject from the physical sciences already possesses a good deal of
-what is needed.</p>
-<p>This introductory chapter says what machine learning is taken to mean here,
-what this book aims to do, how it is put together, and which ethical
-obligations come with the material.  The last of these is not an ornament.  We
-end the chapter with it deliberately.</p>
+<p>Suppose we are given ten successive snapshots of a cluster of seven
+atoms. Can we predict the eleventh? If we add our prediction to the
+sequence and repeat the calculation several hundred times, will we still
+recognise the motion of the cluster?</p>
+<p>The distinction between these two questions will keep us occupied in
+several chapters. We can fit the next positions directly. We can also
+try to infer the forces and let a numerical integrator advance the atoms.
+Or we can learn a single scalar function, the potential energy, and
+obtain all twenty-one force components by differentiation. If we happen
+to know the interaction, we have the additional luxury of being able to
+check each step of the calculation. Which of these checks would we still
+be able to make if the interaction were unknown?</p>
+<p>This book grew out of teaching data analysis and machine learning to
+students of the physical sciences. Much of the subject will already be
+familiar to such a reader. Fitting a straight line, sampling a spin
+system and integrating Newton’s equations all have a place here. What
+changes when some of the ingredients of the calculation have to be
+learned from data? Which uncertainties do we introduce, and how can we
+estimate them?</p>
+<p>The questions arise well beyond physics. In a survey the observations
+may come from the same households over several years. In a simulation
+they may be successive configurations of the same system. In either
+case it matters a great deal whether we want to predict another
+observation on a familiar system or the behaviour of a new one. The
+decision affects how we collect the data, how we divide them and what
+we can reasonably claim when we have fitted a model.</p>
+<p>We begin with the meaning we give to machine learning, outline the
+contents of the book and suggest several ways of reading it. We close
+with the responsibilities that accompany the use of data and models.</p>
 <section id="machine-learning-a-small-and-probably-biased-introduction">
 <h2>Machine learning, a small and probably biased introduction<a class="headerlink" href="#machine-learning-a-small-and-probably-biased-introduction" title="Link to this heading">#</a></h2>
-<p>Ideally, machine learning represents the science of giving computers the
-ability to learn without being explicitly programmed.  The idea is that there
-exist generic algorithms which can find patterns in a broad class of data sets
-without our having to write code specifically for each problem; the algorithm
-builds its own logic from the data.  One should however always keep in mind
-that machines and algorithms are to a large extent developed by humans, and
-that the insight and knowledge we have about a specific system play a central
-role when we develop a specific machine learning algorithm.  This book is
-written from that conviction.  Almost every chapter contains a place where
-knowing something about the problem – that an image is translation
-invariant, that a probability must be positive, that a differential equation
-must satisfy a boundary condition – buys more than a larger model would.</p>
-<p>Machine learning is an extremely rich field, in spite of its young age.  The
-increase in computational capability over the last decades has been followed
-by the development of methods for analysing and handling large data sets,
-relying heavily on statistics, computer science and mathematics.  Popular
-software libraries written in Python, such as
-<a class="reference external" href="http://scikit-learn.org/stable/">Scikit-learn</a>,
-<a class="reference external" href="https://www.tensorflow.org/">TensorFlow</a>,
-<a class="reference external" href="http://pytorch.org/">PyTorch</a> and
-<a class="reference external" href="https://keras.io/">Keras</a>, all freely available at their
-respective GitHub sites, encompass communities of developers numbering in the
-thousands or more, and the number of contributors keeps increasing.  Not all
-the algorithms and methods can be given a rigorous mathematical justification
-– decision trees and random forests are good examples – which opens up large
-rooms for experimentation, trial and error, and thereby for exciting new
-developments.  A solid command of linear algebra, multivariate calculus,
-probability theory, statistical data analysis, error estimation and Monte
-Carlo methods is nevertheless central to a proper understanding of most of the
-algorithms we shall discuss, and Chapters 1
-and 2 are there to supply it.</p>
-<p>The approaches to machine learning are many, but are often split into two main
-categories.  In <em>supervised learning</em> we know the answer to a problem and
-let the computer deduce the logic behind it.  In <em>unsupervised learning</em>
-we look for patterns and relationships in data sets without any prior
-knowledge of the system.  Some authors operate with a third category,
-<em>reinforcement learning</em>, a paradigm inspired by behavioural psychology
-in which learning is achieved by trial and error, solely from rewards and
-punishments.  The first two categories organise this book; the third is
-discussed, but not developed, in Chapter 18.</p>
-<p>Another way to categorise machine learning tasks is by the desired output of
-the system.  Three of the most common tasks are the following.</p>
+<p>In machine learning we use observations or experience to improve
+performance on a specified task. This short definition leaves a good
+deal of work for us. We have to specify the task, decide what counts as
+experience, and say how we shall measure an improvement.</p>
+<p>Consider an image of a handwritten digit. A small displacement of the
+digit may leave its label unchanged. A map showing the position of a
+stroke should move with it. We call the first property <em>invariance</em>
+and the second <em>equivariance</em>. Knowing which quantity we want to
+predict helps us decide which property to build into our model. The same
+distinction will reappear when we rotate the cluster of atoms. Its energy
+is unchanged and its forces rotate with the atoms.</p>
+<p>The mathematics needed to express such ideas is developed as we go
+along. Chapters 1 and 2 give us a
+common language for computations with data and for statements about
+their uncertainty.</p>
+<p>In <em>supervised learning</em> we have examples of inputs and their
+targets. Predicting the binding energy of a nucleus is a regression
+problem. Assigning a digit to one of ten classes is a classification
+problem. We meet regression in Chapter 3 and classification
+in Chapters 5–7.</p>
+<p>In <em>unsupervised learning</em> we look for structure in the observations.
+Grouping similar examples is called clustering. Representing each
+observation by a few coordinates is a different task, dimensionality
+reduction. We shall do the latter with principal component analysis in
+Section <em>Principal component analysis</em> and with autoencoders in Chapter 12.
+In <em>self-supervised learning</em> we construct targets from the data
+themselves. In a language model, for example, the text up to a given
+point supplies the input and the next token supplies the target.</p>
+<p>In <em>reinforcement learning</em> our decisions influence the rewards we
+receive and often the observations that come next. The effect of an
+action may become apparent only much later. Chapter 19
+begins with problems for which we can compute the consequences of a
+decision from a known model. Later we learn from interaction and also
+ask what can be learned from records of earlier decisions.</p>
+<p>For a supervised calculation it is useful to write down three things
+before opening a notebook.</p>
 <ul class="simple">
-<li><p><strong>Classification.</strong>  Outputs are divided into two or more classes,
-and the goal is to produce a model that assigns inputs to one of these
-classes.  Identifying digits from pictures of handwritten ones is the
-standard example.  Classification is usually supervised learning, and it is
-the subject of Chapters 5, 6
-and 7, and again of Chapter 8 onwards.</p></li>
-<li><p><strong>Regression.</strong>  Finding a functional relationship between an input
-data set and a reference data set: the goal is to construct a map from
-inputs to continuous output values.  This is where we begin, in
-Chapter 3.</p></li>
-<li><p><strong>Clustering.</strong>  Data are divided into groups sharing certain
-traits, without knowing the groups beforehand.  It is thus a form of
-unsupervised learning, and it is closely related to the dimensionality
-reduction we meet as principal component analysis in
-Section <em>Principal component analysis</em> and again, in a nonlinear guise, in
-Chapter 12.</p></li>
+<li><p>What are the inputs and the targets? Which observations belong
+together, and which ones will we set aside for a final test?
+See Sections <em>Training error, test error and generalisation</em> and <em>Cross-validation</em>.</p></li>
+<li><p>Which functions can our model represent? In the cluster example,
+would renumbering identical atoms change the predicted energy?</p></li>
+<li><p>What quantity will we minimise during training? How closely does
+it correspond to the quantity by which we shall judge the result?
+How far can we follow the motion if we supply only our own
+predictions after the first few frames?</p></li>
 </ul>
-<p>The methods we cover have three ingredients in common, irrespective of whether
-we deal with supervised or unsupervised learning.</p>
-<ul class="simple">
-<li><p>The first ingredient is our <strong>data set</strong>, which is normally
-subdivided into training, validation and test data.  Many find the most
-difficult part of applying machine learning to be the setting up of the data
-in a meaningful way.  Why the subdivision is necessary at all, and what goes
-wrong when it is neglected, is the subject of
-Sections <em>Training error, test error and generalisation</em> and <em>Cross-validation</em>.</p></li>
-<li><p>The second is a <strong>model</strong>, which is normally a function of a set of
-parameters.  The model reflects our knowledge of the system, or our lack of
-it.  If we know that our data behave roughly like a polynomial, fitting a
-polynomial of some degree determines our model.</p></li>
-<li><p>The third is a <strong>cost function</strong>, also called a loss function or an
-error function, which measures how well the model reproduces the data it is
-trained on.</p></li>
-</ul>
-<p>The third ingredient deserves a warning already here, because it is one of the
-threads that runs through the entire book.  The cost function is not a free
-design decision.  Specify what the target is assumed to be, and the cost
-function follows: Gaussian noise gives the squared error of
-Section <em>Ordinary least squares</em>, Bernoulli observations give the cross entropy of
-Section <em>Maximum likelihood and the cross-entropy</em>, a categorical target gives the multiclass
-cross entropy that pairs with the softmax of Section <em>More than two classes: the softmax</em>, and
-even the penalties are not free – Section <em>A Bayesian reading</em> shows that a
-flat prior gives ordinary least squares, a Gaussian prior gives Ridge
-regression and a Laplace prior gives the Lasso.  A reader who acquires the
-habit of asking which assumption generated a given loss will find that the
-strange-looking objectives of the generative chapters are not strange at all.</p>
-<p>At the heart of essentially all machine learning algorithms we find a
-minimisation or optimisation problem, and a large family of methods for
-solving it goes under the name of <em>gradient methods</em>.  These are
-developed in Chapter 4 and then used, without further
-apology, everywhere else.</p>
+<p>One way of arriving at a cost function is to specify a probability
+model for the observations and maximise the likelihood. Independent
+Gaussian errors with the same fixed variance give ordinary least squares
+(Section <em>Ordinary least squares</em>). If some measurements are much more precise than
+others, known unequal variances lead us to weight the squared residuals
+by the inverse variances. A Bernoulli model for a binary outcome gives
+the cross entropy of Section <em>Maximum likelihood and the cross-entropy</em>. For several classes
+we can parametrise categorical probabilities by the softmax of
+Section <em>More than two classes: the softmax</em>.</p>
+<p>The assumptions matter. Section <em>A Bayesian reading</em> shows how Gaussian
+and Laplace priors on the coefficients give quadratic and absolute-value
+penalties in a maximum a posteriori estimate. A margin criterion gives
+another route to a loss in Chapter 6. Once the objective
+is specified we still have to find a good set of parameters. This is
+the subject of Chapter 4.</p>
 <div class="tip admonition">
-<p class="admonition-title">A remark on what is new and what is not</p>
-<p>Of the ingredients above,
-only the third is peculiar to machine learning, and even that only mildly.
-Fitting a model by minimising a cost function is what a physicist does when
-fitting a resonance curve, and least squares is two centuries old.  What has
-changed is the size of the model class, the fact that the features are learned
-rather than chosen, and the availability of a cheap and exact gradient for
-arbitrarily complicated compositions of functions.  That last point –
-reverse-mode automatic differentiation, Section <em>Automatic differentiation</em> – is the
-technical development that made the rest possible.</p>
+<p class="admonition-title">A familiar calculation</p>
+<p>A physicist fitting a resonance curve
+has already met many of these ideas. In a neural network we can also
+learn the features in terms of which we fit the curve. The number of
+parameters can then be large. Reverse-mode automatic differentiation
+(Section <em>Automatic differentiation</em>) uses the chain rule to compute the
+derivatives of a scalar objective with respect to all these parameters
+in a backward pass. An optimisation algorithm uses the derivatives to
+choose a step.</p>
 </div>
 </section>
-<section id="a-frequentist-approach-to-data-analysis">
-<h2>A frequentist approach to data analysis<a class="headerlink" href="#a-frequentist-approach-to-data-analysis" title="Link to this heading">#</a></h2>
-<p>When you hear phrases like <em>predictions and estimations</em> or
-<em>correlations and causations</em>, what do you think of?  Perhaps of the
-difference between classifying new data points and generating new ones.  Or
-perhaps you consider that correlations are symmetric statements – if <span class="math notranslate nohighlight">\(A\)</span> is
-correlated with <span class="math notranslate nohighlight">\(B\)</span>, then <span class="math notranslate nohighlight">\(B\)</span> is correlated with <span class="math notranslate nohighlight">\(A\)</span> – while causation is
-directional: if <span class="math notranslate nohighlight">\(A\)</span> causes <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(B\)</span> need not cause <span class="math notranslate nohighlight">\(A\)</span>.</p>
-<p>These concepts mark, in some sense, the difference between machine learning
-and statistics.  In machine learning and prediction-based tasks we are often
-interested in algorithms that learn patterns from given data in an automated
-fashion, and then use these learned patterns to make predictions about new
-data.  In many cases our primary concern is the quality of the predictions,
-and we are less concerned about the underlying patterns that were learned in
-order to make them.</p>
-<p>In machine learning we normally use a so-called frequentist
-<a class="reference external" href="https://en.wikipedia.org/wiki/Frequentist_inference">approach</a>,
-where the aim is to make predictions and find correlations.  We focus less on
-extracting a probability distribution function, which could in turn be used to
-make estimations and find causations, such as: given <span class="math notranslate nohighlight">\(A\)</span>, what is the
-likelihood of finding <span class="math notranslate nohighlight">\(B\)</span>?</p>
-<p>The distinction is one of emphasis rather than of principle, and this book
-crosses it in both directions.  Chapter 2 is written from
-the frequentist side: an estimator is a random variable, and what we want to
-know about it is its bias and its variance.  Section <em>A Bayesian reading</em> then
-reads exactly the same regression estimators as maximum <em>a posteriori</em>
-estimates under different priors, and the whole of Part IV is Bayesian in
-spirit, since a generative model is a statement about <span class="math notranslate nohighlight">\(p(\bm{x})\)</span> and nothing
-else.  The reader who keeps both readings available will find several results
-easier, not harder: the Ridge estimator is a shrunken least-squares estimator
-and a Gaussian posterior mode, and it is useful to be able to see it as both.</p>
+<section id="prediction-inference-and-causation">
+<h2>Prediction, inference and causation<a class="headerlink" href="#prediction-inference-and-causation" title="Link to this heading">#</a></h2>
+<p>Let us repeat a measurement several times. We can ask for an estimate
+of the underlying quantity, an interval describing its uncertainty, or
+a prediction of the next measurement. Even if we knew the underlying
+quantity exactly, the next measurement would still be subject to noise.</p>
+<p>In a frequentist analysis we consider how an estimator or an interval
+would behave under repeated sampling. If we construct a confidence
+interval with <span class="math notranslate nohighlight">\(95\%\)</span> coverage, then under the stated assumptions the
+procedure covers the fixed parameter in <span class="math notranslate nohighlight">\(95\%\)</span> of repetitions. In a
+Bayesian analysis we specify a prior and a likelihood and obtain a
+posterior distribution conditional on the observations. A <span class="math notranslate nohighlight">\(95\%\)</span>
+credible interval contains <span class="math notranslate nohighlight">\(95\%\)</span> of that posterior probability.
+Both approaches can be used for prediction. Chapter 2
+and Section <em>A Bayesian reading</em> give examples of the two points of view.</p>
+<p>There is a further distinction that becomes particularly important when
+we use predictions to make decisions. Suppose a controller applies a
+large force whenever an oscillator is far from equilibrium. In the
+records of the experiment large forces may then be associated with large
+displacements. Would applying a larger force bring the oscillator closer
+to equilibrium? We need to compare the consequences of different actions
+from comparable states. An association in the recorded data alone cannot
+answer that question. In Part V we can perform the comparison in a
+simulator and examine what is lost when only the records are available.</p>
+<p>A generative model describes how to draw new observations. Its
+parameters can, for example, be fitted by maximum likelihood or inferred
+using a prior. The choice to model a distribution of observations and
+the choice of how to infer its parameters are separate decisions.</p>
 </section>
 <section id="what-is-a-good-model">
 <h2>What is a good model?<a class="headerlink" href="#what-is-a-good-model" title="Link to this heading">#</a></h2>
-<p>In science and engineering we often end up in situations where we want to
-infer, or learn, a quantitative model <span class="math notranslate nohighlight">\(M\)</span> for a given set of sample points
-<span class="math notranslate nohighlight">\(\bm{X} \in [x_1, x_2,\dots ,x_N]\)</span>.  As we shall see repeatedly, we could try
-to fit these data points to a straight line, or, if we wish to be more
-sophisticated, to a more complex function.</p>
-<p>The reason for inferring such a model is that it serves many useful purposes.
-On the one hand, the model can reveal information encoded in the data, or
-underlying mechanisms from which the data were generated; we could discover
-important correlations that admit an interesting physical interpretation.  In
-addition, a model simplifies the representation of a given data set and helps
-us make predictions about future samples.</p>
-<p>A first important consideration to keep in mind is that inferring the
-<em>correct</em> model for a given data set is an elusive, if not impossible,
-task.  The fundamental difficulty is that if we are not specific about what we
-mean by a correct model, there could easily be many different models that fit
-the given data set <em>equally well</em>.</p>
-<p>The central question is then: what leads us to say that a model is correct, or
-optimal, for a given data set?  To make the model inference problem well
-posed, that is, to guarantee that there is a unique optimal model for the
-given data, we need to impose additional assumptions or restrictions on the
-class of models considered.  We should not be looking for just any model that
-can describe the data; we should look for a model <span class="math notranslate nohighlight">\(M\)</span> that is the best among a
-restricted class of models.  In addition, to make the problem computationally
-tractable, we need to specify how restricted that class needs to be.  A common
-strategy is to start with the simplest class of models that is just necessary
-to describe the data, or to solve the problem at hand.  More precisely, the
-model class should be rich enough to contain at least one model that fits the
-data to the desired accuracy, and yet be restricted enough that it is
-relatively simple to find the best model within it.</p>
-<p>The most popular strategy is therefore to start from the simplest class of
-models and to increase the complexity only when the simpler models become
-inadequate.  If we work with a regression problem, one may first try linear
-models, followed by more complex ones.</p>
-<p>How to evaluate which model fits the data best is something we come back to
-over and over again.  The single most important tool is the bias-variance
-decomposition of Section <em>The bias-variance tradeoff</em>, which states that the
-expected test error splits into a bias term, a variance term and an
-irreducible noise floor, and that the first two move in opposite directions as
-model complexity grows.  It is used in almost every chapter of this book, and
-it is the reason why the answer to “which model is best?” is never “the one
-with the smallest training error”.  The two structurally different ways of
-exploiting the decomposition – constraining a single model, as in
-Section <em>Ridge regression</em>, and averaging many, as in
-Chapter 7 – are among the few ideas in this book that will
-still be useful when every architecture in it has been superseded.</p>
+<p>Suppose we have <span class="math notranslate nohighlight">\(N\)</span> pairs <span class="math notranslate nohighlight">\((x_i,y_i)\)</span> and wish to predict <span class="math notranslate nohighlight">\(y\)</span> at a new
+value of <span class="math notranslate nohighlight">\(x\)</span>. A straight line has two adjustable coefficients. With
+distinct <span class="math notranslate nohighlight">\(x_i\)</span> we can also fit a polynomial of degree at most <span class="math notranslate nohighlight">\(N-1\)</span>
+which passes through every point. Which would you use to predict a
+measurement just outside the observed range?</p>
+<p>Interpolation alone cannot settle the matter. We can add any multiple
+of <span class="math notranslate nohighlight">\(\prod_{i=1}^{N}(x-x_i)\)</span> to the interpolating polynomial and leave
+every fitted value unchanged. Even when we restrict the degree enough
+to obtain a unique solution, small changes in the observations can
+have a large effect on the extrapolation. Uniqueness and stability are
+different requirements.</p>
+<p>A useful starting point is a simple model whose behaviour we understand.
+We can compare more flexible models with it on validation data and
+reserve an independent test for the final comparison. If the application
+calls for extrapolation, we should design a test that actually asks for
+extrapolation. We do precisely this with nuclear masses.</p>
+<p>For squared error we can make the argument quantitative. At a fixed
+<span class="math notranslate nohighlight">\(x\)</span> let <span class="math notranslate nohighlight">\(f(x)\)</span> be the conditional mean of a new observation <span class="math notranslate nohighlight">\(Y\)</span>, and
+let <span class="math notranslate nohighlight">\(\widehat f_D(x)\)</span> be our prediction from a random training set <span class="math notranslate nohighlight">\(D\)</span>.
+Write <span class="math notranslate nohighlight">\(\bar f(x)\)</span> for its average over training sets. For an independent
+test observation from the same population, with finite second moments,
+Section <em>The bias-variance tradeoff</em> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb E[(Y-\widehat f_D(x))^2\mid x]
+  = \operatorname{Var}(Y\mid x)
+    + \bigl(\bar f(x)-f(x)\bigr)^2
+    + \operatorname{Var}_D(\widehat f_D(x)).
+\]</div>
+<p>Suppose a penalty increases the squared bias from <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(2\)</span> and
+reduces the variance from <span class="math notranslate nohighlight">\(4\)</span> to <span class="math notranslate nohighlight">\(2\)</span>, in the same squared units. Our
+expected test error falls by one unit although our average prediction
+has moved further from the truth. Whether this happens in a given
+calculation is something we have to check. We shall do so for Ridge
+regression in Section <em>Ridge regression</em> and return to the role of
+averaging in Chapter 7.</p>
 </section>
 <section id="aims-and-learning-outcomes">
 <h2>Aims and learning outcomes<a class="headerlink" href="#aims-and-learning-outcomes" title="Link to this heading">#</a></h2>
-<p>This book aims at giving an overview of central aspects of statistical data
-analysis as well as of the central algorithms used in machine learning.  Its
-origin is a one-semester course, and the pedagogical order of that course has
-been kept: nothing is used before it has been derived.</p>
-<p>Hands-on work with data and algorithms plays a central role, and the hope is,
-through the exercises and the accompanying programs, to expose the reader to
-fundamental research problems in these fields, with the aim of reproducing
-state-of-the-art scientific results.  The reader will learn to develop and
-structure codes for studying such systems, become acquainted with computing
-facilities, and learn to handle large scientific projects.  A good scientific
-and ethical conduct is emphasised throughout.  More specifically, the reader
-will</p>
+<p>The material grew from a one-semester course and now offers several
+routes through the subject. We assume some experience with programming,
+elementary calculus and linear algebra at the level of the first years
+of university study. The opening chapters review the mathematics and
+statistics we shall use most often.</p>
+<p>Our aim is that, after working through the relevant chapters and their
+numerical exercises, you should be able to</p>
 <ol class="arabic simple">
-<li><p>learn about basic data analysis, statistical inference, Monte Carlo
-methods, data optimisation and machine learning;</p></li>
-<li><p>be capable of extending the acquired knowledge to other systems and
-cases;</p></li>
-<li><p>gain an understanding of the central algorithms used in data analysis
-and machine learning;</p></li>
-<li><p>acquire knowledge of central aspects of Monte Carlo methods, Markov
-chains and Gibbs samplers, and of their possible applications, from
-numerical integration to the simulation of physical systems;</p></li>
-<li><p>understand methods for regression and classification;</p></li>
-<li><p>learn about neural networks of several architectures, Boltzmann
-machines and modern generative models;</p></li>
-<li><p>work on numerical projects that illustrate the theory.  The projects
-play a central role, and the reader is expected to know a modern programming
-language such as Python or C++, in addition to having a basic knowledge of
-linear algebra, typically taught during the first one or two years of
-undergraduate studies.</p></li>
+<li><p>formulate a question about data, choose a reference calculation
+and design a test that reflects the intended use of the answer,</p></li>
+<li><p>use linear algebra to diagnose an unstable fit and statistical
+methods to estimate errors, including those of correlated samples,</p></li>
+<li><p>implement and compare regression and classification methods and
+check derivatives and optimisation steps on small examples,</p></li>
+<li><p>use Monte Carlo methods and Markov chains to sample distributions
+and assess the precision of the estimates,</p></li>
+<li><p>relate the structure of a neural network to the symmetries,
+geometry or time dependence of a problem,</p></li>
+<li><p>compare a learned solution of a differential equation, or a
+learned term in it, with a classical numerical calculation,</p></li>
+<li><p>explain what different generative models learn and test which
+properties of the data their samples reproduce,</p></li>
+<li><p>evaluate a policy by its consequences, examine how uncertainty
+affects exploration and test an agent together with its tools, and</p></li>
+<li><p>document the calculation so that others can repeat it and judge
+how far its conclusions extend.</p></li>
 </ol>
-<p>The topics covered span statistical data analysis and its basic concepts –
-expectation values, variance, covariance, correlation functions and errors –
-via well-known probability distributions such as the uniform, binomial and
-Poisson distributions and the simple and multivariate normal distributions, to
-central elements of Bayesian statistics and modelling.  We also remind the
-reader of central elements from linear algebra and of the standard methods
-built upon it: the family of gradient descent methods, the singular value
-decomposition, and least-squares methods for parameterising data.  We cover
-Monte Carlo methods, Markov chains, and well-known algorithms for sampling
-stochastic events such as the Metropolis-Hastings and Gibbs sampling methods.
-An important aspect of all our calculations is a proper estimation of errors,
-and we therefore discuss resampling techniques such as blocking, the bootstrap
-and the jackknife, together with the infamous bias-variance trade-off.  The
-remainder of the material covers the algorithms of machine learning proper.</p>
+<p>An effective way of working through a project is to reproduce a small
+calculation first. Change one assumption, predict the effect of the
+change and then run the calculation again. A disagreement between the
+prediction and the program is often the most useful part of the exercise.</p>
 </section>
 <section id="the-structure-of-this-book">
 <h2>The structure of this book<a class="headerlink" href="#the-structure-of-this-book" title="Link to this heading">#</a></h2>
-<p>The book is organised in five parts and a closing chapter.  It is not a
-catalogue of methods.  A catalogue would have been easier to write and would
-have dated faster.  What the book tries to do instead is to derive a small
-number of ideas carefully and then follow them until they stop working,
-because the place where an idea stops working is the place where the next one
-is invented.  Read in that order, the seventeen chapters are not seventeen
-subjects but one subject seventeen times, and
-Chapter 18 closes the book by making that claim explicitly
-and drawing the whole as a graph.</p>
-<p>The table below is the short version; the subsections that follow are the long
-one.</p>
+<p>The introduction is unnumbered. Parts I–V develop the methods in
+Chapters 1–23. Part VI consists of
+Chapter 24, where we revisit the calculations and
+ask what we can carry over to a new problem.</p>
+<p>The table gives one question to take into each chapter. Try answering
+it again when you have worked through the examples.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Ch.</strong></p></th>
-<th class="head"><p><strong>Title</strong></p></th>
-<th class="head"><p><strong>What it adds</strong></p></th>
+<th class="head"><p><strong>Topic</strong></p></th>
+<th class="head"><p><strong>A question to take along</strong></p></th>
 </tr>
 </thead>
 <tbody>
@@ -719,11 +667,11 @@ one.</p>
 </tr>
 <tr class="row-odd"><td><p>1</p></td>
 <td><p>Linear algebra</p></td>
-<td><p>The objects: design matrices, projections, matrix calculus, the singular value decomposition and the condition number.</p></td>
+<td><p>Which directions are poorly determined?</p></td>
 </tr>
 <tr class="row-even"><td><p>2</p></td>
 <td><p>Probability and statistics</p></td>
-<td><p>The discipline: estimators as random variables, the bias-variance decomposition, resampling, Markov chains.</p></td>
+<td><p>How uncertain is an estimate?</p></td>
 </tr>
 <tr class="row-odd"><td><p><em>Part II – Classical methods</em></p></td>
 <td><p></p></td>
@@ -731,23 +679,23 @@ one.</p>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>Linear regression</p></td>
-<td><p>Least squares derived three times, Ridge, the Lasso, kernels.</p></td>
+<td><p>Why penalise large coefficients?</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>Optimisation</p></td>
-<td><p>What to do when the closed form is withdrawn: gradient descent and its adaptive descendants.</p></td>
+<td><p>How large a step can we take?</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>Logistic regression</p></td>
-<td><p>One function changes, and the loss changes with it.</p></td>
+<td><p>How do we fit a class probability?</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>Support vector machines</p></td>
-<td><p>A third loss, reached from geometry, belonging to the same family.</p></td>
+<td><p>Which points fix the margin?</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>Trees and ensembles</p></td>
-<td><p>Improving a model by averaging copies of it rather than by changing it.</p></td>
+<td><p>When does averaging help?</p></td>
 </tr>
 <tr class="row-odd"><td><p><em>Part III – Deep learning</em></p></td>
 <td><p></p></td>
@@ -755,415 +703,434 @@ one.</p>
 </tr>
 <tr class="row-even"><td><p>8</p></td>
 <td><p>Neural networks</p></td>
-<td><p>The hinge of the book: a hidden layer, and backpropagation.</p></td>
+<td><p>Can we learn the features?</p></td>
 </tr>
 <tr class="row-odd"><td><p>9</p></td>
 <td><p>Differential equations</p></td>
-<td><p>The same network, asked a different question.</p></td>
+<td><p>Does a small residual imply accuracy?</p></td>
 </tr>
 <tr class="row-even"><td><p>10</p></td>
 <td><p>Convolutional networks</p></td>
-<td><p>Weights that are local and shared; equivariance under translation.</p></td>
+<td><p>What happens if we shift the image?</p></td>
 </tr>
 <tr class="row-odd"><td><p>11</p></td>
 <td><p>Recurrent networks</p></td>
-<td><p>Weights shared across time, and why long memories are hard.</p></td>
+<td><p>How long does a perturbation persist?</p></td>
 </tr>
 <tr class="row-even"><td><p>12</p></td>
 <td><p>Autoencoders</p></td>
-<td><p>A bottleneck, and its exact identity with principal components.</p></td>
+<td><p>What survives compression?</p></td>
 </tr>
 <tr class="row-odd"><td><p>13</p></td>
 <td><p>Transformers</p></td>
-<td><p>Weights computed from the data; equivariance under all permutations.</p></td>
+<td><p>What should a token represent?</p></td>
 </tr>
-<tr class="row-even"><td><p><em>Part IV – Generative methods</em></p></td>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>Graph networks</p></td>
+<td><p>How does one atom affect another?</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Part IV – Generative methods</em></p></td>
 <td><p></p></td>
 <td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p>14</p></td>
-<td><p>Boltzmann machines</p></td>
-<td><p>Refuse to compute the normalisation, and sample instead.</p></td>
 </tr>
 <tr class="row-even"><td><p>15</p></td>
-<td><p>Variational autoencoders</p></td>
-<td><p>Bound it.</p></td>
+<td><p>Boltzmann machines</p></td>
+<td><p>How biased is a short sampling run?</p></td>
 </tr>
 <tr class="row-odd"><td><p>16</p></td>
-<td><p>Diffusion and flows</p></td>
-<td><p>Learn a score, or restrict the map.</p></td>
+<td><p>Variational autoencoders</p></td>
+<td><p>How tight is the likelihood bound?</p></td>
 </tr>
 <tr class="row-even"><td><p>17</p></td>
+<td><p>Diffusion and flows</p></td>
+<td><p>How can noise become a sample?</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
 <td><p>Adversarial networks</p></td>
-<td><p>Abandon the likelihood and train a classifier in its place.</p></td>
+<td><p>Can a generator miss whole modes?</p></td>
 </tr>
-<tr class="row-odd"><td><p><em>Part V and closing</em></p></td>
+<tr class="row-even"><td><p><em>Part V – Reinforcement learning</em></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p>18</p></td>
-<td><p>Concluding remarks</p></td>
-<td><p>The threads, a working protocol, the omissions, and where the methods are being taken in the sciences.</p></td>
+<tr class="row-odd"><td><p>19</p></td>
+<td><p>Decision processes</p></td>
+<td><p>How do we value a future reward?</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>Policy gradients</p></td>
+<td><p>How do we improve a stochastic policy?</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>Deep reinforcement learning</p></td>
+<td><p>What if the regression target moves?</p></td>
+</tr>
+<tr class="row-even"><td><p>22</p></td>
+<td><p>Bayesian reinforcement learning</p></td>
+<td><p>When is information worth paying for?</p></td>
+</tr>
+<tr class="row-odd"><td><p>23</p></td>
+<td><p>AI agents</p></td>
+<td><p>What does a passing test establish?</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Part VI – Concluding remarks and perspectives</em></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>Perspectives</p></td>
+<td><p>Which checks can we use again?</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <section id="part-i-the-mathematical-and-statistical-basis">
-<h3>Part I: the mathematical and statistical basis<a class="headerlink" href="#part-i-the-mathematical-and-statistical-basis" title="Link to this heading">#</a></h3>
-<p>The two opening chapters are not preliminaries in the usual sense of material
-one may skip.</p>
-<p>Chapter 1 supplies the objects.  A data set is a design
-matrix, a model is very often a matrix acting on a parameter vector, and
-fitting is projection onto a column space.  The chapter develops the algebraic
-language – vectors and matrices, orthogonality and projection, derivatives
-with respect to vectors and matrices in Section <em>Derivatives with respect to vectors and matrices</em>, the
-spectral decomposition, the covariance matrix – and then asks how these
-objects are actually computed, from Gaussian elimination and the LU and
-Cholesky factorisations through the iterative and conjugate gradient methods
+<h3>Part I – the mathematical and statistical basis<a class="headerlink" href="#part-i-the-mathematical-and-statistical-basis" title="Link to this heading">#</a></h3>
+<p>Chapter 1 supplies the objects. For linear regression we
+arrange our features in a design matrix. Fitting by ordinary least
+squares projects the vector of observations onto its column space. We
+develop the necessary algebra, including derivatives with respect to
+vectors and matrices in Section <em>Derivatives with respect to vectors and matrices</em>. We then turn
+to computation, from Gaussian elimination and the LU and Cholesky
+factorisations through the iterative and conjugate gradient methods
 of Sections <em>Iterative methods for linear systems</em> and <em>The conjugate gradient method</em> to the singular value
-decomposition of Section <em>The singular value decomposition</em>.  It also supplies the one number, the
-condition number, that will reappear in three quite different roles: as the
-loss of precision in a linear solve, as the variance of a fitted parameter,
-and as the number of iterations gradient descent will need.</p>
-<p>Chapter 2 supplies the discipline.  Every quantity
-computed from a finite sample is itself a random variable, with a bias and a
-variance.  The chapter builds the probability distributions we shall need,
-expectation values and moments, covariance and correlation, the central limit
-theorem, and then the statistics of estimators: the properties of the
+decomposition of Section <em>The singular value decomposition</em>. Small singular values tell us
+which combinations of coefficients are especially sensitive to noise.
+The ratio of the largest to the smallest singular value, for a design
+of full column rank, will help us understand both the conditioning of a
+solve and the convergence of gradient descent on a quadratic loss.</p>
+<p>Chapter 2 asks how much our result would change
+if we repeated the experiment. We study probability distributions,
+expectation values and moments, covariance and correlation, and the
+central limit theorem. We examine the
 least-squares estimator in Section <em>Statistical properties of the least-squares estimator</em>, the distinction
 between training and test error in Section <em>Training error, test error and generalisation</em>, the
-bias-variance decomposition of Section <em>The bias-variance tradeoff</em>, the resampling
-methods of Section <em>Resampling: the jackknife and the bootstrap</em> and cross-validation in
-Section <em>Cross-validation</em>.  It closes with random numbers, Markov
-chains and the Metropolis algorithm of Section <em>Markov chains and the Metropolis algorithm</em>, which is
-not needed again until Chapter 14 but is best learned here.</p>
-<p>Without the first of these chapters the algebra of the later ones is
-unreadable; without the second, their numbers are unbelievable.</p>
+bias-variance decomposition of Section <em>The bias-variance tradeoff</em>, the
+bootstrap of Section <em>Resampling: the jackknife and the bootstrap</em> and cross-validation in
+Section <em>Cross-validation</em>. Random numbers, Markov chains and
+the Metropolis algorithm of Section <em>Markov chains and the Metropolis algorithm</em> prepare us for
+sampling from distributions known only up to a constant.</p>
 </section>
 <section id="part-ii-classical-methods">
-<h3>Part II: classical methods<a class="headerlink" href="#part-ii-classical-methods" title="Link to this heading">#</a></h3>
-<p>The five chapters that follow are, deliberately, largely the same model seen
-from different angles.</p>
-<p>Chapter 3 derives the least-squares estimator three times – as
-an optimisation problem, as a projection, and as a maximum-likelihood estimate
-– because each derivation generalises differently and all three are needed
-later.  It then adds a penalty and obtains Ridge regression and the Lasso,
-reads both as priors in Section <em>A Bayesian reading</em>, and lifts the whole
-construction into a feature space with the kernel methods of
-Section <em>Kernel methods: regression without coordinates</em>.  Two extended examples run through the
-chapter: the Franke function of Section <em>A complete example: the Franke function</em> and the
-one-dimensional Ising model of Section <em>A second example: the one-dimensional Ising model</em>, the latter chosen
-because its exact answer is known and can be compared against.</p>
-<p>Chapter 4 is what happens when the closed form is withdrawn.
-It begins with convexity and Newton’s method, works through plain and
-stochastic gradient descent, and then derives momentum, AdaGrad, RMSProp and
-Adam as answers to a single question – how should the step length adapt? –
-before admitting, in Section <em>None of these can compete with Newton’s method</em>, that none of them can
-compete with Newton’s method except in the one respect that matters at scale.
-Section <em>Automatic differentiation</em> explains why the gradient is cheap at all.</p>
-<p>Chapter 5 changes one function, the identity to the sigmoid,
-and finds that the loss changes with it, without being chosen.  It is the
-first classification chapter, it introduces the cross entropy and the softmax,
-and it introduces the measures – accuracy, precision, recall, the confusion
-matrix, the ROC curve – by which every classifier in the rest of the book is
-judged.</p>
-<p>Chapter 6 arrives at a third loss from a purely geometric
-principle, the maximum margin, and finds that it belongs to the same family:
-Ridge regression, logistic regression and the support vector machine turn out
-to be one model with one penalty and three losses, which is the observation
-Section <em>One penalty, three losses</em> closes on.  On the way it supplies the Lagrange
-duality and the Karush-Kuhn-Tucker conditions [boyd2004] that are useful
-well beyond this chapter.</p>
-<p>Chapter 7 is the odd one out, and is the more valuable for
-it.  It is the only place in the book where a model is improved not by
-changing it but by averaging many copies of it, and
-Section <em>Why averaging helps</em> gives the specification that every ensemble in
-the sciences obeys.  Bagging, random forests, AdaBoost, gradient boosting and
-XGBoost then follow as variations on that one equation, with boosting
-reversing the strategy: instead of averaging strong learners to remove
-variance, it sums weak ones to remove bias.</p>
+<h3>Part II – classical methods<a class="headerlink" href="#part-ii-classical-methods" title="Link to this heading">#</a></h3>
+<p>Chapter 3 derives the least-squares estimator by
+minimisation, by projection and by maximum likelihood under a Gaussian
+error model. Each derivation generalises differently. We add penalties
+to obtain Ridge regression and the Lasso, interpret them in terms of
+priors in Section <em>A Bayesian reading</em> and work with feature spaces in
+Section <em>Kernel methods: regression without coordinates</em>.</p>
+<p>In the examples we control successively less of the answer. We choose
+the noise to add to the Franke function in Section <em>A complete example: the Franke function</em>.
+For the one-dimensional Ising model of Section <em>A second example: the one-dimensional Ising model</em> we know
+the interaction and can ask whether the fitted coefficients recover it.
+For nuclear binding energies in Section <em>A third example: nuclear binding energies</em> we have
+measurements. The nuclei return with trees and ensembles in
+Section <em>An extended example: nuclear binding energies</em> and with neural networks in
+Section <em>A second extended example: nuclear binding energies</em>. Holding out nuclei near the edge of the
+measured region changes the difficulty of the problem considerably.</p>
+<p>Chapter 4 asks how to fit a model iteratively. We work
+through gradient descent, stochastic gradients, momentum, AdaGrad,
+RMSProp and Adam. In Section <em>One Newton step for least squares</em> we compare the
+cost of computing and using curvature in Newton’s method with the cost
+of taking more first-order steps. Section <em>Automatic differentiation</em> explains
+how we obtain the derivatives.</p>
+<p>Chapter 5 models a binary probability by applying a
+sigmoid to a linear score. The Bernoulli likelihood gives us the loss.
+Changing a decision threshold then changes the confusion matrix,
+precision and recall without changing any of the fitted probabilities.
+We also study the ROC curve and the extension to several classes.</p>
+<p>Chapter 6 starts from a geometric criterion, the margin.
+Section <em>One penalty, three losses</em> holds a linear score and a quadratic
+penalty fixed and compares squared, logistic and hinge losses. On the
+way we meet Lagrange duality and the Karush-Kuhn-Tucker
+conditions [boyd2004].</p>
+<p>Chapter 7 asks how far we can get by combining
+predictors. Section <em>Why averaging helps</em> explains why the correlations
+between trees matter when we average their predictions. We examine
+bagging and random forests, then turn to AdaBoost, gradient boosting
+and XGBoost. In boosting each new learner responds to the errors of
+the ensemble built so far.</p>
 </section>
 <section id="part-iii-deep-learning">
-<h3>Part III: deep learning<a class="headerlink" href="#part-iii-deep-learning" title="Link to this heading">#</a></h3>
-<p>Chapter 8 is the hinge of the book.  It opens by admitting that
-inserting a hidden layer costs every guarantee the previous chapters relied
-on: no convexity, no closed form, no normal equations, no optimality
-conditions to check the answer against.  What is left is gradient descent and
-the chain rule, and the rest of the book is a demonstration that this is
-enough.  The chapter derives the four equations of backpropagation in
-Section <em>The four equations of backpropagation</em>, and they are then used, unmodified, by every
-architecture that follows.  It is also careful, in
-Section <em>The universal approximation theorem</em>, to keep apart three questions that are routinely
-run together: whether the model class <em>contains</em> the function, whether
-gradient descent will <em>find</em> it, and whether the result will
-<em>generalise</em>.  The universal approximation theorem [cybenko1989,
-hornik1991] answers only the first.</p>
-<p>The five chapters that follow are four answers to a single question – what
-structure should be imposed on the weight matrix? – and one answer to a
-different question altogether.</p>
-<p>Chapter 10 ties the weights and makes them local, and proves in
-Section <em>Equivariance, and what it does and does not give</em> that the result commutes with translation, so
-that a feature learned in one place is available everywhere.
-Chapter 11 ties them across time instead, and proves that the
-gradients then decay exponentially with lag, which is why long-memory tasks
-fail even when the architecture could express the answer, and why the gated
-cells of Section <em>Long short-term memory</em> were invented [hochreiter1997].
-Chapter 12 removes the labels and asks the network to reproduce its
-own input through a narrow layer, and proves in Section <em>The theorem</em>
-that in the linear case this recovers exactly the principal subspace of
-Chapter 1 – which gives the exact floor against which any
-nonlinear autoencoder must be measured.  Chapter 13 computes
-the weights from the data rather than storing them, and is equivariant under
-<em>all</em> permutations, a far larger group, which is why position has to be
-handed back to it explicitly in Section <em>Masking and position</em>.</p>
-<p>Chapter 9 is the different question.  It keeps the network and
-changes what is asked of it: instead of fitting data, the network is
-differentiated with respect to its own input and inserted into a differential
-equation, so that the residual becomes the cost function.  Exponential decay,
-logistic growth, the Poisson equation, the diffusion and wave equations and a
-Black-Scholes problem are solved this way, and Section <em>When is this worth doing?</em> is
-honest about when this is worth doing and when a finite-difference scheme is
-simply better.  Physics-informed neural networks [raissi2019,
-karniadakis2021] are developed in Section <em>Physics-informed neural networks</em>.</p>
+<h3>Part III – deep learning<a class="headerlink" href="#part-iii-deep-learning" title="Link to this heading">#</a></h3>
+<p>Chapter 8 introduces hidden layers and derives the
+backpropagation equations in Section <em>The four equations of backpropagation</em>. The training
+problem is generally nonconvex. Even at a stationary point we may be
+far from a good fit. The universal approximation results of
+Section <em>The universal approximation theorem</em> [cybenko1989,hornik1991] tell us under
+which assumptions we can approximate a function to any prescribed
+accuracy. How do we find the parameters, and how well will the fit
+predict new observations? These questions require separate tests.</p>
+<p>In Chapter 9 we differentiate the network with respect
+to its inputs and insert it into a differential equation. We can use
+the residual, together with initial and boundary conditions, to train
+the network. Sections <em>When is this worth doing?</em>, <em>Physics-informed neural networks</em>
+and <em>What can be proved about a physics-informed network?</em> compare these physics-informed
+methods [raissi2019,karniadakis2021] with familiar numerical schemes
+and ask when a bound on the residual controls the solution error. In
+Section <em>An extended example: quantum tunnelling</em> a quantum-mechanical wave packet meets a
+barrier. We can check the norm of the wave function even before we
+compare it with a reference solution. Sections <em>Operator learning</em>
+and <em>From one solution to a distribution of solutions</em> widen the question to maps between
+functions and distributions of solutions.</p>
+<p>Chapter 10 shares local filters across an image.
+Section <em>Equivariance, and what it does and does not give</em> shows why translation commutes with a
+convolution at unit stride with compatible boundary conditions. Try
+shifting the image by one pixel after introducing subsampling.
+Chapter 11 shares parameters across time. Products of
+Jacobians can attenuate or amplify the effect of an early input. The
+gates in Section <em>Long short-term memory</em> [hochreiter1997] allow a cell to
+regulate how much of its earlier state it retains.</p>
+<p>Chapter 12 asks the network to reconstruct its input through
+a narrow layer. For centred data and squared reconstruction error, an
+optimal linear autoencoder recovers a principal subspace
+(Section <em>The theorem</em>). Different weights can give the same
+reconstruction.
+Does a nonlinear representation improve the fit at the same
+latent dimension?</p>
+<p>Chapter 13 computes attention weights from the inputs.
+Without positional information or an order-dependent mask, permuting
+the tokens permutes the outputs of self-attention in the same way.
+Section <em>Masking and position</em> shows how to supply information about word
+order. For atoms, freedom to change the order is desirable.
+Chapter 14 uses a graph to describe the neighbourhood of
+each atom and adds atomic contributions to obtain the energy.</p>
+<p>We can now return to the seven atoms with which we began. Read
+Sections <em>A problem from physics: the energy of a cluster</em> and <em>Forces, and molecular dynamics</em> for the
+interaction and the graph model trained with energies and forces.
+Section <em>Molecular dynamics: a network as the solution, or a network in the equation</em> compares numerical integration with fitting
+a whole trajectory and tests the sensitivity to the initial positions.
+In Section <em>A cluster of atoms as a sequence</em> the training data consist of positions.
+We can either learn to continue the sequence directly or retain a
+Verlet update and learn the energy whose negative gradient supplies
+the forces. Section <em>Attention over time or over atoms: a cluster in motion</em> compares attention across
+frames with attention across atoms. Keep track of what each method is
+given, the time step of the reference and the time at which the error
+is measured. We shall need all three in Chapter 24.</p>
 </section>
 <section id="part-iv-generative-methods">
-<h3>Part IV: generative methods<a class="headerlink" href="#part-iv-generative-methods" title="Link to this heading">#</a></h3>
-<p>The last four chapters change the question.  Everything before them predicts a
-target given an input; these model the distribution of the data itself.</p>
-<p>That change costs one thing, and it is worth naming precisely because the
-whole part is organised around it: a probability model needs a normalising
-constant, and that constant is a sum or an integral over a space too large to
-touch.  It cannot be computed and it will not go away.  What can be done is to
-find a formulation in which it is not needed, and the four chapters are four
-such formulations.</p>
-<p>Chapter 14 refuses to compute it and samples instead.  The
-gradient of the log-likelihood is a difference of two expectations, neither of
-which requires the value of the partition function, and Metropolis and Gibbs
-supply the necessary samples using ratios alone.  The price is measured in
-Section <em>How biased is CD-\texorpdfstring{<span class="math notranslate nohighlight">\(k\)</span>}{k}?</em>: contrastive divergence with a single step gives a
-gradient that is biased, and by how much is stated there rather than glossed
-over.  Chapter 15 bounds it, replacing the log-likelihood by the
-evidence lower bound of Section <em>The evidence lower bound</em>, and then measures the size of
-the gap it has introduced.  Chapter 16 sidesteps it twice
-over, in one direction by learning a score, in which the normalisation has
-been differentiated away, and in the other by restricting to invertible maps
-whose Jacobian determinant is cheap [ho2020,dinh2017].
-Chapter 17 abandons likelihood altogether and trains a classifier
-in its place [goodfellow2014gan]; the price is that the training problem
-becomes a game rather than a minimisation, and games need not converge.</p>
-<p>Four evasions, four different prices.  A reader who has understood the
-obstruction will be able to place the next generative model to appear by
-asking which of the four routes it takes, and what it therefore has to give
-up.</p>
+<h3>Part IV – generative methods<a class="headerlink" href="#part-iv-generative-methods" title="Link to this heading">#</a></h3>
+<p>A sample of spin configurations gives us more than a list of possible
+energies. Can we generate new configurations with the right frequencies
+and correlations? The chapters in this part differ in how they
+represent the distribution and in what we can compute during training.</p>
+<p>For the restricted Boltzmann machine of Chapter 15
+the partition function involves a sum over configurations. The gradient
+of the log likelihood contains an expectation over the model which we
+can estimate by Gibbs sampling. Section <em>Measuring the bias of contrastive divergence</em> uses a machine
+small enough to enumerate and measures the bias introduced by stopping
+the chain early.</p>
+<p>Chapter 16 introduces latent variables. To evaluate the
+likelihood of an observation we would have to integrate them out. We
+derive a lower bound on the log likelihood in Section <em>The evidence lower bound</em>
+and investigate how much we lose by using it.</p>
+<p>Chapter 17 takes two routes from a simple distribution
+to the data [ho2020,dinh2017]. A diffusion model learns to reverse
+a sequence of noise additions. A normalising flow uses an invertible
+map with a tractable Jacobian determinant, so we can evaluate the
+transformed density by a change of variables.</p>
+<p>In Chapter 18 a discriminator learns to distinguish data
+from generated samples [goodfellow2014gan]. Its changing response
+provides a training signal for the generator. We study the dynamics of
+this game and check how many modes of a known distribution the generator
+actually visits.</p>
 </section>
-<section id="part-v-and-the-concluding-chapter">
-<h3>Part V and the concluding chapter<a class="headerlink" href="#part-v-and-the-concluding-chapter" title="Link to this heading">#</a></h3>
-<p>Part V is reserved for reinforcement learning, which learns from interaction
-rather than from a fixed data set, and which needs a treatment of its own –
-Markov decision processes, the Bellman equations, temporal-difference
-learning and policy gradients.  Sutton and Barto [sutton2018] remains the
-standard reference, and Chapter 18 says what connects it
-to the material developed here.</p>
-<p>Chapter 18 is not a summary.  It sets out the shape of the
-whole argument and the dependencies between its parts as a graph in
-Section <em>The shape of the argument</em>; it follows the handful of ideas that recur –
-conditioning, the derived loss, bias and variance, the chain rule, structure
-as a prior, the singular value decomposition, the intractable normalisation –
-and argues in Section <em>The threads</em> that these are the part of the
-material with the longest shelf life; it turns them round in
-Section <em>A protocol for a new problem</em> into a working order for attacking a problem
-that has not been seen before; it says plainly, in
-Section <em>What this book does not contain</em>, what the book does not contain; and it
-closes with a survey of where these methods are being taken in the physical
-sciences and with a list, in Section <em>What to be sceptical about</em>, of things to
-be sceptical about, drawn wherever possible from results in this book that did
-not come out as expected.</p>
+<section id="part-v-reinforcement-learning">
+<h3>Part V – reinforcement learning<a class="headerlink" href="#part-v-reinforcement-learning" title="Link to this heading">#</a></h3>
+<p>When we apply a force to an oscillator, our action changes the
+observations we shall make and the choices open to us later. A reward
+evaluates what we did. To compare it with what we might have done we
+need experience of other actions or a model of their consequences.</p>
+<p>Chapter 19 begins with problems small enough to
+tabulate the value of a state. The Bellman equation relates this value
+to the immediate reward and the value of the next state. With a known
+model we can use dynamic programming. From sampled experience we can
+estimate returns using complete episodes or use a current estimate of
+the next value in a temporal-difference update.</p>
+<p>Chapter 20 parametrises the policy directly.
+The derivative of the log probability of a sampled action will look
+familiar from Chapter 5. Here we weight it by a return
+or an advantage estimate. An action with negative advantage can
+therefore become less probable. Sutton and Barto [sutton2018]
+provide further background for both chapters.</p>
+<p>Chapter 21 represents values by a neural network. When
+we form targets using our own estimates, a change in the network can
+also change the targets. We study experience replay and a separate
+target network in deep <span class="math notranslate nohighlight">\(Q\)</span>-learning and examine a small example where
+the updates diverge.</p>
+<p>Chapter 22 asks when it pays to learn more about the
+environment before acting. We update beliefs using Bayes’ rule, examine
+the influence of a physical prior and study applications to quantum
+devices, control and sampling. The chapter also considers offline
+learning. Which policies can we evaluate reliably if all we have are
+records collected by somebody else?</p>
+<p>Chapter 23 considers the system in which a policy acts.
+What can it observe, which tools can it call and who checks its answers?
+We train a small transformer and a bigram language model locally. In
+other experiments we hold a scripted policy fixed and change the checks
+around it. This lets us measure the contribution of those checks without
+calling an external language-model service.</p>
+<p>Follow the damped oscillator through this part and watch for a change
+in the question. With three admissible forces, Section <em>A bound from linear control theory</em>
+brackets the optimal mean cost on 256 fixed starts to within <span class="math notranslate nohighlight">\(0.017\)</span>
+using a feasible grid controller and a lower bound. This comparison
+exposes the effect of stopping training early in
+Section <em>Results for the oscillator</em>. Sections <em>What a Q-network believes</em>
+and <em>Uncertainty with networks: ensembles</em> test predicted values and the spread of
+predictions across networks.</p>
+<p>Section <em>One task, three agents</em> allows a continuous range of bounded forces
+and asks the oscillator to enter a specified neighbourhood of rest by
+a deadline and stay there. Several controllers pass this test while
+using very different amounts of effort. The earlier bound belongs to
+the earlier problem. Which parts of our comparison must we redo when
+the task changes?</p>
+</section>
+<section id="part-vi-and-the-concluding-chapter">
+<h3>Part VI and the concluding chapter<a class="headerlink" href="#part-vi-and-the-concluding-chapter" title="Link to this heading">#</a></h3>
+<p>Chapter 24 draws a map of connections in
+Section <em>The shape of the argument</em>. Section <em>The threads</em> follows
+eight ideas through the book, from conditioning to the distinction
+between what a model can represent, what we can learn and what
+generalises. Section <em>A protocol for a new problem</em> turns them into a
+procedure for tackling a new problem. Sections <em>What this book does not contain</em>
+and <em>Perspectives</em> discuss the limits of our treatment
+and possible directions for further work.
+Section <em>What to be sceptical about</em> collects results worth looking at a
+second time, especially when an experiment seems to have gone well.</p>
 <p>Readers in a hurry may reasonably read that chapter first.</p>
 </section>
 </section>
 <section id="how-to-read-this-book">
 <h2>How to read this book<a class="headerlink" href="#how-to-read-this-book" title="Link to this heading">#</a></h2>
-<p>Every chapter is built the same way.  The theory is developed with the
-intermediate algebra shown; each result that can be checked numerically is
-checked, by a program that is printed in the text and shipped with the book;
-each chapter closes with a section called <em>Summary and the programs</em>,
-which lists what was established and which file establishes it, and with a set
-of exercises graded from warm-up to project scale.</p>
-<p>The dependencies are real but not oppressive.  Chapters 1
-and 2 are used by everything.
-Chapters 3-4 are used by everything after them.
-Chapter 8 is required for all of Parts III and IV.  Within
-Part III, Chapters 9, 10, 11,
-12 and 13 are independent of one another and may be
-read in any order or omitted.  Within Part IV, Chapter 12 is a
-prerequisite for Chapter 15, and Chapter 15 for
-Chapter 16; Chapters 14
-and 17 can be read on their own.</p>
-<p>Three routes through the material have been used in practice.</p>
+<p>Several routes through the material are possible. The first two
+chapters can be used for reference as the need arises. For notation,
+start with Section <em>Notation and conventions</em>. For a first numerical project
+I would work through a derivation with pencil and paper and check the
+answer on a data set small enough to inspect.</p>
 <ul class="simple">
-<li><p><strong>A first course in data analysis and machine learning</strong>
-(one semester): Chapters 1-5, then
-Chapter 7 and Chapter 8, ending with
-Chapter 10.  The support vector machines of
-Chapter 6 are then optional.</p></li>
-<li><p><strong>A course on deep learning</strong> for readers who already have the
-statistics: a rapid pass through Chapters 3
-and 4, then Chapters 8-13 in full,
-followed by as much of Part IV as time allows.</p></li>
-<li><p><strong>Generative modelling and the physical sciences</strong>:
-Chapters 1, 2, 4 and
-8 as prerequisites, then Chapter 12 and the whole of
-Part IV, with Chapter 9 added for readers interested in
-differential equations.</p></li>
+<li><p><strong>Data analysis and machine learning.</strong> Start with
+Chapters 1–5, add trees and ensembles
+in Chapter 7 and neural networks in
+Chapter 8. Chapter 6 develops the geometry
+of classification and Chapter 10 takes us to images.</p></li>
+<li><p><strong>Deep learning.</strong> Review Chapters 3–5
+and work through Chapter 8. Choose among
+Chapters 9–14 according to the structure
+of the problem you wish to study.</p></li>
+<li><p><strong>Generative modelling.</strong> Revisit probability and sampling
+in Chapter 2, gradients and likelihoods in
+Chapters 4 and 5, and the networks in
+Chapters 8 and 12. Then read Part IV.</p></li>
+<li><p><strong>Reinforcement learning and agents.</strong> Begin with
+Chapter 19. The optimisation and softmax calculations
+of Chapters 4 and 5 are useful for
+Chapter 20. Review Chapter 8
+for deep value networks, Chapter 2 for Bayesian
+updating and Chapter 13 for the language models in
+Chapter 23.</p></li>
 </ul>
-<p>Notation is fixed once, in Section <em>Notation and conventions</em>, and adhered to
-throughout: vectors and matrices are boldface, vectors lower case and matrices
-upper case, and the design matrix is always <span class="math notranslate nohighlight">\(\bm{X}\)</span> with rows indexing
-samples and columns indexing features.  Where a chapter needs a symbol that
-clashes with an earlier one, the clash is pointed out rather than silently
-tolerated.</p>
+<p>You can also follow a physical system. Compare the tasks set by the
+Ising model in Sections <em>A second example: the one-dimensional Ising model</em>, <em>An extended example: learning the Ising energy</em>
+and <em>A physical example: the Ising model</em>. For nuclear masses follow
+Sections <em>A third example: nuclear binding energies</em>, <em>An extended example: nuclear binding energies</em> and <em>A second extended example: nuclear binding energies</em>.
+For dynamics try the seven-atom calculation described above, or follow
+the oscillator through Part V. In each case make a list of what is held
+fixed. Can we attribute a change in the result to a change in the
+learning algorithm alone?</p>
 </section>
 <section id="choice-of-programming-language">
 <h2>Choice of programming language<a class="headerlink" href="#choice-of-programming-language" title="Link to this heading">#</a></h2>
-<p>Python plays a central role in the development of machine learning techniques
-and tools for data analysis.  The wealth of libraries written in Python, the
-ease with which they visualise results, the impressive galleries of existing
-examples, and the popularity of the Jupyter notebook framework – with the
-possibility of running compiled programs written in C++ or Fortran from within
-a notebook – made the choice of programming language for this book an easy
-one.</p>
-<p>However, since the focus here is not only on <em>using</em> existing libraries
-such as Scikit-Learn, TensorFlow and PyTorch, but also on developing our own
-algorithms and codes, we present most algorithms first as plain Python built
-on NumPy, and only afterwards in the library form.  Chapters 10,
-11, 13, 14, 15
-and 17 each carry a section in which the
-same model is written a second and a third time, in PyTorch and in
-TensorFlow, and the outputs are compared numerically against the
-implementation from scratch.  The point of that exercise is not to teach an
-API.  It is to make visible which parts of a library call correspond to which
-lines of the derivation, so that when a library result looks wrong the reader
-knows where to look.</p>
-<p>Where computational speed genuinely matters we also give C++ or Fortran
-versions, written in an object-oriented style.  A high-level language such as
-Python is excellent at structuring the flow of a calculation and at
-visualising it, while repetitive and CPU-intensive work is best left to a
-compiled language; a typical program in practice combines the two.  Being
-multilingual is an advantage that applies to computing environments as much as
-it does to our globalised society.</p>
+<p>Most examples use Python. NumPy lets us express a
+matrix calculation in a form close to the algebra on paper. Many of the
+underlying numerical routines are implemented in compiled languages
+such as C, C++ and Fortran. If you already know one of these languages,
+try implementing a small calculation in both and compare the numerical
+errors as well as the execution times.</p>
+<p>Before comparing two trained networks, give them the same weights and
+inputs. Compare the predictions, the loss, one gradient and one update.
+Check whether the loss is summed or averaged. Examples in
+Chapters 10–13 and in
+Chapters 15, 16 and 18 use
+PyTorch and TensorFlow alongside our own implementations.</p>
+<p>JAX provides automatic differentiation of compatible functions written
+using operations such as those in <code class="docutils literal notranslate"><span class="pre">jax.numpy</span></code>. It is particularly
+useful when the model already contains a derivative. If a network
+represents an energy <span class="math notranslate nohighlight">\(E_\theta(\bm{r})\)</span>, its force is
+<span class="math notranslate nohighlight">\(\bm{F}_\theta=-\nabla_{\bm{r}}E_\theta\)</span>. Fitting this force to data
+requires differentiating the force loss with respect to <span class="math notranslate nohighlight">\(\theta\)</span>.
+Check the sign of the force by displacing one coordinate and computing
+a finite difference of the energy before trying to train the network.</p>
 </section>
 <section id="the-programs-the-figures-and-the-notebooks">
 <h2>The programs, the figures and the notebooks<a class="headerlink" href="#the-programs-the-figures-and-the-notebooks" title="Link to this heading">#</a></h2>
-<p>A rule has been followed throughout, and it is worth stating so that the
-reader can hold the book to it: <em>every number quoted in the text is
-produced by a program printed in the text</em>, and every figure is generated by
-running that program.  No figure has been drawn by hand and no result has been
-quoted from a paper without being re-derived here.</p>
-<p>This has three practical consequences.  The programs are collected in the
-<code class="docutils literal notranslate"><span class="pre">BookPrograms</span></code> directory of the book’s source tree, one subdirectory per
-chapter, extracted verbatim from the chapters themselves, so that the LaTeX
-source and the runnable code cannot drift apart.  The figures are generated by
-the scripts in <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code>, with the same seeds as the programs, so
-that a figure and the number in the sentence beside it agree.  And everything runs
-on a laptop in minutes – deliberately, because a result that the reader
-cannot reproduce is a result the reader has to take on trust.</p>
-<p>The same material is available as an executable Jupyter-book, in which each
-chapter appears as a notebook and the parameters of every experiment can be
-varied.  The book and the notebooks are maintained as parallel tracks covering
-the same subject matter; the printed book is self-contained, and a reader who
-never opens a notebook loses nothing but the ability to experiment
-conveniently.</p>
+<p>Look in <code class="docutils literal notranslate"><span class="pre">BookPrograms</span></code> for the chapter programs, supporting
+modules and recorded runs, and in <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code> for plots and
+TikZ diagrams such as the map in Chapter 24.</p>
+<p>The Jupyter Book in <code class="docutils literal notranslate"><span class="pre">doc/LectureNotes</span></code> follows the printed
+book. The introduction and Chapter 24 are reading
+guides. The intervening chapters include editable examples. Some
+cells illustrate a single step. For the full calculation consult the
+named program and check which modules and data it reads. Citation
+keys refer to <code class="docutils literal notranslate"><span class="pre">doc/BookML/references.bib</span></code>.</p>
+<p>A short run is useful for checking the setup. For a quantitative
+comparison, match the data split, training budget and numerical
+precision. Record the seeds, library versions and hardware and report
+the variation across independent runs.</p>
 <div class="tip admonition">
-<p class="admonition-title">On the results that did not come out well</p>
-<p>A number of the
-experiments in this book fail, and the failures have been kept.  A
-mode-collapsing generative model that covers fifteen of twenty-five modes, a
-recurrent network that cannot learn a dependency at lag one hundred, a
-constructed network that gradient descent cannot match, a bound that turns out
-to be several nats loose – these are reported as measured.  They are the most
-useful numbers in the book, because they mark where the theory stops being a
-good description of practice, and a reader who has seen only successful runs
-has no calibration at all.</p>
+<p class="admonition-title">Keep the unsuccessful runs</p>
+<p>In Chapter 18 a
+generator finds only fifteen of twenty-five modes in one experiment.
+Which observation would have alerted us to the missing modes if we
+had seen only a few good samples? In Section <em>Policy gradients from preferences</em>, between
+updates 60 and 300 for the first synthetic language with no penalty
+for departing from the initial policy, the learned reward rises from <span class="math notranslate nohighlight">\(19.52\)</span> to <span class="math notranslate nohighlight">\(26.42\)</span> while
+the utility used to check it falls from <span class="math notranslate nohighlight">\(3.79\)</span> to <span class="math notranslate nohighlight">\(2.44\)</span>. Which curve
+would we have plotted if we had had access only to the training signal?</p>
 </div>
 </section>
 <section id="data-handling-machine-learning-and-ethical-aspects">
 <h2>Data handling, machine learning and ethical aspects<a class="headerlink" href="#data-handling-machine-learning-and-ethical-aspects" title="Link to this heading">#</a></h2>
-<p>In most of the cases we study we either generate the data ourselves or use
-data sets distributed with Scikit-Learn or TensorFlow.  Many of the examples
-we deal with are, from a privacy and data-protection point of view, rather
-innocuous and even boring results of numerical calculations.  This does not
-absolve us from developing a sound ethical attitude to the data we use, to how
-we analyse them and to how we handle them.</p>
-<p>The most immediate and simplest ethical aspects concern our approach to the
-scientific process itself.  With version control software such as
-<a class="reference external" href="https://git-scm.com/">Git</a> and online repositories such as
-<a class="reference external" href="https://github.com/">GitHub</a> and
-<a class="reference external" href="https://about.gitlab.com/">GitLab</a>, we can easily make the codes
-and data sets we have used freely and openly accessible to a wider community.
-This helps us almost automatically in making our science reproducible.  The
-large open-source communities behind Scikit-Learn, TensorFlow, PyTorch and
-Keras are excellent examples: the codes can be tested and improved upon
-continuously, which helps the scientific community at large.  It is much
-easier today to gain traction and acceptance for making one’s science
-reproducible than it was a decade ago.  From a societal standpoint this
-matters, since many developers are employees of public institutions such as
-universities and research laboratories.  Our fellow taxpayers deserve to get
-something back for their money.</p>
-<p>This more mechanical aspect of the ethics of science – the reproducibility of
-results – ought to be obvious, and it is part of the dialectics of science.
-The fact that many scientists are still unwilling to share their codes or
-their data is detrimental to the scientific discourse.</p>
-<p>Before we proceed, a disclaimer is in order.  Even though we may dream of
-computers developing some kind of higher learning capability, in the end it is
-we, yes you reading these lines, who construct and instruct, via various
-algorithms, the machine learning approaches.  Self-driving cars, for example,
-rely on sophisticated programs which take into account the situations a car
-can encounter; extensive training data from GPS information and maps are fed
-into the software, and sensors and cameras feed further information to the
-programs.  A great many ethical issues arise from this.</p>
-<p>For self-driving cars, in which many of the standard machine learning
-algorithms discussed here enter the codes, at a certain stage we have to make
-choices – we, the people who wrote the program for a specific brand of car.
-All carmakers have as their utmost priority the security of the driver and the
-accompanying passengers.  Suppose there are two obstacles ahead and a
-collision with one of them cannot be avoided.  One obstacle is a heavy truck,
-the other a group of children crossing the road.  An algorithm that ranks the
-survival probability of the occupants above everything else would opt for the
-children, since the likelihood of surviving a collision with the truck is much
-lower.</p>
-<p>This leads to serious ethical questions.  Why should we opt for such a rule?
-Who decides, and who is entitled to make such choices?  Keep in mind that many
-of the algorithms you will encounter in this book, or hear about later, are
-based on simple programming instructions, and that you are very likely to be
-one of the people who end up writing such a code.  Developing a sound ethical
-attitude to what we do, an approach well beyond the simple mechanistic one of
-making our science available and reproducible, is much needed.  The
-self-driving car is just one of very many cases where we have to make choices.
-When you analyse data on economic inequality, who guarantees that you are not
-weighting some data in a particular way, perhaps because you would dearly like
-a specific conclusion which supports your political views?  Or what about the
-recurring claims that the credit-scoring algorithms of large technology
-companies carry a gender bias?</p>
-<p>There is a technical counterpart to all of this, and it is not separate from
-the ethical one.  A model reproduces the distribution it was trained on.  If
-that distribution encodes a historical inequity, so will the model, and the
-bias-variance decomposition of Section <em>The bias-variance tradeoff</em> says nothing
-whatever about it, because it measures the error with respect to the data
-generating process and not with respect to the world we should like to have.
-Nothing in this book will detect such a problem for you.  What the book can
-do, and tries to do, is to insist that you know what your model assumes, what
-data it saw, and what it would do on data it did not see; a model whose
-assumptions can be named is a model whose failures can be explained.
-Section <em>What to be sceptical about</em> returns to this.</p>
-<p>We do not have the answers here, nor shall we venture into a deeper discussion
-of these aspects, but we do want the reader to think about these topics in a
-more overarching way.  A statistical data analysis, with its dry numbers and
-its graphs meant to guide the eye, does not necessarily reflect the truth,
-whatever that is.  As a scientist, and after a university education, you are
-supposedly a better citizen, with an improved critical view and understanding
-of the scientific method, and perhaps some deeper understanding of the ethics
-of science at large.  Use these insights.  Be a critical citizen.  You owe it
-to our society.</p>
+<p>Much of our material consists of numerical experiments. A simulated
+spin has no privacy to protect. We still owe the reader an account of
+how we generated the configurations, which ones we discarded and why,
+how we estimated the errors and how many fits we tried before choosing
+the one we show.</p>
+<p>Version control helps us identify the code we ran. It takes a little
+more work to make a calculation reproducible. Preserve the inputs or
+the procedure used to obtain them, the environment, the commands and
+the assumptions behind the analysis. Keep a record of unsuccessful
+runs. Where we are free to share code and data, doing so makes it
+possible for others to check our conclusions and build on them.
+Students and researchers at publicly supported institutions have a
+particular responsibility to make their work accessible.</p>
+<p>When observations concern people, we must also ask how the data were
+obtained, for which purposes they may be used and who should have
+access. Removing names may leave individuals recognisable through
+combinations of attributes. Where access is restricted, we can often
+publish the analysis code and a synthetic example and describe how an
+authorised researcher can repeat the calculation.</p>
+<p>Consider a self-driving car. A detector that overlooks a pedestrian
+and one that signals a pedestrian on an empty road make different
+errors. What price do we attach to each when we set a threshold?
+Who bears the consequences of that choice? You may be the one setting that threshold.</p>
+<p>Consider a classifier intended to flag applications for further
+review. Suppose it classifies <span class="math notranslate nohighlight">\(950\)</span> of <span class="math notranslate nohighlight">\(1000\)</span> applications correctly.
+If all fifty errors occur in a group of one hundred applicants, the
+overall accuracy of <span class="math notranslate nohighlight">\(95\%\)</span> conceals an accuracy of <span class="math notranslate nohighlight">\(50\%\)</span> for that
+group. Who is delayed by an unnecessary review? Whose application
+misses a review that would have helped? We need the two kinds of error
+separately, the numbers on which we base our estimates and some
+knowledge of how the original decisions were made. Reproducing past
+decisions accurately can perpetuate an inequity in those decisions.</p>
+<p>The bias in the decomposition of Section <em>The bias-variance tradeoff</em> is
+defined with respect to a statistical target. It cannot tell us whether
+the target is appropriate. Ask who chose it, whose experience is
+missing from the data, how an error can be challenged and when the use
+of the model should be reconsidered. Section <em>What to be sceptical about</em>
+returns to the question of what a numerical result entitles us to say.</p>
+<p>A university education should give us the habit of asking such
+questions, including of our own work. Use that habit. Be a critical
+citizen. You owe it to our society.</p>
 </section>
 </section>
 
@@ -1232,15 +1199,16 @@ to our society.</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-a-small-and-probably-biased-introduction">Machine learning, a small and probably biased introduction</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-frequentist-approach-to-data-analysis">A frequentist approach to data analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prediction-inference-and-causation">Prediction, inference and causation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-good-model">What is a good model?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aims-and-learning-outcomes">Aims and learning outcomes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-structure-of-this-book">The structure of this book</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-the-mathematical-and-statistical-basis">Part I: the mathematical and statistical basis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-classical-methods">Part II: classical methods</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iii-deep-learning">Part III: deep learning</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iv-generative-methods">Part IV: generative methods</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-v-and-the-concluding-chapter">Part V and the concluding chapter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-i-the-mathematical-and-statistical-basis">Part I – the mathematical and statistical basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-ii-classical-methods">Part II – classical methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iii-deep-learning">Part III – deep learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-iv-generative-methods">Part IV – generative methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-v-reinforcement-learning">Part V – reinforcement learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-vi-and-the-concluding-chapter">Part VI and the concluding chapter</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-read-this-book">How to read this book</a></li>

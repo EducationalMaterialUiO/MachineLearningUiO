@@ -60,6 +60,7 @@
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapter10';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter10.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="11. Chapter 11: Recurrent Neural Networks" href="chapter11.html" />
@@ -203,7 +204,7 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Ensemble methods; from simple decision trees to Gradient Boosting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
 <ul class="current nav bd-sidenav">
@@ -213,17 +214,26 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Boltzmann Machines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Variational Autoencoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Diffusion Models and Normalizing Flows</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Generative Adversarial Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="conclusions.html">18. Chapter 18: Concluding remarks and perspectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
 </ul>
 
     </div>
@@ -265,6 +275,21 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
 
 
 
@@ -542,7 +567,7 @@ one-dimensional input, in the layer notation of
 Section <em>Notation and the feed-forward pass</em>.  The dense layer of panel (a) is one layer of
 Figure 8.5; the convolutional layer of panel (b) differs from it
 in exactly two respects, and those two respects are the whole of this chapter.</p>
-<p><img alt="The two structural assumptions of Section Why not simply use a dense l" src="_images/10-connect.png" /></p>
+<p><img alt="The two structural assumptions of Section Why not simply use a dense l" src="../BookML/BookFigures/chapter10_convolutional_networks/10-connect.png" /></p>
 <p><em>Figure 10.1: The two structural assumptions of Section <em>Why not simply use a dense layer?</em>, drawn on a one-dimensional input of six components.  (a) A dense layer connects every input to every output and gives each edge its own weight.  (b) A convolutional layer with <span class="math notranslate nohighlight">\(F=3\)</span> connects each output to a window of three neighbouring inputs – that is locality – and uses the <em>same</em> three weights <span class="math notranslate nohighlight">\(w_1,w_2,w_3\)</span> at every position, drawn here in the same three colours – that is parameter sharing.  Twenty-four weights become three, and the three do not grow when the input is lengthened.  Both pictures use the layer notation of Section <em>Notation and the feed-forward pass</em>: panel (a) is one layer of Figure 8.5.</em></p>
 </section>
 <section id="what-a-convolutional-network-is-volumes-and-layers">
@@ -807,12 +832,15 @@ learns is a frequency response.</p>
 <p class="admonition-title">Why the theorem does not simply end the chapter</p>
 <p>If convolution is
 elementwise multiplication in Fourier space, why not build networks there and
-skip the spatial domain?  Because the kernels used in practice are tiny.  With
-<span class="math notranslate nohighlight">\(F=3\)</span> the direct cost is <span class="math notranslate nohighlight">\(9n\)</span> operations against <span class="math notranslate nohighlight">\(\bigO(n\log n)\)</span> for two
-transforms plus the product, and the crossover on typical image sizes is around
-<span class="math notranslate nohighlight">\(F\approx11\)</span>.  More fundamentally, the non-linearity between layers is
-elementwise <em>in space</em>, and an elementwise operation in one domain is a
-convolution in the other – so the network cannot stay in either domain.  The
+skip the spatial domain?  Cost is part of the answer, and a smaller part than
+one might expect.  The kernels used in practice are tiny: with <span class="math notranslate nohighlight">\(F=3\)</span> the direct
+sum takes nine multiplications per output value, which is the same order as
+the transforms and the product of the Fourier route, <span class="math notranslate nohighlight">\(\bigO(n\log n)\)</span> in all.
+Where the two routes cross depends on the size of the image and on the code,
+and Section <em>Sampled data: the discrete Fourier transform</em> measures it.  More fundamentally, the non-linearity
+between layers is elementwise <em>in space</em>, and an elementwise operation in
+one domain is a convolution in the other – so the network cannot stay in
+either domain.  The
 architecture alternates between a map that is diagonal in frequency and a map
 that is diagonal in space, and that alternation is where its expressive power
 comes from.</p>
@@ -902,7 +930,7 @@ output is large.  And <span class="math notranslate nohighlight">\(W\)</span> do
 sharing, written out.  Figure 10.2 shows the three
 statements as one picture: a filter drawn as a block spanning the full depth,
 one output value produced from it, and the <span class="math notranslate nohighlight">\(K\)</span> maps that <span class="math notranslate nohighlight">\(K\)</span> such filters make.</p>
-<p><img alt="Equation 10.16 drawn.  A filter is a  block, not an  patch it spans th" src="_images/10-convlayer.png" /></p>
+<p><img alt="Equation 10.16 drawn.  A filter is a  block, not an  patch it spans th" src="../BookML/BookFigures/chapter10_convolutional_networks/10-convlayer.png" /></p>
 <p><em>Figure 10.2: Equation (10.16) drawn.  A filter is a <span class="math notranslate nohighlight">\(C\times F\times F\)</span> block, not an <span class="math notranslate nohighlight">\(F\times F\)</span> patch: it spans the <em>whole</em> depth of the input at each spatial location, which is why the sum over <span class="math notranslate nohighlight">\(c\)</span> in Eq. (10.16) has no counterpart among the output indices.  The block shown produces the single value <span class="math notranslate nohighlight">\(Z(k,i,j)\)</span> marked in the output; sliding it over all positions <span class="math notranslate nohighlight">\((i,j)\)</span> with step <span class="math notranslate nohighlight">\(S\)</span> fills one feature map, and using <span class="math notranslate nohighlight">\(K\)</span> different filters produces the <span class="math notranslate nohighlight">\(K\)</span> maps stacked behind it.  The spatial sizes follow Proposition 10.4 and the parameter count is independent of <span class="math notranslate nohighlight">\(H_1\)</span> and <span class="math notranslate nohighlight">\(W_1\)</span>.</em></p>
 <section id="output-size-and-parameter-count">
 <h3><span class="section-number">10.4.1. </span>Output size and parameter count<a class="headerlink" href="#output-size-and-parameter-count" title="Link to this heading">#</a></h3>
@@ -984,7 +1012,7 @@ reconstructing <span class="math notranslate nohighlight">\(\bm{W}'\)</span> col
 that it has exactly sixteen non-zero entries taking exactly four distinct
 values; Figure 10.3(b) shows the same pattern for a
 <span class="math notranslate nohighlight">\(5\times5\)</span> input and a <span class="math notranslate nohighlight">\(3\times3\)</span> kernel.</p>
-<p><img alt="Convolution as a structured sparse matrix.  a A one-dimensional convol" src="_images/convolution_structure.png" /></p>
+<p><img alt="Convolution as a structured sparse matrix.  a A one-dimensional convol" src="../BookML/BookFigures/chapter10_convolutional_networks/convolution_structure.png" /></p>
 <p><em>Figure 10.3: Convolution as a structured sparse matrix.  (a) A one-dimensional convolution with a kernel of length three acting on an input of length eight, Eq. (10.8); each descending diagonal is constant, which is Definition 10.1.  (b) The doubly block Toeplitz matrix <span class="math notranslate nohighlight">\(\bm{W}'\)</span> of Eq. (10.19) for a <span class="math notranslate nohighlight">\(5\times5\)</span> input and a <span class="math notranslate nohighlight">\(3\times3\)</span> kernel, reconstructed column by column from the code of Section <em>Implementation from scratch</em>: nine distinct numbers fill eighty-one of two hundred and twenty-five positions.  (c) Parameters in a single layer as a function of image side, Eqs. (10.1) and (10.2); the dense layer grows as <span class="math notranslate nohighlight">\(L^{4}\)</span> while the convolutional layer does not grow at all.</em></p>
 </section>
 </section>
@@ -1012,7 +1040,8 @@ features are, and invariance at the end, where we want to know only <em>what</em
 the image contains.</p>
 <div class="important admonition">
 <p class="admonition-title">Theorem 10.7 (Convolution is exactly the equivariant linear map)</p>
-<p>Let <span class="math notranslate nohighlight">\(\Phi:\mathbb{R}^{\mathbb{Z}}\to\mathbb{R}^{\mathbb{Z}}\)</span> be linear.  Then
+<p>Let <span class="math notranslate nohighlight">\(\Phi\)</span> map finitely supported sequences on <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span> linearly
+to real sequences on <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>.  Then
 <span class="math notranslate nohighlight">\(\Phi\)</span> is equivariant to all translations if and only if <span class="math notranslate nohighlight">\(\Phi\)</span> is a convolution,
 that is, there is a <span class="math notranslate nohighlight">\(w\)</span> with <span class="math notranslate nohighlight">\(\Phi(x)=w*x\)</span>.</p>
 </div>
@@ -1034,17 +1063,19 @@ be written <span class="math notranslate nohighlight">\(x=\sum_s x(s)\,T_s\delta
 \]</div>
 <p>whose <span class="math notranslate nohighlight">\(i\)</span>th component is <span class="math notranslate nohighlight">\(\sum_s x(s)w(i-s)=(w*x)(i)\)</span>.</p>
 </div>
-<p>This is the theorem that justifies the architecture.  We did not choose
-convolution from a menu of plausible local operations; <em>once we demand a
-linear map that commutes with translation, convolution is the only thing left</em>.
-The restriction from <span class="math notranslate nohighlight">\(\bigO(L^{4})\)</span> parameters to <span class="math notranslate nohighlight">\(\bigO(F^{2})\)</span> is the exact
-price of that symmetry.</p>
-<p>Two qualifications matter in practice, and both are easy to state and easy to
-forget.</p>
+<p>Finite support makes the impulse expansion a finite sum. The same proof on a
+periodic grid gives circular convolution. For infinite sums we need additional
+hypotheses, for example a bounded linear operator on square-summable sequences
+and convergence in that norm.</p>
+<p>It is useful to separate two modelling decisions. On a periodic <span class="math notranslate nohighlight">\(L\times L\)</span>
+grid with one input and one output channel, a general linear map has <span class="math notranslate nohighlight">\(L^4\)</span>
+coefficients. Translation symmetry leaves <span class="math notranslate nohighlight">\(L^2\)</span>, one per displacement.
+Restricting the kernel to a local <span class="math notranslate nohighlight">\(F\times F\)</span> neighbourhood leaves <span class="math notranslate nohighlight">\(F^2\)</span>.
+A shared bias preserves equivariance but makes the map affine.</p>
 <div class="important admonition">
 <p class="admonition-title">Proposition 10.8 (Stride breaks equivariance)</p>
-<p>A convolution with stride <span class="math notranslate nohighlight">\(S\)</span> is equivariant to translations by multiples of
-<span class="math notranslate nohighlight">\(S\)</span> only.  For <span class="math notranslate nohighlight">\(s\)</span> not divisible by <span class="math notranslate nohighlight">\(S\)</span>, in general
+<p>On the infinite grid a stride-<span class="math notranslate nohighlight">\(S\)</span> layer satisfies
+<span class="math notranslate nohighlight">\(\Phi(T_{Sm}x)=T_m\Phi(x)\)</span>.  For <span class="math notranslate nohighlight">\(s\)</span> not divisible by <span class="math notranslate nohighlight">\(S\)</span>, in general
 <span class="math notranslate nohighlight">\(\Phi(T_sx)\neq T_{\lfloor s/S\rfloor}\Phi(x)\)</span>.</p>
 </div>
 <div class="note admonition">
@@ -1053,7 +1084,7 @@ forget.</p>
 the underlying full-stride output by <span class="math notranslate nohighlight">\(s\)</span>, and the retained subset
 <span class="math notranslate nohighlight">\(\{Si\}\)</span> maps to <span class="math notranslate nohighlight">\(\{Si+s\}\)</span>, which coincides with <span class="math notranslate nohighlight">\(\{Si\}\)</span> as a set if and only
 if <span class="math notranslate nohighlight">\(S\mid s\)</span>.  Otherwise a different subsample of the same signal is retained
-and no translation of the output reproduces it.</p>
+and in general no integer shift of the output reproduces it.</p>
 </div>
 <p>We confirm this numerically in Section <em>Implementation from scratch</em>: for <span class="math notranslate nohighlight">\(S=1\)</span> the
 equivariance error is exactly zero, for <span class="math notranslate nohighlight">\(S=2\)</span> it is exactly zero for even
@@ -1062,7 +1093,7 @@ zero padding the boundary rows are computed from invented zeros, so equivariance
 holds in the interior but fails within <span class="math notranslate nohighlight">\(F/2\)</span> of the edge – which is why the
 numerical check in Section <em>Implementation from scratch</em> is stated on the interior.</p>
 <p>Figure 10.4 shows the property directly.</p>
-<p><img alt="Translation equivariance, Eq. 10.20, for a fixed 3times3 derivative fi" src="_images/equivariance.png" /></p>
+<p><img alt="Translation equivariance, Eq. 10.20, for a fixed 3times3 derivative fi" src="../BookML/BookFigures/chapter10_convolutional_networks/equivariance.png" /></p>
 <p><em>Figure 10.4: Translation equivariance, Eq. (10.20), for a fixed <span class="math notranslate nohighlight">\(3\times3\)</span> derivative filter applied to a digit placed at four positions on a <span class="math notranslate nohighlight">\(14\times14\)</span> canvas.  The feature map in the lower row slides with the input in the upper row and is otherwise unchanged: measured on the interior, the discrepancy <span class="math notranslate nohighlight">\(\max|\mathcal{C}_w(T_sx)-T_s\mathcal{C}_w(x)|\)</span> is exactly zero.  A dense layer has no such property, and must learn each position separately.</em></p>
 </section>
 <section id="pooling">
@@ -1083,11 +1114,9 @@ depth is unchanged and Eq. (10.17) governs the spatial sizes with
 <span class="math notranslate nohighlight">\(P=0\)</span>.</p>
 <p>The usual choice <span class="math notranslate nohighlight">\(F=S=2\)</span> discards three quarters of the activations in one
 step, as in Figure 10.5.
-The gain is a limited invariance: if the largest value in a window moves within
-that window, the output does not change at all.  Pooling therefore converts
-<em>equivariance at fine scale</em> into <em>invariance at fine scale</em>, and
-stacking convolution and pooling alternately builds up invariance to
-progressively larger displacements while the receptive field grows.</p>
+Permuting values within each non-overlapping window preserves its maximum.
+A small translation can also move a value into the next window. We can
+isolate these two effects with a signal supported in a single window.</p>
 <div class="important admonition">
 <p class="admonition-title">Proposition 10.9 (Local invariance of max pooling)</p>
 <p>Let <span class="math notranslate nohighlight">\(\Pi\)</span> be max pooling with window <span class="math notranslate nohighlight">\(F\)</span> and stride <span class="math notranslate nohighlight">\(S=F\)</span>, so that the windows
@@ -1104,26 +1133,40 @@ arrangement; a translation that permutes positions within <span class="math notr
 therefore leaves it fixed.  A translation carrying the support into the next
 window leaves the multiset intact but attaches it to the next output index.</p>
 </div>
-<p><img alt="Max pooling with , Eq. 10.21.  The four non-overlapping windows are sh" src="_images/10-pool.png" /></p>
+<p><img alt="Max pooling with , Eq. 10.21.  The four non-overlapping windows are sh" src="../BookML/BookFigures/chapter10_convolutional_networks/10-pool.png" /></p>
 <p><em>Figure 10.5: Max pooling with <span class="math notranslate nohighlight">\(F=S=2\)</span>, Eq. (10.21).  The four non-overlapping windows are shaded in four colours and each contributes one value, its maximum, to the correspondingly shaded output cell.  Three quarters of the activations are discarded and nothing is learned: the operation has no parameters at all.  Proposition 10.9 is visible here – move the <span class="math notranslate nohighlight">\(9\)</span> anywhere within its own window and the output is unchanged, move it into a neighbouring window and the output merely shifts.</em></p>
 <p>Figure 10.6 shows pooling at work on a real feature map, the
 vertical-edge map of the five of Figure 10.8 after a ReLU.
 Max pooling with <span class="math notranslate nohighlight">\(F=S=2\)</span> keeps the strongest response in each <span class="math notranslate nohighlight">\(2\times2\)</span>
 window and halves the side, <span class="math notranslate nohighlight">\(26\to13\)</span>; average pooling blurs instead.  The
-last panel is Proposition 10.9 measured: moving the digit one
-pixel to the right changes the full-resolution map everywhere, but <span class="math notranslate nohighlight">\(73\%\)</span> of
-the max-pooled values are unchanged, because in most windows the largest value
-simply moved within its window.  After two convolution–pooling blocks a
+last panel is Proposition 10.9 measured, and the measurement
+needs some care.  When the digit is moved one pixel to the right, <span class="math notranslate nohighlight">\(73\%\)</span> of
+the max-pooled values are unchanged – but so are <span class="math notranslate nohighlight">\(75\%\)</span> of the values of the
+full-resolution map, because most of either map is background, zero before and
+after.  Among the <em>active</em> values, those that are non-zero before or
+after the shift, none is unchanged in the full-resolution map and <span class="math notranslate nohighlight">\(22\%\)</span> are
+unchanged after pooling: these are the windows in which the largest value
+moved within its window.  The relative change of the map,
+<span class="math notranslate nohighlight">\(\|\bm{a}(T_1\bm{x})-\bm{a}(\bm{x})\|/\|\bm{a}(\bm{x})\|\)</span>, falls from <span class="math notranslate nohighlight">\(0.852\)</span>
+to <span class="math notranslate nohighlight">\(0.680\)</span>.  Averaged over the first <span class="math notranslate nohighlight">\(1000\)</span> test digits the fractions of
+active values that are unchanged are <span class="math notranslate nohighlight">\(0.3\%\)</span> and <span class="math notranslate nohighlight">\(19.4\%\)</span>, and the relative
+change is <span class="math notranslate nohighlight">\(0.885\)</span> before pooling and <span class="math notranslate nohighlight">\(0.651\)</span> after.  The invariance is real
+and, as the proposition says, limited: a shift of one pixel is half a window.
+After two convolution–pooling blocks a
 <span class="math notranslate nohighlight">\(28\times28\)</span> digit has become a stack of <span class="math notranslate nohighlight">\(7\times7\)</span> maps, which is flattened
 and handed to the dense layers.</p>
 <p><img alt="Pooling on a feature map.  The vertical-edge map of the five after a R" src="../BookML/BookFigures/chapter10_convolutional_networks/pooling_maps.png" /></p>
-<p><em>Figure 10.6: Pooling on a feature map.  The vertical-edge map of the five after a ReLU (<span class="math notranslate nohighlight">\(26\times26\)</span>), max-pooled and average-pooled with <span class="math notranslate nohighlight">\(2\times2\)</span> windows and stride <span class="math notranslate nohighlight">\(2\)</span> (<span class="math notranslate nohighlight">\(13\times13\)</span>), and the max-pooled map when the digit is first moved one pixel to the right: <span class="math notranslate nohighlight">\(73\%\)</span> of the pooled values are unchanged, which is Proposition 10.9 on real data.  Max pooling keeps the strongest response in each window; average pooling blurs.</em></p>
-<p>Proposition 10.9 is the precise version of “a limited
-invariance”.  Pooling is exactly invariant to displacements that stay inside a
-window and merely equivariant to larger ones – so a stack of pooling layers
-buys invariance to displacements up to the size of the last window measured in
-input pixels, and no more.  That quantity is the receptive field, which we now
-compute.</p>
+<p><em>Figure 10.6: Pooling on a feature map.  The vertical-edge map of the five after a ReLU (<span class="math notranslate nohighlight">\(26\times26\)</span>), max-pooled and average-pooled with <span class="math notranslate nohighlight">\(2\times2\)</span> windows and stride <span class="math notranslate nohighlight">\(2\)</span> (<span class="math notranslate nohighlight">\(13\times13\)</span>), and the max-pooled map when the digit is first moved one pixel to the right: <span class="math notranslate nohighlight">\(22\%\)</span> of the pooled values that are non-zero before or after the shift are unchanged, against none in the full-resolution map, which is the limited invariance of Proposition 10.9 on real data.  Max pooling keeps the strongest response in each window; average pooling blurs.</em></p>
+<p><strong>Does global averaging restore invariance?.</strong>
+Take two adjacent pooling windows of length two and stride two.
+The signal <span class="math notranslate nohighlight">\((1,1\mid0,0)\)</span> gives maxima <span class="math notranslate nohighlight">\((1,0)\)</span>. A one-site shift gives
+<span class="math notranslate nohighlight">\((0,1\mid1,0)\)</span> and maxima <span class="math notranslate nohighlight">\((1,1)\)</span>. Even their spatial mean changes,
+from <span class="math notranslate nohighlight">\(1/2\)</span> to <span class="math notranslate nohighlight">\(1\)</span>. Global average pooling is invariant to a permutation
+of a feature map. To infer invariance of the classifier from this fact,
+we must show that shifting the input merely permutes the final features.
+Boundaries and striding can invalidate that step.</p>
+<p>The receptive field answers a different question.
+Which input sites can influence one output?</p>
 <div class="important admonition">
 <p class="admonition-title">Proposition 10.10 (Receptive field)</p>
 <p>Consider <span class="math notranslate nohighlight">\(L\)</span> layers, layer <span class="math notranslate nohighlight">\(\ell\)</span> having filter size <span class="math notranslate nohighlight">\(F_\ell\)</span> and stride
@@ -1146,7 +1189,8 @@ length <span class="math notranslate nohighlight">\(R_{\ell-1}+(F_\ell-1)\prod_{
 unit stride the receptive field grows only as <span class="math notranslate nohighlight">\(2\ell+1\)</span>, painfully slowly; every
 pooling layer of stride two doubles the multiplier and the growth becomes
 geometric.  Three blocks of two <span class="math notranslate nohighlight">\(3\times3\)</span> convolutions followed by a
-<span class="math notranslate nohighlight">\(2\times2\)</span> pool reach a receptive field of <span class="math notranslate nohighlight">\(R=44\)</span>, enough to see most of a
+<span class="math notranslate nohighlight">\(2\times2\)</span> pool reach a receptive field of <span class="math notranslate nohighlight">\(R=36\)</span> (the successive values of
+<span class="math notranslate nohighlight">\(R_\ell\)</span> are <span class="math notranslate nohighlight">\(3,5,6,10,14,16,24,32,36\)</span>), enough to see the whole of a
 <span class="math notranslate nohighlight">\(32\times32\)</span> image.  Stacking small filters rather than using one large one is
 also cheaper: two <span class="math notranslate nohighlight">\(3\times3\)</span> layers have receptive field <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(2\times9C^2\)</span>
 weights, against <span class="math notranslate nohighlight">\(25C^2\)</span> for a single <span class="math notranslate nohighlight">\(5\times5\)</span> layer, and they include an
@@ -1200,7 +1244,7 @@ dilation is standard in segmentation, where the output must have the same size
 as the input, and in the audio models where the receptive field must span
 thousands of samples.  Figure 10.7 shows both cases for two
 layers, with the reach of a single output unit shaded on the input row.</p>
-<p><img alt="The receptive field of Proposition 10.10 and what dilation does to it," src="_images/10-rf.png" /></p>
+<p><img alt="The receptive field of Proposition 10.10 and what dilation does to it," src="../BookML/BookFigures/chapter10_convolutional_networks/10-rf.png" /></p>
 <p><em>Figure 10.7: The receptive field of Proposition 10.10 and what dilation does to it, for two layers of <span class="math notranslate nohighlight">\(F=3\)</span> with unit stride.  The shaded input units are those the single top unit can see.  (a) Without dilation the two layers reach five inputs, and Eq. (10.22) gives the familiar <span class="math notranslate nohighlight">\(R_\ell=2\ell+1\)</span>. (b) With <span class="math notranslate nohighlight">\(D_2=2\)</span> the second layer reads every other unit of the first – the pale edges are first-layer units that are computed but not read by this particular output – and the reach becomes seven.  The filter has the same three taps in both panels and the resolution is reduced in neither; Proposition 10.11 continues the pattern to <span class="math notranslate nohighlight">\(R_L=2^{L+1}-1\)</span>.</em></p>
 </section>
 </section>
@@ -1420,13 +1464,13 @@ Here we must collect every output that a given input pixel influenced,</p>
   = \sum_{k}\sum_{i,j}\delta(k,i,j)\,W(k,c,\,p-Si+P,\;q-Sj+P),\tag{10.31}
 \]</div>
 <p>where terms with filter indices outside <span class="math notranslate nohighlight">\([0,F-1]\)</span> are omitted.  For <span class="math notranslate nohighlight">\(S=1\)</span> this
-is a convolution of <span class="math notranslate nohighlight">\(\delta\)</span> with the <em>spatially flipped</em> kernel – the
+is a cross-correlation of <span class="math notranslate nohighlight">\(\delta\)</span> with the <em>spatially flipped</em> kernel – the
 transposed convolution – which is the cleanest way to remember it: the forward
 pass correlates, the backward pass convolves.</p>
 <div class="tip admonition">
 <p class="admonition-title">The backward pass is the adjoint</p>
 <p>All three results are instances of
-one fact.  The forward map <span class="math notranslate nohighlight">\(\bm{X}\mapsto\bm{Z}\)</span> is linear, represented by the
+one fact.  The derivative of the affine map <span class="math notranslate nohighlight">\(\bm{X}\mapsto\bm{Z}\)</span> is linear, represented by the
 matrix <span class="math notranslate nohighlight">\(\bm{W}'\)</span> of Eq. (10.19), so the gradient with respect to
 the input is <span class="math notranslate nohighlight">\(\bm{W}'^{\top}\bm{\delta}\)</span>.  Backpropagation through any linear
 layer is multiplication by its adjoint, and Eq. (10.31) is simply
@@ -1436,35 +1480,34 @@ adjoint identity <span class="math notranslate nohighlight">\(\langle\mathcal{A}
 =\langle\bm{x},\mathcal{A}^{*}\bm{y}\rangle\)</span> numerically.</p>
 </div>
 <p><strong>The transposed convolution.</strong>
-The remark that the backward pass is a convolution with the flipped kernel is
-worth promoting to a definition, because the same operation appears in the
-forward direction in every generative architecture of Part IV: the decoder of
-Chapter 15, the denoiser of Chapter 16 and the
-generator of Chapter 17 all have to <em>enlarge</em> a small array
+The input gradient suggests a way to increase spatial resolution in Part IV. For example, the decoder of
+Chapter 16, the denoiser of Chapter 17 and the
+generator of Chapter 18 all have to <em>enlarge</em> a small array
 into a large one.</p>
 <div class="important admonition">
 <p class="admonition-title">Proposition 10.13 (Transposed convolution)</p>
-<p>Let <span class="math notranslate nohighlight">\(\mathcal{A}\)</span> be the convolution of Eq. (10.16) with filter
-size <span class="math notranslate nohighlight">\(F\)</span>, stride <span class="math notranslate nohighlight">\(S\)</span> and padding <span class="math notranslate nohighlight">\(P\)</span>, mapping an input of side <span class="math notranslate nohighlight">\(H_1\)</span> to an
+<p>Set the bias to zero in Eq. (10.16). The resulting map <span class="math notranslate nohighlight">\(\mathcal A\)</span> has filter
+size <span class="math notranslate nohighlight">\(F\)</span>, stride <span class="math notranslate nohighlight">\(S\)</span> and padding <span class="math notranslate nohighlight">\(P\)</span>. It maps an input of side <span class="math notranslate nohighlight">\(H_1\)</span> to an
 output of side <span class="math notranslate nohighlight">\(H_2\)</span> given by Eq. (10.17).  Its adjoint
 <span class="math notranslate nohighlight">\(\mathcal{A}^{*}\)</span> – the map applied in the backward pass, and the layer called
 <code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> or <code class="docutils literal notranslate"><span class="pre">Conv2DTranspose</span></code> – maps an array of side <span class="math notranslate nohighlight">\(H_2\)</span>
 to one of side</p>
 <div class="math notranslate nohighlight">
 \[
-H_1' = S\left(H_2-1\right) + F - 2P,\tag{10.32}
+H_1 = S(H_2-1)+F-2P+r,\qquad r=(H_1+2P-F)\bmod S,\tag{10.32}
 \]</div>
-<p>and is itself a convolution: for <span class="math notranslate nohighlight">\(S=1\)</span> it is the correlation with the spatially
-flipped kernel and padding <span class="math notranslate nohighlight">\(F-1-P\)</span>, and for <span class="math notranslate nohighlight">\(S&gt;1\)</span> it is the same after inserting
-<span class="math notranslate nohighlight">\(S-1\)</span> zeros between adjacent input elements.</p>
+<p>where <span class="math notranslate nohighlight">\(0\leq r&lt;S\)</span>. Exchange the channel roles, flip the spatial kernel
+and insert <span class="math notranslate nohighlight">\(S-1\)</span> zeros between adjacent samples before correlation.
+The effective padding is <span class="math notranslate nohighlight">\(F-1-P\)</span> on the leading edges and <span class="math notranslate nohighlight">\(F-1-P+r\)</span>
+on the trailing edges, with negative padding interpreted as cropping.</p>
 </div>
 <div class="note admonition">
 <p class="admonition-title">Proof</p>
 <p>Since <span class="math notranslate nohighlight">\(\mathcal{A}\)</span> is linear with matrix <span class="math notranslate nohighlight">\(\bm{W}'\)</span> as in
 Eq. (10.19), its adjoint has matrix <span class="math notranslate nohighlight">\(\bm{W}'^{\top}\)</span> and
-therefore maps <span class="math notranslate nohighlight">\(\mathbb{R}^{H_2\times H_2}\to\mathbb{R}^{H_1\times H_1}\)</span>;
-solving Eq. (10.17) for <span class="math notranslate nohighlight">\(H_1\)</span> in the case where <span class="math notranslate nohighlight">\(S\)</span> divides
-<span class="math notranslate nohighlight">\(H_1+2P-F\)</span> gives Eq. (10.32).  For the second statement,
+therefore returns the original input shape. Integer division gives
+<span class="math notranslate nohighlight">\(H_1+2P-F=S(H_2-1)+r\)</span>, proving Eq. (10.32).
+For the second statement,
 Eq. (10.31) with <span class="math notranslate nohighlight">\(S=1\)</span> reads
 <span class="math notranslate nohighlight">\(\partial\mathcal{C}/\partial X(c,p,q)=\sum_k\sum_{i,j}\delta(k,i,j)
 W(k,c,p-i+P,q-j+P)\)</span>, which is the correlation of <span class="math notranslate nohighlight">\(\delta\)</span> with <span class="math notranslate nohighlight">\(W\)</span> read in
@@ -1473,13 +1516,15 @@ requires <span class="math notranslate nohighlight">\(F-1-P\)</span> zeros of pa
 Eq. (10.31) has <span class="math notranslate nohighlight">\(\delta\)</span> evaluated only at positions <span class="math notranslate nohighlight">\(Si\)</span>, which is
 <span class="math notranslate nohighlight">\(\delta\)</span> upsampled by inserting <span class="math notranslate nohighlight">\(S-1\)</span> zeros.</p>
 </div>
-<p>Equation (10.32) is the formula to reach for when a
-generator has to be designed backwards from its output size, and the zero
-insertion is the reason transposed convolutions produce the checkerboard
-artefacts that are visible in early GAN samples: neighbouring output pixels are
-computed from different numbers of genuine inputs when <span class="math notranslate nohighlight">\(S\)</span> does not divide <span class="math notranslate nohighlight">\(F\)</span>.
-Choosing <span class="math notranslate nohighlight">\(F\)</span> a multiple of <span class="math notranslate nohighlight">\(S\)</span> – <span class="math notranslate nohighlight">\(F=4\)</span>, <span class="math notranslate nohighlight">\(S=2\)</span> is the usual pair, and is what
-Chapter 17 uses – removes them.</p>
+<p>For <span class="math notranslate nohighlight">\(F=3\)</span>, <span class="math notranslate nohighlight">\(P=1\)</span> and <span class="math notranslate nohighlight">\(S=2\)</span>, both <span class="math notranslate nohighlight">\(H_1=5\)</span> and <span class="math notranslate nohighlight">\(H_1=6\)</span> give <span class="math notranslate nohighlight">\(H_2=3\)</span>.
+PyTorch’s <code class="docutils literal notranslate"><span class="pre">output_padding</span></code> selects <span class="math notranslate nohighlight">\(r=0\)</span> or <span class="math notranslate nohighlight">\(1\)</span> respectively.
+It resolves a shape ambiguity. It cannot recover samples lost to striding.
+The adjoint distributes each derivative back to the input sites that
+contributed to it, exactly as <code class="docutils literal notranslate"><span class="pre">col2im</span></code> does below.</p>
+<p>When <span class="math notranslate nohighlight">\(S\)</span> does not divide <span class="math notranslate nohighlight">\(F\)</span>, neighbouring interior pixels can receive
+different numbers of contributions. This can produce checkerboard artefacts.
+Choosing <span class="math notranslate nohighlight">\(F=4\)</span>, <span class="math notranslate nohighlight">\(S=2\)</span>, as in Chapter 18, equalises the interior
+overlap counts, although learned weights can still produce periodic patterns.</p>
 <p><strong>Through a pooling layer.</strong>
 Max pooling is not differentiable everywhere, but it is differentiable almost
 everywhere, and where it is the derivative is a routing:</p>
@@ -1514,21 +1559,30 @@ single matrix product.  If <span class="math notranslate nohighlight">\(\bm{X}\)
   \qquad
   \bm{W}_{\mathrm{flat}}\in\mathbb{R}^{K\times CF^{2}},\tag{10.34}
 \]</div>
-<p>which BLAS executes at full speed.  The cost is memory: each input element is
+<p>which can be evaluated by batched matrix multiplication. The cost is memory: each input element is
 replicated up to <span class="math notranslate nohighlight">\(F^{2}\)</span> times.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">im2col</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rearrange every F x F patch of X into a column, Eq. (10.im2col).</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">def</span> <span class="nf">pad2d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">P</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Zero-pad the two spatial axes of X with shape (N, C, H, W).&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">P</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">X</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">P</span><span class="p">),</span> <span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">P</span><span class="p">)),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;constant&quot;</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">im2col</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">P</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rearrange every F x F patch of X into a column, Eq. (10.34).</span>
 
 <span class="sd">    X has shape (N, C, H, W); the result has shape (N, C*F*F, H2*W2) with</span>
-<span class="sd">    H2 = (H - F + 2P)/S + 1, so that a convolution becomes one matrix product.</span>
+<span class="sd">    H2 = (H - F + 2*P)//S + 1, so that a convolution becomes one matrix product.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">H2</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="n">W2</span> <span class="o">=</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="n">Xp</span> <span class="o">=</span> <span class="n">pad2d</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">P</span><span class="p">)</span>
-    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span> <span class="o">*</span> <span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">,</span> <span class="n">H2</span> <span class="o">*</span> <span class="n">W2</span><span class="p">))</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span> <span class="o">*</span> <span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">,</span> <span class="n">H2</span> <span class="o">*</span> <span class="n">W2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
             <span class="n">patch</span> <span class="o">=</span> <span class="n">Xp</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">H2</span><span class="p">:</span><span class="n">S</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span><span class="n">j</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">W2</span><span class="p">:</span><span class="n">S</span><span class="p">]</span>      <span class="c1"># (N,C,H2,W2)</span>
@@ -1541,24 +1595,34 @@ replicated up to <span class="math notranslate nohighlight">\(F^{2}\)</span> tim
     <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">X_shape</span>
     <span class="n">H2</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="n">W2</span> <span class="o">=</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">Xp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">,</span> <span class="n">W</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">))</span>
+    <span class="n">Xp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">,</span> <span class="n">W</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">cols</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
             <span class="n">patch</span> <span class="o">=</span> <span class="n">cols</span><span class="p">[:,</span> <span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">F</span> <span class="o">+</span> <span class="n">j</span><span class="p">)::</span><span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span><span class="p">)</span>
             <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">Xp</span><span class="p">,</span> <span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">),</span>
                            <span class="nb">slice</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">H2</span><span class="p">,</span> <span class="n">S</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">W2</span><span class="p">,</span> <span class="n">S</span><span class="p">)),</span> <span class="n">patch</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Xp</span> <span class="k">if</span> <span class="n">P</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">Xp</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">P</span><span class="p">:</span><span class="o">-</span><span class="n">P</span><span class="p">,</span> <span class="n">P</span><span class="p">:</span><span class="o">-</span><span class="n">P</span><span class="p">]</span>
+
+<span class="n">ones</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="n">im2col</span><span class="p">(</span><span class="n">ones</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">col2im</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">ones</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_equal</span><span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p>Why does the central pixel come back four times? If <span class="math notranslate nohighlight">\(A\)</span> extracts the patches,
+<code class="docutils literal notranslate"><span class="pre">col2im</span></code> implements its adjoint <span class="math notranslate nohighlight">\(A^\top\)</span>. Each occurrence contributes
+once, so <span class="math notranslate nohighlight">\(A^\top A\)</span> multiplies each pixel by its coverage count.
+A large stride may leave some counts zero. The backward pass must sum
+the contributions even where the count exceeds one.</p>
 <p>The loops run over the filter, which is small, not over the image.  The forward
 and backward passes follow directly from
 Eqs. (10.29)–(10.31).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">conv_forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cross-correlation, Eq. (10.crosscorr2d).  W has shape (K, C, F, F).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cross-correlation, Eq. (10.16).  W has shape (K, C, F, F).&quot;&quot;&quot;</span>
     <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">Wd</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">K</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">H2</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">F</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">P</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
@@ -1569,7 +1633,7 @@ Eqs. (10.29)–(10.31).</p>
 
 
 <span class="k">def</span> <span class="nf">conv_backward</span><span class="p">(</span><span class="n">dY</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gradients of the convolution, Eqs. (10.dconvW), (10.dconvb), (10.dconvX).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Gradients of the convolution, Eqs. (10.29), (10.30), (10.31).&quot;&quot;&quot;</span>
     <span class="n">N</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span> <span class="o">=</span> <span class="n">dY</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">dYf</span> <span class="o">=</span> <span class="n">dY</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>                                   <span class="c1"># (N,K,H2W2)</span>
@@ -1587,10 +1651,10 @@ gradient:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">maxpool_forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Max pooling, Eq. (10.maxpool).  Returns the output and an argmax mask.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Max pooling, Eq. (10.21).  Returns the output and an argmax mask.&quot;&quot;&quot;</span>
     <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span> <span class="o">=</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">F</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">W</span> <span class="o">-</span> <span class="n">F</span><span class="p">)</span> <span class="o">//</span> <span class="n">S</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="n">patches</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span><span class="p">,</span> <span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">))</span>
+    <span class="n">patches</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span><span class="p">,</span> <span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
             <span class="n">patches</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="n">F</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">H2</span><span class="p">:</span><span class="n">S</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span><span class="n">j</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">W2</span><span class="p">:</span><span class="n">S</span><span class="p">]</span>
@@ -1600,10 +1664,10 @@ gradient:</p>
 
 
 <span class="k">def</span> <span class="nf">maxpool_backward</span><span class="p">(</span><span class="n">dY</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Route each gradient to the argmax that produced it, Eq. (10.dmaxpool).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Route each gradient to the argmax that produced it, Eq. (10.33).&quot;&quot;&quot;</span>
     <span class="n">N</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
     <span class="n">H2</span><span class="p">,</span> <span class="n">W2</span> <span class="o">=</span> <span class="n">dY</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">dY</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-    <span class="n">dX</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+    <span class="n">dX</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dY</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
             <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">idx</span> <span class="o">==</span> <span class="n">i</span> <span class="o">*</span> <span class="n">F</span> <span class="o">+</span> <span class="n">j</span><span class="p">)</span>
@@ -1611,6 +1675,12 @@ gradient:</p>
                            <span class="nb">slice</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">H2</span><span class="p">,</span> <span class="n">S</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="n">S</span> <span class="o">*</span> <span class="n">W2</span><span class="p">,</span> <span class="n">S</span><span class="p">)),</span>
                       <span class="n">dY</span> <span class="o">*</span> <span class="n">mask</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">dX</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">image</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">pooled</span><span class="p">,</span> <span class="n">idx</span> <span class="o">=</span> <span class="n">maxpool_forward</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">dx</span> <span class="o">=</span> <span class="n">maxpool_backward</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pooled</span><span class="p">),</span> <span class="n">image</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_equal</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">image</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1696,16 +1766,27 @@ parameter counts of the network we hand to PyTorch and Keras in
 Section <em>The same network in PyTorch and TensorFlow</em>, and it is worth looking at before reading the
 code: the shapes are the only thing that has to be got right, and every one of
 them follows from Proposition 10.4.</p>
-<p><img alt="The pattern of Eq. 10.35, instantiated with the widths of the PyTorch " src="_images/10-arch.png" /></p>
+<p><img alt="The pattern of Eq. 10.35, instantiated with the widths of the PyTorch " src="../BookML/BookFigures/chapter10_convolutional_networks/10-arch.png" /></p>
 <p><em>Figure 10.11: The pattern of Eq. (10.35), instantiated with the widths of the PyTorch and Keras listings of Section <em>The same network in PyTorch and TensorFlow</em> on MNIST, with <span class="math notranslate nohighlight">\(F=3\)</span>, <span class="math notranslate nohighlight">\(S=1\)</span>, <span class="math notranslate nohighlight">\(P=1\)</span> and <span class="math notranslate nohighlight">\(2\times2\)</span> pooling throughout; the dropout layer of Section <em>Dropout</em>, which has no parameters, is not drawn.  Each slab is one tensor and is labelled with its shape; every spatial size follows Proposition 10.4 and every parameter count is the one checked against Keras in Section <em>Parameter counts, checked</em>.  The shape of the picture is the argument of this chapter and its own refutation at once.  The two convolutional layers, which carry all the locality, sharing and equivariance, hold <span class="math notranslate nohighlight">\(18\,816\)</span> of the <span class="math notranslate nohighlight">\(3\,241\,354\)</span> parameters; the single dense layer that follows the flattening, which has none of those properties, holds <span class="math notranslate nohighlight">\(3\,212\,288\)</span>.</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">relu</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">relu_prime</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>  <span class="k">return</span> <span class="p">(</span><span class="n">Z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">Z</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">softmax</span><span class="p">(</span><span class="n">Z</span><span class="p">):</span>
+    <span class="n">Z</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">-</span> <span class="n">Z</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">E</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">E</span> <span class="o">/</span> <span class="n">E</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the class probabilities and everything the backward pass needs.&quot;&quot;&quot;</span>
-    <span class="n">Z1</span><span class="p">,</span> <span class="n">c1</span> <span class="o">=</span> <span class="n">conv_forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b1&quot;</span><span class="p">],</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">pad</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">Z1</span><span class="p">,</span> <span class="n">c1</span> <span class="o">=</span> <span class="n">conv_forward</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b1&quot;</span><span class="p">],</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">pad</span><span class="p">)</span>
     <span class="n">A1</span> <span class="o">=</span> <span class="n">relu</span><span class="p">(</span><span class="n">Z1</span><span class="p">)</span>
     <span class="n">P1</span><span class="p">,</span> <span class="n">i1</span> <span class="o">=</span> <span class="n">maxpool_forward</span><span class="p">(</span><span class="n">A1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">Z2</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">conv_forward</span><span class="p">(</span><span class="n">P1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b2&quot;</span><span class="p">],</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">Z2</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">conv_forward</span><span class="p">(</span><span class="n">P1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;b2&quot;</span><span class="p">],</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">pad</span><span class="p">)</span>
     <span class="n">A2</span> <span class="o">=</span> <span class="n">relu</span><span class="p">(</span><span class="n">Z2</span><span class="p">)</span>
     <span class="n">P2</span><span class="p">,</span> <span class="n">i2</span> <span class="o">=</span> <span class="n">maxpool_forward</span><span class="p">(</span><span class="n">A2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">flat</span> <span class="o">=</span> <span class="n">P2</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">P2</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
@@ -1714,19 +1795,20 @@ them follows from Proposition 10.4.</p>
 
 
 <span class="k">def</span> <span class="nf">backward</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Backpropagation, Eqs. (10.dconvW)-(10.dmaxpool); delta^L = (a-y)/n.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Backpropagation, Eqs. (10.29)-(10.33); delta^L = (a-y)/n.&quot;&quot;&quot;</span>
     <span class="n">X</span><span class="p">,</span> <span class="n">Z1</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">i1</span><span class="p">,</span> <span class="n">P1</span><span class="p">,</span> <span class="n">c1</span><span class="p">,</span> <span class="n">Z2</span><span class="p">,</span> <span class="n">A2</span><span class="p">,</span> <span class="n">i2</span><span class="p">,</span> <span class="n">P2</span><span class="p">,</span> <span class="n">flat</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">cache</span>
     <span class="n">n</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">pad</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">//</span> <span class="mi">2</span>
     <span class="n">d3</span> <span class="o">=</span> <span class="p">(</span><span class="n">probs</span> <span class="o">-</span> <span class="n">Y</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>                                    <span class="c1"># softmax + CE</span>
     <span class="n">g</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;W3&quot;</span><span class="p">:</span> <span class="n">flat</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">d3</span><span class="p">,</span> <span class="s2">&quot;b3&quot;</span><span class="p">:</span> <span class="n">d3</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)}</span>
     <span class="n">dflat</span> <span class="o">=</span> <span class="n">d3</span> <span class="o">@</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W3&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
     <span class="n">dP2</span> <span class="o">=</span> <span class="n">dflat</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">P2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
     <span class="n">dA2</span> <span class="o">=</span> <span class="n">maxpool_backward</span><span class="p">(</span><span class="n">dP2</span><span class="p">,</span> <span class="n">A2</span><span class="p">,</span> <span class="n">i2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">dZ2</span> <span class="o">=</span> <span class="n">dA2</span> <span class="o">*</span> <span class="n">relu_prime</span><span class="p">(</span><span class="n">Z2</span><span class="p">)</span>
-    <span class="n">dP1</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;b2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">conv_backward</span><span class="p">(</span><span class="n">dZ2</span><span class="p">,</span> <span class="n">P1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">c2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">dP1</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;b2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">conv_backward</span><span class="p">(</span><span class="n">dZ2</span><span class="p">,</span> <span class="n">P1</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W2&quot;</span><span class="p">],</span> <span class="n">c2</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">pad</span><span class="p">)</span>
     <span class="n">dA1</span> <span class="o">=</span> <span class="n">maxpool_backward</span><span class="p">(</span><span class="n">dP1</span><span class="p">,</span> <span class="n">A1</span><span class="p">,</span> <span class="n">i1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="n">dZ1</span> <span class="o">=</span> <span class="n">dA1</span> <span class="o">*</span> <span class="n">relu_prime</span><span class="p">(</span><span class="n">Z1</span><span class="p">)</span>
-    <span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;b1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">conv_backward</span><span class="p">(</span><span class="n">dZ1</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">c1</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;b1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">conv_backward</span><span class="p">(</span><span class="n">dZ1</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">],</span> <span class="n">c1</span><span class="p">,</span> <span class="n">S</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">pad</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">g</span>
 </pre></div>
 </div>
@@ -1738,8 +1820,12 @@ units in the previous layer:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">init_cnn</span><span class="p">(</span><span class="n">C_in</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">K1</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">K2</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_out</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;He initialisation, Eq. (8.he), with fan-in C*F*F for a conv kernel.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;He initialisation, Eq. (8.74), with fan-in C*F*F for a conv kernel.&quot;&quot;&quot;</span>
     <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">rng</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rng</span>
+    <span class="k">if</span> <span class="n">F</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">F</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Use an odd positive kernel size&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">flat</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">K2</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">2</span>  <span class="c1"># 8 x 8 images after two pooling steps</span>
     <span class="k">def</span> <span class="nf">he</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">fan_in</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">/</span> <span class="n">fan_in</span><span class="p">),</span> <span class="n">shape</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span>
@@ -1747,6 +1833,23 @@ units in the previous layer:</p>
         <span class="s2">&quot;W2&quot;</span><span class="p">:</span> <span class="n">he</span><span class="p">((</span><span class="n">K2</span><span class="p">,</span> <span class="n">K1</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">F</span><span class="p">),</span> <span class="n">K1</span> <span class="o">*</span> <span class="n">F</span> <span class="o">*</span> <span class="n">F</span><span class="p">),</span>     <span class="s2">&quot;b2&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">K2</span><span class="p">),</span>
         <span class="s2">&quot;W3&quot;</span><span class="p">:</span> <span class="n">he</span><span class="p">((</span><span class="n">flat</span><span class="p">,</span> <span class="n">n_out</span><span class="p">),</span> <span class="n">flat</span><span class="p">),</span>            <span class="s2">&quot;b3&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_out</span><span class="p">),</span>
     <span class="p">}</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">init_cnn</span><span class="p">(</span><span class="n">rng</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">10</span><span class="p">)[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span>
+<span class="n">probs</span><span class="p">,</span> <span class="n">cache</span> <span class="o">=</span> <span class="n">forward</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">backward</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">cache</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span>
+<span class="n">i</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">loss_at</span><span class="p">(</span><span class="n">delta</span><span class="p">):</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">weights</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">delta</span>
+    <span class="n">q</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">forward</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">W1</span><span class="o">=</span><span class="n">weights</span><span class="p">),</span> <span class="n">X</span><span class="p">)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="n">Y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="n">h</span> <span class="o">=</span> <span class="mf">1.e-5</span>
+<span class="n">fd</span> <span class="o">=</span> <span class="p">(</span><span class="n">loss_at</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">loss_at</span><span class="p">(</span><span class="o">-</span><span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Central difference and backpropagation:&quot;</span><span class="p">,</span> <span class="n">fd</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">&quot;W1&quot;</span><span class="p">][</span><span class="n">i</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -1811,13 +1914,18 @@ problem they are not.</p>
 random offset in a slightly larger frame – a change that a human classifier
 would not notice – costs the dense network twenty-six points of accuracy, from
 <span class="math notranslate nohighlight">\(0.9670\)</span> to <span class="math notranslate nohighlight">\(0.7070\)</span>, while the convolutional network gives up nine, from
-<span class="math notranslate nohighlight">\(0.9656\)</span> to <span class="math notranslate nohighlight">\(0.8774\)</span>.  The CNN wins by seventeen points <em>using <span class="math notranslate nohighlight">\(2.5\)</span> times
-fewer parameters</em>, <span class="math notranslate nohighlight">\(2698\)</span> against <span class="math notranslate nohighlight">\(6830\)</span>.  The dense network must learn each
-digit separately at each of the twenty-five possible positions from a training
-set that contains only <span class="math notranslate nohighlight">\(1257\)</span> images; the convolutional network learns each
-feature once, by Theorem 10.7, and pooling supplies the tolerance
-to where it landed.</p>
-<p><img alt="a Test accuracy against epoch on the centred digits for the two archit" src="_images/cnn_results.png" /></p>
+<span class="math notranslate nohighlight">\(0.9656\)</span> to <span class="math notranslate nohighlight">\(0.8774\)</span>.  The CNN gains <span class="math notranslate nohighlight">\(17.04\)</span> percentage points using <span class="math notranslate nohighlight">\(2698\)</span> parameters
+against <span class="math notranslate nohighlight">\(6830\)</span>. A shared kernel receives gradient contributions from all
+twenty-five possible offsets. A dense network can learn related weights at
+different positions, but the architecture does not enforce this relation.</p>
+<p>To isolate the cost of translation, repeat the experiment with centred and
+shifted digits on the <em>same</em> <span class="math notranslate nohighlight">\(12\times12\)</span> canvas. Keep the split,
+architecture and optimisation budget fixed within each comparison. For each
+test image, compare predictions over all offsets with the centred prediction.
+Report both accuracy and the fraction of predictions that change.
+A classifier that always predicts the same digit is perfectly invariant
+and performs poorly.</p>
+<p><img alt="a Test accuracy against epoch on the centred digits for the two archit" src="../BookML/BookFigures/chapter10_convolutional_networks/cnn_results.png" /></p>
 <p><em>Figure 10.12: (a) Test accuracy against epoch on the centred digits for the two architectures of Table 10.1 at matched parameter count; the curves are on top of one another.  (b) The same comparison on centred and randomly translated digits, bars showing the mean and whiskers the range over five seeds.  Translation is what separates the two.  (c) The eight <span class="math notranslate nohighlight">\(3\times3\)</span> first-layer filters after training: oriented opposed-sign pairs, which is to say edge detectors, learned rather than prescribed.</em></p>
 <p>Panel (c) of Figure 10.12 is worth a glance.  The first-layer
 filters, initialised at random and trained only against a classification loss,
@@ -1840,25 +1948,15 @@ is set to zero independently with probability <span class="math notranslate nohi
 \]</div>
 <p>where the factor <span class="math notranslate nohighlight">\(1/(1-p)\)</span> keeps <span class="math notranslate nohighlight">\(\mathbb{E}[\tilde{a}_j]=a_j\)</span> so that no
 rescaling is needed at test time, when dropout is switched off entirely.  The
-effect is to prevent any unit from relying on the presence of any other, forcing
-the representation to be distributed rather than concentrated; it can also be
-read as training an ensemble of exponentially many subnetworks with shared
-weights, in the spirit of the bagging of Chapter 7.</p>
-<p>Dropout is applied mainly after dense layers, where the parameters are and hence
-where overfitting is.  Convolutional layers are already regularised by parameter
-sharing – a filter that overfits at one location would have to overfit
-identically everywhere – so dropout after a convolution is less common and
-often unhelpful.</p>
+random masks discourage reliance on individual activations. Preserving
+the mean of each activation does not in general preserve the mean prediction
+after subsequent nonlinear layers. We apply dropout to the large hidden
+dense layer and treat its rate as a validation hyperparameter.</p>
 </section>
 <section id="the-same-network-in-pytorch-and-tensorflow">
 <h2><span class="section-number">10.12. </span>The same network in PyTorch and TensorFlow<a class="headerlink" href="#the-same-network-in-pytorch-and-tensorflow" title="Link to this heading">#</a></h2>
-<p>Nothing above is a substitute for a library, and no serious work uses a NumPy
-convolution.  The point of writing one was to know what the library is doing –
-and that is a claim we are now in a position to <em>test</em> rather than assert.
-This section gives the same architecture in both major frameworks, then loads
-one set of weights into all three implementations and compares them gradient by
-gradient, and finally trains the network on the sixty thousand MNIST images that
-the arithmetic of Section <em>Output size and parameter count</em> was always about.</p>
+<p>The NumPy implementation gives us a reference for testing the libraries. We first build two versions of an MNIST classifier and then compare each operation
+on a smaller network with identical weights across all three implementations.</p>
 <section id="pytorch">
 <h3><span class="section-number">10.12.1. </span>PyTorch<a class="headerlink" href="#pytorch" title="Link to this heading">#</a></h3>
 <p>PyTorch expects tensors of shape <span class="math notranslate nohighlight">\((N,C,H,W)\)</span>, the same layout as our NumPy
@@ -1866,31 +1964,53 @@ code, and the layer</p>
 <p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d(C_in,</span> <span class="pre">K,</span> <span class="pre">F,</span> <span class="pre">padding=P)</span></code></p>
 <p>implements exactly Eq. (10.16).  The example below is the MNIST
 network of the lecture notes, with two convolutional blocks, dropout and two
-dense layers.</p>
+dense layers. Both implementations read the same local MNIST archive
+and use fixed training-set statistics. Set <code class="docutils literal notranslate"><span class="pre">MNIST_NPZ</span></code> if the file
+is elsewhere. We fix the training budget before inspecting the test set.
+For model selection, reserve validation images from the training set.
+In the notebook the Keras cell reuses the loader and epoch count defined below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">torch</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="k">def</span> <span class="nf">mnist_arrays</span><span class="p">():</span>
+    <span class="n">here</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="k">if</span> <span class="s2">&quot;__file__&quot;</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">()</span> <span class="k">else</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;BookPrograms/chapter10_convolutional_networks&quot;</span><span class="p">)</span>
+    <span class="n">roots</span> <span class="o">=</span> <span class="p">[</span><span class="n">here</span><span class="p">,</span> <span class="n">here</span> <span class="o">/</span> <span class="n">sub</span><span class="p">,</span> <span class="n">here</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;BookML&quot;</span> <span class="o">/</span> <span class="n">sub</span><span class="p">,</span>
+             <span class="n">here</span> <span class="o">/</span> <span class="s2">&quot;doc/BookML&quot;</span> <span class="o">/</span> <span class="n">sub</span><span class="p">]</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;MNIST_NPZ&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">r</span> <span class="o">/</span> <span class="s2">&quot;mnist.npz&quot;</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">roots</span> <span class="k">if</span> <span class="p">(</span><span class="n">r</span> <span class="o">/</span> <span class="s2">&quot;mnist.npz&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">&quot;Set MNIST_NPZ to the local mnist.npz&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;x_&quot;</span> <span class="o">+</span> <span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;float32&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="mi">255</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;y_&quot;</span> <span class="o">+</span> <span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;int64&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mf">0.1307</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.3081</span><span class="p">,</span> <span class="n">y</span>
+        <span class="k">return</span> <span class="n">split</span><span class="p">(</span><span class="s2">&quot;train&quot;</span><span class="p">),</span> <span class="n">split</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+
+<span class="n">epochs</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;CH10_EPOCHS&quot;</span><span class="p">,</span> <span class="s2">&quot;5&quot;</span><span class="p">))</span>
+
+<span class="kn">import</span> <span class="nn">torch</span>
 <span class="kn">import</span> <span class="nn">torch.nn</span> <span class="k">as</span> <span class="nn">nn</span>
 <span class="kn">import</span> <span class="nn">torch.nn.functional</span> <span class="k">as</span> <span class="nn">F</span>
 <span class="kn">import</span> <span class="nn">torch.optim</span> <span class="k">as</span> <span class="nn">optim</span>
-<span class="kn">from</span> <span class="nn">torchvision</span> <span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">transforms</span>
 
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">&quot;cuda&quot;</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;cpu&quot;</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">tensors</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">TensorDataset</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]),</span>
+                                          <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
 
-<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
-    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
-    <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">((</span><span class="mf">0.1307</span><span class="p">,),</span> <span class="p">(</span><span class="mf">0.3081</span><span class="p">,)),</span>      <span class="c1"># MNIST mean and std</span>
-<span class="p">])</span>
-<span class="n">train_set</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;./data&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                           <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">)</span>
-<span class="n">test_set</span>  <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">&quot;./data&quot;</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                           <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">)</span>
+<span class="n">train_set</span><span class="p">,</span> <span class="n">test_set</span> <span class="o">=</span> <span class="p">[</span><span class="n">tensors</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">mnist_arrays</span><span class="p">()]</span>
 <span class="n">train_loader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span><span class="n">train_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">test_loader</span>  <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span><span class="n">test_set</span><span class="p">,</span>  <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
 
 
 <span class="k">class</span> <span class="nc">CNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Eq. (10.arch) with two conv blocks; 28 -&gt; 14 -&gt; 7 by Eq. (10.outsize).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Eq. (10.35) with two conv blocks; 28 -&gt; 14 -&gt; 7 by Eq. (10.17).&quot;&quot;&quot;</span>
     <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># &#39;same&#39;: 28 x 28</span>
@@ -1909,20 +2029,20 @@ dense layers.</p>
 
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">CNN</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>      <span class="c1"># applies softmax internally</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>      <span class="c1"># uses log-softmax internally</span>
 <span class="n">optimizer</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">)</span>
 
-<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
     <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
     <span class="n">running</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="k">for</span> <span class="n">data</span><span class="p">,</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
         <span class="n">data</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">target</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
         <span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">target</span><span class="p">)</span>
-        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                <span class="c1"># Eqs. (10.dconvW)-(10.dmaxpool), by autograd</span>
+        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                <span class="c1"># Eqs. (10.29)-(10.33), by autograd</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-        <span class="n">running</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;epoch </span><span class="si">{</span><span class="n">epoch</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">: loss </span><span class="si">{</span><span class="n">running</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">train_loader</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">running</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;epoch </span><span class="si">{</span><span class="n">epoch</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">: loss </span><span class="si">{</span><span class="n">running</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">train_set</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="n">correct</span> <span class="o">=</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
@@ -1937,11 +2057,11 @@ dense layers.</p>
 </div>
 </div>
 <p>Two details are easy to get wrong.  <code class="docutils literal notranslate"><span class="pre">nn.CrossEntropyLoss</span></code> expects
-<em>logits</em> and applies the softmax itself, so the network must not end with a
+<em>logits</em> and combines log-softmax with negative log likelihood, so the network must not end with a
 softmax; applying one twice is a common and quiet bug.  And
 <code class="docutils literal notranslate"><span class="pre">model.train()</span></code> versus <code class="docutils literal notranslate"><span class="pre">model.eval()</span></code> matters because of dropout,
-which is active only during training – at test time all units are used and the
-activations are rescaled to compensate.</p>
+which is active only during training – during training each retained activation is divided by the
+retention probability. At evaluation dropout is the identity.</p>
 </section>
 <section id="tensorflow-and-keras">
 <h3><span class="section-number">10.12.2. </span>TensorFlow and Keras<a class="headerlink" href="#tensorflow-and-keras" title="Link to this heading">#</a></h3>
@@ -1950,15 +2070,16 @@ after the first layer.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">tensorflow</span> <span class="k">as</span> <span class="nn">tf</span>
-<span class="kn">from</span> <span class="nn">tensorflow.keras</span> <span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">models</span>
+<span class="kn">from</span> <span class="nn">tensorflow.keras</span> <span class="kn">import</span> <span class="n">layers</span><span class="p">,</span> <span class="n">models</span>
 
-<span class="p">(</span><span class="n">train_images</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">),</span> <span class="p">(</span><span class="n">test_images</span><span class="p">,</span> <span class="n">test_labels</span><span class="p">)</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">mnist</span><span class="o">.</span><span class="n">load_data</span><span class="p">()</span>
-<span class="n">train_images</span> <span class="o">=</span> <span class="n">train_images</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;float32&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="mf">255.0</span>
-<span class="n">test_images</span>  <span class="o">=</span> <span class="n">test_images</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;float32&quot;</span><span class="p">)</span> <span class="o">/</span> <span class="mf">255.0</span>
+<span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">set_random_seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">(</span><span class="n">train_images</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">),</span> <span class="p">(</span><span class="n">test_images</span><span class="p">,</span> <span class="n">test_labels</span><span class="p">)</span> <span class="o">=</span> <span class="n">mnist_arrays</span><span class="p">()</span>
+<span class="n">train_images</span> <span class="o">=</span> <span class="n">train_images</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
+<span class="n">test_images</span> <span class="o">=</span> <span class="n">test_images</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">Sequential</span><span class="p">([</span>
-    <span class="n">layers</span><span class="o">.</span><span class="n">Conv2D</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">,</span>
-                  <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>          <span class="c1"># note channels LAST</span>
+    <span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span>
+    <span class="n">layers</span><span class="o">.</span><span class="n">Conv2D</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
     <span class="n">layers</span><span class="o">.</span><span class="n">MaxPooling2D</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
     <span class="n">layers</span><span class="o">.</span><span class="n">Conv2D</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">,</span> <span class="n">activation</span><span class="o">=</span><span class="s2">&quot;relu&quot;</span><span class="p">),</span>
     <span class="n">layers</span><span class="o">.</span><span class="n">MaxPooling2D</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
@@ -1971,10 +2092,12 @@ after the first layer.</p>
 <span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">optimizer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">optimizers</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">),</span>
               <span class="n">loss</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">SparseCategoricalCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
               <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;accuracy&quot;</span><span class="p">])</span>
-<span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>          <span class="c1"># prints Eq. (10.paramcount) layer by layer</span>
+<span class="n">model</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>          <span class="c1"># prints Eq. (10.18) layer by layer</span>
 
-<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_images</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
-          <span class="n">validation_data</span><span class="o">=</span><span class="p">(</span><span class="n">test_images</span><span class="p">,</span> <span class="n">test_labels</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_images</span><span class="p">,</span> <span class="n">train_labels</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="n">epochs</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+          <span class="n">verbose</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">acc</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">test_images</span><span class="p">,</span> <span class="n">test_labels</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;test accuracy </span><span class="si">{</span><span class="mi">100</span><span class="o">*</span><span class="n">acc</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1992,11 +2115,9 @@ dense layer with global average pooling.</p>
 </section>
 <section id="do-the-three-implementations-agree">
 <h3><span class="section-number">10.12.3. </span>Do the three implementations agree?<a class="headerlink" href="#do-the-three-implementations-agree" title="Link to this heading">#</a></h3>
-<p>The listings above and the NumPy code of Section <em>Implementation from scratch</em> are supposed
-to be the same function.  Nothing so far has checked it, and there is more room
-for error than one might think: the three carry their arrays in different
-layouts, and a transposition that happens to be self-consistent will train
-perfectly well while computing something other than what is on the page.  The
+<p>For the numerical comparison we use the NumPy architecture with four and
+six filters, two pooling steps and one linear output layer. This removes
+dropout and the extra hidden layer from the comparison. The
 conventions are</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -2034,10 +2155,10 @@ three, and evaluate the same eight real MNIST images.  In double precision:</p>
   <span class="nb">max</span> <span class="o">|</span><span class="n">torch</span> <span class="o">-</span> <span class="n">keras</span><span class="o">|</span>         <span class="p">:</span> <span class="mf">1.776e-15</span>
   <span class="n">scale</span> <span class="n">of</span> <span class="n">the</span> <span class="n">outputs</span>        <span class="p">:</span> <span class="mf">7.980</span>
 
-<span class="o">===</span> <span class="mf">3.</span> <span class="n">the</span> <span class="n">whole</span> <span class="n">network</span> <span class="n">of</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mf">10.</span><span class="n">arch</span><span class="p">),</span> <span class="n">forward</span> <span class="o">===</span>
+<span class="o">===</span> <span class="mf">3.</span> <span class="n">the</span> <span class="n">whole</span> <span class="n">network</span> <span class="n">of</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mf">10.35</span><span class="p">),</span> <span class="n">forward</span> <span class="o">===</span>
   <span class="nb">max</span> <span class="o">|</span><span class="n">p_ours</span> <span class="o">-</span> <span class="n">p_torch</span><span class="o">|</span>      <span class="p">:</span> <span class="mf">3.053e-16</span>
   <span class="nb">max</span> <span class="o">|</span><span class="n">p_ours</span> <span class="o">-</span> <span class="n">p_keras</span><span class="o">|</span>      <span class="p">:</span> <span class="mf">4.441e-16</span>
-  <span class="n">cross</span><span class="o">-</span><span class="n">entropy</span><span class="p">,</span> <span class="n">ours</span>         <span class="p">:</span> <span class="mf">3.130017831683</span>
+  <span class="n">cross</span><span class="o">-</span><span class="n">entropy</span><span class="p">,</span> <span class="n">ours</span>         <span class="p">:</span> <span class="mf">3.130017831724</span>
   <span class="n">cross</span><span class="o">-</span><span class="n">entropy</span><span class="p">,</span> <span class="n">torch</span>        <span class="p">:</span> <span class="mf">3.130017831724</span>
   <span class="n">cross</span><span class="o">-</span><span class="n">entropy</span><span class="p">,</span> <span class="n">keras</span>        <span class="p">:</span> <span class="mf">3.130017831724</span>
 </pre></div>
@@ -2046,7 +2167,7 @@ three, and evaluate the same eight real MNIST images.  In double precision:</p>
 because Eqs. (10.29)–(10.31) were derived by hand and
 the libraries obtain the same quantities by automatic differentiation, which
 shares no code and no reasoning with our derivation:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">4.</span> <span class="n">the</span> <span class="n">gradients</span> <span class="n">of</span> <span class="n">Section</span> <span class="mf">10.</span><span class="n">convbackprop</span> <span class="o">===</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">4.</span> <span class="n">the</span> <span class="n">gradients</span> <span class="n">of</span> <span class="n">Section</span> <span class="mf">10.8</span> <span class="o">===</span>
    <span class="n">array</span>      <span class="n">shape</span>           <span class="o">|</span><span class="n">ours</span><span class="o">-</span><span class="n">torch</span><span class="o">|</span>   <span class="o">|</span><span class="n">ours</span><span class="o">-</span><span class="n">keras</span><span class="o">|</span>   <span class="n">scale</span>
    <span class="n">W1</span>     <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>         <span class="mf">2.082e-16</span>     <span class="mf">2.220e-16</span>  <span class="mf">4.05e-01</span>
    <span class="n">b1</span>     <span class="p">(</span><span class="mi">4</span><span class="p">,)</span>                 <span class="mf">8.327e-17</span>     <span class="mf">2.776e-16</span>  <span class="mf">1.98e-01</span>
@@ -2060,10 +2181,9 @@ shares no code and no reasoning with our derivation:</p>
 <p>Every entry is at the double-precision rounding level, <span class="math notranslate nohighlight">\(\epsilon\approx
 2.2\times10^{-16}\)</span>, and the gradients themselves are of order one.
 Figure 10.13(b) plots the whole comparison against
-<span class="math notranslate nohighlight">\(\epsilon\)</span>.  The filter gradient (10.29), the bias
-gradient (10.30) and the input gradient (10.31) are
-what the frameworks compute; the derivation in
-Section <em>Backpropagation through a convolutional layer</em> is not a simplified account of it.</p>
+<span class="math notranslate nohighlight">\(\epsilon\)</span>.  These six arrays check parameter derivatives. The
+input derivative is tested separately by the adjoint and finite-difference
+checks of Section <em>Verifying the implementation</em>.</p>
 <p>This is a stronger statement than the finite-difference check of
 Section <em>Verifying the implementation</em>.  That check compared our gradient against our own
 forward pass, and would have passed even if both had implemented the wrong
@@ -2074,7 +2194,7 @@ by other people.</p>
 <h3><span class="section-number">10.12.4. </span>Parameter counts, checked<a class="headerlink" href="#parameter-counts-checked" title="Link to this heading">#</a></h3>
 <p>Running the arithmetic of Proposition 10.4 against what Keras
 reports for the network of the listings:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">5.</span> <span class="n">parameter</span> <span class="n">counts</span> <span class="n">against</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mf">10.</span><span class="n">paramcount</span><span class="p">)</span> <span class="o">===</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">5.</span> <span class="n">parameter</span> <span class="n">counts</span> <span class="n">against</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mf">10.18</span><span class="p">)</span> <span class="o">===</span>
    <span class="n">layer</span>                <span class="n">keras</span>   <span class="n">K</span><span class="p">(</span><span class="n">C</span> <span class="n">F</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">or</span> <span class="n">n_in</span> <span class="n">n_out</span> <span class="o">+</span> <span class="n">n_out</span>
    <span class="n">conv2d</span><span class="p">(</span><span class="mi">1</span><span class="o">-&gt;</span><span class="mi">32</span><span class="p">)</span>            <span class="mi">320</span>   <span class="mi">32</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">*</span><span class="mi">9</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="mi">320</span>
    <span class="n">conv2d</span><span class="p">(</span><span class="mi">32</span><span class="o">-&gt;</span><span class="mi">64</span><span class="p">)</span>         <span class="mi">18496</span>   <span class="mi">64</span><span class="o">*</span><span class="p">(</span><span class="mi">32</span><span class="o">*</span><span class="mi">9</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="mi">18496</span>
@@ -2161,10 +2281,10 @@ the dense layer is pure waste is too strong.  What is true is that the
 <span class="math notranslate nohighlight">\(3.2\)</span> million parameters buy five points, and that the pooled network is still
 learning when the run stops – its accuracy climbs from <span class="math notranslate nohighlight">\(0.83\)</span> to
 <span class="math notranslate nohighlight">\(0.94\)</span> across the five epochs while the dense network is flat after the first,
-which is Figure 10.13(a).  On a harder problem, with more
-epochs and with the overfitting that three million parameters invite, the
-ordering commonly reverses; on MNIST in five epochs it does not.</p>
-<p><img alt="a Test accuracy against epoch on MNIST for the network of Section The " src="_images/cnn_frameworks.png" /></p>
+which is Figure 10.13(a).  A longer run or a different task could change the ordering.
+These curves describe fixed-budget reference runs. Selecting the best epoch
+from their test accuracies would bias the reported performance.</p>
+<p><img alt="a Test accuracy against epoch on MNIST for the network of Section The " src="../BookML/BookFigures/chapter10_convolutional_networks/cnn_frameworks.png" /></p>
 <p><em>Figure 10.13: (a) Test accuracy against epoch on MNIST for the network of Section <em>The same network in PyTorch and TensorFlow</em> in both frameworks, with the dense head of the listings and with global average pooling in its place; the two frameworks lie on top of one another and the two heads do not.  (b) The largest disagreement between our hand-derived gradients, Eqs. (10.29)–(10.31), and the same gradients obtained by automatic differentiation in each framework, against the double-precision unit roundoff.  (c) Parameters per layer from Proposition 10.4: the two convolutional layers hold <span class="math notranslate nohighlight">\(0.58\%\)</span> of the network.  (d) The thirty-two <span class="math notranslate nohighlight">\(3\times3\)</span> first-layer filters of the trained PyTorch model, on the same colour scale; compare Figure 10.12(c), which shows the same structure emerging in the NumPy network on <span class="math notranslate nohighlight">\(8\times8\)</span> digits.</em></p>
 </section>
 <section id="convolutional-against-dense-networks-on-mnist">
@@ -2386,15 +2506,16 @@ frequency.</p>
 <p class="admonition-title">Proof</p>
 <p>Interchange the integrals and substitute <span class="math notranslate nohighlight">\(s=t-\tau\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\widehat{f*h}(\omega)
-  =\int_{\mathbb{R}}\int_{\mathbb{R}}f(\tau)\,h(t-\tau)\,e^{-i\omega t}\,
-   \mathrm{d}\tau\,\mathrm{d}t
-  =\int_{\mathbb{R}}\int_{\mathbb{R}}f(\tau)\,h(s)\,e^{-i\omega(s+\tau)}\,
-   \mathrm{d}s\,\mathrm{d}\tau
-  =\biggl[\int_{\mathbb{R}}f(\tau)e^{-i\omega\tau}\,\mathrm{d}\tau\biggr]
-   \biggl[\int_{\mathbb{R}}h(s)e^{-i\omega s}\,\mathrm{d}s\biggr].
-\]</div>
+\[\begin{split}
+\begin{aligned}
+ \widehat{f*h}(\omega)
+ &amp;=\int_{\mathbb R}\int_{\mathbb R}f(\tau)h(t-\tau)e^{-i\omega t}\,
+     \mathrm d\tau\,\mathrm dt\\
+ &amp;=\int_{\mathbb R} f(\tau)e^{-i\omega\tau}
+   \left[\int_{\mathbb R}h(s)e^{-i\omega s}\,\mathrm ds\right]\mathrm d\tau\\
+ &amp;=\hat f(\omega)\hat h(\omega).
+\end{aligned}
+\end{split}\]</div>
 <p>The <span class="math notranslate nohighlight">\(L^{1}\)</span> assumption makes the double integral absolutely convergent, which
 is what Fubini’s theorem needs for the interchange.  There is no <span class="math notranslate nohighlight">\(2\pi\)</span>
 prefactor with the convention of Eq. (10.37); other conventions
@@ -2628,9 +2749,10 @@ satisfying Eq. (10.54) no term wraps.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
 <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">])</span>
 <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
-<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>                          <span class="c1"># Eq. (10.zeropad)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>                          <span class="c1"># Eq. (10.54)</span>
 <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
 <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>                          <span class="c1"># [1., 3., 5., 3.]</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2650,12 +2772,51 @@ it.</p>
 <p><strong>Cost, and when the FFT wins.</strong>
 Direct convolution of <span class="math notranslate nohighlight">\(N\)</span> samples with a kernel of <span class="math notranslate nohighlight">\(K\)</span> taps costs
 <span class="math notranslate nohighlight">\(\bigO(NK)\)</span> operations; the FFT route costs three transforms,
-<span class="math notranslate nohighlight">\(\bigO(N\log N)\)</span>, plus <span class="math notranslate nohighlight">\(N\)</span> multiplications.  For the <span class="math notranslate nohighlight">\(3\times3\)</span> filters of a
-convolutional network the direct product wins, and that is what the libraries
-do (the notebox after Theorem 10.3 put the crossover near
-<span class="math notranslate nohighlight">\(F\approx11\)</span>).  For long kernels – the sinc of
-Eq. (10.48), a wide blur, an audio reverberation, a correlation
-over a whole record – the FFT wins by orders of magnitude.  Padding is the
+<span class="math notranslate nohighlight">\(\bigO(N\log N)\)</span>, plus <span class="math notranslate nohighlight">\(N\)</span> multiplications, whatever the kernel.  For long
+kernels – the sinc of Eq. (10.48), a wide blur, an audio
+reverberation, a correlation over a whole record – the FFT wins by orders of
+magnitude.  For the small filters of a convolutional network the answer
+depends on the size of the image and on the code, so we measure it.  The
+program <code class="docutils literal notranslate"><span class="pre">fft_or_direct.py</span></code> applies one <span class="math notranslate nohighlight">\(F\times F\)</span> filter to one
+channel, with periodic boundaries and in double precision, in three ways: a
+compiled double loop (<code class="docutils literal notranslate"><span class="pre">correlate2d</span></code> from <code class="docutils literal notranslate"><span class="pre">scipy.signal</span></code>), the
+optimised direct convolution of PyTorch (<code class="docutils literal notranslate"><span class="pre">conv2d</span></code>), and the
+two-dimensional form of Eq. (10.53) with <code class="docutils literal notranslate"><span class="pre">np.fft</span></code>.  The
+times are in milliseconds, on one thread:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">direct</span> <span class="nb">sum</span> <span class="ow">or</span> <span class="n">FFT</span><span class="p">:</span> <span class="n">one</span> <span class="n">channel</span><span class="p">,</span> <span class="n">periodic</span><span class="p">,</span> <span class="n">milliseconds</span>
+  <span class="mi">28</span> <span class="n">x</span> <span class="mi">28</span>
+     <span class="n">F</span>   <span class="n">direct</span> <span class="p">(</span><span class="n">SciPy</span><span class="p">)</span>   <span class="n">direct</span> <span class="p">(</span><span class="n">PyTorch</span><span class="p">)</span>   <span class="n">FFT</span> <span class="p">(</span><span class="n">NumPy</span><span class="p">)</span>
+     <span class="mi">3</span>          <span class="mf">0.019</span>            <span class="mf">0.008</span>           <span class="mf">0.048</span>
+     <span class="mi">5</span>          <span class="mf">0.035</span>            <span class="mf">0.011</span>           <span class="mf">0.049</span>
+     <span class="mi">7</span>          <span class="mf">0.058</span>            <span class="mf">0.015</span>           <span class="mf">0.048</span>
+    <span class="mi">11</span>          <span class="mf">0.130</span>            <span class="mf">0.031</span>           <span class="mf">0.049</span>
+    <span class="mi">15</span>          <span class="mf">0.242</span>            <span class="mf">0.053</span>           <span class="mf">0.049</span>
+    <span class="mi">21</span>          <span class="mf">0.524</span>            <span class="mf">0.201</span>           <span class="mf">0.049</span>
+    <span class="n">the</span> <span class="n">FFT</span> <span class="ow">is</span> <span class="n">faster</span> <span class="kn">from</span> <span class="nn">F</span> <span class="o">=</span> <span class="mi">7</span> <span class="p">(</span><span class="n">SciPy</span><span class="p">),</span> <span class="n">F</span> <span class="o">=</span> <span class="mi">15</span> <span class="p">(</span><span class="n">PyTorch</span><span class="p">)</span>
+  <span class="mi">256</span> <span class="n">x</span> <span class="mi">256</span>
+     <span class="n">F</span>   <span class="n">direct</span> <span class="p">(</span><span class="n">SciPy</span><span class="p">)</span>   <span class="n">direct</span> <span class="p">(</span><span class="n">PyTorch</span><span class="p">)</span>   <span class="n">FFT</span> <span class="p">(</span><span class="n">NumPy</span><span class="p">)</span>
+     <span class="mi">3</span>          <span class="mf">1.354</span>            <span class="mf">0.416</span>           <span class="mf">0.811</span>
+     <span class="mi">5</span>          <span class="mf">2.738</span>            <span class="mf">1.140</span>           <span class="mf">0.860</span>
+     <span class="mi">7</span>          <span class="mf">4.768</span>            <span class="mf">2.099</span>           <span class="mf">0.837</span>
+    <span class="mi">11</span>         <span class="mf">10.194</span>           <span class="mf">10.566</span>           <span class="mf">1.112</span>
+    <span class="mi">15</span>         <span class="mf">22.891</span>           <span class="mf">45.394</span>           <span class="mf">1.089</span>
+    <span class="mi">31</span>         <span class="mf">81.891</span>          <span class="mf">196.999</span>           <span class="mf">0.863</span>
+    <span class="n">the</span> <span class="n">FFT</span> <span class="ow">is</span> <span class="n">faster</span> <span class="kn">from</span> <span class="nn">F</span> <span class="o">=</span> <span class="mi">3</span> <span class="p">(</span><span class="n">SciPy</span><span class="p">),</span> <span class="n">F</span> <span class="o">=</span> <span class="mi">5</span> <span class="p">(</span><span class="n">PyTorch</span><span class="p">)</span>
+  <span class="n">largest</span> <span class="n">difference</span> <span class="n">between</span> <span class="n">the</span> <span class="n">routes</span><span class="p">:</span> <span class="mf">3.1e-13</span>
+</pre></div>
+</div>
+<p>The three routes agree to rounding.  The time of the FFT route does not depend
+on <span class="math notranslate nohighlight">\(F\)</span>, and that of the direct sum grows as <span class="math notranslate nohighlight">\(F^2\)</span>.  On the <span class="math notranslate nohighlight">\(256\times256\)</span>
+image the FFT is ahead of the compiled loop already at <span class="math notranslate nohighlight">\(F=3\)</span> and of the
+optimised code at <span class="math notranslate nohighlight">\(F=5\)</span>; on the <span class="math notranslate nohighlight">\(28\times28\)</span> feature map the compiled loop
+stays ahead up to <span class="math notranslate nohighlight">\(F=5\)</span> and the optimised code up to <span class="math notranslate nohighlight">\(F=11\)</span>.  The times
+depend on the machine and on the versions of the libraries; the scaling does
+not.  The libraries nevertheless compute the <span class="math notranslate nohighlight">\(3\times3\)</span> layers of a
+convolutional network directly, on large images too, for reasons that the
+table does not show: a layer has <span class="math notranslate nohighlight">\(KC\)</span> filters, each of which would need a
+spectrum of the size of the image; strides and zero padding are awkward in
+Fourier space; and the non-linearity needs the spatial domain after every
+layer (the notebox after Theorem 10.3).  Padding is the
 boundary model in either case:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -2834,9 +2995,10 @@ For circular boundaries and centred weights at offsets <span class="math notrans
 <span class="n">z_spatial</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
 <span class="n">h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span>                            <span class="c1"># the reversed kernel, Eq. (10.corrfourier)</span>
+<span class="n">h</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">h</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">w</span>                            <span class="c1"># the reversed kernel, Eq. (10.60)</span>
 <span class="n">z_fft</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">real</span>
 <span class="c1"># both: [6., 5., 8., 11.]</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">z_fft</span><span class="p">,</span> <span class="n">z_spatial</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1.e-12</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -2884,7 +3046,8 @@ pooling is a non-linearity <em>and</em> a subsampling at once.  Average
 pooling smooths, by Eq. (10.47) in two dimensions, but is far
 from an ideal anti-aliasing filter.  This is the frequency-domain reading of
 Proposition 10.8: a strided layer is equivariant only to
-shifts by multiples of <span class="math notranslate nohighlight">\(s\)</span>, and aliasing is what happens to the other shifts.</p>
+shifts by multiples of <span class="math notranslate nohighlight">\(s\)</span>, even when aliasing is suppressed. A shift by
+one original sample corresponds to a fractional shift on the coarse grid.</p>
 </section>
 <section id="how-fourier-filters-are-used">
 <h3><span class="section-number">10.13.6. </span>How Fourier filters are used<a class="headerlink" href="#how-fourier-filters-are-used" title="Link to this heading">#</a></h3>
@@ -2997,11 +3160,13 @@ weights make the loss blind to those modes.</p>
 <p>The three
 maps of this section are</p>
 <div class="math notranslate nohighlight">
-\[
-\text{representation: } f\mapsto\hat f,\qquad
-  \text{frequency filtering: } f\mapsto\mathcal{F}^{-1}[H\hat f],\qquad
-  \text{convolution filter: } f\mapsto h*f,\quad H=\hat h ,
-\]</div>
+\[\begin{split}
+\begin{aligned}
+  \text{Representation}\quad &amp;f\mapsto\hat f,\\
+  \text{Frequency filtering}\quad &amp;f\mapsto\mathcal{F}^{-1}[H\hat f],\\
+  \text{Convolution filtering}\quad &amp;f\mapsto h*f,\quad H=\hat h,
+  \end{aligned}
+\end{split}\]</div>
 <p>and the convolution theorem makes the last two the same operation under the
 stated assumptions.  A Fourier transform is a change of representation and
 loses nothing; a filter is a choice of what to keep; zeroing coefficients is
@@ -3027,18 +3192,17 @@ the unique consequence of a symmetry assumption.  The parameter count falls from
 <span class="math notranslate nohighlight">\(\bigO(L^{4})\)</span> per layer to <span class="math notranslate nohighlight">\(K(CF^{2}+1)\)</span>, independent of image size.</p>
 <p>Backpropagation required no new ideas.  The gradients
 (10.29)–(10.31) are the chain rule applied to
-Eq. (10.16), and all three are the adjoint of the forward map,
-which we verified as an inner-product identity to <span class="math notranslate nohighlight">\(10^{-14}\)</span>.  Max pooling
+Eq. (10.16), and each uses the adjoint of the corresponding partial derivative. For the input,
+we verified this as an inner-product identity to <span class="math notranslate nohighlight">\(10^{-14}\)</span>.  Max pooling
 routes the gradient to the argmax and is differentiable almost everywhere.</p>
 <p>The experiment of Section <em>Does it actually help? An experiment</em> should be remembered together
 with the theory.  On centred <span class="math notranslate nohighlight">\(8\times8\)</span> digits the convolutional network was
 <em>not</em> better than a dense network with the same number of parameters,
 <span class="math notranslate nohighlight">\(0.9656\)</span> against <span class="math notranslate nohighlight">\(0.9670\)</span>; on the same digits placed at random offsets it was
-better by seventeen points with <span class="math notranslate nohighlight">\(2.5\)</span> times fewer parameters.  The inductive
-bias pays exactly when the assumption behind it is true, and not otherwise.</p>
+better by seventeen percentage points with about two fifths as many parameters.</p>
 <p>Three structural results were added along the way and each pays off later.
 Theorem 10.3 says every circulant matrix is diagonalised by
-the same Fourier basis, so a convolutional layer multiplies each frequency by a
+the same Fourier basis, so a single-channel circular convolution multiplies each frequency by a
 learned number; the alternation between a map diagonal in frequency and a
 non-linearity diagonal in space is where the expressive power lives.
 Proposition 10.11 shows that dilation buys an exponentially
@@ -3056,8 +3220,8 @@ The finite-difference check of Section <em>Verifying the implementation</em> com
 against our own forward pass and would have passed had both been wrong in the
 same way; this one compares against two independent implementations.  Trained on
 the full MNIST set the same architecture reaches <span class="math notranslate nohighlight">\(0.9873\)</span> in PyTorch and
-<span class="math notranslate nohighlight">\(0.9916\)</span> in TensorFlow after five epochs, a difference the size of the
-epoch-to-epoch variation of either.</p>
+<span class="math notranslate nohighlight">\(0.9916\)</span> in TensorFlow after five epochs, in the archived runs. A single run per
+framework cannot establish a systematic accuracy difference.</p>
 <p>Two sections looked at filters as objects in their own right.
 Section <em>Filters at work: from hand-made to learned</em> applied hand-made filters to pictures: the Sobel
 operators and their diagonal rotations are smoothed derivatives that respond
@@ -3174,10 +3338,10 @@ recompute.
 (c) Show that two <span class="math notranslate nohighlight">\(3\times3\)</span> layers have the same receptive field as one
 <span class="math notranslate nohighlight">\(5\times5\)</span> layer but fewer parameters, and state the other advantage.</p></li>
 <li><p><strong>Equivariance by hand.</strong>
-Prove the forward direction of Theorem 10.7 for the
-two-dimensional case.  Then show by explicit counterexample that a dense layer
-is not equivariant, and that max pooling with <span class="math notranslate nohighlight">\(F=S=2\)</span> is invariant to shifts
-of one pixel only when the argmax does not cross a window boundary.</p></li>
+Show that circular convolution commutes with shifts on a two-dimensional
+periodic grid. Find a dense matrix that fails this test. Give two examples
+of a one-pixel shift under max pooling with <span class="math notranslate nohighlight">\(F=S=2\)</span>, one preserving
+and one changing the pooled output.</p></li>
 <li><p><strong>The adjoint.</strong>
 Show that <span class="math notranslate nohighlight">\(\mathrm{col2im}\)</span> as implemented is the adjoint of
 <span class="math notranslate nohighlight">\(\mathrm{im2col}\)</span>, by verifying
@@ -3227,8 +3391,8 @@ constants, and relate both facts to the sums of the weights.
 then apply the negated filter and show that the two ReLU maps together
 carry the original.</p></li>
 <li><p><strong>Template matching.</strong>
-Implement Eq. (10.28) with three calls to <code class="docutils literal notranslate"><span class="pre">correlate2d</span></code>
-from <code class="docutils literal notranslate"><span class="pre">scipy.signal</span></code> and reproduce the last panel of
+Use <code class="docutils literal notranslate"><span class="pre">scipy.signal.correlate2d</span></code> three times to evaluate
+Eq. (10.28). Reproduce the last panel of
 Figure 10.9.  (a) Verify Proposition 10.12
 numerically: multiply the image by <span class="math notranslate nohighlight">\(3\)</span>, add <span class="math notranslate nohighlight">\(0.4\)</span>, and show the map is
 unchanged.  (b) Draw the house at twice the size and apply the same roof

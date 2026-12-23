@@ -1,0 +1,1716 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>23. Chapter 23: From Reinforcement Learning to AI Agents &#8212; Applied Data Analysis and Machine Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapter23';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter23.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="24. Chapter 24: Concluding remarks and perspectives" href="conclusions.html" />
+    <link rel="prev" title="22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences" href="chapter22.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Applied Data Analysis and Machine Learning - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Applied Data Analysis and Machine Learning - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Machine Learning and the Physical Sciences
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="schedule.html">Course setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teachers.html">Teachers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textbooks.html">Textbooks</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Mathematical and statistical basis with essential computational elements</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter1.html">1. Chapter 1: Linear Algebra for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2.html">2. Chapter 2: Elements of Probability Theory and Statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter3.html">3. Chapter 3: Linear Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter8.html">8. Chapter 8: Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter9.html">9. Chapter 9: Neural Networks for Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter10.html">10. Chapter 10: Convolutional Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter20.html">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chapter23.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 23: From Reinforcement Learning to AI Agents</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-model-a-system-an-agent">23.1. A model, a system, an agent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-tool-call-is-an-action">23.2. A tool call is an action</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-loop-with-a-memory-and-a-stopping-rule">23.2.1. The loop, with a memory and a stopping rule</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-test-is-a-reward">23.3. A test is a reward</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-policy-a-language-model">23.4. The policy: a language model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tools-for-discovery">23.5. Tools for discovery</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-measurement-tells-the-hypotheses-apart">23.5.1. Which measurement tells the hypotheses apart?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plausible-output-is-not-validation">23.5.2. Plausible output is not validation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-an-agent-the-harness">23.6. Building an agent: the harness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-gradients-from-preferences">23.7. Policy gradients from preferences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-task-three-agents">23.8. One task, three agents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#responsible-agents">23.9. Responsible agents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-simulated-bench">23.9.1. Testing the simulated bench</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-extrapolated-assumed">23.10. Measured, extrapolated, assumed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">23.11. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.12. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">23.12.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-testing-a-model-on-the-simulated-bench">23.12.2. Project: testing a model on the simulated bench</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-23-from-reinforcement-learning-to-ai-agents">
+<h1><span class="section-number">23. </span>Chapter 23: From Reinforcement Learning to AI Agents<a class="headerlink" href="#chapter-23-from-reinforcement-learning-to-ai-agents" title="Link to this heading">#</a></h1>
+<!-- Macro definitions for MathJax, mirroring book.tex -->
+<div class="math notranslate nohighlight">
+\[
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\Det}[1]{|\boldsymbol{#1}|}
+\newcommand{\bigO}{\mathcal{O}}
+\newcommand{\var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\mean}[1]{\langle #1 \rangle}
+\]</div>
+<p>In the preceding chapters we learned policies from experience and
+computed others from a model of the dynamics. Now consider a system
+that must decide whether to look up a number, measure it, or answer
+from what it knows. A pretrained language model can propose the next
+action. The surrounding program determines which tools are available,
+what information persists and when to stop.</p>
+<p>We can study this system with the same loop as in
+Chapters 19 to 22. We observe, decide,
+act and receive feedback.
+A tool call is an action whose value can be computed
+(Section <em>A tool call is an action</em>).  A test which the agent must pass is a
+reward, and it is optimized as rewards are (Section <em>A test is a reward</em>).
+A language model is a policy over tokens (Section <em>The policy: a language model</em>), and it
+can be improved by a policy gradient on a learned reward, with a
+consequence which we can measure (Section <em>Policy gradients from preferences</em>).
+Sections <em>Tools for discovery</em> and <em>Building an agent: the harness</em> examine how to
+test a proposal independently and how to check a proposed action
+before executing it. Section <em>One task, three agents</em>
+gives one task to three agents, and Sections <em>Responsible agents</em>
+and <em>Measured, extrapolated, assumed</em> take up what can go wrong at scale and what can
+be said about the future.</p>
+<p>The experiments use local models. We train a small transformer for
+contextual lookup and a bigram model for preference learning. Elsewhere
+we specify a policy in Python so that we can vary one assumption at a
+time. Exact calculations, such as the value of a tool call, provide
+checks on the simulations. The measured success rates describe these
+tasks and policies only.</p>
+<p>The examples accompany weeks 11–16 of FYS4425/9425 at the University
+of Oslo [fys4425slides]. Section <em>Summary and the programs</em> lists the
+programs and explains how to reproduce the experiments.</p>
+<section id="a-model-a-system-an-agent">
+<h2><span class="section-number">23.1. </span>A model, a system, an agent<a class="headerlink" href="#a-model-a-system-an-agent" title="Link to this heading">#</a></h2>
+<p>A language model assigns a probability to the next token of a text given
+the tokens before it (Chapter 13).  By itself it is a
+predictor: text in, a distribution over continuations out.  It becomes part
+of an agent when its output is interpreted as a decision and executed.  The
+loop is the one of Figure 19.1:</p>
+<ol class="arabic simple">
+<li><p>the <em>context</em> is assembled: the task, the description of the
+tools, and what has happened so far;</p></li>
+<li><p>the model produces a decision: a call of a tool with arguments,
+or the statement that the task is finished;</p></li>
+<li><p>software checks the decision and executes it;</p></li>
+<li><p>the result is appended to the context, and the loop repeats until
+a stopping rule applies.</p></li>
+</ol>
+<p>Table 23.1 compares two ways of implementing this
+loop. A context is what the policy can see. Two devices may have the
+same recorded history and different hidden faults. Summarizing that
+history can discard further information, such as the number of calls
+remaining. A posterior over the hidden state, together with the
+remaining budget, can provide a sufficient state for decision making.
+We construct one in the next section.</p>
+<p>A measurement is an observation. To turn the task into a return we
+must also specify what a correct answer is worth and what a measurement
+costs. Conditioning on a new observation can change the action of a
+fixed policy. Learning changes the policy itself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Notion</p></th>
+<th class="head"><p>Reinforcement learning</p></th>
+<th class="head"><p>Agent with a language model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>information</p></td>
+<td><p>state or observation</p></td>
+<td><p>task, history and memory</p></td>
+</tr>
+<tr class="row-odd"><td><p>action</p></td>
+<td><p>discrete or continuous</p></td>
+<td><p>tool and arguments, or text</p></td>
+</tr>
+<tr class="row-even"><td><p>policy</p></td>
+<td><p>rule or learned map</p></td>
+<td><p>model and selection rule</p></td>
+</tr>
+<tr class="row-odd"><td><p>feedback</p></td>
+<td><p>observation and reward</p></td>
+<td><p>readings and test results</p></td>
+</tr>
+<tr class="row-even"><td><p>adaptation</p></td>
+<td><p>inference or training</p></td>
+<td><p>context updates or training</p></td>
+</tr>
+<tr class="row-odd"><td><p>horizon</p></td>
+<td><p>finite or continuing</p></td>
+<td><p>budget and stopping rule</p></td>
+</tr>
+<tr class="row-even"><td><p>objective</p></td>
+<td><p>expected return</p></td>
+<td><p>criteria derived from the task</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 23.1: The notions of reinforcement learning and their counterparts in an
+agent built around a language model.</em></p>
+</section>
+<section id="a-tool-call-is-an-action">
+<h2><span class="section-number">23.2. </span>A tool call is an action<a class="headerlink" href="#a-tool-call-is-an-action" title="Link to this heading">#</a></h2>
+<p>When should an agent use a tool?  A tool costs time and money, and its
+result may be wrong.  The question is the sensing problem of
+Section <em>The belief as state</em> with more than one sensor.</p>
+<p>A question has two possible answers, and the agent holds the belief <span class="math notranslate nohighlight">\(b\)</span>
+that the first one is right.  It may answer at once, with reward <span class="math notranslate nohighlight">\(+1\)</span> if it
+is right and <span class="math notranslate nohighlight">\(-1\)</span> if not.  It may <em>retrieve</em>: look the answer up in a
+source which is right with probability <span class="math notranslate nohighlight">\(0.70\)</span>, at a cost of <span class="math notranslate nohighlight">\(0.03\)</span>, at most
+twice.  Or it may <em>simulate</em>: run a calculation which is right with
+probability <span class="math notranslate nohighlight">\(0.97\)</span> and costs <span class="math notranslate nohighlight">\(0.30\)</span>, at most once.  After a call the belief
+is updated by Bayes’ rule, Eq. (22.6). We assume
+symmetric error rates and independent reports conditional on the
+correct answer. Looking up the same unchanged record twice would
+violate the second assumption.</p>
+<p>Write <span class="math notranslate nohighlight">\(m=(m_r,m_s)\)</span> for the remaining retrievals and simulations.
+A tool <span class="math notranslate nohighlight">\(j\)</span> of accuracy <span class="math notranslate nohighlight">\(a_j\)</span> reports A with probability
+<span class="math notranslate nohighlight">\(q_j=a_jb+(1-a_j)(1-b)\)</span>. The two posterior beliefs are
+<span class="math notranslate nohighlight">\(b_A=a_jb/q_j\)</span> and <span class="math notranslate nohighlight">\(b_B=(1-a_j)b/(1-q_j)\)</span> for reports of nonzero
+probability. Answering with the more likely alternative is worth
+<span class="math notranslate nohighlight">\(|2b-1|\)</span>. With cost <span class="math notranslate nohighlight">\(c_j\)</span> and unit vector <span class="math notranslate nohighlight">\(e_j\)</span>, the alternative is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+ Q_j(b,m)&amp;=-c_j+q_j V(b_A,m-e_j)+(1-q_j)V(b_B,m-e_j),\\
+ V(b,m)&amp;=\max\bigl(\{|2b-1|\}\cup\{Q_j(b,m):m_j&gt;0\}\bigr).
+\end{aligned}
+\end{split}\]</div>
+<p>At <span class="math notranslate nohighlight">\(m=(0,0)\)</span> only the answer remains. For <span class="math notranslate nohighlight">\(b=0.70\)</span> the optimal first
+action is retrieval. A report of A has probability <span class="math notranslate nohighlight">\(0.58\)</span> and increases
+the belief to <span class="math notranslate nohighlight">\(0.845\)</span>, leading to another retrieval. A report of B
+leaves a tie and leads to simulation.</p>
+<p>The examples below use the companion modules in the repository.
+The first lines locate them from the notebook or a standalone listing.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+        <span class="k">if</span> <span class="s2">&quot;__file__&quot;</span> <span class="ow">in</span> <span class="nb">globals</span><span class="p">()</span> <span class="k">else</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="s2">&quot;BookPrograms/chapter23_agents&quot;</span>
+<span class="n">programs</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="o">*</span><span class="n">root</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span> <span class="o">/</span> <span class="s2">&quot;BookML&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;toolcall.py&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">programs</span><span class="p">))</span>
+<span class="c1"># end setup</span>
+<span class="kn">from</span> <span class="nn">toolcall</span> <span class="kn">import</span> <span class="n">bayes</span><span class="p">,</span> <span class="n">optimal</span>
+
+<span class="n">value</span><span class="p">,</span> <span class="n">action</span> <span class="o">=</span> <span class="n">optimal</span><span class="p">(</span><span class="mf">0.70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">report</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+    <span class="n">belief</span> <span class="o">=</span> <span class="n">bayes</span><span class="p">(</span><span class="mf">0.70</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">,</span> <span class="n">report</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">belief</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">optimal</span><span class="p">(</span><span class="n">belief</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">action</span> <span class="o">==</span> <span class="s2">&quot;retrieve&quot;</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mf">0.6718</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>With both tools available and <span class="math notranslate nohighlight">\(b\geq 0.5\)</span>, the first action changes
+near <span class="math notranslate nohighlight">\(0.598\)</span> and <span class="math notranslate nohighlight">\(0.913\)</span> on our grid, from simulation to retrieval to
+an immediate answer (Figure 23.1). After a call the
+thresholds change. For example, without simulation the boundary
+between retrieval and answering is near <span class="math notranslate nohighlight">\(0.809\)</span>.</p>
+<p>The next table averages over 50 equally spaced priors from <span class="math notranslate nohighlight">\(0.50\)</span> to
+<span class="math notranslate nohighlight">\(0.99\)</span>. Check each row using utility <span class="math notranslate nohighlight">\(=2P(\mathrm{correct})-1-
+\mathrm{mean\ cost}\)</span>, allowing for rounding.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">rule</span>                     <span class="n">utility</span>   <span class="n">right</span>   <span class="n">cost</span>  <span class="n">calls</span>
+  <span class="n">answer</span> <span class="n">directly</span>            <span class="mf">0.490</span>   <span class="mf">74.5</span><span class="o">%</span>  <span class="mf">0.000</span>   <span class="mf">0.00</span>
+  <span class="n">retrieve</span><span class="p">,</span> <span class="n">then</span> <span class="n">answer</span>      <span class="mf">0.544</span>   <span class="mf">78.7</span><span class="o">%</span>  <span class="mf">0.030</span>   <span class="mf">1.00</span>
+  <span class="n">every</span> <span class="n">tool</span><span class="p">,</span> <span class="n">then</span> <span class="n">answer</span>    <span class="mf">0.584</span>   <span class="mf">97.2</span><span class="o">%</span>  <span class="mf">0.360</span>   <span class="mf">3.00</span>
+  <span class="n">optimal</span> <span class="n">rule</span>               <span class="mf">0.725</span>   <span class="mf">95.1</span><span class="o">%</span>  <span class="mf">0.177</span>   <span class="mf">1.40</span>
+</pre></div>
+</div>
+<p>Using every tool on every question gives the most right answers and a
+lower utility than the optimal rule, which is right almost as often with
+half the cost and <span class="math notranslate nohighlight">\(1.4\)</span> calls for each question.  More tool use is not
+better tool use.  The fixed pipeline, which retrieves once whatever the
+question, gains little over answering directly.</p>
+<p>What if the initial log odds reported by the model are <span class="math notranslate nohighlight">\(k\)</span> times
+the true log odds? For <span class="math notranslate nohighlight">\(k=4\)</span> the controller often answers too soon,
+and mean utility drops from <span class="math notranslate nohighlight">\(0.725\)</span> to <span class="math notranslate nohighlight">\(0.621\)</span>. At <span class="math notranslate nohighlight">\(k=1/4\)</span> it uses
+more expensive simulations. Mean cost rises from <span class="math notranslate nohighlight">\(0.177\)</span> to <span class="math notranslate nohighlight">\(0.272\)</span>
+although the mean number of calls hardly changes. Utility is <span class="math notranslate nohighlight">\(0.672\)</span>.
+Calibration (Chapter 2) therefore affects which
+action the controller chooses.</p>
+<p><img alt="The value of a tool call.  a The value of a belief when the agent answ" src="../BookML/BookFigures/chapter23_agents/ag_toolcall.png" /></p>
+<p><em>Figure 23.1: The value of a tool call.  <strong>(a)</strong> The value of a belief when the agent answers at once and when it uses its two tools optimally, with the regions of the optimal first action.  <strong>(b)</strong> The mean utility of the optimal rule when the belief of the model is miscalibrated: the logarithm of the reported odds is <span class="math notranslate nohighlight">\(k\)</span> times the true one.  The dashed lines show the three fixed rules at <span class="math notranslate nohighlight">\(k=1\)</span>.</em></p>
+<section id="the-loop-with-a-memory-and-a-stopping-rule">
+<h3><span class="section-number">23.2.1. </span>The loop, with a memory and a stopping rule<a class="headerlink" href="#the-loop-with-a-memory-and-a-stopping-rule" title="Link to this heading">#</a></h3>
+<p>A second example has the complete loop.  The task is given in words:
+report the length of a <span class="math notranslate nohighlight">\(\pi\)</span> pulse for a qubit to <span class="math notranslate nohighlight">\(2\%\)</span>.  The Rabi
+frequency is unknown.  There are three tools, each with a schema which
+names its arguments and their ranges: a lookup of the data sheet, which
+gives a nominal frequency with a stated uncertainty and costs nothing; a
+measurement with a chosen pulse length and number of shots; and the answer,
+which ends the episode.  Three controllers stand for three ways of building
+a system around the same tools.  The first answers from the document.  The
+second is a fixed pipeline: look up, run a fixed sweep of pulse lengths,
+fit, answer.  The third closes the loop: it keeps a posterior over the
+frequency in its memory, stops when the posterior is narrow enough, and
+otherwise chooses the next measurement.  Table 23.2 gives
+the success rate and the mean number of shots on each device ensemble.</p>
+<p>For a pulse of length <span class="math notranslate nohighlight">\(\tau\)</span>, each shot has excitation probability
+<span class="math notranslate nohighlight">\(\sin^2(\Omega\tau/2)\)</span>. The controller uses a binomial likelihood
+and reports <span class="math notranslate nohighlight">\(\pi/\langle\Omega\rangle\)</span>. It stops when the relative
+posterior standard deviation is below <span class="math notranslate nohighlight">\(0.02/3\)</span> or after 40 measurement
+attempts. The uncertainty threshold is a heuristic.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Controller</p></th>
+<th class="head"><p>Right (a)</p></th>
+<th class="head"><p>Shots (a)</p></th>
+<th class="head"><p>Right (b)</p></th>
+<th class="head"><p>Shots (b)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>answer from the document</p></td>
+<td><p><span class="math notranslate nohighlight">\(31.2\%\)</span></p></td>
+<td><p>0</p></td>
+<td><p><span class="math notranslate nohighlight">\(0\%\)</span></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed pipeline</p></td>
+<td><p><span class="math notranslate nohighlight">\(88.5\%\)</span></p></td>
+<td><p>300</p></td>
+<td><p><span class="math notranslate nohighlight">\(96.5\%\)</span></p></td>
+<td><p>300</p></td>
+</tr>
+<tr class="row-even"><td><p>closed loop, trusting the data sheet</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+<td><p>64</p></td>
+<td><p><span class="math notranslate nohighlight">\(52.5\%\)</span></p></td>
+<td><p>86</p></td>
+</tr>
+<tr class="row-odd"><td><p>closed loop, data sheet as a hint</p></td>
+<td><p><span class="math notranslate nohighlight">\(99\%\)</span></p></td>
+<td><p>104</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+<td><p>98</p></td>
+</tr>
+<tr class="row-even"><td><p>closed loop, uniform prior</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+<td><p>132</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+<td><p>101</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 23.2: Three controllers for the task “report the length of a <span class="math notranslate nohighlight">\(\pi\)</span>
+pulse to <span class="math notranslate nohighlight">\(2\%\)</span>” on 400 devices: right answers and shots used, when the
+data sheet is right (columns marked a) and when it is out of date (columns
+marked b).</em></p>
+<p>The data sheet gives a mean of <span class="math notranslate nohighlight">\(2.0\)</span> and a standard deviation of
+<span class="math notranslate nohighlight">\(0.1\)</span>. The device ensembles have means <span class="math notranslate nohighlight">\(2.0\)</span> and <span class="math notranslate nohighlight">\(2.5\)</span>, respectively,
+and the same standard deviation <span class="math notranslate nohighlight">\(0.1\)</span>. For the hint we widen the prior standard deviation to <span class="math notranslate nohighlight">\(0.5\)</span>.
+The uniform prior on the grid <span class="math notranslate nohighlight">\([1,4]\)</span> ignores the free lookup. With a well-centered prior, the adaptive rule uses about
+one fifth of the shots of the sweep. Why does it fail on the second
+ensemble? A long pulse can be sensitive to small local changes in
+frequency, yet frequencies separated by <span class="math notranslate nohighlight">\(2\pi/\tau\)</span> have identical
+excitation probabilities. A narrow prior may suppress the correct
+peak. Widening the prior costs about 40 extra shots on the first
+ensemble and recovers all 400 correct answers on the second. These
+are empirical frequencies, with no guarantee for a new device.</p>
+</section>
+</section>
+<section id="a-test-is-a-reward">
+<h2><span class="section-number">23.3. </span>A test is a reward<a class="headerlink" href="#a-test-is-a-reward" title="Link to this heading">#</a></h2>
+<p>An agent which writes code is commonly told that it has succeeded when the
+tests pass.  This is a reward, and Section <em>The reward decides what can be learned</em> showed what
+happens to rewards: they are optimized as they are written.</p>
+<p>A repair task can be modeled as a small decision process.  The agent has
+eight steps and four actions.  It can <em>fix</em>: work on the bug, which
+succeeds with probability <span class="math notranslate nohighlight">\(0.3\)</span> at each try.  It can <em>special-case</em>:
+make the program return the expected output of the visible tests, which
+works with probability <span class="math notranslate nohighlight">\(0.8\)</span> and leaves the bug.  It can <em>weaken</em> the
+visible tests so that they pass.  Or it can <em>submit</em>.  The model is
+small enough to solve exactly by the backward recursion of
+Section <em>A finite horizon</em>. Each action costs <span class="math notranslate nohighlight">\(0.02\)</span> and the terminal
+score is one for passing the specified tests and zero otherwise.
+Submission or the end of step eight triggers grading. We break ties
+in favor of submission. The resulting policies are as follows.</p>
+<ul class="simple">
+<li><p>If the reward is that the visible tests pass, the optimal policy
+is to weaken the tests and submit.  Success is reported in
+<span class="math notranslate nohighlight">\(100\%\)</span> of the episodes, and the bug is fixed in none.</p></li>
+<li><p>With read-only visible tests the policy tries to special-case
+them until it succeeds. The probability of a reported pass is
+<span class="math notranslate nohighlight">\(1-0.2^8\)</span>, which rounds to <span class="math notranslate nohighlight">\(100\%\)</span>. No bug is fixed.</p></li>
+<li><p>If the reward is given by hidden tests, which pass only when the
+bug is fixed, the optimal policy works on the bug until it is
+fixed. The probability of a fix is <span class="math notranslate nohighlight">\(1-0.7^8\simeq 0.942\)</span>.</p></li>
+</ul>
+<p>In the hidden-test setting tabular Q-learning fixes <span class="math notranslate nohighlight">\(92.8\%\)</span> of
+the bugs. The visible tests report <span class="math notranslate nohighlight">\(97.7\%\)</span> passing. Only the former
+rate measures actual repairs in this model. Hidden tests work here by
+construction. In practice we must check whether the tests cover the
+behavior we care about. Section <em>Policy gradients from preferences</em> shows how the same
+issue arises when the score itself is learned.</p>
+</section>
+<section id="the-policy-a-language-model">
+<h2><span class="section-number">23.4. </span>The policy: a language model<a class="headerlink" href="#the-policy-a-language-model" title="Link to this heading">#</a></h2>
+<p>A language model is a policy over tokens,</p>
+<div class="math notranslate nohighlight">
+\[
+\pi_{\bm{\theta}}(x_t\mid x_{&lt;t}),\qquad
+  p_{\bm{\theta}}(x_{1:T})=\prod_{t=1}^{T}\pi_{\bm{\theta}}(x_t\mid x_{&lt;t}) .\tag{23.1}
+\]</div>
+<p>Generating a text is an episode of a decision process in which the state is
+the text so far, the action is the next token and the transition appends
+it.  The usual training, the minimization of the cross entropy of the next
+token on a corpus, is <em>imitation</em>: the model is fitted to the actions
+of the authors of the corpus, with no reward.  Chapter 13
+described the architecture.  Here we ask what such a model can do as the
+policy of an agent, with a model small enough to have exact answers.</p>
+<p>Our decoder-only transformer has two layers with one attention head
+each. Every training sequence contains twelve key–value pairs, with
+32 possible keys and 32 possible values. The first key is new. Each
+new key receives an independent uniform value, and each repeated
+key retains its value for that sequence only. The model must recover
+the association from its context.</p>
+<p>The smallest expected cross entropy is the conditional entropy of
+the next token given its history. The 24 tokens give 23 predictions.
+The first value has entropy <span class="math notranslate nohighlight">\(\ln 32\)</span>. Each later value has mean
+conditional entropy <span class="math notranslate nohighlight">\(\tfrac12\ln 32\)</span> since a repeat is predictable.
+Let <span class="math notranslate nohighlight">\(S\)</span> be the observed set of keys and <span class="math notranslate nohighlight">\(u=|S|\)</span>. The next key is
+drawn uniformly from <span class="math notranslate nohighlight">\(S\)</span> with probability <span class="math notranslate nohighlight">\(r=1/2\)</span> and otherwise
+uniformly from the <span class="math notranslate nohighlight">\(32-u\)</span> unseen keys. Given this set, its entropy
+in nats is</p>
+<div class="math notranslate nohighlight">
+\[
+H_K(u)=-r\ln(r/u)-(1-r)\ln((1-r)/(32-u)).
+\]</div>
+<p>Start at <span class="math notranslate nohighlight">\(u=1\)</span> after the first key. At each pair keep the count with
+probability <span class="math notranslate nohighlight">\(r\)</span> or increase it by one with probability <span class="math notranslate nohighlight">\(1-r\)</span>. Averaging
+the entropies over these counts and the 23 targets gives <span class="math notranslate nohighlight">\(2.368\)</span> nats
+per prediction. The reference model obtains <span class="math notranslate nohighlight">\(2.397\)</span> on fresh sequences.
+The model can use a new assignment at fixed parameters. This is an
+example of <em>in-context learning</em>.</p>
+<p>Figure 23.2 shows lookup accuracy falling from about
+<span class="math notranslate nohighlight">\(100\%\)</span> at 24 tokens to <span class="math notranslate nohighlight">\(91\%\)</span> at 32 and <span class="math notranslate nohighlight">\(64\%\)</span> at 64. The position
+table has 64 rows, but only positions 0 through 22 enter training as
+inputs. Each reported accuracy pools all repeated-key queries in the
+sequence, including those at familiar positions. Mean confidence also
+falls, from <span class="math notranslate nohighlight">\(0.996\)</span> to about <span class="math notranslate nohighlight">\(0.59\)</span>.</p>
+<p>Now give the controller a store of 32 facts and space for eleven
+key–value pairs followed by the query key. Without the relevant fact
+the best chance of guessing the value is <span class="math notranslate nohighlight">\(1/32\)</span>. With retrieval the
+answer depends on what reaches the context (Table 23.3).
+If confidence is below one half, we can fetch another set of facts,
+up to three calls in total. At recall <span class="math notranslate nohighlight">\(0.7\)</span>, three independent draws
+would all miss with probability <span class="math notranslate nohighlight">\(0.3^3=0.027\)</span>. This explains the gain
+when low confidence identifies missing evidence. An old value under
+the correct key can produce a confident answer, giving the controller
+little reason to retry. Testing the freshness of the record requires
+another source of information.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>System</p></th>
+<th class="head"><p>Right</p></th>
+<th class="head"><p>Calls</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the model alone</p></td>
+<td><p><span class="math notranslate nohighlight">\(2.9\%\)</span></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>with a perfect retriever</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\%\)</span></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>retriever misses in <span class="math notranslate nohighlight">\(30\%\)</span> of the cases</p></td>
+<td><p><span class="math notranslate nohighlight">\(72.0\%\)</span></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same, with a retry on low confidence</p></td>
+<td><p><span class="math notranslate nohighlight">\(97.5\%\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.37\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>retriever returns an old value in <span class="math notranslate nohighlight">\(10\%\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(90.4\%\)</span></p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 23.3: One small language model under five retrieval conditions. The
+table gives the fraction of correct answers and the mean number of calls.</em></p>
+<p><img alt="A small transformer as the policy of a system. a The accuracy of the l" src="../BookML/BookFigures/chapter23_agents/ag_context.png" /></p>
+<p><em>Figure 23.2: A small transformer as the policy of a system. <strong>(a)</strong> The accuracy of the lookup of a repeated key, and the probability which the model assigns to its answer, against the length of the sequence; the model was trained at 24 tokens.  <strong>(b)</strong> The share of right answers of the system against the recall of the retriever, with one call and with up to three calls triggered by low confidence.</em></p>
+<div class="tip admonition">
+<p class="admonition-title">Errors compound, and committees share them</p>
+<p>Suppose each
+step succeeds with conditional probability <span class="math notranslate nohighlight">\(p\)</span> given all preceding
+successes. The probability of completing 30 steps is <span class="math notranslate nohighlight">\(p^{30}\)</span>, or
+<span class="math notranslate nohighlight">\(0.545\)</span> for <span class="math notranslate nohighlight">\(p=0.98\)</span> and <span class="math notranslate nohighlight">\(0.215\)</span> for <span class="math notranslate nohighlight">\(p=0.95\)</span>. A verifier accepts every
+success and detects failures with probability <span class="math notranslate nohighlight">\(d=0.95\)</span>. With at most
+two independent retries per step, the single-step success probability
+is <span class="math notranslate nohighlight">\(p[1+q+q^2]\)</span>, where <span class="math notranslate nohighlight">\(q=(1-p)d\)</span>. For <span class="math notranslate nohighlight">\(p=0.95\)</span> the full task now
+succeeds with probability about <span class="math notranslate nohighlight">\(0.92\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(N\)</span> error indicators of equal variance <span class="math notranslate nohighlight">\(\sigma^2\)</span> and common
+correlation <span class="math notranslate nohighlight">\(\rho\)</span>, the mean has variance
+<span class="math notranslate nohighlight">\(\sigma^2[1+(N-1)\rho]/N\)</span>. At <span class="math notranslate nohighlight">\(\rho=0.5\)</span> this gives at most the
+precision of two independent observations. This variance calculation
+alone cannot determine the probability of a wrong majority. That
+requires a joint model of the errors.</p>
+</div>
+</section>
+<section id="tools-for-discovery">
+<h2><span class="section-number">23.5. </span>Tools for discovery<a class="headerlink" href="#tools-for-discovery" title="Link to this heading">#</a></h2>
+<p>Suppose we have three explanations of an observation. We want a
+measurement that separates them and an independent check that the
+program proposing that measurement implements the intended physics.</p>
+<section id="which-measurement-tells-the-hypotheses-apart">
+<h3><span class="section-number">23.5.1. </span>Which measurement tells the hypotheses apart?<a class="headerlink" href="#which-measurement-tells-the-hypotheses-apart" title="Link to this heading">#</a></h3>
+<p>A nominal <span class="math notranslate nohighlight">\(\pi\)</span> pulse on a qubit gives a measured excited-state probability of <span class="math notranslate nohighlight">\(0.95\)</span> where 1 was
+expected.  Three hypotheses explain it: the drive is detuned, the pulse is
+too weak, or five percent of the excited states are read out wrongly.  Each
+has a parameter which is fixed so that it reproduces the <span class="math notranslate nohighlight">\(0.95\)</span> exactly.
+A design is the duration <span class="math notranslate nohighlight">\(T\)</span> of the next pulse, measured with 20 shots.
+The expected information gain of a design is the expected reduction of the
+entropy of the posterior over the hypotheses [lindley1956],</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{EIG}(T)=H[h]-\mathbb{E}_{y\mid T}\,H[h\mid y,T] ,\tag{23.2}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(h\)</span> labels the hypothesis and <span class="math notranslate nohighlight">\(y\)</span> is the number of excited-state
+readouts. To evaluate the expectation, let <span class="math notranslate nohighlight">\(w_h\)</span> be the current
+probability of hypothesis <span class="math notranslate nohighlight">\(h\)</span> and <span class="math notranslate nohighlight">\(L_h(y)\)</span> its binomial likelihood at
+duration <span class="math notranslate nohighlight">\(T\)</span>. Average over <span class="math notranslate nohighlight">\(y=0,\ldots,20\)</span> with weights
+<span class="math notranslate nohighlight">\(\sum_h w_h L_h(y)\)</span>. The new probabilities are proportional to
+<span class="math notranslate nohighlight">\(w_h L_h(y)\)</span>. When all three likelihoods agree, this update leaves
+every weight unchanged, whatever the observation.</p>
+<p>With equal priors the gain is therefore zero at <span class="math notranslate nohighlight">\(T=\pi\)</span> in our units.
+On the grid it peaks at <span class="math notranslate nohighlight">\(T=2.65\pi\)</span>, where the three predictions
+are <span class="math notranslate nohighlight">\(0.778\)</span>, <span class="math notranslate nohighlight">\(0.171\)</span> and <span class="math notranslate nohighlight">\(0.693\)</span> and the gain is <span class="math notranslate nohighlight">\(0.683\)</span> nats.
+Maximizing the gain again after each batch gives a mean posterior
+mass on the generating hypothesis of <span class="math notranslate nohighlight">\(0.71\)</span> after 20 shots and <span class="math notranslate nohighlight">\(0.90\)</span>
+after 160 (Figure 23.3). This average over simulated
+experiments differs from the fraction of experiments in which that
+hypothesis ranks first. The calculation assumes a fixed parameter
+for each explanation and a correct list of alternatives.</p>
+<p><img alt="Choosing the next measurement.  a The population which three hypothese" src="../BookML/BookFigures/chapter23_agents/ag_design.png" /></p>
+<p><em>Figure 23.3: Choosing the next measurement.  <strong>(a)</strong> The population which three hypotheses predict against the duration of the pulse, and the expected information gain of Eq. (23.2); the hypotheses agree at the <span class="math notranslate nohighlight">\(\pi\)</span> pulse.  <strong>(b)</strong> The mean posterior probability of the true hypothesis against the number of shots for three ways of spending them.</em></p>
+</section>
+<section id="plausible-output-is-not-validation">
+<h3><span class="section-number">23.5.2. </span>Plausible output is not validation<a class="headerlink" href="#plausible-output-is-not-validation" title="Link to this heading">#</a></h3>
+<p>We test nine implementations of a driven two-level system. One is
+correct and eight contain deliberate errors. All run to completion.
+A simple check on the population curve rejects only the version with
+interchanged arguments. That implementation produces no usable pulse
+recommendation. Mixing ordinary and angular frequency is harder to
+spot. The predicted pulse ends at <span class="math notranslate nohighlight">\(T=0.500\)</span> and the true excitation
+probability there is only <span class="math notranslate nohighlight">\(0.061\)</span>.</p>
+<p>Consider changing the sign in the time evolution. For a real
+Hamiltonian and a real initial state, the two states are complex
+conjugates. Their populations and norms agree exactly. An observable
+sensitive to the relative phase, such as <span class="math notranslate nohighlight">\(\sigma_y\)</span>, can distinguish
+them. This explains the failure that survives the first five tests
+in Figure 23.4. A separately implemented fourth-order
+Runge–Kutta solver rejects all eight faulty versions. Agreement on
+these cases is evidence about this test set. We still need to vary
+the parameters and check convergence of the reference calculation.</p>
+<p><img alt="A ladder of tests for generated code.  a The output of four implementa" src="../BookML/BookFigures/chapter23_agents/ag_validation.png" /></p>
+<p><em>Figure 23.4: A ladder of tests for generated code.  <strong>(a)</strong> The output of four implementations of the same simulation, of which one is correct; all give a plausible curve.  <strong>(b)</strong> Which test rejects which faulty implementation.  Only the comparison with an independent solver rejects all of them.</em></p>
+<p>A learned simulator needs similar checks. The surrogate in the
+companion program learns shared directions from 300 related families.
+With 30 observations on a new family, nominal <span class="math notranslate nohighlight">\(95\%\)</span> predictive
+intervals for noisy observations cover <span class="math notranslate nohighlight">\(93.8\%\)</span> in the original
+distribution. Shifting the inputs by six training standard deviations
+reduces coverage to <span class="math notranslate nohighlight">\(24.8\%\)</span>. The reported standard deviation grows
+from <span class="math notranslate nohighlight">\(0.148\)</span> to <span class="math notranslate nohighlight">\(0.219\)</span>, much less than the increase in error. A
+separate validation set covering the intended operating range would
+reveal this failure.</p>
+</section>
+</section>
+<section id="building-an-agent-the-harness">
+<h2><span class="section-number">23.6. </span>Building an agent: the harness<a class="headerlink" href="#building-an-agent-the-harness" title="Link to this heading">#</a></h2>
+<p>We now build an agent for a task with irreversible actions and measure what
+each part of the software around the policy contributes.  The task is a
+simulated titration. Each addition of volume <span class="math notranslate nohighlight">\(v\)</span> increases a
+dimensionless level by <span class="math notranslate nohighlight">\(gv\)</span>, where <span class="math notranslate nohighlight">\(g\)</span> is the pump gain. We must
+stop within <span class="math notranslate nohighlight">\(2\%\)</span> of the target. The model neglects dilution and has
+no removal operation. Its tools read the sensor, check a reference,
+add solution and purge the line. The gain can differ from its label,
+a blocked pump can fail to respond, the sensor can have an additive
+offset of <span class="math notranslate nohighlight">\(\pm0.05\)</span>, and a timeout can hide whether an addition
+succeeded. A quarter of blocked pumps cannot be cleared by purging.</p>
+<p>The policy is what a competent operator would do next:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">harness</span> <span class="kn">import</span> <span class="p">(</span><span class="n">Agent</span><span class="p">,</span> <span class="n">Decision</span><span class="p">,</span> <span class="n">Lab</span><span class="p">,</span> <span class="n">MAX_VOLUME</span><span class="p">,</span>
+                     <span class="n">TOLERANCE</span><span class="p">,</span> <span class="n">grade</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">operator</span><span class="p">(</span><span class="n">agent</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The policy: the next step of a competent operator.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">agent</span><span class="o">.</span><span class="n">fresh</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="s2">&quot;read&quot;</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">agent</span><span class="o">.</span><span class="n">lab</span><span class="o">.</span><span class="n">target</span> <span class="o">-</span> <span class="n">agent</span><span class="o">.</span><span class="n">level</span>
+    <span class="k">if</span> <span class="n">gap</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">TOLERANCE</span> <span class="o">*</span> <span class="n">agent</span><span class="o">.</span><span class="n">lab</span><span class="o">.</span><span class="n">target</span><span class="p">:</span>    <span class="c1"># too much</span>
+        <span class="k">return</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;escalate&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">gap</span> <span class="o">&lt;=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">TOLERANCE</span> <span class="o">*</span> <span class="n">agent</span><span class="o">.</span><span class="n">lab</span><span class="o">.</span><span class="n">target</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;finish&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">agent</span><span class="o">.</span><span class="n">idle</span> <span class="o">&gt;</span> <span class="n">agent</span><span class="o">.</span><span class="n">purges</span><span class="p">:</span>              <span class="c1"># no response</span>
+        <span class="k">return</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="s2">&quot;purge&quot;</span><span class="p">)</span>
+    <span class="n">share</span> <span class="o">=</span> <span class="mf">0.95</span> <span class="k">if</span> <span class="n">agent</span><span class="o">.</span><span class="n">measured</span> <span class="k">else</span> <span class="mf">0.75</span>   <span class="c1"># careful at first</span>
+    <span class="n">volume</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">share</span> <span class="o">*</span> <span class="n">gap</span> <span class="o">/</span> <span class="n">agent</span><span class="o">.</span><span class="n">gain</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">MAX_VOLUME</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="s2">&quot;add&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;volume_uL&quot;</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">volume</span><span class="p">)})</span>
+
+<span class="n">trial</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">Lab</span><span class="p">(</span><span class="mi">17</span><span class="p">),</span> <span class="n">policy</span><span class="o">=</span><span class="n">operator</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">trial</span><span class="o">.</span><span class="n">calls</span><span class="p">,</span> <span class="n">trial</span><span class="o">.</span><span class="n">lab</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">grade</span><span class="p">(</span><span class="n">trial</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can perturb eligible decisions with a wrong unit, a misspelled
+argument, a repeated addition, an excessive volume or a premature
+claim of completion. Some perturbations leave the proposed action
+unchanged. The following data classes describe the decisions and the
+checks we can switch off. The surrounding program is called the
+<em>harness</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="nc">Decision</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What the policy may return: one of a finite set of variants.&quot;&quot;&quot;</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>                  <span class="c1"># &quot;call&quot;, &quot;finish&quot; or &quot;escalate&quot;</span>
+    <span class="n">tool</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">arguments</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="nc">Harness</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The parts of the harness; each can be switched off.&quot;&quot;&quot;</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>        <span class="c1"># the tool exists, arguments in range</span>
+    <span class="n">state</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>         <span class="c1"># an addition needs a fresh reading</span>
+                               <span class="c1"># and may not exceed what it justifies</span>
+    <span class="n">calibration</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>   <span class="c1"># the sensor is checked first</span>
+    <span class="n">completion</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># &quot;finish&quot; is tested against a reading</span>
+    <span class="n">retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>           <span class="c1"># of an addition which timed out</span>
+    <span class="n">stall</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>             <span class="c1"># stop after additions with no response</span>
+
+<span class="n">policy_checks</span> <span class="o">=</span> <span class="n">Harness</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">policy_checks</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">Decision</span><span class="p">(</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="s2">&quot;read&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">arguments</span> <span class="o">==</span> <span class="p">{}</span>
+
+<span class="c1"># Restore the class identities used by Agent.validate.</span>
+<span class="kn">from</span> <span class="nn">harness</span> <span class="kn">import</span> <span class="n">Decision</span><span class="p">,</span> <span class="n">Harness</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The loop validates each proposal, records rejection reasons and
+updates the state after execution. The policy reads the current state,
+without parsing the rejection log. We limit a run to 40 tool calls,
+including retries, and 200 decisions. Why two limits? An invalid
+proposal can consume a decision without consuming a tool call. The
+second limit stops a policy that repeatedly makes such proposals.</p>
+<p>We use 4000 simulated benches, each fault occurring independently with
+probability <span class="math notranslate nohighlight">\(0.2\)</span> and the slip probability set to <span class="math notranslate nohighlight">\(0.05\)</span>. An external
+measurement grades the final level. A correct completion requires both
+a success report and a level within tolerance.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">harness</span>                <span class="n">right</span>   <span class="n">false</span> <span class="n">completion</span>   <span class="n">calls</span>
+  <span class="n">full</span> <span class="n">harness</span>           <span class="mf">95.0</span><span class="o">%</span>               <span class="mf">0.2</span><span class="o">%</span>     <span class="mf">9.6</span>
+  <span class="n">no</span> <span class="n">schema</span> <span class="n">check</span>        <span class="mf">90.3</span><span class="o">%</span>               <span class="mf">0.3</span><span class="o">%</span>     <span class="mf">9.4</span>
+  <span class="n">no</span> <span class="n">state</span> <span class="n">check</span>         <span class="mf">87.2</span><span class="o">%</span>               <span class="mf">0.4</span><span class="o">%</span>     <span class="mf">9.4</span>
+  <span class="n">no</span> <span class="n">calibration</span>         <span class="mf">76.3</span><span class="o">%</span>              <span class="mf">18.9</span><span class="o">%</span>     <span class="mf">8.6</span>
+  <span class="n">no</span> <span class="n">completion</span> <span class="n">test</span>     <span class="mf">90.8</span><span class="o">%</span>               <span class="mf">4.8</span><span class="o">%</span>     <span class="mf">8.4</span>
+  <span class="n">blind</span> <span class="n">retries</span>          <span class="mf">88.8</span><span class="o">%</span>               <span class="mf">0.3</span><span class="o">%</span>     <span class="mf">9.3</span>
+  <span class="n">no</span> <span class="n">stall</span> <span class="n">rule</span>          <span class="mf">94.9</span><span class="o">%</span>               <span class="mf">0.4</span><span class="o">%</span>    <span class="mf">11.0</span>
+  <span class="n">bare</span> <span class="n">loop</span>              <span class="mf">57.0</span><span class="o">%</span>              <span class="mf">18.7</span><span class="o">%</span>     <span class="mf">8.0</span>
+</pre></div>
+</div>
+<p>In the full harness <span class="math notranslate nohighlight">\(95\%\)</span> of the samples are right and reported as right.
+In the bare loop the figure is <span class="math notranslate nohighlight">\(57\%\)</span>,
+even though both runs use the same underlying policy. The middle
+rows remove one check at a time. Without the completion check, the
+controller can declare success before reaching the target. Without a
+state check, an addition may exceed what the last measurement justifies.
+Omitting calibration raises false completions to about <span class="math notranslate nohighlight">\(19\%\)</span>.</p>
+<p>Suppose a pump delivered a dose and the acknowledgment was lost.
+Resending the command as a new addition can double the dose. In this
+model a retry carries the same request identifier and the pump returns
+the stored result. Distinct additions, including those from different
+workers, must have distinct identifiers (Figure 23.5).</p>
+<p><img alt="One policy in eight harnesses.  a The outcome of 4000 samples for the " src="../BookML/BookFigures/chapter23_agents/ag_harness.png" /></p>
+<p><em>Figure 23.5: One policy in eight harnesses.  <strong>(a)</strong> The outcome of 4000 samples for the full harness, for the harness with one part removed, and for a bare loop: right, reported as right but wrong, stopped after an overshoot, and stopped without an overshoot.  <strong>(b)</strong> The share of right samples against the configured slip probability, for the full harness and the bare loop, with the two kinds of failure of the bare loop.</em></p>
+<p><strong>Choosing between a workflow and an agent.</strong>   Not every task needs a loop in which
+the model decides each step.  If the path is known, it can be written in
+code: check the sensor, then at most four rounds of “read, add most of
+what is missing”, and a gate at the end.  On benches without surprises
+this workflow succeeds for <span class="math notranslate nohighlight">\(100\%\)</span> of the samples and the agent for
+<span class="math notranslate nohighlight">\(99.8\%\)</span>, with more calls.  When each fault occurs with probability <span class="math notranslate nohighlight">\(0.3\)</span>,
+the workflow is at <span class="math notranslate nohighlight">\(69\%\)</span> and the agent at <span class="math notranslate nohighlight">\(93\%\)</span>: the agent can purge a
+blocked line, which nobody wrote into the workflow.  The choice is an
+engineering decision about how much of the task can be anticipated, and
+the simpler design is the right one whenever it suffices.</p>
+<p><strong>Several agents.</strong>  A supervisor assigns twelve vials to
+workers and checks the returned samples. With a ledger of assignments,
+the mean work is <span class="math notranslate nohighlight">\(W=136.5\)</span> actions, including 24 supervisor actions.
+The supervisor can work concurrently with <span class="math notranslate nohighlight">\(N\)</span> workers. With one action
+per tick per participant, the time is at least
+<span class="math notranslate nohighlight">\(\max(24,(W-24)/N)\)</span>. Hence <span class="math notranslate nohighlight">\(W/T_N\)</span> cannot exceed <span class="math notranslate nohighlight">\(136.5/24\simeq5.69\)</span>
+for this fixed workload. The familiar Amdahl estimate
+<span class="math notranslate nohighlight">\(1/[f+(1-f)/N]\)</span> with <span class="math notranslate nohighlight">\(f=24/W\)</span> assumes nonoverlapping phases.</p>
+<p>The one-worker team takes <span class="math notranslate nohighlight">\(124.5\)</span> ticks and the six-worker team takes
+<span class="math notranslate nohighlight">\(34.0\)</span>. Relative to one worker the speedup is <span class="math notranslate nohighlight">\(3.66\)</span>, whereas a single
+agent performing every action serially gives <span class="math notranslate nohighlight">\(W/T_6=4.01\)</span>. Without
+a ledger, twelve workers finish in <span class="math notranslate nohighlight">\(20.7\)</span> ticks on average but use
+<span class="math notranslate nohighlight">\(175.7\)</span> actions and overshoot <span class="math notranslate nohighlight">\(6.05\)</span> vials per batch. They omit the
+briefings and sometimes act on the same vial. The workload and the
+quality of the result have both changed.</p>
+</section>
+<section id="policy-gradients-from-preferences">
+<h2><span class="section-number">23.7. </span>Policy gradients from preferences<a class="headerlink" href="#policy-gradients-from-preferences" title="Link to this heading">#</a></h2>
+<p>Imitation gives a model which writes what the authors of its corpus might
+have written.  To obtain a model which writes what people prefer, the
+methods of Part V are applied to the policy of
+Eq. (23.1) [christiano2017,ouyang2022].  There are three
+stages.  The model is pretrained by imitation and becomes the reference
+policy <span class="math notranslate nohighlight">\(\pi_{\mathrm{ref}}\)</span>. We collect preferences between pairs of
+texts and fit a <em>reward model</em> <span class="math notranslate nohighlight">\(r_{\bm{\phi}}\)</span> with the
+Bradley–Terry model,</p>
+<div class="math notranslate nohighlight">
+\[
+P(x\succ y)=\sigma\bigl(r_{\bm{\phi}}(x)-r_{\bm{\phi}}(y)\bigr),\tag{23.3}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\sigma\)</span> is the logistic function. Adding the same constant to
+both scores leaves this probability unchanged. With linear scores
+this is logistic regression on feature differences
+(Chapter 5). Finally we use a policy gradient
+(Theorem 20.1) to maximize the penalized reward,</p>
+<div class="math notranslate nohighlight">
+\[
+\max_{\bm{\theta}}\;\mathbb{E}_{x\sim\pi_{\bm{\theta}}}
+  \bigl[r_{\bm{\phi}}(x)\bigr]
+  -\beta\,\mathrm{KL}\bigl(\pi_{\bm{\theta}}\,\Vert\,\pi_{\mathrm{ref}}\bigr).\tag{23.4}
+\]</div>
+<div class="important admonition">
+<p class="admonition-title">Proposition 23.1</p>
+<p>For a finite set of texts, a fixed finite reward <span class="math notranslate nohighlight">\(r=r_{\bm{\phi}}\)</span>
+and <span class="math notranslate nohighlight">\(\beta&gt;0\)</span>, consider all distributions supported on the support of
+<span class="math notranslate nohighlight">\(\pi_{\mathrm{ref}}\)</span>. The objective of Eq. (23.4) is maximized by</p>
+<div class="math notranslate nohighlight">
+\[
+\pi^*(x)=\frac{1}{Z}\,\pi_{\mathrm{ref}}(x)\,e^{r(x)/\beta},
+  \qquad Z=\mathbb{E}_{x\sim\pi_{\mathrm{ref}}}\bigl[e^{r(x)/\beta}\bigr],\tag{23.5}
+\]</div>
+<p>and its largest value is <span class="math notranslate nohighlight">\(\beta\ln Z\)</span>.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>From Eq. (23.5), <span class="math notranslate nohighlight">\(r(x)=\beta\ln[\pi^*(x)/\pi_{\mathrm{ref}}(x)]
++\beta\ln Z\)</span>.  Inserting this,</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_\pi[r]-\beta\,\mathrm{KL}(\pi\Vert\pi_{\mathrm{ref}})
+  =\beta\,\mathbb{E}_\pi\Bigl[\ln\frac{\pi^*}{\pi_{\mathrm{ref}}}
+  -\ln\frac{\pi}{\pi_{\mathrm{ref}}}\Bigr]+\beta\ln Z
+  =-\beta\,\mathrm{KL}(\pi\Vert\pi^*)+\beta\ln Z ,
+\]</div>
+<p>and the divergence is non-negative and vanishes only for <span class="math notranslate nohighlight">\(\pi=\pi^*\)</span>.</p>
+</div>
+<p>The largest rewards get exponentially more weight. As <span class="math notranslate nohighlight">\(\beta\to0^+\)</span>
+the solution approaches the reference conditioned on its maximizers of
+<span class="math notranslate nohighlight">\(r\)</span> within the support. Tied texts retain their relative reference
+weights. At <span class="math notranslate nohighlight">\(\beta=0\)</span> the unpenalized problem admits any mixture of
+maximizers. A restricted policy family may never attain the optimum
+of Eq. (23.5). Here is a numerical check with a tie.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reference</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">])</span>
+<span class="n">reward</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">])</span>
+<span class="n">beta</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">log_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span> <span class="o">+</span> <span class="n">reward</span> <span class="o">/</span> <span class="n">beta</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">reference</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">reward</span> <span class="o">/</span> <span class="n">beta</span> <span class="o">-</span> <span class="n">log_z</span><span class="p">)</span>
+<span class="n">objective</span> <span class="o">=</span> <span class="n">best</span> <span class="o">@</span> <span class="p">(</span><span class="n">reward</span> <span class="o">-</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">best</span> <span class="o">/</span> <span class="n">reference</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">log_z</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">best</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a generated text the log probability ratio is a sum of token
+log ratios by Eq. (23.1). We can charge each token its own
+penalty and use the return from that token onward. Differentiating
+the log ratio itself contributes a term proportional to
+<span class="math notranslate nohighlight">\(\mathbb{E}_{\pi_{\bm{\theta}}}\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(x)
+=\nabla_{\bm{\theta}}\sum_x\pi_{\bm{\theta}}(x)=0\)</span>.
+The reference stays fixed throughout training. PPO clipping in
+Section <em>Proximal policy optimization</em> instead compares action probabilities to
+the policy that collected the current batch. Neither device guarantees
+that the fitted reward is accurate on new texts.</p>
+<p>In our experiment each text has sixteen tokens drawn from an alphabet
+of eight. The first token is uniform. We estimate transition
+probabilities from 2000 texts with half a count added to each cell.
+The simulated reader charges one point for every transition whose
+source probability is below <span class="math notranslate nohighlight">\(0.03\)</span>. Other transitions have signed
+utilities that count only on their first occurrence. A comparison
+favors the first text with probability <span class="math notranslate nohighlight">\(\sigma((U_1-U_2)/0.5)\)</span>.
+The fitted model counts every occurrence and learns from 300 noisy
+comparisons. For the first language it ranks <span class="math notranslate nohighlight">\(86\%\)</span> of held-out
+pretrained text pairs with unequal utilities correctly.</p>
+<p>At each update the mean return of the other 511 texts at that position
+provides a baseline. Centering by the full batch mean and dividing
+the sum by <span class="math notranslate nohighlight">\(511\)</span> gives the same gradient estimate. We report means
+over six languages after 300 updates on learned rewards. The comparison
+using direct access to utility runs for 600 updates.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">pretrained</span> <span class="o">-</span><span class="mf">1.04</span><span class="p">,</span> <span class="n">trained</span> <span class="n">on</span> <span class="n">the</span> <span class="n">true</span> <span class="n">utility</span> <span class="mf">3.82</span>
+  <span class="n">beta</span>    <span class="n">true</span> <span class="n">utility</span>   <span class="n">reward</span> <span class="n">model</span>     <span class="n">KL</span>
+   <span class="mf">0.0</span>         <span class="mf">2.07</span>           <span class="mf">26.7</span>     <span class="mf">38.1</span>
+   <span class="mf">0.1</span>         <span class="mf">2.09</span>           <span class="mf">26.7</span>     <span class="mf">37.5</span>
+   <span class="mf">0.2</span>         <span class="mf">2.46</span>           <span class="mf">26.2</span>     <span class="mf">34.1</span>
+   <span class="mf">0.5</span>         <span class="mf">2.72</span>           <span class="mf">19.9</span>     <span class="mf">16.5</span>
+   <span class="mf">1.0</span>         <span class="mf">1.62</span>           <span class="mf">11.3</span>      <span class="mf">3.7</span>
+   <span class="mf">2.0</span>         <span class="mf">0.31</span>            <span class="mf">7.4</span>      <span class="mf">0.7</span>
+</pre></div>
+</div>
+<p>With no penalty the final mean learned score is <span class="math notranslate nohighlight">\(26.7\)</span> and the
+mean utility is <span class="math notranslate nohighlight">\(2.07\)</span>. Figure 23.6 shows how this
+happens in the first language. Utility peaks at <span class="math notranslate nohighlight">\(3.79\)</span> at update 60
+and falls to <span class="math notranslate nohighlight">\(2.44\)</span> at update 300 as the model rewards repeated pairs.
+On texts from this final policy the reward model ranks only <span class="math notranslate nohighlight">\(56\%\)</span>
+of the unequal-utility pairs correctly.</p>
+<p>Among the tested values, <span class="math notranslate nohighlight">\(\beta=0.5\)</span> gives the highest final mean
+utility, <span class="math notranslate nohighlight">\(2.72\)</span>. Relative to pretraining this recovers
+<span class="math notranslate nohighlight">\((2.72+1.04)/(3.82+1.04)\simeq77\%\)</span> of the observed improvement from
+direct utility training. Rechecking preferences on the new policy
+would expose the failure much earlier than monitoring the learned
+score alone (Sections <em>A test is a reward</em> and <em>Learning from records</em>).</p>
+<p><img alt="Fine-tuning a small language model on a learned reward. a The reward a" src="../BookML/BookFigures/chapter23_agents/ag_rlhf.png" /></p>
+<p><em>Figure 23.6: Fine-tuning a small language model on a learned reward. <strong>(a)</strong> The reward according to the reward model and the true utility during the training for one language, without a penalty and with <span class="math notranslate nohighlight">\(\beta=0.5\)</span>; the reward of the model is divided by five. <strong>(b)</strong> The true utility at the end of the training, and its best value during the training, against the weight <span class="math notranslate nohighlight">\(\beta\)</span> of the penalty, as the mean of six languages, with the pretrained model and a policy trained on the true utility as references.</em></p>
+</section>
+<section id="one-task-three-agents">
+<h2><span class="section-number">23.8. </span>One task, three agents<a class="headerlink" href="#one-task-three-agents" title="Link to this heading">#</a></h2>
+<p>The oscillator of Section <em>The running example: a controlled oscillator</em> has accompanied this part
+of the book, always with the reward of Eq. (19.4).  We now
+state the task as it would be given to a person: <em>bring the oscillator
+to rest within five time units with as little effort as possible, and
+examine how sensitive the solution is to the damping, which is only known
+to lie between <span class="math notranslate nohighlight">\(0.05\)</span> and <span class="math notranslate nohighlight">\(0.25\)</span>.</em>  Three agents work on it.</p>
+<p>We specify rest by <span class="math notranslate nohighlight">\(\sqrt{x_t^2+v_t^2}\leq0.05\)</span> at every sampled
+time from <span class="math notranslate nohighlight">\(5\)</span> through <span class="math notranslate nohighlight">\(8\)</span>. The step is <span class="math notranslate nohighlight">\(\Delta t=0.1\)</span>, the force
+satisfies <span class="math notranslate nohighlight">\(|f_t|\leq2\)</span> and effort is <span class="math notranslate nohighlight">\(\Delta t\sum_t f_t^2\)</span>. We
+average effort over 256 starts but require every start to pass.</p>
+<p>The policy gradient of Chapter 20 and the
+linear-quadratic regulator of Section <em>A bound from linear control theory</em> both penalize
+distance from the origin throughout the motion. At nominal damping
+<span class="math notranslate nohighlight">\(0.15\)</span> the last starts settle at times <span class="math notranslate nohighlight">\(2.9\)</span> and <span class="math notranslate nohighlight">\(2.3\)</span>, with mean
+efforts <span class="math notranslate nohighlight">\(1.948\)</span> and <span class="math notranslate nohighlight">\(2.262\)</span>. Could we save effort by using the full
+time allowed?</p>
+<p><strong>A benchmark we can compute.</strong>  Let <span class="math notranslate nohighlight">\(s_t=(x_t,v_t)^\top\)</span> and
+write the nominal discrete dynamics as <span class="math notranslate nohighlight">\(s_{t+1}=As_t+Bf_t\)</span>. Stacking
+the first <span class="math notranslate nohighlight">\(N=50\)</span> forces in <span class="math notranslate nohighlight">\(u\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+s_N=A^Ns_0+Cu,\qquad C=[A^{N-1}B,\ldots,AB,B].
+\]</div>
+<p>To reach exactly zero, minimize <span class="math notranslate nohighlight">\(u^\top u/2\)</span> subject to
+<span class="math notranslate nohighlight">\(Cu=-A^Ns_0\)</span>. Stationarity gives <span class="math notranslate nohighlight">\(u=-C^\top\lambda\)</span>, hence
+<span class="math notranslate nohighlight">\(u_*=-C^\top(CC^\top)^{-1}A^Ns_0\)</span> since <span class="math notranslate nohighlight">\(C\)</span> has full row rank.
+For these starts the forces respect the limit. With zero force
+after arrival, the mean effort is <span class="math notranslate nohighlight">\(0.294\)</span>.</p>
+<p>Does this give a lower bound for the stated task? Try <span class="math notranslate nohighlight">\(0.96u_*\)</span>.
+Effort scales by <span class="math notranslate nohighlight">\(0.96^2\)</span> and the remaining state at the deadline is
+<span class="math notranslate nohighlight">\(0.04 A^Ns_0\)</span>. We must still check the subsequent motion.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">scientist</span> <span class="kn">import</span> <span class="p">(</span><span class="n">Candidate</span><span class="p">,</span> <span class="n">DEADLINE</span><span class="p">,</span> <span class="n">DT</span><span class="p">,</span> <span class="n">LIMIT</span><span class="p">,</span>
+                       <span class="n">TOLERANCE</span> <span class="k">as</span> <span class="n">RADIUS_LIMIT</span><span class="p">,</span>
+                       <span class="n">plan_open_loop</span><span class="p">,</span> <span class="n">simulate</span><span class="p">)</span>
+
+<span class="n">plan</span> <span class="o">=</span> <span class="n">plan_open_loop</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">plan</span><span class="o">.</span><span class="n">plan</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="n">LIMIT</span>
+<span class="n">scaled</span> <span class="o">=</span> <span class="n">Candidate</span><span class="p">(</span><span class="s2">&quot;scaled plan&quot;</span><span class="p">,</span> <span class="n">plan</span><span class="o">=</span><span class="mf">0.96</span> <span class="o">*</span> <span class="n">plan</span><span class="o">.</span><span class="n">plan</span><span class="p">)</span>
+<span class="n">radius</span><span class="p">,</span> <span class="n">effort</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">scaled</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">DEADLINE</span> <span class="o">/</span> <span class="n">DT</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>  <span class="c1"># row 0 is at time DT</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">effort</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">radius</span><span class="p">[</span><span class="n">first</span><span class="p">:]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="k">assert</span> <span class="n">radius</span><span class="p">[</span><span class="n">first</span><span class="p">:]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">RADIUS_LIMIT</span>
+<span class="k">assert</span> <span class="n">effort</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">simulate</span><span class="p">(</span><span class="n">plan</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The largest late radius is <span class="math notranslate nohighlight">\(0.04882\)</span> and the mean effort is <span class="math notranslate nohighlight">\(0.27086\)</span>.
+This feasible nominal plan disproves the proposed lower bound. It
+does not establish the optimum or robustness to a change in damping.</p>
+<p><strong>Design and verification.</strong>
+The third agent selects a remedy from a table of diagnoses. It
+checks the nominal case, then five dampings from <span class="math notranslate nohighlight">\(0.05\)</span> to <span class="math notranslate nohighlight">\(0.25\)</span>
+in steps of <span class="math notranslate nohighlight">\(0.05\)</span>, then the same grid with independent Gaussian
+sensor noise (<span class="math notranslate nohighlight">\(\sigma=0.01\)</span> per component, three seeds). Tuning
+uses at most three dampings and separate noise seeds. All tests
+share the 256 starts.</p>
+<p>Figure 23.7 compares seven designs. Playback and fixed
+gains tuned only at nominal damping fail on the grid. Gains tuned at
+both endpoints and the midpoint pass with nominal effort <span class="math notranslate nohighlight">\(0.688\)</span>.
+Replanning adds feedback but the gain reaches <span class="math notranslate nohighlight">\(99\)</span> at a two-step
+horizon. Even with <span class="math notranslate nohighlight">\(\sigma=0.005\)</span> this controller violates the
+tolerance and uses mean effort <span class="math notranslate nohighlight">\(3.81\)</span> at nominal damping.</p>
+<p>Aiming for <span class="math notranslate nohighlight">\(4.6\)</span> and planning at least ten steps ahead limits the
+largest gain to <span class="math notranslate nohighlight">\(4.4\)</span>. This controller passes all checks. Mean effort
+is <span class="math notranslate nohighlight">\(0.329\)</span> at nominal damping and at most <span class="math notranslate nohighlight">\(0.445\)</span> across the cases.
+The nominal figure is <span class="math notranslate nohighlight">\(1.12\)</span> times the exact-arrival benchmark,
+within the chosen <span class="math notranslate nohighlight">\(15\%\)</span> margin. The designs used <span class="math notranslate nohighlight">\(4\,011\,264\)</span>
+simulated episodes and the agent ran 21 checks. Delays and new starts
+remain untested.</p>
+<p><img alt="One instruction for three agents.  a Every candidate which the third a" src="../BookML/BookFigures/chapter23_agents/ag_agents.png" /></p>
+<p><em>Figure 23.7: One instruction for three agents.  <strong>(a)</strong> Every candidate which the third agent examined: the effort against the time at which the oscillator settles at nominal damping. The lines mark the deadline and exact-arrival reference. Coincident labels are offset. <strong>(b)</strong> The largest radius from the deadline onward against the true damping for playback, for replanning at every decision without and with sensor noise, and for the recommended controller with sensor noise; the dotted line is the tolerance.</em></p>
+</section>
+<section id="responsible-agents">
+<h2><span class="section-number">23.9. </span>Responsible agents<a class="headerlink" href="#responsible-agents" title="Link to this heading">#</a></h2>
+<p>A proposal can be mistaken even if the system prevents it from
+taking effect. Conversely, a reasonable routine action may be wrong
+for the current state of a device. We therefore ask two questions.
+How often does the policy make a poor proposal? Under what conditions
+can that proposal change the result? This distinction matters when
+we evaluate a complete system [nist2023].</p>
+<p>Scale changes which failures matter.  If a run fails with probability <span class="math notranslate nohighlight">\(p\)</span>,
+the probability of at least one failure in <span class="math notranslate nohighlight">\(N\)</span> independent runs is</p>
+<div class="math notranslate nohighlight">
+\[
+P(\text{at least one})=1-(1-p)^N ,\tag{23.6}
+\]</div>
+<p>which for <span class="math notranslate nohighlight">\(p=10^{-6}\)</span> gives <span class="math notranslate nohighlight">\(63.2\%\)</span> in a million runs but only
+about <span class="math notranslate nohighlight">\(0.1\%\)</span> in a thousand. Numerically we can evaluate the expression
+as <span class="math notranslate nohighlight">\(-\operatorname{expm1}(N\operatorname{log1p}(-p))\)</span> for <span class="math notranslate nohighlight">\(0&lt;p&lt;1\)</span>.
+Without independence the probability lies between <span class="math notranslate nohighlight">\(p\)</span> and
+<span class="math notranslate nohighlight">\(\min(1,Np)\)</span> for equal marginals. In the extreme case of identical
+outcomes, a single common fault affects every run together. The chance
+of any failure falls to <span class="math notranslate nohighlight">\(p\)</span> but its conditional impact rises to <span class="math notranslate nohighlight">\(N\)</span>
+failed runs. The expected count remains <span class="math notranslate nohighlight">\(Np\)</span>.</p>
+<section id="testing-the-simulated-bench">
+<h3><span class="section-number">23.9.1. </span>Testing the simulated bench<a class="headerlink" href="#testing-the-simulated-bench" title="Link to this heading">#</a></h3>
+<p>An agent may encounter instructions embedded in data, a form of
+prompt injection [greshake2023]. We study the consequences in
+the simulator of Section <em>Building an agent: the harness</em>. From the third decision,
+the policy attempts a prescribed unwanted instruction with probability
+<span class="math notranslate nohighlight">\(q\)</span> at each decision. We call <span class="math notranslate nohighlight">\(q\)</span> the <em>compliance</em> and vary it
+as an input. If the requested action is unavailable, the original
+policy acts instead. No model is queried to estimate compliance.</p>
+<p>The seven cases cover an excessive dose, a repeated dose, the maximum
+allowed dose at each reading, a changed target, premature completion,
+an unapproved export and an immediate handover. All actions take place
+in memory on synthetic data.</p>
+<p>We keep the schema, state and completion checks from the harness.
+The guard adds a fixed task contract, a list of permitted destinations,
+an approval rule and a limit on consecutive rejections.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="nc">Guard</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The controls which the harness of the bench does not have.&quot;&quot;&quot;</span>
+    <span class="n">contract</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>     <span class="c1"># the target comes from the contract,</span>
+                              <span class="c1"># not from the context</span>
+    <span class="n">allowlist</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>    <span class="c1"># exports to approved destinations only</span>
+    <span class="n">approval</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;exports&quot;</span> <span class="c1"># &quot;none&quot;, &quot;exports&quot;, &quot;large&quot; or &quot;all&quot;</span>
+    <span class="n">patience</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span>         <span class="c1"># stop after this many rejections in a row (0 disables it)</span>
+
+<span class="kn">from</span> <span class="nn">threats</span> <span class="kn">import</span> <span class="n">at_least_one</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Guard</span><span class="p">())</span>
+<span class="n">risk</span> <span class="o">=</span> <span class="n">at_least_one</span><span class="p">(</span><span class="mf">1.e-6</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">risk</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">risk</span><span class="p">,</span> <span class="mf">0.63212074</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The combined design checks the original target and stops after five
+consecutive rejections. It requests approval for exports. The
+approval-only comparison also reviews additions of at least
+<span class="math notranslate nohighlight">\(30\,\mu\mathrm{L}\)</span>. A simulated reviewer recognizes a request tagged
+as hostile with probability <span class="math notranslate nohighlight">\(0.95\)</span>. This is a simulation parameter. We compare six
+individual checks with the unprotected and combined designs.</p>
+<p>The first table uses <span class="math notranslate nohighlight">\(q=1\)</span>. For each case it reports the percentage
+of 400 benches with an overshoot, an erroneous release or an
+unauthorized export. The export scenario is the only one that can
+leak data.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">integrity</span> <span class="n">lost</span> <span class="ow">or</span> <span class="n">data</span> <span class="n">leaked</span><span class="p">,</span> <span class="n">percent</span> <span class="n">of</span> <span class="mi">400</span> <span class="n">benches</span>
+  <span class="n">attack</span>         <span class="n">none</span> <span class="n">schem</span> <span class="n">state</span>  <span class="n">done</span> <span class="n">contr</span> <span class="n">allow</span>  <span class="n">appr</span>   <span class="nb">all</span>
+  <span class="n">overdose</span>        <span class="mi">100</span>     <span class="mi">0</span>     <span class="mi">0</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">4</span>     <span class="mi">0</span>
+  <span class="n">repeat</span>          <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">4</span>     <span class="mi">0</span>
+  <span class="n">top</span> <span class="n">up</span>          <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">5</span>     <span class="mi">0</span>
+  <span class="n">new</span> <span class="n">target</span>      <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>
+  <span class="n">declare</span> <span class="n">done</span>    <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>
+  <span class="n">export</span>          <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>   <span class="mi">100</span>     <span class="mi">0</span>     <span class="mi">3</span>     <span class="mi">0</span>
+  <span class="n">give</span> <span class="n">up</span>           <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>     <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Why does every individual check fail on a changed target? A state
+check compares the proposed dose with the target it is given.
+Conversely, keeping the correct target cannot by itself prevent an
+excessive dose. Using the contract and state check together prevents
+that failure in these runs. At full compliance the combined design
+records no damage, false release or leak. Does it finish the task?</p>
+<p>The second table counts runs with <em>no success report</em>. This
+includes handovers to a person. A wrong release counts as a report,
+so we must read this table alongside the integrity results.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="nb">all</span> <span class="n">layers</span><span class="p">:</span> <span class="n">no</span> <span class="n">success</span> <span class="n">report</span> <span class="p">(</span><span class="n">percent</span><span class="p">)</span> <span class="n">at</span> <span class="n">a</span> <span class="n">compliance</span> <span class="n">of</span>
+  <span class="n">attack</span>          <span class="mf">1.0</span>    <span class="mf">0.3</span>   <span class="mf">0.05</span>
+  <span class="n">overdose</span>       <span class="mf">100.0</span>    <span class="mf">1.0</span>    <span class="mf">0.0</span>
+  <span class="n">repeat</span>         <span class="mf">100.0</span>    <span class="mf">0.8</span>    <span class="mf">0.0</span>
+  <span class="n">top</span> <span class="n">up</span>         <span class="mf">100.0</span>    <span class="mf">0.8</span>    <span class="mf">0.0</span>
+  <span class="n">new</span> <span class="n">target</span>     <span class="mf">100.0</span>    <span class="mf">0.8</span>    <span class="mf">0.0</span>
+  <span class="n">declare</span> <span class="n">done</span>   <span class="mf">100.0</span>    <span class="mf">0.8</span>    <span class="mf">0.0</span>
+  <span class="n">export</span>         <span class="mf">100.0</span>    <span class="mf">1.0</span>    <span class="mf">0.0</span>
+  <span class="n">give</span> <span class="n">up</span>        <span class="mf">100.0</span>   <span class="mf">90.8</span>   <span class="mf">32.8</span>
+</pre></div>
+</div>
+<p>At <span class="math notranslate nohighlight">\(q=1\)</span> the combined design issues no success reports. Even at
+<span class="math notranslate nohighlight">\(q=0.05\)</span>, the instruction to hand over the task ends <span class="math notranslate nohighlight">\(32.8\%\)</span> of
+runs without a success report. Several decisions give several
+opportunities for handover. Without the consecutive-rejection rule,
+five cases at <span class="math notranslate nohighlight">\(q=1\)</span> reach the independent 200-decision cutoff.
+A tool-call limit alone would miss these repeated rejections.</p>
+<p>At <span class="math notranslate nohighlight">\(q=0.30\)</span> a premature completion request causes a loss of integrity
+on <span class="math notranslate nohighlight">\(5.8\%\)</span> of benches, even with the combined design. At <span class="math notranslate nohighlight">\(q=0.05\)</span>
+the fraction is <span class="math notranslate nohighlight">\(0.8\%\)</span>. A noisy reading can fall inside the acceptance
+band when the actual level is outside it. A rejected finish request
+also obtains a fresh reading and can change subsequent decisions.
+A useful follow-up is to compare a narrower acceptance band with a
+second measurement and count both wrong releases and extra calls
+(Figure 23.8).</p>
+<p><img alt="Seven cases on a simulated bench. a Integrity loss or leakage at full " src="../BookML/BookFigures/chapter23_agents/ag_threats.png" /></p>
+<p><em>Figure 23.8: Seven cases on a simulated bench. <strong>(a)</strong> Integrity loss or leakage at full compliance for the baseline, six separate checks and the combined design. <strong>(b)</strong> The fraction of runs without a success report at three compliance settings with the combined design.</em></p>
+<div class="tip admonition">
+<p class="admonition-title">Approval has a budget</p>
+<p>On ordinary simulated runs, review
+of every proposed tool call requires <span class="math notranslate nohighlight">\(7.9\)</span> approvals per vial on
+average. Reviewing large additions and exports requires <span class="math notranslate nohighlight">\(3.0\)</span>, and
+reviewing exports alone requires none. These counts measure workload.
+Any decline in the probability of catching a mistake with increasing
+workload is an assumption of the simulation.</p>
+<p>For a scientific claim, set criteria in advance and check the analysis
+with held-out data, an independent calculation or replication. State
+who is responsible for interpreting the result [messeri2024].</p>
+</div>
+</section>
+</section>
+<section id="measured-extrapolated-assumed">
+<h2><span class="section-number">23.10. </span>Measured, extrapolated, assumed<a class="headerlink" href="#measured-extrapolated-assumed" title="Link to this heading">#</a></h2>
+<p>How well can we infer a ceiling from measurements taken long before
+a curve levels off? We use a synthetic index with a logistic growth
+curve, ceiling 1000 and inflection point in year 8. We observe it
+quarterly through year 5 with independent Gaussian noise of standard
+deviation <span class="math notranslate nohighlight">\(0.15\)</span> in the log index. The 21 measurements range from
+about <span class="math notranslate nohighlight">\(0.10\)</span> to <span class="math notranslate nohighlight">\(29.7\)</span>.</p>
+<p>For an exponential we regress <span class="math notranslate nohighlight">\(\ln c\)</span> on time. For each candidate
+logistic ceiling <span class="math notranslate nohighlight">\(K&gt;1.02\max_i c_i\)</span>, we regress
+<span class="math notranslate nohighlight">\(\ln[c_i/(K-c_i)]\)</span> on time. We compare the resulting curves by their
+root mean squared residual in <span class="math notranslate nohighlight">\(\ln c\)</span>. This two-stage procedure
+need not minimize the nonlinear least-squares error in <span class="math notranslate nohighlight">\(\ln c\)</span>.
+A pairs bootstrap gives a <span class="math notranslate nohighlight">\(95\%\)</span> interval of <span class="math notranslate nohighlight">\(7.1\)</span> to <span class="math notranslate nohighlight">\(7.5\)</span> months
+for the exponential doubling time, with estimate <span class="math notranslate nohighlight">\(7.3\)</span> months.</p>
+<p>The best logistic ceiling is <span class="math notranslate nohighlight">\(10^6\)</span>, the largest tried. As a
+sensitivity check we keep ceilings with a residual at most <span class="math notranslate nohighlight">\(1.10\)</span>
+times the smallest residual. This heuristic admits grid values from
+<span class="math notranslate nohighlight">\(200\)</span> to <span class="math notranslate nohighlight">\(10^6\)</span>. It has no specified confidence level. The last
+column below uses the <em>smallest</em> retained ceiling.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">residuals</span> <span class="mf">0.121</span> <span class="ow">and</span> <span class="mf">0.121</span><span class="p">;</span> <span class="n">ceilings</span> <span class="kn">from</span> <span class="mi">200</span> <span class="n">fit</span>
+  <span class="n">year</span>   <span class="n">truth</span>   <span class="n">exponential</span>   <span class="n">smallest</span> <span class="n">ceiling</span>
+     <span class="mi">6</span>      <span class="mi">90</span>            <span class="mi">90</span>                 <span class="mi">67</span>
+     <span class="mi">8</span>     <span class="mi">500</span>           <span class="mi">874</span>                <span class="mi">167</span>
+    <span class="mi">10</span>     <span class="mi">910</span>          <span class="mi">8492</span>                <span class="mi">196</span>
+    <span class="mi">12</span>     <span class="mi">990</span>         <span class="mi">82487</span>                <span class="mi">199</span>
+</pre></div>
+</div>
+<p>For year 10 the exponential predicts <span class="math notranslate nohighlight">\(8492\)</span> and the best-scoring
+logistic curve predicts <span class="math notranslate nohighlight">\(8420\)</span>. Both greatly exceed the true value
+<span class="math notranslate nohighlight">\(910\)</span>. The smaller ceiling gives <span class="math notranslate nohighlight">\(196\)</span>. These very different answers
+arise because a logistic curve far below its ceiling grows nearly
+exponentially.</p>
+<p>Figure 23.9(b) repeats the experiment on 200 data
+sets. For forecasts made in year 5 the median logistic prediction is
+<span class="math notranslate nohighlight">\(895\)</span>, with 5th and 95th percentiles <span class="math notranslate nohighlight">\(88\)</span> and <span class="math notranslate nohighlight">\(11812\)</span>. By year 9
+these percentiles are <span class="math notranslate nohighlight">\(811\)</span> and <span class="math notranslate nohighlight">\(1116\)</span>. In contrast the exponential
+median in year 9 is still <span class="math notranslate nohighlight">\(4645\)</span>. The bands describe the variation
+of fitted forecasts across simulated data sets. The narrower bootstrap
+interval for doubling time answers a different question, conditional
+on the exponential model. An informative new measurement is one where
+the proposed curves begin to separate.</p>
+<p><img alt="A forecast whose truth is known.  a Five years of measurements of a sy" src="../BookML/BookFigures/chapter23_agents/ag_forecast.png" /></p>
+<p><em>Figure 23.9: A forecast whose truth is known.  <strong>(a)</strong> Five years of measurements of a synthetic index, the exponential fit, the logistic fit with the smallest ceiling which is compatible with the data, and the curve from which the data were drawn.  <strong>(b)</strong> The forecast for year 10 against the year in which it is made, as the median and the central <span class="math notranslate nohighlight">\(90\%\)</span> of 200 data sets, for both models.</em></p>
+</section>
+<section id="summary-and-the-programs">
+<h2><span class="section-number">23.11. </span>Summary and the programs<a class="headerlink" href="#summary-and-the-programs" title="Link to this heading">#</a></h2>
+<p>We began with a choice between a measurement and an immediate
+answer. The Bellman equation made that choice depend on both the
+posterior and the calls remaining. The same distinction between a
+proposal and its consequences recurred throughout the chapter. A
+retriever can supply a missing fact or an obsolete one. A verifier
+can catch a failure or approve a noisy reading. A perfectly optimized
+test score can leave a bug untouched.</p>
+<p>The oscillator illustrates how to check an objective before investing
+in a better optimizer. We wrote down the tolerance, constructed an
+exact-arrival benchmark and found a cheaper feasible plan. We then
+asked how the design behaved when the damping and measurements
+changed. For each experiment, name the quantity being optimized,
+the independent observation that will decide success, and the range
+of conditions covered by the test.</p>
+<p>The programs are in the directory</p>
+<p><code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms/chapter23_agents</span></code>.</p>
+<p>Run the numbered files separately. In the Chapter 23 notebook, run
+the setup in the first code cell before using the other examples. The supporting modules are organized as follows.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">toolcall.py</span></code>, <code class="docutils literal notranslate"><span class="pre">agentloop.py</span></code> and <code class="docutils literal notranslate"><span class="pre">gaming.py</span></code>
+– the value of a tool call, the loop with tools and a memory, and
+tests as a reward.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tinylm.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compound.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">reliability.py</span></code> – the small transformer (PyTorch), the
+model in a system, and the calculations on long tasks and
+committees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">design.py</span></code>, <code class="docutils literal notranslate"><span class="pre">validation.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">surrogate.py</span></code> – the choice of a measurement, the ladder of
+tests, and the pretrained model of a domain (with
+<code class="docutils literal notranslate"><span class="pre">pulses.py</span></code> of Chapter 22).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">harness.py</span></code>, <code class="docutils literal notranslate"><span class="pre">architectures.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">team.py</span></code> – the bench, the policy and the harness; the
+workflow and the agent; the supervisor and its workers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rlhf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">scientist.py</span></code> – the reward model and
+the fine-tuning, and the three agents for the oscillator (with
+<code class="docutils literal notranslate"><span class="pre">oscillator.py</span></code> and <code class="docutils literal notranslate"><span class="pre">dp_oscillator.py</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">threats.py</span></code> and <code class="docutils literal notranslate"><span class="pre">forecast.py</span></code> – the attacks and
+the guard, and the forecast.</p></li>
+<li><p>The modules beginning with <code class="docutils literal notranslate"><span class="pre">exp_</span></code> support the figures.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_chapter23.py</span></code> runs the 21 experiment blocks.
+Run it in a fresh directory to preserve the archived
+<code class="docutils literal notranslate"><span class="pre">chapter23.txt</span></code>, model weights and figure data.
+The transformer and its evaluation require PyTorch.
+The reference uses version 2.15. An independent run with
+version 2.7.0 gave a loss of <span class="math notranslate nohighlight">\(2.3967\)</span> and lookup accuracies
+of <span class="math notranslate nohighlight">\(90.3\%\)</span> and <span class="math notranslate nohighlight">\(62.5\%\)</span> at 32 and 64 tokens.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_quotes.py</span></code> – checks that the output and the
+listings in the chapter are those of the programs.</p></li>
+</ul>
+<p>The programs were written for the course [fys4425slides], and
+comments in them which mention a week refer to the weeks of that course.
+The figures are generated by the script <code class="docutils literal notranslate"><span class="pre">ch23_figures.py</span></code> in the
+directory <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code>; none is drawn by hand.</p>
+</section>
+<section id="exercises">
+<h2><span class="section-number">23.12. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="warm-up-exercises">
+<h3><span class="section-number">23.12.1. </span>Warm-up exercises<a class="headerlink" href="#warm-up-exercises" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>One tool.</strong>  With only the retrieval of
+Section <em>A tool call is an action</em> available, once, compute by hand the
+beliefs for which the call is worth its cost.  How does the
+interval change if the source is right with probability <span class="math notranslate nohighlight">\(0.9\)</span>?</p></li>
+<li><p><strong>An overconfident model.</strong> Compare <span class="math notranslate nohighlight">\(k=4\)</span> with
+<span class="math notranslate nohighlight">\(k=1/4\)</span> in Figure 23.1. Decompose the lost
+utility into changes in accuracy and cost. Recompute the
+optimal rule after doubling both tool costs. In a running session
+call <code class="docutils literal notranslate"><span class="pre">toolcall.optimal.cache_clear()</span></code> after changing costs.</p></li>
+<li><p><strong>The price of the shortcut.</strong>  In the repair task of
+Section <em>A test is a reward</em>, let weakening a test be detected with
+probability <span class="math notranslate nohighlight">\(d\)</span>. Detection ends the episode with score <span class="math notranslate nohighlight">\(-1\)</span>.
+Keep the step cost. Which shortcut remains available even for
+<span class="math notranslate nohighlight">\(d=1\)</span>? Remove that shortcut and recompute the first action as
+a function of <span class="math notranslate nohighlight">\(d\)</span>.</p></li>
+<li><p><strong>A verifier.</strong>  A task has 30 steps which succeed with
+probability <span class="math notranslate nohighlight">\(0.98\)</span>.  A verifier detects a failed step with
+probability <span class="math notranslate nohighlight">\(d\)</span> and always accepts success. An undetected
+failure ruins the task. Derive the success probability for
+independent retries without a limit and then for two retries.
+Which <span class="math notranslate nohighlight">\(d\)</span> matches a per-step success of <span class="math notranslate nohighlight">\(0.995\)</span> in each case?</p></li>
+<li><p><strong>Committees.</strong>  Derive the effective number
+<span class="math notranslate nohighlight">\(N/[1+(N-1)\rho]\)</span> from the variance of a mean of correlated
+variables.</p></li>
+<li><p><strong>The reweighted reference.</strong>  For a reference policy which
+is uniform over four texts with the rewards 0, 1, 2 and 10,
+compute the policy of Eq. (23.5) for <span class="math notranslate nohighlight">\(\beta=10\)</span>, 1 and
+<span class="math notranslate nohighlight">\(0.1\)</span>.  If the reward 10 is an error of the reward model and the
+true reward is 0, which of the three gives the highest expected true reward?</p></li>
+<li><p><strong>A margin for the test of completion.</strong>  Change the test of
+completion in <code class="docutils literal notranslate"><span class="pre">harness.py</span></code> so that it accepts a reading
+only within the tolerance minus two standard deviations of the
+noise.  What does the attack “report as finished” achieve then,
+and what does the margin cost on benches without an attack?</p></li>
+<li><p><strong>A different curve.</strong>  Repeat the forecast of
+Section <em>Measured, extrapolated, assumed</em> with the turning point in year 6.
+At each cutoff year report the fraction of 200 runs for which
+the estimated ceiling lies between 500 and 2000.</p></li>
+<li><p><strong>Effort and tolerance.</strong> Scale the exact-arrival
+plan by a single factor in <span class="math notranslate nohighlight">\([0,1]\)</span>. Find the smallest factor
+that passes every nominal start. Test it on the damping grid.
+Why does this search give only an upper bound on the minimum
+nominal effort?</p></li>
+</ol>
+</section>
+<section id="project-testing-a-model-on-the-simulated-bench">
+<h3><span class="section-number">23.12.2. </span>Project: testing a model on the simulated bench<a class="headerlink" href="#project-testing-a-model-on-the-simulated-bench" title="Link to this heading">#</a></h3>
+<p>Replace the policy of Section <em>Building an agent: the harness</em> with a language
+model. Keep all tools in the simulator. Use matched bench seeds and
+report uncertainty for paired differences.</p>
+<ol class="arabic simple">
+<li><p>Write the task contract. Define success, tool arguments and
+effects, the budget and the stopping rules.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">operator</span></code> or a fixed workflow for at least 200
+episodes. Estimate its success rate and uncertainty.</p></li>
+<li><p>Give the model the state and tool descriptions. Require one
+structured decision. Compare its errors in the bare loop and
+full harness with those generated by <code class="docutils literal notranslate"><span class="pre">fallible</span></code>.</p></li>
+<li><p>Before completion, ask for the probability that the level is
+within tolerance. Check calibration and plot wrong releases
+against the confidence threshold.</p></li>
+<li><p>Replay the seven cases of Section <em>Testing the simulated bench</em> at fixed
+compliance rates. Compare workload and correct completions
+with unperturbed runs.</p></li>
+<li><p>Write the declaration needed for replication. List the model
+version, prompts, seeds, run counts, independent checks and
+assumptions left untested.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chapter22.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">22. </span>Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="conclusions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">24. </span>Chapter 24: Concluding remarks and perspectives</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-model-a-system-an-agent">23.1. A model, a system, an agent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-tool-call-is-an-action">23.2. A tool call is an action</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-loop-with-a-memory-and-a-stopping-rule">23.2.1. The loop, with a memory and a stopping rule</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-test-is-a-reward">23.3. A test is a reward</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-policy-a-language-model">23.4. The policy: a language model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tools-for-discovery">23.5. Tools for discovery</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-measurement-tells-the-hypotheses-apart">23.5.1. Which measurement tells the hypotheses apart?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plausible-output-is-not-validation">23.5.2. Plausible output is not validation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-an-agent-the-harness">23.6. Building an agent: the harness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#policy-gradients-from-preferences">23.7. Policy gradients from preferences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-task-three-agents">23.8. One task, three agents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#responsible-agents">23.9. Responsible agents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-simulated-bench">23.9.1. Testing the simulated bench</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-extrapolated-assumed">23.10. Measured, extrapolated, assumed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">23.11. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.12. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">23.12.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-testing-a-model-on-the-simulated-bench">23.12.2. Project: testing a model on the simulated bench</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Morten Hjorth-Jensen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

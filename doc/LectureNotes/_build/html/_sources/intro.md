@@ -2,38 +2,39 @@
 
 ## Applied Data Analysis and Machine Learning — FYS-STK3155/4155
 
-Welcome. This Jupyter-book is the executable companion to the textbook
-*Machine Learning and the Physical Sciences: From discriminative methods to
-generative methods and reinforcement learning*. It covers the same material as
-the printed book, chapter for chapter, with every program in a cell you can
-edit and run.
-
-**Start with the [Introduction](introduction.ipynb).** It says what machine
-learning is taken to mean here, what the book aims to do, how the seventeen
-chapters fit together, which routes through them make sense, and what ethical
-obligations come with the material. Everything that used to be summarised on
-this page — the learning outcomes, the list of topics, the choice of
-programming language — is developed there properly.
-
-This page keeps only the practical matters: what you need to know beforehand,
-and what you need installed.
+This Jupyter Book accompanies *Machine Learning and the Physical Sciences*.
+The [Introduction](introduction.ipynb) suggests reading routes and gives one
+question for each of the 24 chapters. In the [concluding chapter](conclusions.ipynb)
+we return to the experiments and ask which checks to carry over to a new problem.
 
 ## How the material is organised
 
-The book is in five parts. Part I builds the mathematical and statistical
-basis, Part II the classical methods of statistical learning, Part III deep
-learning, Part IV generative modelling, and Part V looks towards reinforcement
-learning. A closing chapter draws the whole together and says where these
-methods are being taken in the sciences.
+The unnumbered introduction is followed by six parts.
 
-Each chapter develops the theory with the algebra shown, checks every result
-that can be checked numerically against a program printed in the text, and
-closes with a summary and a graded set of exercises. Every number quoted in
-the text is produced by one of those programs, and every figure is generated
-by running it, so anything here can be reproduced on a laptop in minutes.
+| Part | Chapters | Subject |
+| --- | --- | --- |
+| I | 1–2 | [Linear algebra](chapter1.ipynb), probability and statistics |
+| II | 3–7 | [Linear regression](chapter3.ipynb), optimisation, classification and ensembles |
+| III | 8–14 | [Neural networks](chapter8.ipynb), differential equations and deep learning architectures |
+| IV | 15–18 | [Generative methods](chapter15.ipynb), from Boltzmann machines to adversarial training |
+| V | 19–23 | [Reinforcement learning](chapter19.ipynb), control, uncertainty and [AI agents](chapter23.ipynb) |
+| VI | 24 | [Concluding remarks and perspectives](conclusions.ipynb) |
 
-Alongside the chapters you will find the weekly lecture notebooks, the weekly
-exercise sets and the project descriptions for the current semester.
+You can also follow one experiment. For the seven-atom cluster, begin with
+the interaction in [Chapter 14](chapter14.ipynb). Compare numerical integration
+in [Chapter 9](chapter9.ipynb), recurrent prediction in [Chapter 11](chapter11.ipynb)
+and attention in [Chapter 13](chapter13.ipynb). Which model would you choose
+to predict one step? What evidence would you need to trust a long trajectory?
+
+## Working with the notebooks
+
+The introduction and Chapter 24 are reading guides. The chapters in between
+include editable examples. For longer experiments, use the named scripts,
+supporting modules and recorded runs in `doc/BookML/BookPrograms` in the
+source repository. A short run can check your setup. For a numerical comparison,
+match the training budget, data split and evaluation procedure to those in the
+chapter. The figures are in `doc/BookML/BookFigures` and the citation keys
+refer to `doc/BookML/references.bib`.
 
 ## Prerequisites and background
 
@@ -63,53 +64,37 @@ is strongly recommended. If Git is new to you, this
 [introduction](https://www.youtube.com/watch?v=RGOj5yH7evk) is a good starting
 point.
 
-We make extensive use of Python and its libraries. You can also use compiled
-languages such as C++, Rust, Julia or Fortran where speed matters — the book
-gives C++ and Fortran versions of several algorithms — but the focus of the
-lectures is on Python.
-
-If you have Python installed and are comfortable installing packages, the
-following will cover most of what is needed:
+The examples use Python. Start with an environment for the course and
+install the packages needed by the example you want to run. The following
+command covers many of the introductory calculations.
 
 ```bash
-pip install numpy scipy matplotlib ipython scikit-learn sympy pandas pillow
+python -m pip install numpy scipy matplotlib jupyterlab scikit-learn sympy pandas pillow
 ```
 
-On macOS we recommend installing [Homebrew](https://brew.sh/) after Xcode, and
-then `brew install python3`. On Linux, `sudo apt-get install python3` or the
-equivalent for your distribution.
-
-### Python distributions
-
-If you would rather not set up dependencies and paths yourself,
-[Anaconda](https://docs.anaconda.com/) is an open-source distribution of
-Python and R for large-scale data processing, predictive analytics and
-scientific computing, with package versions managed by `conda`.
-[Google Colab](https://colab.research.google.com/) is a free Jupyter notebook
-environment that requires no setup at all and runs entirely in the cloud.
+A local notebook server or a hosted environment can run the notebooks.
+When moving a notebook, bring along any data, figures and modules it uses
+and preserve the relative paths. Building the book itself is a separate
+task. The documentation dependencies are listed in `doc/LectureNotes/requirements.txt`.
 
 ### Useful Python libraries
 
 - [NumPy](https://www.numpy.org/) — large multi-dimensional arrays and
   matrices, with a large collection of mathematical functions to operate on
-  them. Used in every chapter.
+  them.
 - [SciPy](https://www.scipy.org/) — algorithms for mathematics, science and
   engineering built on NumPy.
 - [Matplotlib](https://matplotlib.org/) — 2D plotting, producing
-  publication-quality figures. Every figure in this book is made with it.
+  publication-quality figures. Some diagrams in the book use TikZ.
 - [pandas](https://pandas.pydata.org/) — data structures and data analysis
   tools for labelled tabular data.
 - [scikit-learn](https://scikit-learn.org/stable/) — simple and efficient
-  tools for machine learning and data mining; the reference implementation we
-  compare our own code against in the classical chapters.
-- [PyTorch](https://pytorch.org/) and
-  [TensorFlow](https://www.tensorflow.org/) — the two deep-learning
-  frameworks. Chapters 10, 11, 13, 14, 15 and 17 each write the same model in
-  both, and check the results against the implementation from scratch.
-- [JAX](https://jax.readthedocs.io/en/latest/index.html) — composable
-  transformations of Python and NumPy programs: automatic differentiation,
-  vectorisation, parallelisation and just-in-time compilation. It has largely
-  replaced [Autograd](https://github.com/HIPS/autograd).
+  tools for machine learning and reference implementations for comparisons.
+- [PyTorch](https://pytorch.org/) and [TensorFlow](https://www.tensorflow.org/)
+  — frameworks used in selected neural network and generative examples.
+- [JAX](https://jax.readthedocs.io/en/latest/index.html) — automatic differentiation,
+  vectorisation and compilation for compatible functions. The graph network
+  in Chapter 14 uses it to obtain forces from a learned energy.
 - [SymPy](https://www.sympy.org/en/index.html) — symbolic mathematics, useful
   for checking a derivation by hand.
 - [Xarray](https://docs.xarray.dev/en/stable/) — labelled multi-dimensional
@@ -119,6 +104,7 @@ environment that requires no setup at all and runs entirely in the cloud.
 
 All source files, programs and figures are freely available. You are
 encouraged to use the code, modify it, and include it in publications, thesis
-work and your own lectures. If you find it useful, a reference is appreciated:
+work and your own lectures. If you find it useful, a reference is appreciated.
+
 M. Hjorth-Jensen, *Machine Learning and the Physical Sciences*, University of
 Oslo.

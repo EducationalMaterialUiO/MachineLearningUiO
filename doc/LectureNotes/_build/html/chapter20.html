@@ -1,0 +1,1729 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>20. Chapter 20: Policy Gradient Methods &#8212; Applied Data Analysis and Machine Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapter20';</script>
+    <link rel="canonical" href="https://educationalmaterialuio.github.io/MachineLearningUiO/doc/LectureNotes/_build/html/chapter20.html" />
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="21. Chapter 21: Deep Reinforcement Learning" href="chapter21.html" />
+    <link rel="prev" title="19. Chapter 19: Foundations of Reinforcement Learning" href="chapter19.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Applied Data Analysis and Machine Learning - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Applied Data Analysis and Machine Learning - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Machine Learning and the Physical Sciences
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">About the course</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="schedule.html">Course setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="teachers.html">Teachers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textbooks.html">Textbooks</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Mathematical and statistical basis with essential computational elements</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter1.html">1. Chapter 1: Linear Algebra for Machine Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2.html">2. Chapter 2: Elements of Probability Theory and Statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter3.html">3. Chapter 3: Linear Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter4.html">4. Chapter 4: Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter5.html">5. Chapter 5: Logistic Regression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter6.html">6. Chapter 6: Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter7.html">7. Chapter 7: Decision Trees and Ensemble Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deep Learning</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter8.html">8. Chapter 8: Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter9.html">9. Chapter 9: Neural Networks for Differential Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter10.html">10. Chapter 10: Convolutional Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter11.html">11. Chapter 11: Recurrent Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter12.html">12. Chapter 12: Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter13.html">13. Chapter 13: Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter14.html">14. Chapter 14: Graph Neural Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Generative Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter15.html">15. Chapter 15: Boltzmann Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter16.html">16. Chapter 16: Variational Autoencoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter17.html">17. Chapter 17: Diffusion Models and Normalizing Flows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter18.html">18. Chapter 18: Generative Adversarial Networks</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reinforcement Learning</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter19.html">19. Chapter 19: Foundations of Reinforcement Learning</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">20. Chapter 20: Policy Gradient Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter21.html">21. Chapter 21: Deep Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter22.html">22. Chapter 22: Bayesian Reinforcement Learning and Applications in the Physical Sciences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter23.html">23. Chapter 23: From Reinforcement Learning to AI Agents</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Concluding remarks and perspectives</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="conclusions.html">24. Chapter 24: Concluding remarks and perspectives</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/EducationalMaterialUiO/MachineLearningUiO" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chapter20.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 20: Policy Gradient Methods</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-neural-network-as-policy">20.1. A neural network as policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-policy-gradient-theorem">20.2. The policy gradient theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baselines-and-the-critic">20.3. Baselines and the critic</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collecting-a-batch-and-the-simplest-updates">20.3.1. Collecting a batch, and the simplest updates</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proximal-policy-optimization">20.4. Proximal policy optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-for-the-oscillator">20.5. Results for the oscillator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#between-monte-carlo-and-td-the-generalized-advantage-estimate">20.6. Between Monte Carlo and TD: the generalized advantage estimate</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-training-experiment">20.6.1. A short training experiment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-functions-with-function-approximation">20.7. Value functions with function approximation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">20.8. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">20.9. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">20.9.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-network-as-controller">20.9.2. Project-style exercise: a network as controller</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-20-policy-gradient-methods">
+<h1><span class="section-number">20. </span>Chapter 20: Policy Gradient Methods<a class="headerlink" href="#chapter-20-policy-gradient-methods" title="Link to this heading">#</a></h1>
+<!-- Macro definitions for MathJax, mirroring book.tex -->
+<div class="math notranslate nohighlight">
+\[
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\Det}[1]{|\boldsymbol{#1}|}
+\newcommand{\bigO}{\mathcal{O}}
+\newcommand{\var}{\mathrm{Var}}
+\newcommand{\cov}{\mathrm{Cov}}
+\newcommand{\Prob}{\mathrm{Prob}}
+\newcommand{\mean}[1]{\langle #1 \rangle}
+\]</div>
+<p>The tabular methods of Chapter 19 store a separate estimate for each state or state–action pair.
+This limits them in two ways (Section <em>The limits of tables</em>).  A table over <span class="math notranslate nohighlight">\(d\)</span>
+state variables with <span class="math notranslate nohighlight">\(n\)</span> cells for each has <span class="math notranslate nohighlight">\(n^d\)</span> entries, and since the
+entries share nothing, the experience which is needed grows with the size of
+the table. For the controlled oscillator, even the table that used only
+position and velocity needed tens of thousands of episodes.</p>
+<p>This chapter replaces the table by a neural network, and it starts with the
+most direct way of doing so: the network represents the <em>policy</em>.  It takes the
+state as input and gives the probabilities of the actions,
+<span class="math notranslate nohighlight">\(\pi_{\bm{\theta}}(a\mid s)\)</span>, and its parameters are improved by gradient
+ascent on the expected return.  No value table and no model of the environment
+are needed. The network has no label telling it which force to apply.
+We can nevertheless train it by observing the rewards that follow its
+actions. In particular we need no derivative of the simulator.</p>
+<p>The policy gradient theorem
+(Section <em>The policy gradient theorem</em>) writes the gradient of the expected return as
+an expectation which can be estimated from sampled episodes with nothing but
+the derivative of the network.  A baseline, supplied by a second output of
+the network, the critic, can reduce the variance of the estimate
+(Section <em>Baselines and the critic</em>).  Proximal policy optimization
+(Section <em>Proximal policy optimization</em>) takes many gradient steps on each batch of
+episodes and limits the incentive to change action probabilities too far.
+Section <em>Results for the oscillator</em> compares the methods with the controllers of
+Chapter 19. There we could compute a grid policy and bound
+the best attainable return. Here we ask how to recognize when further
+training is worthwhile. Section <em>Between Monte Carlo and TD: the generalized advantage estimate</em> brings the
+temporal-difference errors of Chapter 19 into the policy
+gradient, and Section *A short training experiment}
+The following loop connects the pieces. Each update uses new episodes.
+Only the validation starts are reused across iterations. Compare the
+printed KL divergence with the change in validation return. Do large
+changes in the policy always produce large improvements? Try changing
+<span class="math notranslate nohighlight">\(\lambda\)</span> while keeping the seed and number of episodes fixed.</p>
+<p>\begin{Python}{}
+torch.manual_seed(7)
+rng = np.random.default_rng(1007)
+cfg = Config(updates=10, lam=1.0)
+agent = ActorCritic(cfg.hidden)
+opt = torch.optim.Adam(agent.parameters(), lr=cfg.alpha)
+validation = initial_bank(128, VALIDATION_BANK_SEED)
+print(“Initial”, evaluate_network(agent, validation)[“mean_return”])
+for k in range(cfg.updates):
+data = collect(agent, rng, cfg)
+info = ppo_update(agent, opt, data, cfg)
+score = evaluate_network(agent, validation)[“mean_return”]
+assert np.isfinite(score)
+print(k + 1, round(info[“kl”], 5), round(score, 3))
+\end{Python}</p>
+<p>Ten batches illustrate the update. To reproduce the comparisons, use the
+full budgets, seeds and evaluation protocol in <code class="docutils literal notranslate"><span class="pre">run_ppo.py</span></code>.</p>
+<p>\section{Value functions with function approximation* looks ahead to networks for value
+functions.</p>
+<p>The notation is that of Chapter 19; in particular <span class="math notranslate nohighlight">\(\gamma\)</span>
+is the discount factor and <span class="math notranslate nohighlight">\(\alpha\)</span> the step size.  The material follows the
+lecture slides of the course FYS4425/9425 at the University of
+Oslo [fys4425slides]; Chapter 13 of Sutton and Barto [sutton2018]
+is the standard text for the policy gradient, and the papers of
+Williams [williams1992] and of Schulman and
+coworkers [schulman2017,schulman2016] are the sources of the algorithms.
+The numerical experiments and the software versions used for the comparison
+are described in Section <em>Summary and the programs</em>.</p>
+<section id="a-neural-network-as-policy">
+<h2><span class="section-number">20.1. </span>A neural network as policy<a class="headerlink" href="#a-neural-network-as-policy" title="Link to this heading">#</a></h2>
+<p>We return to the task of Section <em>The running example: a controlled oscillator</em>.  A unit mass on a
+damped spring is pushed with a force <span class="math notranslate nohighlight">\(f\in\{-2,0,+2\}\)</span> which is chosen anew
+at each of <span class="math notranslate nohighlight">\(H=80\)</span> decisions, the reward of Eq. (19.4) is the
+negative of a cost for distance, velocity and force, <span class="math notranslate nohighlight">\(\gamma=1\)</span>, and the
+state is <span class="math notranslate nohighlight">\(S_t=(x_t,v_t,t)\)</span>.  All controllers are compared by their mean
+return on the same 256 test starts.  From Chapter 19 we
+bring the references of Table 19.1: <span class="math notranslate nohighlight">\(-0.689\)</span> for a feedback
+rule written by hand, <span class="math notranslate nohighlight">\(-0.503\)</span> for the best table of Q-learning after
+<span class="math notranslate nohighlight">\(65\,536\)</span> episodes and <span class="math notranslate nohighlight">\(-0.478\)</span> for the policy computed on a <span class="math notranslate nohighlight">\(321\times321\)</span>
+grid. The unrestricted linear-quadratic regulator gives an upper bound of
+<span class="math notranslate nohighlight">\(-0.396\)</span>. Requiring discrete forces for the first eight decisions tightens
+this bound to <span class="math notranslate nohighlight">\(-0.4613\)</span> on these starts. The grid policy provides an
+attainable benchmark, subject to interpolation error.</p>
+<p>The policy is now a small feed-forward network.  Its input is
+the state in scaled form, <span class="math notranslate nohighlight">\((x/1.5,\,v/1.5,\,1-t/H)\)</span>.  Two hidden layers of 32
+neurons with <span class="math notranslate nohighlight">\(\tanh\)</span> activation are followed by two output layers, called
+heads.  The <em>actor</em> gives three numbers <span class="math notranslate nohighlight">\(z_0,z_1,z_2\)</span>, one for each
+force, which the softmax function of Chapter 5 turns into
+probabilities,</p>
+<div class="math notranslate nohighlight">
+\[
+\pi_{\bm{\theta}}(a\mid s) = \frac{e^{z_a(s)}}{e^{z_0(s)}+e^{z_1(s)}+e^{z_2(s)}} .\tag{20.1}
+\]</div>
+<p>The <em>critic</em> gives one number, an estimate <span class="math notranslate nohighlight">\(\hat v(s)\)</span> of the value of
+the state under the present policy. Including the biases, the parameter
+count is <span class="math notranslate nohighlight">\(32(3+1)+32(32+1)+(3+1)(32+1)=1316\)</span>. Both heads share the
+hidden layers. A step taken to improve the critic can therefore change
+action probabilities too.</p>
+<p>During training we <em>sample</em> the force from the predicted probabilities.
+Choosing the most probable force instead gives the <em>greedy</em> policy.</p>
+<p>Run the chapter notebook in a fresh kernel from <code class="docutils literal notranslate"><span class="pre">doc/LectureNotes</span></code>
+in the repository. The first cell locates the companion modules, and the
+numbered programs in Section <em>Summary and the programs</em> run individually.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">torch</span>
+<span class="kn">from</span> <span class="nn">torch</span> <span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span> <span class="nn">torch.distributions</span> <span class="kn">import</span> <span class="n">Categorical</span><span class="p">,</span> <span class="n">kl_divergence</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="s2">&quot;BookPrograms/chapter20_policy_gradients&quot;</span>
+<span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
+<span class="n">programs</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span>
+                <span class="k">for</span> <span class="n">parent</span> <span class="ow">in</span> <span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="o">*</span><span class="n">root</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="n">parent</span><span class="p">,</span> <span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;BookML&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">&quot;ppo.py&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">())</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">programs</span><span class="p">))</span>
+<span class="kn">from</span> <span class="nn">oscillator</span> <span class="kn">import</span> <span class="n">HORIZON</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">initial_bank</span>
+<span class="kn">from</span> <span class="nn">ppo</span> <span class="kn">import</span> <span class="n">FORCES32</span><span class="p">,</span> <span class="n">observe</span><span class="p">,</span> <span class="n">returns_from_rewards</span><span class="p">,</span> <span class="n">gae</span>
+<span class="kn">from</span> <span class="nn">ppo</span> <span class="kn">import</span> <span class="n">evaluate_network</span><span class="p">,</span> <span class="n">VALIDATION_BANK_SEED</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="k">class</span> <span class="nc">ActorCritic</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Shared features, three logits (actor), one value (critic).&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">features</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">hidden</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">actor</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">critic</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">):</span>
+                <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">orthogonal_</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">gain</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+                <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+        <span class="c1"># small actor weights: nearly uniform probabilities</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">orthogonal_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">gain</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">orthogonal_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">critic</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">gain</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">critic</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obs</span><span class="p">):</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">features</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+        <span class="n">logits</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">actor</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">critic</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Categorical</span><span class="p">(</span><span class="n">logits</span><span class="o">=</span><span class="n">logits</span><span class="p">),</span> <span class="n">value</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">ActorCritic</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span> <span class="o">==</span> <span class="mi">1316</span>
+<span class="n">dist</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">]]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">probs</span><span class="o">.</span><span class="n">detach</span><span class="p">(),</span> <span class="n">value</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-policy-gradient-theorem">
+<h2><span class="section-number">20.2. </span>The policy gradient theorem<a class="headerlink" href="#the-policy-gradient-theorem" title="Link to this heading">#</a></h2>
+<p>We want the parameters which maximize the objective of
+Eq. (19.10), now a function of <span class="math notranslate nohighlight">\(\bm{\theta}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+J(\bm{\theta}) = \mathbb{E}_{\tau\sim\mathrm{P}_{\bm{\theta}}}[G_0(\tau)]
+                 = \sum_\tau\mathrm{P}_{\bm{\theta}}(\tau)\,G_0(\tau) ,\tag{20.2}
+\]</div>
+<p>with the trajectory law of Eq. (19.7). The sum includes
+integration over continuous variables such as the initial position. We
+assume a finite horizon, an initial distribution and environment independent
+of <span class="math notranslate nohighlight">\(\bm{\theta}\)</span>, and a differentiable policy with fixed support. We also
+assume that we can differentiate under the sum or integral over trajectories. The action is discrete, so we differentiate
+its probability using the identity
+<span class="math notranslate nohighlight">\(\nabla p=p\,\nabla\log p\)</span>, which we used for the score-function estimator in
+Chapter 16:</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_{\bm{\theta}}J
+  = \sum_\tau G_0(\tau)\,\nabla_{\bm{\theta}}\mathrm{P}_{\bm{\theta}}(\tau)
+  = \mathbb{E}_{\tau\sim\mathrm{P}_{\bm{\theta}}}\bigl[G_0(\tau)\,
+       \nabla_{\bm{\theta}}\log\mathrm{P}_{\bm{\theta}}(\tau)\bigr] .\tag{20.3}
+\]</div>
+<p>The gradient is again an expectation over trajectories of the present policy
+and can be estimated from samples.  In the logarithm of
+Eq. (19.7) the product becomes a sum, and the terms
+<span class="math notranslate nohighlight">\(\log\mu_0\)</span> and <span class="math notranslate nohighlight">\(\log p\)</span> do not depend on <span class="math notranslate nohighlight">\(\bm{\theta}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_{\bm{\theta}}\log\mathrm{P}_{\bm{\theta}}(\tau)
+   = \sum_{t=0}^{T-1}\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(a_t\mid s_t) .\tag{20.4}
+\]</div>
+<p><em>The model has dropped out</em>: we need the derivative of our own network
+and nothing else.</p>
+<div class="important admonition">
+<p class="admonition-title">Theorem 20.1 (Policy gradient)</p>
+<p>For a policy <span class="math notranslate nohighlight">\(\pi_{\bm{\theta}}\)</span> which is differentiable in <span class="math notranslate nohighlight">\(\bm{\theta}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_{\bm{\theta}}J(\bm{\theta})
+  = \mathbb{E}_{\pi_{\bm{\theta}}}\Bigl[\sum_{t=0}^{T-1}\gamma^t\,G_t\,
+      \nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(A_t\mid S_t)\Bigr] .\tag{20.5}
+\]</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>Equations (20.3) and (20.4) give the statement
+with <span class="math notranslate nohighlight">\(G_0\)</span> in place of <span class="math notranslate nohighlight">\(\gamma^tG_t\)</span>.  We split the return at step <span class="math notranslate nohighlight">\(t\)</span>,
+<span class="math notranslate nohighlight">\(G_0=\sum_{k&lt;t}\gamma^kR_{k+1}+\gamma^tG_t\)</span>.  The first part contains the
+rewards which were received before the action <span class="math notranslate nohighlight">\(A_t\)</span> was chosen; it is a
+function of the history <span class="math notranslate nohighlight">\(h_t\)</span> up to and including <span class="math notranslate nohighlight">\(S_t\)</span>.  Given this
+history, the expectation over <span class="math notranslate nohighlight">\(A_t\)</span> of the score is zero,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_a\pi_{\bm{\theta}}(a\mid s)\,\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(a\mid s)
+  = \nabla_{\bm{\theta}}\sum_a\pi_{\bm{\theta}}(a\mid s)
+  = \nabla_{\bm{\theta}}1 = 0 ,\tag{20.6}
+\]</div>
+<p>so the first part does not contribute: an action cannot change rewards
+which have already been received.</p>
+</div>
+<p>Estimating Eq. (20.5) from sampled episodes and following it by
+gradient ascent is the algorithm REINFORCE [williams1992]; the form with
+value functions is due to Sutton and coworkers [sutton2000].  For the
+oscillator <span class="math notranslate nohighlight">\(\gamma=1\)</span>. For a discounted objective the factor <span class="math notranslate nohighlight">\(\gamma^t\)</span>
+outside <span class="math notranslate nohighlight">\(G_t\)</span> matters. With two decisions, the score of the first action
+has weight <span class="math notranslate nohighlight">\(R_1+\gamma R_2\)</span> and that of the second has weight <span class="math notranslate nohighlight">\(\gamma R_2\)</span>.
+Discounting only inside the return would give the second score weight <span class="math notranslate nohighlight">\(R_2\)</span>
+and change the relative contributions of the two decisions.</p>
+<p>For the softmax
+policy (20.1) the score with respect to the outputs of
+the actor is</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial\log\pi_{\bm{\theta}}(a\mid s)}{\partial z_j}
+   = \mathbf{1}_{j=a}-\pi_{\bm{\theta}}(j\mid s) ,\tag{20.7}
+\]</div>
+<p>the negative of the derivative of the cross-entropy loss with the sampled
+action as label. To use a minimizer we multiply that loss by the
+<em>signed</em> return and hold the weight fixed during backpropagation.
+For an isolated sample a positive weight favours the chosen action and a
+negative weight discourages it. The combined update depends on all
+transitions through their shared parameters.</p>
+</section>
+<section id="baselines-and-the-critic">
+<h2><span class="section-number">20.3. </span>Baselines and the critic<a class="headerlink" href="#baselines-and-the-critic" title="Link to this heading">#</a></h2>
+<p>The oscillator returns are nonpositive. An episode costing <span class="math notranslate nohighlight">\(0.5\)</span> may be
+excellent from one start and poor from another. How can we give the same
+return opposite signs in these two situations while preserving the expected
+gradient? Equation (20.6) supplies the answer.</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition 20.2 (Baseline)</p>
+<p>For any function <span class="math notranslate nohighlight">\(b\)</span> of the state,</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_{\bm{\theta}}J(\bm{\theta})
+  = \mathbb{E}_{\pi_{\bm{\theta}}}\Bigl[\sum_{t=0}^{T-1}\gamma^t\,
+      \bigl(G_t-b(S_t)\bigr)\,
+      \nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(A_t\mid S_t)\Bigr] .\tag{20.8}
+\]</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>Given <span class="math notranslate nohighlight">\(S_t\)</span>, the baseline <span class="math notranslate nohighlight">\(b(S_t)\)</span> is a constant, and by
+Eq. (20.6) its product with the score has expectation
+zero.</p>
+</div>
+<p>Choose the baseline before sampling the action and hold it fixed when
+differentiating the actor loss. A useful reference is <span class="math notranslate nohighlight">\(v_\pi(s)\)</span>. With
+a learned approximation <span class="math notranslate nohighlight">\(\hat v\)</span> we obtain the sampled <em>advantage</em></p>
+<div class="math notranslate nohighlight">
+\[
+\hat A_t = G_t-\hat v(S_t) .\tag{20.9}
+\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(G_t=-0.5\)</span> gives weight <span class="math notranslate nohighlight">\(+0.3\)</span> when the critic predicts
+<span class="math notranslate nohighlight">\(-0.8\)</span> and <span class="math notranslate nohighlight">\(-0.3\)</span> when it predicts <span class="math notranslate nohighlight">\(-0.2\)</span>. For a frozen critic,</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}[\hat A_t\mid S_t=s,A_t=a]
+   = q_\pi(s,a)-\hat v(s)
+   = A_\pi(s,a)+v_\pi(s)-\hat v(s),
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(A_\pi=q_\pi-v_\pi\)</span>. An imperfect baseline shifts the conditional
+mean, yet the shift vanishes in expectation when multiplied by the score
+and averaged over actions. The critic itself learns by regression on the
+observed returns <span class="math notranslate nohighlight">\(g_i\)</span>, initially using the loss
+<span class="math notranslate nohighlight">\(L_V=\frac{1}{B}\sum_i[\hat v(s_i)-g_i]^2\)</span> over the <span class="math notranslate nohighlight">\(B\)</span> stored transitions.
+A method with a learned policy and a learned value function is an
+<em>actor-critic</em> method.  The identities and the effect of the baseline
+can be checked on a problem with one state and three actions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">1.</span> <span class="n">the</span> <span class="n">identities</span> <span class="n">behind</span> <span class="n">the</span> <span class="n">policy</span> <span class="n">gradient</span> <span class="o">===</span>
+  <span class="n">logits</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">):</span> <span class="n">pi</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1863</span> <span class="mf">0.3072</span> <span class="mf">0.5065</span><span class="p">]</span>
+  <span class="n">softmax</span> <span class="n">score</span><span class="p">,</span> <span class="n">autograd</span> <span class="n">against</span> <span class="n">the</span> <span class="n">formula</span><span class="p">:</span> <span class="mf">2.8e-17</span>
+  <span class="o">|</span><span class="n">sum_a</span> <span class="n">pi</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="n">grad</span> <span class="n">log</span> <span class="n">pi</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">|</span> <span class="o">=</span> <span class="mf">2.5e-17</span>
+  <span class="n">bandit</span> <span class="k">with</span> <span class="n">rewards</span> <span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">9</span><span class="p">):</span> <span class="n">J</span> <span class="o">=</span> <span class="o">-</span><span class="mf">9.8007</span>
+    <span class="n">exact</span> <span class="n">gradient</span>           <span class="p">[</span><span class="o">-</span><span class="mf">0.0371</span> <span class="o">-</span><span class="mf">0.3684</span>  <span class="mf">0.4055</span><span class="p">]</span>
+    <span class="n">estimate</span><span class="p">,</span> <span class="n">no</span> <span class="n">baseline</span>    <span class="p">[</span><span class="o">-</span><span class="mf">0.0399</span> <span class="o">-</span><span class="mf">0.3823</span>  <span class="mf">0.4222</span><span class="p">]</span>
+    <span class="n">estimate</span><span class="p">,</span> <span class="n">baseline</span> <span class="n">b</span> <span class="o">=</span> <span class="n">J</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.0366</span> <span class="o">-</span><span class="mf">0.3691</span>  <span class="mf">0.4057</span><span class="p">]</span>
+    <span class="n">mean</span> <span class="n">component</span> <span class="n">SD</span><span class="p">:</span> <span class="mf">4.544</span> <span class="ow">and</span> <span class="mf">0.225</span>
+</pre></div>
+</div>
+<p>Automatic differentiation reproduces Eq. (20.7) and
+Eq. (20.6) to rounding.  For three actions with the rewards
+<span class="math notranslate nohighlight">\(-10\)</span>, <span class="math notranslate nohighlight">\(-11\)</span> and <span class="math notranslate nohighlight">\(-9\)</span> both estimators have the exact gradient as their mean,
+but their noise differs substantially. The last line averages the three
+component standard deviations estimated from <span class="math notranslate nohighlight">\(200\,000\)</span> draws. To compare
+the errors of the entire gradient vectors we can compute a second quantity
+exactly. Write <span class="math notranslate nohighlight">\(u_a=\nabla_{\bm z}\log\pi(a)\)</span> and <span class="math notranslate nohighlight">\(X_b=(R-b)u_A\)</span>.
+The mean squared Euclidean error of one draw is</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}\|X_b-\nabla_{\bm z}J\|^2
+ =\sum_a\pi(a)(R_a-b)^2\|u_a\|^2-\|\nabla_{\bm z}J\|^2 .
+\]</div>
+<p>This is the trace of the covariance. Substituting the three scores gives
+<span class="math notranslate nohighlight">\(62.5268\)</span> for <span class="math notranslate nohighlight">\(b=0\)</span> and <span class="math notranslate nohighlight">\(0.1677\)</span> for <span class="math notranslate nohighlight">\(b=J\)</span>. For an average of <span class="math notranslate nohighlight">\(N\)</span>
+independent draws the error is divided by <span class="math notranslate nohighlight">\(N\)</span>. Thus the raw estimator
+needs about <span class="math notranslate nohighlight">\(373\)</span> times as many draws for the same mean squared error
+in this bandit. The calculation also shows why the best constant baseline
+can differ from the mean reward. Actions with larger score norms count more.</p>
+<section id="collecting-a-batch-and-the-simplest-updates">
+<h3><span class="section-number">20.3.1. </span>Collecting a batch, and the simplest updates<a class="headerlink" href="#collecting-a-batch-and-the-simplest-updates" title="Link to this heading">#</a></h3>
+<p>All settings of the training are kept in one place:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@dataclass</span>
+<span class="k">class</span> <span class="nc">Config</span><span class="p">:</span>
+    <span class="n">n_episodes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span>          <span class="c1"># episodes per batch: 2560 transitions</span>
+    <span class="n">hidden</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">32</span>
+    <span class="n">updates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">120</span>            <span class="c1"># number of batches</span>
+    <span class="n">epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>               <span class="c1"># passes over a batch (PPO)</span>
+    <span class="n">minibatch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3e-4</span>           <span class="c1"># step size of Adam</span>
+    <span class="n">clip_eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span>
+    <span class="n">value_coef</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">entropy_coef</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">max_grad_norm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">target_kl</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.02</span>
+    <span class="n">lam</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>              <span class="c1"># 1: complete returns; &lt; 1: GAE(lambda)</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">Config</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transitions per batch&quot;</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">n_episodes</span> <span class="o">*</span> <span class="n">HORIZON</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The data for an update are collected by running 32 complete episodes side by
+side with the present network, from starting points which are drawn anew for
+every batch.  The function below stores, for each of the <span class="math notranslate nohighlight">\(32\times80=2560\)</span>
+transitions, the input of the network, the action which was sampled, its log
+probability, the return <span class="math notranslate nohighlight">\(G_t\)</span> and the advantage.  The advantages are
+standardized to mean zero and variance one over the batch.  Nothing in this
+function is differentiated: the environment is called as a black box, and
+everything which is stored is data for the update which follows.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
+<span class="k">def</span> <span class="nf">collect</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run config.n_episodes complete episodes with the present policy</span>
+<span class="sd">    and store what the update needs.  Nothing here is differentiated.&quot;&quot;&quot;</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">n_episodes</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+    <span class="n">obs</span><span class="p">,</span> <span class="n">act</span><span class="p">,</span> <span class="n">logp</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">rewards</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">HORIZON</span><span class="p">):</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">observe</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+        <span class="n">dist</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="n">action</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">sample</span><span class="p">()</span>               <span class="c1"># explore: sample a force</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">reward</span> <span class="o">=</span> <span class="n">step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">FORCES32</span><span class="p">[</span><span class="n">action</span><span class="o">.</span><span class="n">numpy</span><span class="p">()])</span>
+        <span class="n">obs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="n">act</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">action</span><span class="p">)</span>
+        <span class="n">logp</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">action</span><span class="p">))</span>
+        <span class="n">logits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dist</span><span class="o">.</span><span class="n">logits</span><span class="p">)</span>
+        <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="n">rewards</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">reward</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)))</span>
+    <span class="n">rewards</span><span class="p">,</span> <span class="n">values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">rewards</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">returns</span> <span class="o">=</span> <span class="n">returns_from_rewards</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span>
+    <span class="n">advantage</span> <span class="o">=</span> <span class="n">gae</span><span class="p">(</span><span class="n">rewards</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">lam</span><span class="p">)</span>   <span class="c1"># lam = 1: G - V</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">advantage</span> <span class="o">+</span> <span class="n">values</span>          <span class="c1"># what the critic is fitted to</span>
+    <span class="n">mean</span><span class="p">,</span> <span class="n">std</span> <span class="o">=</span> <span class="n">advantage</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">advantage</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">unbiased</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">advantage</span> <span class="o">=</span> <span class="p">(</span><span class="n">advantage</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">std</span> <span class="o">+</span> <span class="mf">1e-8</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">obs</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">act</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">act</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+                <span class="n">old_logp</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">logp</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+                <span class="n">old_logits</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">logits</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+                <span class="n">returns</span><span class="o">=</span><span class="n">returns</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+                <span class="n">adv</span><span class="o">=</span><span class="n">advantage</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+                <span class="n">episode_return</span><span class="o">=</span><span class="n">rewards</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="n">collect</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1007</span><span class="p">),</span> <span class="n">config</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;obs&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">n_episodes</span> <span class="o">*</span> <span class="n">HORIZON</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;adv&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">requires_grad</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_close</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">],</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;returns&quot;</span><span class="p">],</span>
+                           <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initial mean return&quot;</span><span class="p">,</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;episode_return&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The arrays start with shape <span class="math notranslate nohighlight">\([H,N]\)</span>, with <span class="math notranslate nohighlight">\(N\)</span> parallel episodes. We
+compute returns backwards in time <em>before</em> flattening the arrays
+in the same order. Otherwise a reward from one episode could enter the
+return of another. The clock in the first <span class="math notranslate nohighlight">\(N\)</span> rows is one.
+With <span class="math notranslate nohighlight">\(\lambda=1\)</span> the function <code class="docutils literal notranslate"><span class="pre">gae</span></code> returns <span class="math notranslate nohighlight">\(G_t-\hat v(S_t)\)</span>,
+so adding the old value back gives the critic target <span class="math notranslate nohighlight">\(G_t\)</span>.</p>
+<p>Two practical conventions distinguish the program from the theorem.
+First, averaging the actor contributions over <span class="math notranslate nohighlight">\(B=NH\)</span> transitions scales
+the episode-average gradient by <span class="math notranslate nohighlight">\(1/H\)</span> for equal lengths and <span class="math notranslate nohighlight">\(\gamma=1\)</span>.
+Second, the baseline and PPO variants standardize the advantages over
+the same batch. The sample mean and standard deviation depend on the
+sampled actions. The unbiasedness proof for a precomputed baseline does
+not apply to this normalization. For example, subtracting the batch
+mean reward in an independent bandit batch of size <span class="math notranslate nohighlight">\(B\)</span> multiplies the
+expected score estimate by <span class="math notranslate nohighlight">\(1-1/B\)</span> even before dividing by the sample
+standard deviation. For <span class="math notranslate nohighlight">\(B=1\)</span> the centered signal vanishes.</p>
+<p>For the two simplest methods we make one gradient step per batch.
+We use a copy of the initial model in each case so that both see the
+same data and the original model remains available for PPO.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">reinforce_update</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">baseline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One gradient step on the whole batch.</span>
+
+<span class="sd">    baseline=False:  loss = -mean[ G_t log pi(A_t | S_t) ]</span>
+<span class="sd">    baseline=True:   loss = -mean[ A_t log pi(A_t | S_t) ]</span>
+<span class="sd">                            + c_V mean[ (V(S_t) - G_t)^2 ]</span>
+<span class="sd">                     with A_t the standardized G_t - V_old(S_t).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">dist</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;obs&quot;</span><span class="p">])</span>
+    <span class="n">logp</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;act&quot;</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">baseline</span><span class="p">:</span>
+        <span class="n">value_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;adv&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">logp</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+                <span class="o">+</span> <span class="n">config</span><span class="o">.</span><span class="n">value_coef</span> <span class="o">*</span> <span class="n">value_loss</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;returns&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">logp</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">config</span><span class="o">.</span><span class="n">max_grad_norm</span><span class="p">)</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">epochs_used</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="kn">from</span> <span class="nn">copy</span> <span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="k">for</span> <span class="n">baseline</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+    <span class="n">trial</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">3e-3</span><span class="p">)</span>
+    <span class="n">reinforce_update</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">baseline</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Baseline&quot;</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="s2">&quot;actor weight change&quot;</span><span class="p">,</span>
+          <span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">weight</span> <span class="o">-</span> <span class="n">model</span><span class="o">.</span><span class="n">actor</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span><span class="o">.</span><span class="n">norm</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="proximal-policy-optimization">
+<h2><span class="section-number">20.4. </span>Proximal policy optimization<a class="headerlink" href="#proximal-policy-optimization" title="Link to this heading">#</a></h2>
+<p>The expectation in Theorem 20.1 uses the current policy.
+Once we update the network the same batch comes from an older policy.
+Can we reuse those 2560 transitions? <em>Proximal policy optimization</em>
+(PPO) [schulman2017] takes several steps on a local approximation
+to the improvement in return.
+For each stored transition we compare the probability of the stored action
+under the present parameters with its probability under the parameters
+<span class="math notranslate nohighlight">\(\bm{\theta}_{\mathrm{old}}\)</span> which collected the batch,</p>
+<div class="math notranslate nohighlight">
+\[
+\rho_t(\bm{\theta}) =
+  \frac{\pi_{\bm{\theta}}(A_t\mid S_t)}{\pi_{\bm{\theta}_{\mathrm{old}}}(A_t\mid S_t)} ,\tag{20.10}
+\]</div>
+<p>and maximize the <em>surrogate objective</em></p>
+<div class="math notranslate nohighlight">
+\[
+L(\bm{\theta}) = \frac{1}{B}\sum_{i=1}^{B}\rho_i(\bm{\theta})\,\tilde A_i ,\tag{20.11}
+\]</div>
+<p>with the standardized advantages <span class="math notranslate nohighlight">\(\tilde A_i\)</span> of the batch.</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition 20.3</p>
+<p>At <span class="math notranslate nohighlight">\(\bm{\theta}=\bm{\theta}_{\mathrm{old}}\)</span> the gradient of the surrogate is
+the actor gradient for the stored standardized weights,
+<span class="math notranslate nohighlight">\(\nabla_{\bm{\theta}}L=\frac{1}{B}\sum_i\tilde A_i\,
+\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(a_i\mid s_i)\)</span>.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p><span class="math notranslate nohighlight">\(\nabla_{\bm{\theta}}\rho_i=\rho_i\,\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(a_i\mid s_i)\)</span>,
+and <span class="math notranslate nohighlight">\(\rho_i=1\)</span> at the old parameters.</p>
+</div>
+<p>This identity compares two actor gradients evaluated on the same data.
+The full PPO update also includes the critic, an entropy term and a
+sequence of minibatches. At the old parameters the standardized surrogate
+itself is nearly zero because its weights sum to zero, even when <span class="math notranslate nohighlight">\(J\)</span> is
+large in magnitude.</p>
+<p>The ratio corrects action probabilities at a given state. Indeed, for a
+fixed function <span class="math notranslate nohighlight">\(f\)</span> and policies with common support,</p>
+<div class="math notranslate nohighlight">
+\[
+\sum_a\pi_{\mathrm{old}}(a\mid s)\rho(s,a)f(s,a)
+ =\sum_a\pi_{\bm{\theta}}(a\mid s)f(s,a).
+\]</div>
+<p>The states still come from the old policy. After several steps those
+states may no longer be representative [kakade2002,schulman2015].
+PPO limits the incentive for large changes by replacing each term of
+Eq. (20.11) by</p>
+<div class="math notranslate nohighlight">
+\[
+\ell_i^{\mathrm{clip}}(\bm{\theta}) =
+  \min\bigl(\rho_i\,\tilde A_i,\;
+            \mathrm{clip}(\rho_i,1-\epsilon,1+\epsilon)\,\tilde A_i\bigr),
+  \qquad \epsilon=0.2 ,\tag{20.12}
+\]</div>
+<p>shown in Figure 20.1.  For a positive advantage there is
+nothing more to gain once the action is <span class="math notranslate nohighlight">\(20\%\)</span> more probable than it was, and
+for a negative advantage nothing more once it is <span class="math notranslate nohighlight">\(20\%\)</span> less probable.  The
+minimum keeps the full penalty for a move in the wrong direction.  The
+clipping is not a wall: a ratio can leave the interval, it is only no longer
+rewarded for it.</p>
+<p>For example, suppose the probability moves from <span class="math notranslate nohighlight">\(0.2\)</span> to <span class="math notranslate nohighlight">\(0.3\)</span>, so that
+<span class="math notranslate nohighlight">\(\rho=1.5\)</span>. With <span class="math notranslate nohighlight">\(\tilde A=2\)</span> the contribution is <span class="math notranslate nohighlight">\(\min(3,2.4)=2.4\)</span>,
+constant for further increases. With <span class="math notranslate nohighlight">\(\tilde A=-2\)</span> it is
+<span class="math notranslate nohighlight">\(\min(-3,-2.4)=-3\)</span>, which still has slope <span class="math notranslate nohighlight">\(-2\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span>.
+Both ratios lie outside the interval. Only the first is on a flat branch.</p>
+<p><img alt="The contribution of one transition to the clipped objective of Eq. 20." src="../BookML/BookFigures/chapter20_policy_gradients/pg_clipping.png" /></p>
+<p><em>Figure 20.1: The contribution of one transition to the clipped objective of Eq. (20.12) as a function of the probability ratio <span class="math notranslate nohighlight">\(\rho\)</span> of Eq. (20.10), for (a) a positive and (b) a negative advantage. The dotted lines are <span class="math notranslate nohighlight">\(\rho=0.8\)</span> and <span class="math notranslate nohighlight">\(\rho=1.2\)</span> and the red dot is the old policy, <span class="math notranslate nohighlight">\(\rho=1\)</span>, where the clipped and the unclipped objective have the same value and the same slope.</em></p>
+<p>The complete loss which the optimizer minimizes has three terms,</p>
+<div class="math notranslate nohighlight">
+\[
+L_{\mathrm{PPO}} = -\frac{1}{B}\sum_i\ell_i^{\mathrm{clip}}
+     + c_V\,L_V - c_H\,\frac{1}{B}\sum_i\mathcal{H}[\pi_{\bm{\theta}}(\cdot\mid s_i)] ,\tag{20.13}
+\]</div>
+<p>the negative clipped gain of the actor, the regression of the critic with
+<span class="math notranslate nohighlight">\(c_V=0.5\)</span>, and a small bonus <span class="math notranslate nohighlight">\(c_H=0.01\)</span> for the entropy <span class="math notranslate nohighlight">\(\mathcal{H}\)</span> of the
+policy, which encourages exploration. At a saved state <span class="math notranslate nohighlight">\(s\)</span> the entropy is
+<span class="math notranslate nohighlight">\(\mathcal{H}=-\sum_a\pi_{\bm{\theta}}(a\mid s)\log\pi_{\bm{\theta}}(a\mid s)\)</span>.
+It vanishes for a deterministic choice and reaches <span class="math notranslate nohighlight">\(\log 3\)</span> for three
+equally likely actions.</p>
+<p>One iteration
+collects a batch of 32 episodes and then makes up to four passes over it in
+minibatches of 256 transitions, at most forty steps of the Adam optimizer of
+Chapter 4 with step size <span class="math notranslate nohighlight">\(\alpha=3\times10^{-4}\)</span>.  After each
+pass the Kullback-Leibler divergence between the old and the present policy
+is measured on the stored states, and the remaining passes are skipped if it
+exceeds <span class="math notranslate nohighlight">\(0.02\)</span>.
+The program stores the old distribution for all three actions. We can
+therefore evaluate the divergence exactly at each observed state,</p>
+<div class="math notranslate nohighlight">
+\[
+\overline D_{\mathrm{KL}}=\frac1B\sum_{i=1}^B\sum_a
+ \pi_{\mathrm{old}}(a\mid s_i)
+ \log\frac{\pi_{\mathrm{old}}(a\mid s_i)}{\pi_{\bm{\theta}}(a\mid s_i)} .
+\]</div>
+<p>Only the average over states is sampled. The check skips future passes without undoing a completed one.
+The gradient norm limit of <span class="math notranslate nohighlight">\(0.5\)</span> acts on the combined gradient before
+Adam updates the parameters. This operation is distinct from clipping
+the probability ratio.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">ppo_update</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Several epochs of minibatch steps on one batch.  The stored</span>
+<span class="sd">    actions, old log probabilities, targets and advantages are</span>
+<span class="sd">    constants.&quot;&quot;&quot;</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;act&quot;</span><span class="p">])</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">config</span><span class="o">.</span><span class="n">clip_eps</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">config</span><span class="o">.</span><span class="n">clip_eps</span>
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">epochs</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">minibatch</span><span class="p">):</span>
+            <span class="n">dist</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;obs&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">])</span>
+            <span class="n">logp</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;act&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">])</span>
+            <span class="n">ratio</span> <span class="o">=</span> <span class="p">(</span><span class="n">logp</span> <span class="o">-</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;old_logp&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">])</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
+            <span class="n">advantage</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;adv&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">clipped</span> <span class="o">=</span> <span class="n">ratio</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span>
+            <span class="n">gain</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">ratio</span> <span class="o">*</span> <span class="n">advantage</span><span class="p">,</span>
+                                 <span class="n">clipped</span> <span class="o">*</span> <span class="n">advantage</span><span class="p">)</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">][</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">value_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+            <span class="n">entropy</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">entropy</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">gain</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="n">config</span><span class="o">.</span><span class="n">value_coef</span> <span class="o">*</span> <span class="n">value_loss</span>
+                    <span class="o">-</span> <span class="n">config</span><span class="o">.</span><span class="n">entropy_coef</span> <span class="o">*</span> <span class="n">entropy</span><span class="p">)</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span>
+                                     <span class="n">config</span><span class="o">.</span><span class="n">max_grad_norm</span><span class="p">)</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>          <span class="c1"># how far has the policy moved?</span>
+            <span class="n">dist</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;obs&quot;</span><span class="p">])</span>
+            <span class="n">old</span> <span class="o">=</span> <span class="n">Categorical</span><span class="p">(</span><span class="n">logits</span><span class="o">=</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;old_logits&quot;</span><span class="p">])</span>
+            <span class="n">kl</span> <span class="o">=</span> <span class="n">kl_divergence</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">kl</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">target_kl</span><span class="p">:</span>      <span class="c1"># stop the remaining epochs</span>
+            <span class="k">break</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">logp</span> <span class="o">=</span> <span class="n">dist</span><span class="o">.</span><span class="n">log_prob</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">&quot;act&quot;</span><span class="p">])</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="p">(</span><span class="n">logp</span> <span class="o">-</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;old_logp&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
+        <span class="n">outside</span> <span class="o">=</span> <span class="p">(</span><span class="n">ratio</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">clip_eps</span>
+        <span class="n">value_mse</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span> <span class="o">-</span> <span class="n">batch</span><span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kl</span><span class="o">=</span><span class="n">kl</span><span class="p">,</span> <span class="n">clip_fraction</span><span class="o">=</span><span class="n">outside</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span>
+                <span class="n">epochs_used</span><span class="o">=</span><span class="n">epoch</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">value_mse</span><span class="o">=</span><span class="n">value_mse</span><span class="p">,</span>
+                <span class="n">entropy</span><span class="o">=</span><span class="n">dist</span><span class="o">.</span><span class="n">entropy</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+
+<span class="n">ppo_model</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">ppo_model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+<span class="n">diagnostics</span> <span class="o">=</span> <span class="n">ppo_update</span><span class="p">(</span><span class="n">ppo_model</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">diagnostics</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this function only the output of the network for the stored states is
+differentiated.  The stored actions, the old log probabilities, the targets
+of the critic and the advantages are data.</p>
+</section>
+<section id="results-for-the-oscillator">
+<h2><span class="section-number">20.5. </span>Results for the oscillator<a class="headerlink" href="#results-for-the-oscillator" title="Link to this heading">#</a></h2>
+<p>We train the same network in three ways, each from 120 batches of 32
+episodes, that is, from <span class="math notranslate nohighlight">\(307\,200\)</span> transitions and without the model:
+REINFORCE with the weights <span class="math notranslate nohighlight">\(G_t\)</span>, the policy gradient with the critic as
+baseline, and PPO.  The first two take one gradient step per batch and are
+given a ten times larger step size, <span class="math notranslate nohighlight">\(\alpha=3\times10^{-3}\)</span>.  PPO is also
+run for 600 batches. The main comparisons use training seeds 7, 19 and
+42. We show the mean return on 256 fixed test starts, the sample standard
+deviation of the three seed means in parentheses and the mean final radius,
+computed by averaging <span class="math notranslate nohighlight">\(\sqrt{x_H^2+v_H^2}\)</span> over starts and seeds. For sampled actions the evaluation resets the random
+seed to 9001, independently of training. The greedy controller always
+takes the most probable action. The numerical tables and figures below use
+the archived PyTorch 2.15 run shared with the lectures.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">2.</span> <span class="n">three</span> <span class="n">ways</span> <span class="n">to</span> <span class="n">use</span> <span class="n">the</span> <span class="n">same</span> <span class="n">episode</span> <span class="n">budget</span> <span class="o">===</span>
+  <span class="n">mean</span> <span class="k">return</span> <span class="n">on</span> <span class="n">the</span> <span class="mi">256</span> <span class="n">test</span> <span class="n">starts</span><span class="p">,</span> <span class="n">three</span> <span class="n">seeds</span><span class="p">:</span> <span class="n">mean</span><span class="p">,</span>
+  <span class="n">standard</span> <span class="n">deviation</span> <span class="n">over</span> <span class="n">the</span> <span class="n">seeds</span><span class="p">,</span> <span class="ow">and</span> <span class="n">final</span> <span class="n">radius</span>
+                      <span class="n">sampled</span> <span class="n">actions</span>       <span class="n">greedy</span> <span class="n">actions</span>
+  <span class="n">REINFORCE</span>         <span class="o">-</span><span class="mf">1.036</span> <span class="p">(</span><span class="mf">0.018</span><span class="p">)</span> <span class="mf">0.194</span>  <span class="o">-</span><span class="mf">0.911</span> <span class="p">(</span><span class="mf">0.120</span><span class="p">)</span> <span class="mf">0.090</span>
+  <span class="k">with</span> <span class="n">baseline</span>     <span class="o">-</span><span class="mf">0.885</span> <span class="p">(</span><span class="mf">0.032</span><span class="p">)</span> <span class="mf">0.164</span>  <span class="o">-</span><span class="mf">0.527</span> <span class="p">(</span><span class="mf">0.030</span><span class="p">)</span> <span class="mf">0.057</span>
+  <span class="n">PPO</span><span class="p">,</span> <span class="mi">120</span> <span class="n">batches</span>  <span class="o">-</span><span class="mf">0.557</span> <span class="p">(</span><span class="mf">0.007</span><span class="p">)</span> <span class="mf">0.097</span>  <span class="o">-</span><span class="mf">0.545</span> <span class="p">(</span><span class="mf">0.013</span><span class="p">)</span> <span class="mf">0.102</span>
+  <span class="n">PPO</span><span class="p">,</span> <span class="mi">600</span> <span class="n">batches</span>  <span class="o">-</span><span class="mf">0.492</span> <span class="p">(</span><span class="mf">0.001</span><span class="p">)</span> <span class="mf">0.043</span>  <span class="o">-</span><span class="mf">0.490</span> <span class="p">(</span><span class="mf">0.001</span><span class="p">)</span> <span class="mf">0.045</span>
+  <span class="n">no</span> <span class="n">force</span>          <span class="o">-</span><span class="mf">2.760</span>
+  <span class="n">feedback</span>          <span class="o">-</span><span class="mf">0.689</span>
+  <span class="n">grid</span> <span class="n">DP</span>           <span class="o">-</span><span class="mf">0.478</span>
+  <span class="n">LQR</span> <span class="n">bound</span>         <span class="o">-</span><span class="mf">0.396</span>
+  <span class="n">one</span><span class="o">-</span><span class="n">step</span> <span class="n">methods</span> <span class="k">with</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">3e-4</span> <span class="p">(</span><span class="n">seed</span> <span class="mi">7</span><span class="p">):</span>
+    <span class="n">REINFORCE</span> <span class="o">-</span><span class="mf">3.36</span><span class="p">,</span> <span class="k">with</span> <span class="n">baseline</span> <span class="o">-</span><span class="mf">4.14</span>
+</pre></div>
+</div>
+<p>With equal numbers of transitions, PPO gives the highest mean return
+for sampled actions. The ranking changes for greedy actions at 120 batches.
+The baseline variant reaches <span class="math notranslate nohighlight">\(-0.527\)</span> against <span class="math notranslate nohighlight">\(-0.545\)</span> for PPO. A policy
+can assign the largest probability to a good action while still sampling
+costly alternatives quite often.</p>
+<p>This comparison leaves several variables free. The baseline variant also
+standardizes its weights and updates the shared features through the critic.
+At 120 batches the one-step methods take 120 optimizer steps and PPO can
+take up to 4800. The methods have the same interaction budget but different
+computational costs. To isolate the effect of a baseline, first compare
+gradient estimates at fixed parameters as in the bandit example.</p>
+<p><img alt="Training a network policy for the oscillator.  The mean cost -G0 of th" src="../BookML/BookFigures/chapter20_policy_gradients/pg_methods.png" /></p>
+<p><em>Figure 20.2: Training a network policy for the oscillator.  The mean cost <span class="math notranslate nohighlight">\(-G_0\)</span> of the sampled policy on 128 validation starts against the number of training transitions; horizontal lines are the reference controllers on the same starts.  (a) REINFORCE, the policy gradient with a baseline, and PPO, each with three seeds (thin lines) and their mean (thick lines).  (b) PPO for 600 batches, three seeds; the dotted vertical line marks 120 batches.</em></p>
+<p>Should we stop at 120 batches? On the 128 validation starts, the mean
+cost in Figure 20.2 falls from <span class="math notranslate nohighlight">\(0.593\)</span> at batch 120 to
+<span class="math notranslate nohighlight">\(0.529\)</span> at batch 600. The grid controller costs <span class="math notranslate nohighlight">\(0.518\)</span> on those same
+starts. The longer runs share their first 120 batches with the shorter
+runs for each seed. We can therefore compare checkpoints along the same
+training trajectories.</p>
+<p>On the separate test starts the cost falls from <span class="math notranslate nohighlight">\(0.557\)</span> to <span class="math notranslate nohighlight">\(0.492\)</span>.
+Relative to the grid cost of <span class="math notranslate nohighlight">\(0.478\)</span>, the excess drops from about <span class="math notranslate nohighlight">\(17\%\)</span>
+to <span class="math notranslate nohighlight">\(3\%\)</span>. These are gaps to a feasible controller. The exact optimum
+remains unknown. The small standard deviation across seeds measures
+repeatability at a given budget and cannot tell us whether more training
+would help.</p>
+<p><strong>How reproducible are these results?.</strong>
+With PyTorch 2.7.0 on a CPU, the same seeds and settings gave mean sampled
+returns of <span class="math notranslate nohighlight">\(-0.554\)</span> and <span class="math notranslate nohighlight">\(-0.493\)</span> at the two checkpoints. The improvement
+persists even though the final digits differ. To compare implementations,
+check the gradient identities and data handling first. Then compare
+learning curves and the variation across seeds.</p>
+<p>What happens inside a run is shown by the quantities which the update
+function returns:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">3.</span> <span class="n">inside</span> <span class="n">one</span> <span class="n">PPO</span> <span class="n">run</span> <span class="p">(</span><span class="n">seed</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">600</span> <span class="n">batches</span><span class="p">)</span> <span class="o">===</span>
+    <span class="n">batch</span>   <span class="n">entropy</span>      <span class="n">KL</span>    <span class="n">outside</span>   <span class="n">critic</span> <span class="n">MSE</span>
+        <span class="mi">1</span>    <span class="mf">1.098</span>   <span class="mf">0.0007</span>     <span class="mf">0.0</span><span class="o">%</span>    <span class="mf">3.44e+01</span>
+       <span class="mi">20</span>    <span class="mf">1.040</span>   <span class="mf">0.0045</span>     <span class="mf">3.2</span><span class="o">%</span>    <span class="mf">6.83e-02</span>
+      <span class="mi">120</span>    <span class="mf">0.324</span>   <span class="mf">0.0010</span>     <span class="mf">0.2</span><span class="o">%</span>    <span class="mf">2.36e-03</span>
+      <span class="mi">300</span>    <span class="mf">0.098</span>   <span class="mf">0.0006</span>     <span class="mf">0.7</span><span class="o">%</span>    <span class="mf">9.97e-04</span>
+      <span class="mi">600</span>    <span class="mf">0.056</span>   <span class="mf">0.0004</span>     <span class="mf">0.2</span><span class="o">%</span>    <span class="mf">5.31e-04</span>
+  <span class="n">entropy</span> <span class="n">of</span> <span class="n">the</span> <span class="n">uniform</span> <span class="n">policy</span><span class="p">:</span> <span class="n">log</span> <span class="mi">3</span> <span class="o">=</span> <span class="mf">1.099</span>
+  <span class="n">largest</span> <span class="n">KL</span> <span class="n">divergence</span> <span class="mf">0.0074</span> <span class="p">(</span><span class="n">threshold</span> <span class="mf">0.02</span><span class="p">);</span>
+  <span class="n">ratios</span> <span class="n">outside</span><span class="p">:</span> <span class="n">mean</span> <span class="mf">1.0</span><span class="o">%</span><span class="p">,</span> <span class="n">largest</span> <span class="mf">7.3</span><span class="o">%</span><span class="p">;</span>
+  <span class="n">epochs</span> <span class="n">used</span> <span class="n">per</span> <span class="n">batch</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The policy begins nearly uniform and its entropy decreases despite the
+entropy bonus (Figure 20.3). All four passes were
+completed on each batch of this run. The largest <em>end-of-batch</em> KL
+divergence was <span class="math notranslate nohighlight">\(0.0074\)</span>. The log records no intermediate divergences.
+On average <span class="math notranslate nohighlight">\(1\%\)</span> of the final ratios lie outside the interval. As the
+example with <span class="math notranslate nohighlight">\(\rho=1.5\)</span> shows, counting such ratios does not tell us how
+often the actor gradient vanished on the clipped branch. The critic’s
+in-batch mean squared error against sampled targets falls by almost five
+orders of magnitude. It includes noise in the returns.</p>
+<p><img alt="One PPO run of 600 batches seed 7.  a The entropy of the policy, avera" src="../BookML/BookFigures/chapter20_policy_gradients/pg_diagnostics.png" /></p>
+<p><em>Figure 20.3: One PPO run of 600 batches (seed 7).  (a) The entropy of the policy, averaged over the states of each batch; the dotted line is <span class="math notranslate nohighlight">\(\log3\)</span>.  (b) The Kullback-Leibler divergence between the policy before and after the update; the threshold <span class="math notranslate nohighlight">\(0.02\)</span> is the dotted line.  (c) The fraction of probability ratios outside <span class="math notranslate nohighlight">\([0.8,1.2]\)</span> after the update.  (d) The mean squared error of the critic on the batch.</em></p>
+<p>Finally we compare the policy of the network with the grid policy, state by
+state:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">4.</span> <span class="n">the</span> <span class="n">network</span> <span class="n">against</span> <span class="n">the</span> <span class="n">grid</span> <span class="n">policy</span> <span class="o">===</span>
+  <span class="n">same</span> <span class="n">force</span> <span class="k">as</span> <span class="n">dynamic</span> <span class="n">programming</span> <span class="n">at</span> <span class="n">t</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="ow">in</span> <span class="o">%</span> <span class="n">of</span> <span class="n">the</span>
+  <span class="n">starting</span> <span class="n">region</span> <span class="ow">and</span> <span class="n">of</span> <span class="n">the</span> <span class="n">square</span> <span class="p">[</span><span class="o">-</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">]</span><span class="o">^</span><span class="mi">2</span>
+    <span class="n">PPO</span><span class="p">,</span> <span class="mi">120</span> <span class="n">batches</span>    <span class="mi">92</span>    <span class="mi">94</span>
+    <span class="n">PPO</span><span class="p">,</span> <span class="mi">600</span> <span class="n">batches</span>    <span class="mi">95</span>    <span class="mi">92</span>
+  <span class="n">one</span> <span class="n">episode</span> <span class="kn">from</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span> <span class="n">sampled</span> <span class="n">actions</span>
+    <span class="n">PPO</span><span class="p">,</span> <span class="mi">120</span> <span class="n">batches</span>      <span class="n">G_0</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.226</span>
+    <span class="n">PPO</span><span class="p">,</span> <span class="mi">600</span> <span class="n">batches</span>      <span class="n">G_0</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.143</span>
+    <span class="n">dynamic</span> <span class="n">programming</span>   <span class="n">G_0</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.132</span>
+</pre></div>
+</div>
+<p>For seed 7 the greedy action agrees with the grid controller on about
+<span class="math notranslate nohighlight">\(95\%\)</span> of the points in the starting region after 600 batches. For the
+single sampled episode shown above, the cost is <span class="math notranslate nohighlight">\(1.143\)</span> against <span class="math notranslate nohighlight">\(1.132\)</span>
+for the grid controller. These comparisons measure different things.
+Near a switching curve, two forces may have almost identical values.</p>
+<p>The second percentage column includes the starting region. Restricting
+the count to points <em>outside</em> the dashed box in
+Figure 20.4, agreement falls from <span class="math notranslate nohighlight">\(94.2\%\)</span> to <span class="math notranslate nohighlight">\(91.3\%\)</span>
+as training continues. A policy can improve on the starting distribution
+while agreeing less often with the reference elsewhere.</p>
+<p><img alt="The policy at t0 as a function of the state the most probable force of" src="../BookML/BookFigures/chapter20_policy_gradients/pg_policymaps.png" /></p>
+<p><em>Figure 20.4: The policy at <span class="math notranslate nohighlight">\(t=0\)</span> as a function of the state: the most probable force of the PPO network after (a) 120 and (b) 600 batches (seed 7), and (c) the force selected by grid dynamic programming; red is <span class="math notranslate nohighlight">\(f=-2\)</span>, blue <span class="math notranslate nohighlight">\(f=+2\)</span> and white no force.  (d) The largest of the three probabilities of the network of panel (b): the policy is undecided only in thin bands along the switching curves.  The dashed box is the region in which episodes start.</em></p>
+<div class="tip admonition">
+<p class="admonition-title">Reading a learning curve</p>
+<p>Use fresh training starts and a fixed
+validation set to monitor progress. Choose settings and stopping rules
+using validation data. Compare the resulting policies on the same held-out
+starts and report both the actions used for evaluation and the variation
+across seeds. The tables here reuse the same test starts for a specified
+set of comparisons, including the scan below. If we now choose a new
+setting on the strength of those results, we need fresh starts for an
+independent assessment. The unrestricted regulator is a bound because it
+has a larger action set.</p>
+</div>
+</section>
+<section id="between-monte-carlo-and-td-the-generalized-advantage-estimate">
+<h2><span class="section-number">20.6. </span>Between Monte Carlo and TD: the generalized advantage estimate<a class="headerlink" href="#between-monte-carlo-and-td-the-generalized-advantage-estimate" title="Link to this heading">#</a></h2>
+<p>The advantage of Eq. (20.9) uses the complete return.  By
+Proposition 19.5 it is a sum of TD errors of the critic,
+<span class="math notranslate nohighlight">\(\hat A_t=\sum_l\gamma^l\delta_{t+l}\)</span>.  The <em>generalized advantage
+estimate</em> [schulman2016] gives the later terms a smaller weight,</p>
+<div class="math notranslate nohighlight">
+\[
+\hat A_t^{(\lambda)} = \sum_{l=0}^{T-t-1}(\gamma\lambda)^l\,\delta_{t+l},
+  \qquad
+  \delta_t = R_{t+1}+\gamma\,\hat v(S_{t+1})-\hat v(S_t) ,\tag{20.14}
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\lambda\in[0,1]\)</span> and <span class="math notranslate nohighlight">\(\hat v(S_T)=0\)</span> at true termination.
+A useful way to understand the weights is to expand the sum when only
+two steps remain. Write <span class="math notranslate nohighlight">\(V_t=\hat v(S_t)\)</span>, keeping the critic fixed. Then</p>
+<div class="math notranslate nohighlight">
+\[
+\hat A_t^{(\lambda)}
+  =(1-\lambda)(R_{t+1}+\gamma V_{t+1}-V_t)
+   +\lambda(R_{t+1}+\gamma R_{t+2}-V_t).
+\]</div>
+<p>The critic supplies the continuation in the first term and the episode
+supplies it in the second. With <span class="math notranslate nohighlight">\(h=T-t\)</span> decisions left, let
+<span class="math notranslate nohighlight">\(A_t^{(n)}=G_{t:t+n}-V_t\)</span> as in Eq. (19.31). Collecting
+coefficients gives</p>
+<div class="math notranslate nohighlight">
+\[
+\hat A_t^{(\lambda)}=(1-\lambda)\sum_{n=1}^{h-1}
+     \lambda^{n-1}A_t^{(n)}+\lambda^{h-1} A_t^{(h)} .
+\]</div>
+<p>The final term carries all remaining weight. For <span class="math notranslate nohighlight">\(h=1\)</span> its weight is one.
+For <span class="math notranslate nohighlight">\(\lambda=0\)</span> we recover the one-step TD error and for <span class="math notranslate nohighlight">\(\lambda=1\)</span>
+the complete return minus the baseline. The backward recursion takes
+one pass over the episode.</p>
+<p>For example, let the two rewards be <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(1\)</span>, the corresponding
+values <span class="math notranslate nohighlight">\(0.2\)</span> and <span class="math notranslate nohighlight">\(0.6\)</span>, and <span class="math notranslate nohighlight">\(\gamma=0.9\)</span>. The TD errors are <span class="math notranslate nohighlight">\(0.34\)</span>
+and <span class="math notranslate nohighlight">\(0.4\)</span>. At <span class="math notranslate nohighlight">\(\lambda=0.5\)</span> the first advantage is
+<span class="math notranslate nohighlight">\(0.34+0.9(0.5)(0.4)=0.52\)</span>. The critic target is <span class="math notranslate nohighlight">\(0.52+0.2=0.72\)</span>
+before the program standardizes the actor weights.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">gae</span><span class="p">(</span><span class="n">rewards</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generalized advantage estimate sum_l (gamma lam)^l delta_{t+l}</span>
+<span class="sd">    with delta_t = R_{t+1} + gamma V(S_{t+1}) - V(S_t) and V(S_H) = 0.</span>
+<span class="sd">    lam = 1 gives G_t - V(S_t), lam = 0 the one-step TD error.&quot;&quot;&quot;</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">values</span><span class="p">[:</span><span class="mi">1</span><span class="p">])</span>              <span class="c1"># V(S_H) = 0</span>
+    <span class="n">next_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">values</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">last</span><span class="p">))</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="n">rewards</span> <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">next_values</span> <span class="o">-</span> <span class="n">values</span>
+    <span class="n">advantage</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span>
+    <span class="n">running</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">rewards</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">))):</span>
+        <span class="n">running</span> <span class="o">=</span> <span class="n">delta</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">running</span>
+        <span class="n">advantage</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">running</span>
+    <span class="k">return</span> <span class="n">advantage</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">]])</span>
+<span class="n">v</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.6</span><span class="p">]])</span>
+<span class="k">for</span> <span class="n">lam</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="p">[(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.34</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.52</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">)]:</span>
+    <span class="n">adv</span> <span class="o">=</span> <span class="n">gae</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">adv</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">expected</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">lam</span><span class="p">,</span> <span class="n">adv</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We repeat the PPO runs of 120 batches for six values of <span class="math notranslate nohighlight">\(\lambda\)</span>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">===</span> <span class="mf">5.</span> <span class="n">generalized</span> <span class="n">advantage</span> <span class="n">estimates</span> <span class="ow">in</span> <span class="n">PPO</span><span class="p">,</span> <span class="mi">120</span> <span class="n">batches</span> <span class="o">===</span>
+    <span class="k">lambda</span>    <span class="n">mean</span>      <span class="n">seed</span> <span class="mi">7</span>   <span class="n">seed</span> <span class="mi">19</span>   <span class="n">seed</span> <span class="mi">42</span>
+     <span class="mf">0.00</span>    <span class="o">-</span><span class="mf">22.822</span>    <span class="o">-</span><span class="mf">30.884</span>   <span class="o">-</span><span class="mf">36.272</span>    <span class="o">-</span><span class="mf">1.310</span>
+     <span class="mf">0.50</span>    <span class="o">-</span><span class="mf">10.654</span>     <span class="o">-</span><span class="mf">8.547</span>   <span class="o">-</span><span class="mf">21.633</span>    <span class="o">-</span><span class="mf">1.783</span>
+     <span class="mf">0.80</span>     <span class="o">-</span><span class="mf">1.090</span>     <span class="o">-</span><span class="mf">1.394</span>    <span class="o">-</span><span class="mf">0.994</span>    <span class="o">-</span><span class="mf">0.882</span>
+     <span class="mf">0.90</span>     <span class="o">-</span><span class="mf">0.633</span>     <span class="o">-</span><span class="mf">0.655</span>    <span class="o">-</span><span class="mf">0.615</span>    <span class="o">-</span><span class="mf">0.629</span>
+     <span class="mf">0.95</span>     <span class="o">-</span><span class="mf">0.554</span>     <span class="o">-</span><span class="mf">0.557</span>    <span class="o">-</span><span class="mf">0.543</span>    <span class="o">-</span><span class="mf">0.562</span>
+     <span class="mf">1.00</span>     <span class="o">-</span><span class="mf">0.557</span>     <span class="o">-</span><span class="mf">0.561</span>    <span class="o">-</span><span class="mf">0.549</span>    <span class="o">-</span><span class="mf">0.560</span>
+</pre></div>
+</div>
+<p>At <span class="math notranslate nohighlight">\(\lambda=0.95\)</span> and <span class="math notranslate nohighlight">\(1\)</span> the means differ by <span class="math notranslate nohighlight">\(0.003\)</span>, and the
+ordering varies across seeds. Three seeds give little evidence for
+preferring one setting. At each of <span class="math notranslate nohighlight">\(\lambda=0\)</span> and <span class="math notranslate nohighlight">\(0.5\)</span>, two runs
+perform worse than the uniform random policy of Chapter 19
+(Figure 20.5).</p>
+<p>Why might short targets be risky here? The term <span class="math notranslate nohighlight">\(V_{t+1}\)</span> in the two-step
+example depends on the action through the successor state. An inaccurate
+successor value can favour one action over another. This error need not
+cancel like a state-only baseline. In our implementation <span class="math notranslate nohighlight">\(\lambda\)</span> also
+changes the regression target <span class="math notranslate nohighlight">\(V_t+\hat A_t^{(\lambda)}\)</span>. The scan alone
+cannot separate these two effects. On the frozen lake we evaluated a
+fixed policy with a table. Here both the policy and the shared features
+change during training.</p>
+<p><img alt="PPO for the oscillator with the generalized advantage estimate of Eq. " src="../BookML/BookFigures/chapter20_policy_gradients/pg_gae.png" /></p>
+<p><em>Figure 20.5: PPO for the oscillator with the generalized advantage estimate of Eq. (20.14).  (a) The mean cost on the test starts after 120 batches for six values of <span class="math notranslate nohighlight">\(\lambda\)</span> and three seeds; each dot is one seed and the line is the grid cost. (b) The learning curves on the validation starts, means of three seeds, for <span class="math notranslate nohighlight">\(\lambda\ge0.5\)</span>.</em></p>
+<section id="a-short-training-experiment">
+<h3><span class="section-number">20.6.1. </span>A short training experiment<a class="headerlink" href="#a-short-training-experiment" title="Link to this heading">#</a></h3>
+<p>The following loop connects the pieces. Each update uses new episodes.
+Only the validation starts are reused across iterations. Compare the
+printed KL divergence with the change in validation return. Do large
+changes in the policy always produce large improvements? Try changing
+<span class="math notranslate nohighlight">\(\lambda\)</span> while keeping the seed and number of episodes fixed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1007</span><span class="p">)</span>
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">Config</span><span class="p">(</span><span class="n">updates</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">lam</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">agent</span> <span class="o">=</span> <span class="n">ActorCritic</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">hidden</span><span class="p">)</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">agent</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">cfg</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+<span class="n">validation</span> <span class="o">=</span> <span class="n">initial_bank</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="n">VALIDATION_BANK_SEED</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initial&quot;</span><span class="p">,</span> <span class="n">evaluate_network</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">validation</span><span class="p">)[</span><span class="s2">&quot;mean_return&quot;</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">updates</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">collect</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">ppo_update</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">opt</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">evaluate_network</span><span class="p">(</span><span class="n">agent</span><span class="p">,</span> <span class="n">validation</span><span class="p">)[</span><span class="s2">&quot;mean_return&quot;</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">&quot;kl&quot;</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ten batches illustrate the update. To reproduce the comparisons, use the
+full budgets, seeds and evaluation protocol in <code class="docutils literal notranslate"><span class="pre">run_ppo.py</span></code>.</p>
+</section>
+</section>
+<section id="value-functions-with-function-approximation">
+<h2><span class="section-number">20.7. </span>Value functions with function approximation<a class="headerlink" href="#value-functions-with-function-approximation" title="Link to this heading">#</a></h2>
+<p>With <span class="math notranslate nohighlight">\(\lambda=1\)</span> we fitted the critic to complete returns. For smaller
+<span class="math notranslate nohighlight">\(\lambda\)</span> it already uses estimates of future values. We can also apply
+the value-based methods of Section <em>Temporal-difference learning</em> directly. Replace a
+table by a function
+<span class="math notranslate nohighlight">\(\hat v(s;\bm{w})\)</span> or <span class="math notranslate nohighlight">\(\hat q(s,a;\bm{w})\)</span> with parameters <span class="math notranslate nohighlight">\(\bm{w}\)</span>, and turn
+the update of one entry into a gradient step.  For TD(0),</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{w}\leftarrow\bm{w}+\alpha\,\delta_t\,\nabla_{\bm{w}}\hat v(S_t;\bm{w}),
+  \qquad
+  \delta_t=R_{t+1}+\gamma\,\hat v(S_{t+1};\bm{w})-\hat v(S_t;\bm{w}) .\tag{20.15}
+\]</div>
+<p>For a table, where <span class="math notranslate nohighlight">\(\bm{w}\)</span> is the list of entries and the gradient a unit
+vector, this is Eq. (19.29). Even for a table, the
+target <span class="math notranslate nohighlight">\(R_{t+1}+\gamma\hat v(S_{t+1};\bm{w})\)</span> can change as we learn.
+Equation (20.15) holds that target fixed during the
+update. This is called a <em>semi-gradient</em>. With shared parameters an
+update at one state can also change the estimate at its successor.</p>
+<p>For on-policy linear TD prediction, convergence to a projected Bellman
+solution holds under suitable assumptions, including sufficient state
+coverage, linearly independent features and diminishing step sizes
+[tsitsiklis1997]. Combining function approximation, bootstrapping
+and off-policy data can cause divergence even with linear features
+[baird1995]. Sutton and Barto call this combination the
+<em>deadly triad</em> [sutton2018].</p>
+<p>The next chapter studies this difficulty and the deep Q-network
+[mnih2015]. It samples transitions from a replay memory and uses
+a second network, updated less frequently, to compute the targets.</p>
+</section>
+<section id="summary-and-the-programs">
+<h2><span class="section-number">20.8. </span>Summary and the programs<a class="headerlink" href="#summary-and-the-programs" title="Link to this heading">#</a></h2>
+<p>A policy can be a network, and it can be trained without a model and without
+a value table.  The policy gradient theorem, Theorem 20.1, turns
+the gradient of the expected return into an expectation over the
+trajectories of the present policy, in which only the score
+<span class="math notranslate nohighlight">\(\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}\)</span> of the network appears; for a
+softmax policy this gives a signed, weighted classification update.
+A state baseline chosen before sampling the action leaves the expected
+score estimate unchanged (Proposition 20.2). In the
+bandit it greatly reduces the noise. A critic supplies a learned baseline
+for the oscillator. PPO reuses the batch with a surrogate whose actor
+gradient at the old parameters matches the stored weighted score
+(Proposition 20.3). Clipping removes the incentive for
+further improvement of each term beyond its favourable threshold.</p>
+<p>Table 20.1 continues the comparison of
+Chapter 19. After <span class="math notranslate nohighlight">\(19\,200\)</span> episodes the mean cost of
+sampled PPO actions is about <span class="math notranslate nohighlight">\(3\%\)</span> above the grid cost. It is lower than
+the cost reached by the best Q-learning table after <span class="math notranslate nohighlight">\(65\,536\)</span> episodes.
+The network uses the clock and shares parameters across states, whereas
+the Q-learning table omits time. Both the representation and the training
+method matter in this comparison.</p>
+<p>Two lessons carry over to larger problems. A small spread over seeds at
+a given budget leaves open how much the controller could improve with
+more training. The validation curve helps answer that question. The
+choice between complete and bootstrapped returns also deserves a separate
+experiment for each problem.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Controller</p></th>
+<th class="head"><p>Uses</p></th>
+<th class="head"><p>Episodes</p></th>
+<th class="head"><p>Mean return</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>no force</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\(-2.760\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>REINFORCE</p></td>
+<td><p>samples</p></td>
+<td><p>3840</p></td>
+<td><p><span class="math notranslate nohighlight">\(-1.036\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>policy gradient with baseline</p></td>
+<td><p>samples</p></td>
+<td><p>3840</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.885\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>feedback <span class="math notranslate nohighlight">\(-2x-2v\)</span>, quantized</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.689\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>PPO, 120 batches</p></td>
+<td><p>samples</p></td>
+<td><p>3840</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.557\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Q-learning, <span class="math notranslate nohighlight">\(41\times41\)</span> cells</p></td>
+<td><p>samples</p></td>
+<td><p>65 536</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.503\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>PPO, 600 batches</p></td>
+<td><p>samples</p></td>
+<td><p>19 200</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.492\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>dynamic programming (grid policy)</p></td>
+<td><p>model</p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.478\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>linear-quadratic regulator, any real force (bound)</p></td>
+<td><p>model</p></td>
+<td><p></p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.396\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 20.1: The controlled oscillator: mean return over the 256 test starts,
+with the rows of Table 19.1 for comparison.  For the networks
+the result is for sampled actions and the mean of three seeds.</em></p>
+<p>The programs are in the directory</p>
+<p>{<code class="docutils literal notranslate"><span class="pre">doc/BookML/BookPrograms/chapter20_policy_gradients</span></code>}.</p>
+<p>Every listing above appears there, and the following modules run from start
+to finish and reproduce the numbers quoted in the text:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ppo.py</span></code> – the network, the collection of episodes, the
+generalized advantage estimate, the three updates and the training
+loop (PyTorch).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">oscillator.py</span></code> and <code class="docutils literal notranslate"><span class="pre">dp_oscillator.py</span></code> – the
+environment and the references of Chapter 19,
+copied so that the directory is complete.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">coupled_oscillator.py</span></code> – the two-mass environment
+and one-step check for the final project.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_ppo.py</span></code> – the five experiments. The reference
+output in <code class="docutils literal notranslate"><span class="pre">ppo.txt</span></code> and the figure arrays in
+<code class="docutils literal notranslate"><span class="pre">ppo_results.npz</span></code> come from PyTorch 2.15. Run in a
+separate directory to retain them when comparing versions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_quotes.py</span></code> – checks that the output and the listings
+in the chapter are those of the programs.</p></li>
+</ul>
+<p>The figures are generated by the script <code class="docutils literal notranslate"><span class="pre">ch20_figures.py</span></code> in the
+directory <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code>, from the arrays which <code class="docutils literal notranslate"><span class="pre">run_ppo.py</span></code>
+writes; none is drawn by hand.</p>
+</section>
+<section id="exercises">
+<h2><span class="section-number">20.9. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="warm-up-exercises">
+<h3><span class="section-number">20.9.1. </span>Warm-up exercises<a class="headerlink" href="#warm-up-exercises" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>The score of the softmax policy.</strong>
+(a) Derive Eq. (20.7).
+(b) Show that the baseline of Proposition 20.2 may depend
+on the state, and find what goes wrong in the proof when it depends on the
+action.
+(c) For the bandit of Section <em>Baselines and the critic</em>, minimize the trace
+of the gradient covariance over constant baselines. Check that
+<span class="math notranslate nohighlight">\(b\simeq-10.0784\)</span>. When would <span class="math notranslate nohighlight">\(J\)</span> also minimize this trace?
+(d) For <span class="math notranslate nohighlight">\(B\)</span> independent draws, subtract their sample mean reward from
+each reward. Derive the factor <span class="math notranslate nohighlight">\(1-1/B\)</span> in the expected gradient and
+show how a leave-one-out mean removes this bias for <span class="math notranslate nohighlight">\(B&gt;1\)</span>.</p></li>
+<li><p><strong>Rewards from the past.</strong>
+Show directly, without Theorem 20.1, that
+<span class="math notranslate nohighlight">\(\mathbb{E}_{\pi_{\bm{\theta}}}[R_{k+1}\,
+\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(A_t\mid S_t)]=0\)</span> for <span class="math notranslate nohighlight">\(k&lt;t\)</span>.
+Then estimate the gradient for the bandit of
+Section <em>Baselines and the critic</em>, extended to episodes of ten independent
+steps, with the weights <span class="math notranslate nohighlight">\(G_0\)</span> and with the weights <span class="math notranslate nohighlight">\(G_t\)</span>, and compare the
+variances.</p></li>
+<li><p><strong>A policy for continuous actions.</strong>
+Let the force be any real number, drawn from a normal distribution with
+mean <span class="math notranslate nohighlight">\(\mu_{\bm{\theta}}(s)\)</span>, the output of a network, and a fixed standard
+deviation <span class="math notranslate nohighlight">\(\sigma\)</span>.  Show that
+<span class="math notranslate nohighlight">\(\nabla_{\bm{\theta}}\log\pi_{\bm{\theta}}(a\mid s)
+=(a-\mu_{\bm{\theta}}(s))\,\nabla_{\bm{\theta}}\mu_{\bm{\theta}}(s)/\sigma^2\)</span>
+and interpret a step of REINFORCE as a weighted regression.  Which
+reference of Chapter 19 is now the one to compare with?</p></li>
+<li><p><strong>The surrogate.</strong>
+(a) Differentiate the clipped objective in Eq. (20.12) at
+the old parameters. Explain why its gradient equals the one in
+Proposition 20.3.
+(b) In <code class="docutils literal notranslate"><span class="pre">ppo_update</span></code>, list the tensors through which gradients flow
+and those which must be constants.  What would happen if the advantages
+were recomputed with the present critic at every step?</p></li>
+<li><p><strong>The entropy of the policy.</strong>
+Show that the entropy of a policy with three actions is at most <span class="math notranslate nohighlight">\(\log3\)</span>,
+and compute the derivative of the entropy of the softmax policy with
+respect to the outputs <span class="math notranslate nohighlight">\(z_j\)</span> of the actor.  In which direction does the
+entropy term of Eq. (20.13) move the outputs?</p></li>
+<li><p><strong>The generalized advantage estimate.</strong>
+Show that Eq. (20.14) gives <span class="math notranslate nohighlight">\(G_t-\hat v(S_t)\)</span> for <span class="math notranslate nohighlight">\(\lambda=1\)</span> and
+<span class="math notranslate nohighlight">\(\delta_t\)</span> for <span class="math notranslate nohighlight">\(\lambda=0\)</span>, and that in general it is the average of the
+<span class="math notranslate nohighlight">\(n\)</span>-step advantages <span class="math notranslate nohighlight">\(G_{t:t+n}-\hat v(S_t)\)</span> with weights
+<span class="math notranslate nohighlight">\((1-\lambda)\lambda^{n-1}\)</span> for <span class="math notranslate nohighlight">\(n&lt;T-t\)</span> and <span class="math notranslate nohighlight">\(\lambda^{T-t-1}\)</span> at
+<span class="math notranslate nohighlight">\(n=T-t\)</span>. Show that these weights sum to one.</p></li>
+<li><p><strong>The semi-gradient.</strong>
+(a) Show that Eq. (20.15) is the update of
+Eq. (19.29) when <span class="math notranslate nohighlight">\(\hat v\)</span> is a table.
+(b) Compute the full gradient of <span class="math notranslate nohighlight">\(\tfrac12\delta_t^2\)</span> with respect to
+<span class="math notranslate nohighlight">\(\bm{w}\)</span> and compare it with Eq. (20.15).  Which term is
+left out, and what does the update become for a table when it is kept?</p></li>
+</ol>
+</section>
+<section id="project-style-exercise-a-network-as-controller">
+<h3><span class="section-number">20.9.2. </span>Project-style exercise: a network as controller<a class="headerlink" href="#project-style-exercise-a-network-as-controller" title="Link to this heading">#</a></h3>
+<p><strong>Part a: the policy gradient.</strong>
+Implement the network of Section <em>A neural network as policy</em> and train it for the
+oscillator with REINFORCE, with and without a baseline.  Use three seeds, a
+validation set to select the step size <span class="math notranslate nohighlight">\(\alpha\)</span> for each method, and
+the test starts once at the end. Compare with Table 20.1.
+How sensitive is each method to <span class="math notranslate nohighlight">\(\alpha\)</span>?</p>
+<p><strong>Part b: proximal policy optimization.</strong>
+Add the clipped objective and the reuse of batches.  Change, one at a time,
+the clipping parameter (<span class="math notranslate nohighlight">\(0.05\)</span>, <span class="math notranslate nohighlight">\(0.2\)</span>, <span class="math notranslate nohighlight">\(0.5\)</span>), the number of passes over a
+batch (<span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(16\)</span>) and the entropy coefficient (<span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(0.01\)</span>, <span class="math notranslate nohighlight">\(0.1\)</span>), and
+follow the diagnostics of Figure 20.3.  Which settings
+learn fastest, and which become unstable?</p>
+<p><strong>Part c: when is the training finished?.</strong>
+Train for 120, 300, 600 and 1200 batches and plot validation return
+against the number of episodes with the corresponding validation references.
+Choose a stopping rule before evaluating on the test starts. How would
+you decide whether to continue if the grid reference were unavailable?</p>
+<p><strong>Part d: what the network is allowed to see.</strong>
+Remove the time from the input of the network.  How far up the ladder of
+Table 20.1 does it get?  Compare with what
+Section <em>The oscillator solved by dynamic programming</em> says about the time dependence of the grid
+policy.  Then hide the velocity.  Explain the result
+with the Markov property of Section <em>Markov decision processes</em>, and repair it by giving
+the network the previous position as an additional input. For <span class="math notranslate nohighlight">\(t\ge1\)</span> derive
+<span class="math notranslate nohighlight">\(v_t=(x_t-x_{t-1})/\Delta t\)</span> from the integration scheme. What extra
+information do you need at <span class="math notranslate nohighlight">\(t=0\)</span>?</p>
+<p><strong>Part e: the advantage estimate.</strong>
+Repeat the scan over <span class="math notranslate nohighlight">\(\lambda\)</span> using validation starts. Then train only
+the critic head on returns from the initial policy, freezing the shared
+layers and the actor head. Check that the action probabilities remain
+unchanged. Does this help at small <span class="math notranslate nohighlight">\(\lambda\)</span>? As a separate test, use
+full returns for the critic while varying <span class="math notranslate nohighlight">\(\lambda\)</span> only for the actor.</p>
+<p><strong>Part f: robustness.</strong>
+Evaluate the trained network, the feedback rule and the original grid
+controller at damping <span class="math notranslate nohighlight">\(b=0.05\)</span> and <span class="math notranslate nohighlight">\(b=0.5\)</span>. Change only the simulator.
+Keep the grid controller’s internal model at <span class="math notranslate nohighlight">\(b=0.15\)</span>, including the
+one-step calculation used to choose a force. Which policy is most robust?
+Train a network with damping drawn anew for each episode and compare.</p>
+<p><strong>Part g: scaling up to two oscillators.</strong>
+Return to the last exercise of Chapter 19.
+Let <span class="math notranslate nohighlight">\(x=(x_1,x_2)^{\mathsf T}\)</span> and <span class="math notranslate nohighlight">\(v=(v_1,v_2)^{\mathsf T}\)</span> denote the
+positions and velocities of two unit masses. Give each a unit spring and
+join them by a spring of stiffness <span class="math notranslate nohighlight">\(\kappa=0.5\)</span>. The force acts on the
+first mass only. The potential energy and the equations of motion are</p>
+<div class="math notranslate nohighlight">
+\[
+U(x)=\tfrac12(x_1^2+x_2^2)+\tfrac{\kappa}{2}(x_1-x_2)^2,\qquad
+ \dot v=-\nabla U(x)-0.15v+(f,0)^{\mathsf T},\qquad \dot x=v .
+\]</div>
+<p>Keep the three forces, <span class="math notranslate nohighlight">\(\Delta t=0.1\)</span>, <span class="math notranslate nohighlight">\(H=80\)</span> and the undiscounted
+return. In the reward, sum the position and velocity costs over both
+masses and charge for the applied force once. The following step uses
+the same semi-implicit Euler scheme as the single oscillator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">oscillator</span> <span class="kn">import</span> <span class="n">DT</span><span class="p">,</span> <span class="n">DAMPING</span>
+
+<span class="k">def</span> <span class="nf">coupled_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">force</span><span class="p">,</span> <span class="n">coupling</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One step for arrays of shape (..., 2), with one force per pair.&quot;&quot;&quot;</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span> <span class="o">+</span> <span class="n">coupling</span><span class="p">,</span> <span class="o">-</span><span class="n">coupling</span><span class="p">],</span>
+                  <span class="p">[</span><span class="o">-</span><span class="n">coupling</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">coupling</span><span class="p">]])</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">force</span><span class="p">)</span>
+    <span class="n">drive</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+    <span class="n">v1</span> <span class="o">=</span> <span class="n">v</span> <span class="o">+</span> <span class="n">DT</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">x</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">T</span> <span class="o">-</span> <span class="n">DAMPING</span> <span class="o">*</span> <span class="n">v</span> <span class="o">+</span> <span class="n">drive</span><span class="p">)</span>
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">DT</span> <span class="o">*</span> <span class="n">v1</span>
+    <span class="n">cost</span> <span class="o">=</span> <span class="p">(</span><span class="n">x1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">v1</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">f</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">return</span> <span class="n">x1</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="o">-</span><span class="n">DT</span> <span class="o">*</span> <span class="n">cost</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">])</span>
+<span class="n">x1</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">coupled_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="o">-</span><span class="mf">2.</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.965</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">])</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">v1</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.102375</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">v1</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ol class="arabic simple">
+<li><p>Verify the signs of the spring forces. For <span class="math notranslate nohighlight">\(x_1=x_2\)</span> the coupling
+force must vanish. For <span class="math notranslate nohighlight">\(\kappa=0\)</span> recover the original controlled
+oscillator and a second, freely damped oscillator.</p></li>
+<li><p>Draw the two initial positions independently and uniformly from
+<span class="math notranslate nohighlight">\([-1.5,1.5]\)</span> and the velocities from <span class="math notranslate nohighlight">\([-1,1]\)</span>. Use a five-component
+observation including the clock. Adapt the collector and evaluator,
+then train PPO for 120 and 600 batches with the three seeds of this chapter.</p></li>
+<li><p>Write the step in the form <span class="math notranslate nohighlight">\(s'=As+Bf\)</span> with
+<span class="math notranslate nohighlight">\(s=(x_1,x_2,v_1,v_2)^{\mathsf T}\)</span>. Use <span class="math notranslate nohighlight">\(W=\mathrm{diag}(1,1,0.1,0.1)\)</span>
+in the backward recursion of Chapter 19. Compare
+the return of PPO with zero force, the regulator rounded to the nearest
+allowed force and the unrestricted regulator bound on identical starts.
+How much of the observed gap could be due to the force constraint?</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chapter19.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">19. </span>Chapter 19: Foundations of Reinforcement Learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="chapter21.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">21. </span>Chapter 21: Deep Reinforcement Learning</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-neural-network-as-policy">20.1. A neural network as policy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-policy-gradient-theorem">20.2. The policy gradient theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baselines-and-the-critic">20.3. Baselines and the critic</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collecting-a-batch-and-the-simplest-updates">20.3.1. Collecting a batch, and the simplest updates</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proximal-policy-optimization">20.4. Proximal policy optimization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results-for-the-oscillator">20.5. Results for the oscillator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#between-monte-carlo-and-td-the-generalized-advantage-estimate">20.6. Between Monte Carlo and TD: the generalized advantage estimate</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-short-training-experiment">20.6.1. A short training experiment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-functions-with-function-approximation">20.7. Value functions with function approximation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">20.8. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">20.9. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">20.9.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-network-as-controller">20.9.2. Project-style exercise: a network as controller</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Morten Hjorth-Jensen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
