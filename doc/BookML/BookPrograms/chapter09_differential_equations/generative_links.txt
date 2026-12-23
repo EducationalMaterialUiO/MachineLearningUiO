@@ -1,0 +1,23 @@
+1. Inverse problem: a Gaussian field on 32 points observed at 5 points,
+   noise 0.1; networks [5, 64, 64, .], 6000 Adam steps; 5000 test fields
+   least squares, |f(y) - m_p| / |m_p|               3.28e-02
+   mean squared error of the least-squares network   0.1149
+   trace of the posterior covariance / 32            0.1152
+   prior variance of a field value                   1.1952
+   likelihood network: largest deviation of its standard
+   deviation from the exact posterior one            4.0 per cent
+   coverage of its 90 per cent intervals             0.901
+   coverage of the exact posterior intervals         0.901
+
+2. Diffusion model for the fields: network [41, 256, 256, 32],
+   15000 Adam steps of 256 fresh fields
+   learned against exact noise prediction E[eps | u_t]
+      t   alpha_bar   rel. error
+   0.05       0.971     1.32e-01
+   0.20       0.658     6.00e-02
+   0.50       0.079     5.38e-02
+   0.90       0.000     5.83e-02
+   covariance of 4000 generated fields, relative Frobenius error
+     reverse SDE with the learned score   0.052
+     reverse SDE with the exact score     0.042
+     4000 fields drawn directly           0.031

@@ -1,0 +1,74 @@
+=== 1. trees on the binding energy itself ===
+  inputs N and Z, target the binding energy in MeV
+   method                         train    test    edge
+   liquid drop, 5 terms           2.706   2.886   4.419
+   single tree                    0.000   7.059  16.965
+   random forest                  1.131   3.572  13.307
+   gradient boosting              0.142   1.453   8.529
+  mean gain in binding per added neutron : 7.88 MeV
+  edge error by rank beyond the retained interior
+   method                    1 step 2 steps 3 steps
+   liquid drop                 3.85    4.36    4.97
+   random forest, BE           6.76   12.04   18.46
+   gradient boosting, BE       4.31    7.65   11.88
+
+=== 2. depth and number of trees for the residual ===
+  target: binding energy minus the five-term liquid drop;
+  boosting on 7 features; validation rms error in MeV on five
+  random folds of the training nuclei and on its peeled edge
+   depth    random folds        peeled edge
+            error   trees      error   trees
+       2    0.335    2991      0.689    2910
+       3    0.362    2999      0.792    2994
+       4    0.407    2992      0.944    2968
+       6    0.441    2994      1.153    1551
+  chosen on the peeled edge: depth 2, 2910 trees
+
+=== 3. trees on the residual of the liquid drop ===
+   method                         train    test    edge
+   liquid drop, 5 terms           2.706   2.886   4.419
+   random forest, N, Z            0.189   0.506   1.914
+   gradient boosting, N, Z        0.176   0.379   0.979
+   random forest, 7 features      0.191   0.440   2.018
+   gradient boosting, 7 features  0.113   0.294   0.920
+  boosting, 7 features: error against the number of trees
+   trees    train    test    edge
+      10    2.033   2.144   3.971
+     100    0.971   1.098   2.863
+     300    0.495   0.625   1.735
+    1000    0.207   0.363   1.033
+    2910    0.113   0.294   0.920
+  impurity importance of its seven inputs:
+   vn 0.26  N-Z 0.24  vp 0.16  Z 0.13
+   N 0.12  A 0.08  pairing 0.00
+
+=== 4. the spread of the forest as an error bar ===
+   nuclei    mean spread  rms error  within 2 spreads
+   test           0.711      0.440          0.99
+   edge           1.043      2.018          0.77
+
+=== 5. a control: the nearest measured neighbours ===
+  the residual of a nucleus predicted as the mean residual of
+  its k nearest training nuclei in the (N, Z) plane
+     k     train    test    edge
+     2     0.560   0.531   1.966
+     4     0.527   0.466   2.135
+     8     0.618   0.540   2.437
+  (the training column leaves each nucleus out of its own mean)
+
+=== 6. where the errors are ===
+  edge error by rank beyond the retained interior
+   method                         1 step 2 steps 3 steps
+   liquid drop                      3.85    4.36    4.97
+   random forest, 7 features        1.14    1.87    2.73
+   gradient boosting, 7 features    0.50    0.76    1.31
+   4 nearest neighbours             1.30    1.99    2.83
+  test nuclei with Z < 20: 24 of 364; rms error in MeV
+   method                         Z < 20  Z >= 20     all
+   liquid drop                     2.247    2.926   2.886
+   random forest, 7 features       0.799    0.403   0.440
+   gradient boosting, 7 features   0.764    0.226   0.294
+   4 nearest neighbours            0.875    0.422   0.466
+  boosting: the four largest test errors, at (N, Z) =
+    (14, 9), (16, 9), (14, 10), (20, 13),
+    carry 29 per cent of the squared test error

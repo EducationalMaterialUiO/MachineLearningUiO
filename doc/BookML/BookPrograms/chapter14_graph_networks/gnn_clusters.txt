@@ -1,0 +1,58 @@
+1. Symmetries: change of the energy of a 6-atom cluster under a
+   random rotation and a relabelling of the atoms (untrained
+   networks)
+                             rotation   relabelling
+   exact energy              0.0e+00     1.8e-15
+   message passing           4.4e-16     4.4e-16
+   dense, coordinates        6.1e-01     1.9e-01
+
+2. Linear message passing on a path graph of 51 nodes against
+   the explicit scheme for the diffusion equation, 200 steps
+   largest difference: 1.1e-16
+
+3. Energies of Gupta clusters.  Training: 1500 clusters each of
+   3, 4, 5 and 6 atoms; 6000 Adam steps.  Test: 400 new clusters
+   of each size.  Root-mean-square error per atom:
+   (spread of the energy per atom in the training set: 0.124)
+    atoms   pair model   1 layer    2 layers
+        3     2.39e-01  3.43e-03    4.20e-03
+        4     1.44e-01  1.94e-03    2.38e-03
+        5     1.26e-01  2.95e-03    2.79e-03
+        6     8.95e-02  2.68e-03    2.92e-03
+        8     1.91e-01  8.65e-03    5.16e-03   (not in training)
+       10     4.25e-01  1.91e-02    6.69e-03   (not in training)
+   parameters: 1633, 5313, 10033;  training: 82 s for the three
+
+   The control: Lennard-Jones clusters, a sum over pairs
+    atoms   pair model   1 layer
+        5     2.29e-02  8.28e-03
+       10     1.08e-02  1.34e-01
+
+   A dense network on the 15 coordinates of 5-atom clusters
+   spread of the energy per atom  4.30e-02
+   error on the training set      3.39e-02
+   error on the test set          3.59e-02
+   test set, clusters rotated     3.56e-02
+
+4. Forces F = -dE/dR by automatic differentiation of the
+   2-layer network.  Root-mean-square error of a component;
+   N=5 exact components have rms 1.340
+    atoms   energies only   energies and forces
+        5        1.51e-01              1.08e-02
+        8        3.05e-01              5.39e-02
+       10        4.14e-01              1.29e-01
+   energy error per atom with forces in the cost:
+   N=5: 3.4e-04  N=8: 7.5e-03  N=10: 1.5e-02
+   training with forces: 64 s
+
+5. Molecular dynamics of a 7-atom cluster (a size not in the
+   training set), velocity Verlet, dt = 0.01, 3000 steps
+   start: a minimum (largest force 4e-15) plus displacements 0.03
+   mean kinetic energy per atom             0.0075
+   exact forces: std of the total energy    1.3e-05
+   learned forces: std of the model energy  1.3e-05
+   learned forces: std of the exact energy  1.6e-03
+   rms distance between the two trajectories
+   t=1: 2.7e-03  t=5: 5.5e-03  t=10: 7.7e-03  t=20: 3.6e-02  t=30: 4.5e-02
+
+seconds: 242

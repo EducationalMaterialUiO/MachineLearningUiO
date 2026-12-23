@@ -1,0 +1,170 @@
+Chapter 19, verify_rl.py: foundations of reinforcement learning
+
+=== 1. the oscillator: one step, three policies by hand ===
+  one step from (x, v) = (1, 0)
+      f   v_next   x_next          R
+     -2    -0.30     0.97    -0.10299
+     +0    -0.10     0.99    -0.09811
+     +2    +0.10     1.01    -0.11011
+  mean return on the 256 test starts, final radius
+    uniform random        -6.224 +/- 0.292   1.038
+    no force              -2.760 +/- 0.122   0.531
+    quantized feedback    -0.689 +/- 0.028   0.173
+
+=== 2. the Bellman expectation equation on the grid world ===
+  v_pi of the uniform random policy, gamma = 0.95
+   -0.54   -0.41   -0.20    0.33       G  
+   -0.62      xx   -0.38      xx    0.33  
+   -0.67      xx   -0.47   -0.38   -0.19  
+   -0.68   -0.65   -0.59      xx   -0.40  
+   -0.70      xx   -0.61   -0.59   -0.52  
+  residual max|v - r_pi - gamma P_pi v| = 1.1e-16
+  iterative evaluation: 325 sweeps to 1e-10
+    sweep   max error   error(k)/error(k-1)
+       10    3.83e-01       0.9388
+       50    3.12e-02       0.9403
+      100    1.46e-03       0.9407
+      200    3.22e-06       0.9407
+  spectral radius of gamma P_pi: 0.9407
+
+=== 3. policy iteration, value iteration, contraction ===
+  policy iteration: value of the start cell (4, 0)
+    evaluation 1:  -0.704
+    evaluation 2:   0.457   min over states of the gain: +0.67
+    evaluation 3:   0.457   min over states of the gain: +0.00
+  optimal values and an optimal policy
+    0.74 >  0.82 >  0.91 >  1.00 >     G  
+    0.67 ^    xx    0.82 ^    xx    1.00 ^
+    0.59 ^    xx    0.74 ^  0.82 >  0.91 ^
+    0.52 ^  0.59 >  0.67 ^    xx    0.82 ^
+    0.46 ^    xx    0.59 ^  0.67 >  0.74 ^
+  value iteration: 9 sweeps, max difference 2.2e-16
+  residual of the optimality equation: 2.2e-16
+  ||Tu - Tw|| / ||u - w|| over 10000 random pairs: max 0.9500
+  greedy rollout from (4, 0): 8 moves, return 0.457
+
+=== 4. the frozen lake: a finite horizon ===
+  p(. | s = 14, a = right): {10: 0.333, 14: 0.333, 15: 0.333}
+  best probability of reaching the goal from the start
+    H =   10:  0.0414
+    H =   20:  0.1991
+    H =   50:  0.5459
+    H =  100:  0.7442
+    H =  200:  0.8167
+    H = 1000:  0.8235
+  optimal action in every cell, 100 steps left
+    < ^ ^ ^
+    < < < <
+    ^ v < <
+    < > v <
+  optimal action in every cell, 8 steps left
+    v ^ > ^
+    < < < <
+    ^ v < <
+    < > v <
+  uniform random policy: v_pi(start) = 0.0139
+
+=== 5. the oscillator by dynamic programming ===
+  grid refinement: mean of V_0 on the test starts and the
+  simulated return of the greedy policy
+      n        h     <V_0>   simulated
+     81   0.1000   -0.5035     -0.4878
+    161   0.0500   -0.4941     -0.4806
+    321   0.0250   -0.4866     -0.4783
+    641   0.0125   -0.4817     -0.4781
+  action values at (x, v) = (1, 0)
+      f     t = 0    t = 79
+     -2   -0.5647  -0.10299
+     +0   -0.6178  -0.09811
+     +2   -0.7157  -0.11011
+  grid policy in the region where episodes start:
+  fraction with f = 0, and fraction which differs from t = 0
+    decisions left   f = 0   differs
+          80         0.131    0.000
+          40         0.132    0.015
+          10         0.140    0.038
+           5         0.172    0.059
+           3         0.315    0.184
+           2         0.555    0.424
+           1         0.982    0.851
+  uniform random policy, mean of v_pi on the test starts
+    on the grid -6.5083   quadratic form -6.4828
+  LQR gains: t = 0 [4.836 3.271], t = 79 [0.422 0.514]
+  the ladder: mean return on the 256 test starts
+    uniform random          -6.2243
+    no force                -2.7604
+    quantized feedback      -0.6886
+    quantized LQR           -0.5041
+    dynamic programming     -0.4783
+    LQR, any real force     -0.3956
+  one episode from (1.2, 0.6)
+    no force               G_0 = -5.049
+    quantized feedback     G_0 = -1.326
+    dynamic programming    G_0 = -1.132
+  discrete decisions before LQR, upper bound on mean return
+     0    -0.39556
+     1    -0.42329
+     4    -0.45590
+     8    -0.46131
+
+=== 6. Monte Carlo prediction for the oscillator ===
+  uniform random policy from (1, 0): exact -6.2496
+  standard deviation of one return: 3.855
+         N    estimate   standard error
+        10     -4.5768     0.9936
+       100     -5.8556     0.4137
+      1000     -6.2923     0.1237
+     10000     -6.2756     0.0388
+    100000     -6.2303     0.0122
+
+=== 7. temporal-difference prediction on the lake ===
+  largest violation of the TD-error identity: 6.7e-16
+  mean length of an episode: 5.0 steps
+  RMS error of V after 50, 200, 500, 2000 episodes
+    Monte Carlo alpha = 0.01  0.1273  0.0752  0.0338  0.0278
+    Monte Carlo alpha = 0.05  0.0718  0.0419  0.0595  0.0646
+    TD(0)       alpha = 0.02  0.1303  0.0880  0.0467  0.0155
+    TD(0)       alpha = 0.10  0.0778  0.0346  0.0360  0.0381
+  n-step TD: mean RMS error over the first 500 episodes
+        n  a=0.01 a=0.02 a=0.05 a=0.10 a=0.20    best
+        1  0.1104 0.0859 0.0540 0.0463 0.0549  0.0463
+        2  0.0944 0.0670 0.0475 0.0519 0.0703  0.0475
+        4  0.0809 0.0572 0.0505 0.0622 0.0869  0.0505
+        8  0.0749 0.0562 0.0570 0.0738 0.1011  0.0562
+       MC  0.0744 0.0583 0.0630 0.0810 0.1078  0.0583
+
+=== 8. SARSA, Q-learning and Expected SARSA on the cliff ===
+  mean reward per episode while learning (episodes 401-500,
+  20 runs) and the return of the greedy path afterwards
+    sarsa             -26.5      -17
+    > > > > > > > > > > v v
+    ^ ^ ^ > ^ ^ > > ^ ^ > v
+    ^ ^ ^ > ^ < < ^ ^ > > v
+    ^ C C C C C C C C C C G
+    q-learning        -50.5      -13
+    v > > > > > > > v v v v
+    > v v > v > > v > v v v
+    > > > > > > > > > > > v
+    ^ C C C C C C C C C C G
+    expected sarsa    -20.8      -15
+
+=== 9. the oscillator with a table: Q-learning ===
+  mean return of the greedy policy on the test starts
+    cells    values    1024    4096   16384   65536
+    11 x 11     363  -1.035  -0.662  -0.621  -0.567
+    21 x 21    1323  -1.724  -0.577  -0.536  -0.508
+    41 x 41    5043  -4.672  -1.764  -0.543  -0.503
+    81 x 81   19683  -4.634  -4.611  -1.600  -0.538
+
+=== 10. a qubit: the reward decides what can be learned ===
+  |sum of shaped rewards - terminal reward| <= 1.1e-16
+  fidelity of the greedy policy, 500 new episodes, 5 seeds
+    Monte Carlo, terminal reward 0.9389 +/- 0.0281  return 0.8908
+    Monte Carlo, shaped reward   0.9739 +/- 0.0108  return 0.9297
+    SARSA, shaped reward         0.9885 +/- 0.0043  return 0.9507
+    Q-learning, shaped reward    0.9895 +/- 0.0024  return 0.9511
+    Q-learning, terminal reward  0.3216 +/- 0.0864  return 0.2832
+  fixed pulse sequences, no learning and no feedback
+    5 pulses +x, then wait    0.8962   return 0.8712
+    6 pulses +x, then wait    0.9896   return 0.9596
+    7 pulses +x, then wait    0.9628   return 0.9278

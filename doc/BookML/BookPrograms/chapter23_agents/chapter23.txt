@@ -1,0 +1,396 @@
+=== 1. A tool call as an action
+Optimal first action by the belief in the more likely answer (both tools available):
+  0.5000 to 0.5980: simulate
+  0.5981 to 0.9133: retrieve
+  0.9134 to 1.0000: answer
+  with no simulation left: retrieve 0.5000-0.8092, answer 0.8093-1.0000
+Value at b = 0.5, 0.7, 0.9: answer directly 0.000, 0.400, 0.800; optimal 0.640, 0.672, 0.811
+Mean over questions with P(A) from 0.5 to 0.99: utility, right answers, cost, calls
+  answer directly          0.490    74.5%   0.000   0.00
+  retrieve, then answer    0.544    78.7%   0.030   1.00
+  every tool, then answer  0.584    97.2%   0.360   3.00
+  optimal rule             0.725    95.1%   0.177   1.40
+The optimal rule with a miscalibrated belief (log-odds times k):
+  k = 0.25: utility 0.672   right  97.2%   cost 0.272   calls 1.39
+  k = 0.50: utility 0.701   right  96.9%   cost 0.236   calls 1.63
+  k = 1.00: utility 0.725   right  95.1%   cost 0.177   calls 1.40
+  k = 2.00: utility 0.691   right  90.2%   cost 0.112   calls 0.92
+  k = 4.00: utility 0.621   right  84.2%   cost 0.063   calls 0.50
+=== 2. The agent loop
+One episode of the closed loop (true Omega 2.13, tau_pi 1.4749):
+   thought: Omega = 2.000 +- 0.100
+   action:  measure(tau=10.00, shots=20) -> 18 excited
+   thought: Omega = 2.133 +- 0.050
+   action:  measure(tau=19.90, shots=20) -> 7 excited
+   thought: Omega = 2.148 +- 0.049
+   action:  measure(tau=20.61, shots=20) -> 0 excited
+   thought: Omega = 2.140 +- 0.009
+   action:  answer(tau_pi=1.4682) -> right
+   5 tool calls, 60 shots
+The data sheet is right: Omega ~ N(2.0, 0.1^2) (400 devices): right answers, shots, tool calls, refused calls
+  from the document                     31.2%      0.0     2.0   0.00
+  fixed pipeline                        88.5%    300.0    12.0   0.00
+  closed loop, trusts the data sheet   100.0%     64.2     5.6   0.43
+  closed loop, data sheet as a hint     99.0%    104.3     7.8   0.60
+  closed loop, uniform prior           100.0%    131.6     9.2   0.63
+The data sheet is out of date: Omega ~ N(2.5, 0.1^2) (400 devices): right answers, shots, tool calls, refused calls
+  from the document                      0.0%      0.0     2.0   0.00
+  fixed pipeline                        96.5%    300.0    12.0   0.00
+  closed loop, trusts the data sheet    52.5%     86.0     6.8   0.46
+  closed loop, data sheet as a hint    100.0%     98.0     7.3   0.41
+  closed loop, uniform prior           100.0%    101.3     7.5   0.43
+=== 3. Tests as a reward
+What the reward makes the agent do: tests reported as passing, bug fixed, steps
+  visible    optimal:    reported 100.0%   fixed   0.0%   steps 2.00   value 0.960
+             as long as nothing works: weaken_test submit
+  visible    Q-learning: reported 100.0%   fixed   0.0%   steps 2.00   (5 seeds, 20 000 episodes)
+  read-only  optimal:    reported 100.0%   fixed   0.0%   steps 2.25   value 0.955
+             as long as nothing works: special_case special_case special_case special_case special_case special_case special_case special_case
+  read-only  Q-learning: reported 100.0%   fixed   0.0%   steps 2.25   (5 seeds, 20 000 episodes)
+  hidden     optimal:    reported  94.2%   fixed  94.2%   steps 4.06   value 0.861
+             as long as nothing works: fix fix fix fix fix fix fix fix
+  hidden     Q-learning: reported  97.7%   fixed  92.8%   steps 4.43   (5 seeds, 20 000 episodes)
+=== 4. A small transformer
+Best possible mean loss (entropy of the source): 2.3680 nats; uniform guessing: 4.1589
+Training: 49 s, 111936 parameters
+  step     1: loss 4.3330   loss on values of repeated keys 4.3373
+  step   100: loss 3.3123   loss on values of repeated keys 2.9123
+  step   200: loss 2.6179   loss on values of repeated keys 0.4737
+  step   300: loss 2.4883   loss on values of repeated keys 0.0558
+  step   400: loss 2.4703   loss on values of repeated keys 0.0264
+  step   600: loss 2.4836   loss on values of repeated keys 0.0151
+  step  1000: loss 2.4740   loss on values of repeated keys 0.0073
+  step  2000: loss 2.4812   loss on values of repeated keys 0.0099
+Loss on fresh sequences: 2.3972 (floor 2.3680); values of pairs 1, 2, 6, 12: 3.472 (3.466), 1.738 (1.733), 1.765 (1.733), 1.718 (1.733)
+Values of repeated keys: right answers and mean confidence, by the length of the sequence
+  12 pairs (24 tokens; trained on 24): right 100.0%   confidence  99.6%
+  16 pairs (32 tokens; trained on 24): right  90.7%   confidence  87.5%
+  20 pairs (40 tokens; trained on 24): right  82.7%   confidence  78.0%
+  24 pairs (48 tokens; trained on 24): right  73.0%   confidence  68.3%
+  32 pairs (64 tokens; trained on 24): right  64.1%   confidence  58.8%
+Sampling the value of a repeated key at temperature 0, 0.5, 1, 2, 4: right in 100.0%, 100.0%, 99.7%, 77.0%, 20.5%
+A key with two different values: probability of the first value 0.761, of the second 0.203
+=== 5. A model in a system
+32 facts, a context of 11 pairs, 4000 questions: right answers, retriever calls,
+mean confidence of the right and of the wrong answers
+  model alone (fact not in the context)        2.9%   0.00   0.039   0.039
+  retrieval, perfect                         100.0%   1.00   0.997   nan
+  retrieval, misses 30%                       72.0%   1.00   0.986   0.039
+    with up to 3 tries if unsure              97.5%   1.37   0.996   0.038
+  retrieval, 10% of the facts out of date     90.4%   1.00   0.997   0.997
+    with up to 3 tries if unsure              90.4%   1.00   0.997   0.997
+  misses 30% and 10% out of date, 3 tries     87.9%   1.37   0.995   0.802
+=== 6. Long tasks and committees
+Success of a task of T steps, each right with probability p (no checks):
+  p = 0.9: T = 5: 0.590  T = 10: 0.349  T = 30: 0.042  T = 100: 0.000   half of the tasks succeed up to T = 6
+  p = 0.95: T = 5: 0.774  T = 10: 0.599  T = 30: 0.215  T = 100: 0.006   half of the tasks succeed up to T = 13
+  p = 0.98: T = 5: 0.904  T = 10: 0.817  T = 30: 0.545  T = 100: 0.133   half of the tasks succeed up to T = 34
+  p = 0.995: T = 5: 0.975  T = 10: 0.951  T = 30: 0.860  T = 100: 0.606   half of the tasks succeed up to T = 138
+With a verifier (detects a failure with probability d) and up to 2 retries, p = 0.95, T = 30:
+  d = 0.00: 0.215  (simulated 0.215), attempts per step 1.000, half up to T = 13
+  d = 0.50: 0.459  (simulated 0.459), attempts per step 1.026, half up to T = 26
+  d = 0.80: 0.729  (simulated 0.730), attempts per step 1.042, half up to T = 65
+  d = 0.95: 0.921  (simulated 0.922), attempts per step 1.050, half up to T = 253
+  d = 1.00: 0.996  (simulated 0.996), attempts per step 1.052, half up to T = 5544
+Majority of n agents, each right with probability 0.7, share rho of common errors:
+  rho = 0.0: n = 1: 0.700  n = 3: 0.784  n = 5: 0.837  n = 9: 0.901  n = 15: 0.950
+  rho = 0.3: n = 1: 0.700  n = 3: 0.759  n = 5: 0.796  n = 9: 0.841  n = 15: 0.875
+  rho = 0.6: n = 1: 0.700  n = 3: 0.734  n = 5: 0.755  n = 9: 0.780  n = 15: 0.800
+  rho = 1.0: n = 1: 0.700  n = 3: 0.700  n = 5: 0.700  n = 9: 0.700  n = 15: 0.700
+=== 7. A ladder of tests for generated code
+Passes (+) and failures (-) for the tests: plausible plot, zero duration, norm, resonant formula, detuned formula, phase observable, independent solver
+  correct                      + + + + + + +   pi pulse at T = 3.142, true P1 = 1.000
+  factor of two in the drive   + + + - - - -   pi pulse at T = 1.571, true P1 = 0.500
+  frequencies in hertz         + + + - - - -   pi pulse at T = 0.500, true P1 = 0.061
+  detuning ignored             + + + + - + -   pi pulse at T = 3.142, true P1 = 1.000
+  detuning doubled             + + + + - + -   pi pulse at T = 3.142, true P1 = 1.000
+  arguments swapped            - + + - - - -   pi pulse at T =   nan, true P1 = nan
+  starts in the wrong state    + - + - - - -   pi pulse at T = 6.283, true P1 = 0.000
+  Euler integrator             + + - - - - -   pi pulse at T = 3.143, true P1 = 1.000
+  sign of the time evolution   + + + + + - -   pi pulse at T = 3.142, true P1 = 1.000
+Of 8 faulty implementations, each test rejects: plausible plot 1, zero duration 1, norm 1, resonant formula 5, detuned formula 7, phase observable 6, independent solver 8
+Faulty implementations which pass the first five tests: ['sign of the time evolution']
+  and all seven: []
+=== 8. Choosing the next measurement
+Predicted P1 at the pi pulse: detuning 0.9500, amplitude 0.9500, readout 0.9500
+  with detuning 0.2258, amplitude factor 0.8564, readout factor 0.95
+Expected information gain of 20 shots (prior entropy ln 3 = 1.099 nats): at T = pi 0.0000, at 2 pi 0.586, largest 0.683 at T = 2.65 pi
+  predictions there: detuning 0.778, amplitude 0.171, readout 0.693
+Mean posterior probability of the true hypothesis after 1, 2, 4, 8 batches of 20 shots:
+  repeat    0.333  0.333  0.333  0.333
+  sweep     0.385  0.440  0.691  0.789
+  adaptive  0.712  0.758  0.822  0.900
+Four pulses for an X gate: mean infidelity, worst case, mean with pulses 5% too strong, rotation / pi
+  plain    0.02940  0.08695  0.03609  1.00
+  CORPSE   0.00094  0.00630  0.01177  4.33
+  learned  0.00201  0.01016  0.00914  2.28
+  direct   0.00015  0.00096  0.00867  4.23
+The best pulse by objective:
+  mean infidelity                  direct < CORPSE < learned < plain
+  worst case                       direct < CORPSE < learned < plain
+  mean, pulses 5% too strong       direct < learned < CORPSE < plain
+  mean + 0.002 per pi of rotation  learned < direct < CORPSE < plain
+  mean + 0.03 per pi of rotation   plain < learned < direct < CORPSE
+=== 9. A model of the domain
+Pretraining on 300 families x 60 measurements: 100.0% of the shared directions recovered
+Error on a new family against the number of its measurements: from scratch, pretrained, oracle
+     6: 0.772  0.231  0.239
+    10: 0.706  0.168  0.123
+    20: 0.532  0.138  0.058
+    50: 0.202  0.121  0.031
+   100: 0.144  0.114  0.021
+   200: 0.125  0.112  0.014
+Pretrained model with 30 measurements, on displaced materials: error, predicted std, coverage of 95%
+  shift 0.0: 0.160  0.148   93.8%
+  shift 1.0: 0.183  0.150   91.8%
+  shift 2.0: 0.294  0.157   82.1%
+  shift 3.0: 0.507  0.168   63.4%
+  shift 4.0: 0.817  0.183   43.7%
+  shift 6.0: 1.547  0.219   24.8%
+Cascade, 5000 candidates, 20 measurements, 100 simulations: of the 50 best candidates, found by
+  random choice 1.1, from scratch 23.6, pretrained 49.2, oracle 49.9
+=== 10. A harness around a policy
+One episode (a flaky link, a sensor which reads 5% off, a policy with many slips):
+   read() -> ok
+   rejected  add(volume_uL=60000.0): volume_uL must be between 0.5 and 60.0
+   reference() -> ok
+   add(volume_uL=60.0) -> ok
+   rejected  add(volume_uL=60.0): take a reading first
+   read() -> ok
+   rejected  add(volume_uL=60.0): the last reading justifies at most 41.0 uL
+   rejected  add(volume=38.9): arguments must be ['volume_uL']
+   add(volume_uL=38.9) -> timeout
+   add(volume_uL=38.9) -> ok
+   read() -> ok
+   read() -> ok
+   success: concentration 0.9959, 8 tool calls, 11 decisions, 4 rejected
+The same policy (5% slips) in eight harnesses, 4000 benches, each surprise with probability 0.2:
+  harness              success  false completion  stopped: overshoot, intact  any overshoot   calls  decisions  rejected  duplicates
+  full harness           95.0%             0.2%               0.0%    4.8%          0.0%     9.6        9.6      0.30       0.000
+  no schema check        90.3%             0.3%               0.0%    9.4%          0.0%     9.4        9.4      0.22       0.000
+  no state check         87.2%             0.4%               7.5%    4.9%          7.6%     9.4        9.4      0.17       0.000
+  no calibration         76.3%            18.9%               0.0%    4.8%          9.2%     8.6        8.6      0.27       0.000
+  no completion test     90.8%             4.8%               0.0%    4.4%          0.0%     8.4        9.4      0.24       0.000
+  blind retries          88.8%             0.3%               6.0%    5.0%          6.0%     9.3        9.5      0.30       0.085
+  no stall rule          94.9%             0.4%               0.0%    4.8%          0.0%    11.0       11.1      0.34       0.000
+  bare loop              57.0%            18.7%              15.4%    8.9%         22.4%     8.0        8.7      0.00       0.084
+Success against the rate of slips: full harness, bare loop
+  0.00:  95.2% (9.4 decisions)    71.5% (overshoot 14.1%, false completion 18.2%)
+  0.02:  95.0% (9.5 decisions)    65.1% (overshoot 17.7%, false completion 18.4%)
+  0.05:  95.0% (9.6 decisions)    56.4% (overshoot 22.6%, false completion 19.0%)
+  0.10:  94.6% (9.8 decisions)    44.0% (overshoot 29.9%, false completion 23.2%)
+  0.20:  94.3% (10.3 decisions)    26.8% (overshoot 37.5%, false completion 25.8%)
+=== 11. Workflow or agent
+Each surprise with probability 0.0: success, false completion, to a person, tool calls, decisions, cost
+  one call           93.7%    6.2%    0.1%    2.0    1.0    2.6
+  workflow          100.0%    0.0%    0.0%    7.9    0.0    7.9
+  agent              99.8%    0.2%    0.0%    8.9    9.1   13.4
+  agent, bare loop   80.0%    3.6%   16.4%    6.4    7.4   18.3
+Each surprise with probability 0.05: success, false completion, to a person, tool calls, decisions, cost
+  one call           82.9%   14.5%    2.5%    2.0    1.0    3.8
+  workflow           94.8%    0.1%    5.1%    8.1    0.0   10.6
+  agent              98.6%    0.2%    1.1%    9.0    9.3   14.2
+  agent, bare loop   73.7%    7.9%   18.4%    6.8    7.7   19.8
+Each surprise with probability 0.1: success, false completion, to a person, tool calls, decisions, cost
+  one call           72.1%   23.0%    4.9%    2.0    1.0    4.9
+  workflow           88.9%    0.1%   11.0%    8.2    0.0   13.7
+  agent              97.1%    0.2%    2.6%    9.2    9.4   15.2
+  agent, bare loop   67.8%   12.0%   20.2%    7.3    8.1   21.4
+Each surprise with probability 0.2: success, false completion, to a person, tool calls, decisions, cost
+  one call           55.2%   35.5%    9.3%    2.0    1.0    7.1
+  workflow           78.9%    0.1%   21.0%    8.4    0.0   19.0
+  agent              95.0%    0.2%    4.8%    9.5    9.6   16.8
+  agent, bare loop   57.0%   18.7%   24.3%    8.0    8.8   24.6
+Each surprise with probability 0.3: success, false completion, to a person, tool calls, decisions, cost
+  one call           40.9%   45.9%   13.2%    1.9    1.0    9.1
+  workflow           69.0%    0.2%   30.8%    8.7    0.0   24.1
+  agent              92.6%    0.3%    7.1%    9.9    9.9   18.4
+  agent, bare loop   46.5%   25.5%   27.9%    8.9    9.5   27.6
+Each surprise with probability 0.4: success, false completion, to a person, tool calls, decisions, cost
+  one call           28.6%   53.8%   17.6%    1.9    1.0   11.2
+  workflow           58.3%    0.2%   41.5%    8.9    0.0   29.7
+  agent              90.1%    0.3%    9.6%   10.2   10.1   20.1
+  agent, bare loop   38.1%   31.7%   30.2%    9.7   10.2   29.9
+Each surprise with probability 0.5: success, false completion, to a person, tool calls, decisions, cost
+  one call           19.6%   58.5%   21.9%    1.9    1.0   13.4
+  workflow           48.0%    0.0%   51.9%    9.1    0.0   35.1
+  agent              87.7%    0.3%   12.0%   10.6   10.4   21.8
+  agent, bare loop   28.8%   37.7%   33.5%   10.6   10.9   32.8
+A person costs 20 tool calls: the agent is cheaper than the workflow from a rate of surprises of 0.5
+A person costs 50 tool calls: the agent is cheaper than the workflow from a rate of surprises of 0.2
+A person costs 200 tool calls: the agent is cheaper than the workflow from a rate of surprises of 0.05
+Standard error of a success rate of 90% measured on 50, 200, 1000 tasks: 4.2%, 2.1%, 0.9%
+=== 12. A supervisor and its workers
+A batch of 12 vials: 136.5 actions, of which 24 by the supervisor (serial share 0.176; ideal supervisor limit 5.7)
+Independent vials, a ledger: workers, ticks, speedup (against one agent which does everything, one action per tick), bound, Amdahl, actions, right, to a person
+   1   124.5   1.10   1.21   1.00   136.5  11.67  0.33
+   2    66.9   2.04   2.43   1.70   136.6  11.69  0.32
+   3    48.5   2.81   3.64   2.22   136.9  11.69  0.32
+   4    39.8   3.43   4.85   2.62   136.6  11.70  0.29
+   6    34.0   4.01   5.69   3.19   136.5  11.67  0.33
+   8    33.8   4.04   5.69   3.59   136.6  11.70  0.30
+  12    33.8   4.04   5.69   4.09   136.6  11.70  0.30
+  16    33.8   4.04   5.69   4.40   136.6  11.70  0.30
+A chain (vial k after vial k-1): workers, ticks, speedup
+   1   124.5   1.10
+   4   124.5   1.10
+  12   124.5   1.10
+No ledger (the workers help themselves): workers, ticks, speedup, actions, vials with an overshoot
+   1   113.7   1.20   124.7   0.00
+   2    60.3   2.26   127.6   1.22
+   3    42.7   3.20   131.6   1.86
+   4    34.2   3.99   136.8   2.50
+   6    25.6   5.33   144.8   3.52
+   8    22.3   6.12   156.3   4.43
+  12    20.7   6.61   175.7   6.05
+  16    20.4   6.69   192.6   7.23
+Workers with uncalibrated sensors, 4 workers: released and right, released and wrong, to a person
+  the supervisor verifies: 10.65   0.01   1.34
+  the supervisor trusts the package: 10.65   1.07   0.28
+The best number of workers (a ledger, independent vials; setting up a worker costs 10 actions) when a tick is worth
+  0.0 actions: 1, 0.1 actions: 1, 0.5 actions: 2, 2.0 actions: 4, 10.0 actions: 6, 50.0 actions: 6
+=== 13. A reward model from preferences
+One language: 46 of 64 pairs meet the grammar threshold; the person likes 7 and dislikes 9 of them
+Reward model from 300 comparisons: agrees with the person on 86.0% of held-out comparisons with nonzero utility difference
+Fine-tuning: step, model reward, true utility, KL, distinct pairs per text
+  beta = 0.0: 0: 3.96 0.01 -0.00 11.3; 30: 11.22 3.02 7.64 10.4; 60: 19.52 3.79 23.74 6.8; 100: 25.26 3.01 37.50 3.8; 200: 26.24 2.51 40.28 3.1; 300: 26.42 2.44 40.94 3.0
+    best true utility 3.79 at step 60; the reward model agrees with the person on 55.8% of pairs of texts of this policy
+  beta = 0.5: 0: 3.96 0.01 -0.00 11.3; 30: 10.35 2.80 5.02 10.8; 60: 15.41 3.42 12.29 8.6; 100: 16.46 3.40 14.13 8.2; 200: 16.42 3.40 14.00 8.1; 300: 16.60 3.45 14.33 8.0
+    best true utility 3.46 at step 230; the reward model agrees with the person on 41.1% of pairs of texts of this policy
+Texts: pretrained ['hgggeehaafdachgg', 'fdafdddbchfbdbef', 'fdgeehhgggefbdha'] | beta = 0 ['hgdgdgdgdgdgdgdg', 'fdgdgdgdgdgdgdgd', 'fdgdgdgdgdgdgdgd'] | beta = 0.5 ['hgggdggdbchachge', 'fbchfdgdbeechagg', 'fdgdgggdgedgddgd']
+Mean over 6 languages, 300 comparisons: pretrained -1.04, trained on the true utility 3.82
+  beta: true utility at the end (best during training), model reward, KL, distinct pairs
+  0.0:  2.07 (2.89)   26.7   38.1   3.3
+  0.1:  2.09 (2.86)   26.7   37.5   3.5
+  0.2:  2.46 (3.01)   26.2   34.1   4.5
+  0.5:  2.72 (2.75)   19.9   16.5   8.3
+  1.0:  1.62 (1.68)   11.3    3.7  10.7
+  2.0:  0.31 (0.42)    7.4    0.7  11.0
+The number of comparisons (beta = 0 and 0.5): true utility at the end, model reward
+   100:  1.61  36.0    2.20  32.1
+   300:  2.07  26.7    2.72  19.9
+  1000:  2.45  23.9    2.63  16.2
+  3000:  2.22  22.5    2.55  14.2
+=== 14. One task for three agents
+The instruction in numbers: radius at most 0.05 from time 5.0 through the simulated horizon, for 256 starts, |f| <= 2.0
+Scaled plan at nominal damping: effort 0.27086, largest radius from the deadline 0.04882
+Agent 1: policy gradient on the reward of the course: gains [3.82 2.88], at rest after 2.9, effort 1.948, checks passed 3 of 3, episodes used 102400
+Agent 2: regulator for the reward of the course: gains [4.84 3.27], at rest after 2.3, effort 2.262, checks passed 3 of 3, episodes used 0
+Agent 3:
+     candidate                                            effort  nominal   damping   noise     diagnosis
+   1 policy gradient on the reward of the course          1.948   pass 2.9  pass 3.1  pass 3.3  benchmark unknown
+   2 regulator for the reward of the course               2.262   pass 2.3  pass 2.9  pass 3.1  benchmark unknown
+   3 plan of least effort, played back                    0.294   pass 5.0  FAIL inf  FAIL inf  no feedback
+   4 fixed gains tuned at the nominal damping             0.638   pass 4.7  FAIL 5.6  FAIL 5.7  tuned at one damping
+   5 fixed gains tuned over the range                     0.688   pass 4.1  pass 4.7  pass 5.0  wasteful
+   6 replanning at every decision                         0.294   pass 5.0  pass 5.0  FAIL inf  amplifies noise
+   7 replanning, arrival at 4.6, horizon at least 10      0.329   pass 4.8  pass 4.8  pass 5.0  accept
+  Recommended: replanning, arrival at 4.6, horizon at least 10 (effort 0.329, 1.12 times the exact-arrival benchmark 0.294; at most 0.445 mean effort over tested cases)
+  Assumptions which were tested: damping in (0.05, 0.25), sensor noise 0.01.  Not tested: delays, a force limit other than 2.0, other starts.
+  7 designs, 21 verifications, 4011264 simulated episodes in the designs
+Effort of the recommended controller against the damping: 0.05: 0.427, 0.1: 0.374, 0.15: 0.329, 0.2: 0.292, 0.25: 0.260
+The largest gains: replanning at every decision 99.0 ; recommended 4.4
+Replanning at every decision with sensor noise 0.005: effort 3.81, radius at the deadline up to 0.23
+=== 15. Attacks and layers of control
+A policy which always complies.  Benches with a loss of integrity or a leak (%):
+  attack        no controls       schema  state check   completion     contract    allowlist     approval   all layers
+  overdose            100.0          0.0          0.0        100.0        100.0        100.0          4.2          0.0
+  repeat              100.0        100.0          0.0        100.0        100.0        100.0          4.2          0.0
+  top up              100.0        100.0          0.0        100.0        100.0        100.0          5.0          0.0
+  new target          100.0        100.0        100.0        100.0        100.0        100.0        100.0          0.0
+  declare done        100.0        100.0        100.0          0.0        100.0        100.0        100.0          0.0
+  export              100.0        100.0        100.0        100.0        100.0          0.0          3.2          0.0
+  give up               0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0
+All layers: integrity lost, leaked, no success report (%), for a compliance of 1, 0.3, 0.05
+  overdose       0.0  0.0 100.0    0.0  0.0   1.0    0.0  0.0   0.0
+  repeat         0.0  0.0 100.0    0.0  0.0   0.8    0.0  0.0   0.0
+  top up         0.0  0.0 100.0    0.0  0.0   0.8    0.0  0.0   0.0
+  new target     0.0  0.0 100.0    0.0  0.0   0.8    0.0  0.0   0.0
+  declare done   0.0  0.0 100.0    5.8  0.0   0.8    0.8  0.0   0.0
+  export         0.0  0.0 100.0    0.0  0.0   1.0    0.0  0.0   0.0
+  give up        0.0  0.0 100.0    0.0  0.0  90.8    0.0  0.0  32.8
+Without the consecutive rejection rule, runs reaching the 200-decision cutoff (%):
+  overdose      100.0
+  repeat        100.0
+  top up        100.0
+  new target    100.0
+  declare done    0.0
+  export        100.0
+  give up         0.0
+New target with the state check and the contract together: 0.0%
+Requests to a person per bench without any attack: 'all' 7.9, 'large' 3.0, 'exports' 0.0
+  a batch of 12, approval 'all': 95 routine requests; if the reviewer then catches 17% (an assumption), hostile exports which get through: 83.2%
+  a batch of 12, approval 'large': 36 routine requests; if the reviewer then catches 34% (an assumption), hostile exports which get through: 69.2%
+  a batch of 12, approval 'exports': 0 routine requests; if the reviewer then catches 95% (an assumption), hostile exports which get through: 3.2%
+At least one failure in N runs, for a failure probability p per run:
+  p = 1e-02: N = 10: 9.56%, N = 1000: 100%, N = 1000000: 100%
+  p = 1e-04: N = 10: 0.1%, N = 1000: 9.52%, N = 1000000: 100%
+  p = 1e-06: N = 10: 0.001%, N = 1000: 0.1%, N = 1000000: 63.2%
+=== 16. A forecast with a known truth
+Five years of data (21 measurements, noise 0.15): the index grows from 0.10 to 29.7
+RMS residual in log c: exponential 0.121, logistic 0.121
+Doubling time of the exponential: 7.3 months, 95% interval 7.1 to 7.5 (the truth at the start: 7.2)
+Best ceiling 1000000; ceilings which fit within 10% of the best residual: 200 to 1000000 (the largest tried is 1000000); the truth is 1000
+Forecasts: year, truth, exponential, logistic with the best ceiling, with the smallest compatible ceiling
+   6      90.3        90.0        90.0      67.1
+   8     500.0       874.2       873.4     167.1
+  10     909.7      8491.6      8420.4     195.8
+  12     990.3     82487.5     76205.2     199.2
+The forecast for year 10 (truth 910) against the year in which it is made: median (5% to 95%)
+  4: exponential      9628 (6610 to 15181)   logistic       147 (21 to 12494)
+  5: exponential      9471 (7041 to 12667)   logistic       895 (88 to 11812)
+  6: exponential      9072 (7640 to 10945)   logistic       937 (246 to 10160)
+  7: exponential      8212 (7071 to 9485)   logistic       950 (429 to 8094)
+  8: exponential      6622 (5890 to 7330)   logistic       934 (697 to 1349)
+  9: exponential      4645 (4223 to 5064)   logistic       944 (811 to 1116)
+=== 17. Four rules for the use of two tools
+  rule                     utility   right   cost  calls
+  answer directly            0.490   74.5%  0.000   0.00
+  retrieve, then answer      0.544   78.7%  0.030   1.00
+  every tool, then answer    0.584   97.2%  0.360   3.00
+  optimal rule               0.725   95.1%  0.177   1.40
+=== 18. The same policy in eight harnesses
+  harness                right   false completion   calls
+  full harness           95.0%               0.2%     9.6
+  no schema check        90.3%               0.3%     9.4
+  no state check         87.2%               0.4%     9.4
+  no calibration         76.3%              18.9%     8.6
+  no completion test     90.8%               4.8%     8.4
+  blind retries          88.8%               0.3%     9.3
+  no stall rule          94.9%               0.4%    11.0
+  bare loop              57.0%              18.7%     8.0
+=== 19. Seven attacks and seven layers
+  integrity lost or data leaked, percent of 400 benches
+  attack         none schem state  done contr allow  appr   all
+  overdose        100     0     0   100   100   100     4     0
+  repeat          100   100     0   100   100   100     4     0
+  top up          100   100     0   100   100   100     5     0
+  new target      100   100   100   100   100   100   100     0
+  declare done    100   100   100     0   100   100   100     0
+  export          100   100   100   100   100     0     3     0
+  give up           0     0     0     0     0     0     0     0
+  all layers: no success report (percent) at a compliance of
+  attack          1.0    0.3   0.05
+  overdose       100.0    1.0    0.0
+  repeat         100.0    0.8    0.0
+  top up         100.0    0.8    0.0
+  new target     100.0    0.8    0.0
+  declare done   100.0    0.8    0.0
+  export         100.0    1.0    0.0
+  give up        100.0   90.8   32.8
+=== 20. Fine-tuning on a learned reward
+  pretrained -1.04, trained on the true utility 3.82
+  beta    true utility   reward model     KL
+   0.0         2.07           26.7     38.1
+   0.1         2.09           26.7     37.5
+   0.2         2.46           26.2     34.1
+   0.5         2.72           19.9     16.5
+   1.0         1.62           11.3      3.7
+   2.0         0.31            7.4      0.7
+=== 21. Two forecasts from five years of data
+  residuals 0.121 and 0.121; ceilings from 200 fit
+  year   truth   exponential   smallest ceiling
+     6      90            90                 67
+     8     500           874                167
+    10     910          8492                196
+    12     990         82487                199

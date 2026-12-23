@@ -1,0 +1,78 @@
+=== 1. width and weight penalty, without the test set ===
+  target: binding energy minus the liquid drop; seven inputs;
+  two hidden layers; validation rms error in MeV on a random
+  fifth of the training nuclei and on its peeled edge
+   width   lambda    random   peeled
+      32    0e+00     0.325    0.778
+      32    1e-05     0.308    0.733
+      32    1e-04     0.280    0.711
+      32    1e-03     0.381    0.831
+      64    0e+00     0.434    1.010
+      64    1e-05     0.358    0.961
+      64    1e-04     0.273    0.849
+      64    1e-03     0.385    0.846
+  chosen on the peeled edge: width 32, lambda 1e-04
+  the random fifth would choose: width 64, lambda 1e-04
+
+=== 2. three networks, 8 random initialisations each ===
+  rms error in MeV; one network (mean over the eight), and
+  the average of the eight predictions
+   inputs       target        train    test    edge
+   N, Z         BE            5.871   6.114  17.519   single
+                              5.860   6.102  17.502   average
+   N, Z         residual      0.602   0.615   1.311   single
+                              0.582   0.592   1.246   average
+   7 features   residual      0.197   0.317   0.913   single
+                              0.189   0.308   0.883   average
+
+=== 3. the spread of the eight as an error bar ===
+   nuclei    mean spread  rms error  within 2 spreads
+   test           0.065      0.308          0.54
+   edge           0.195      0.883          0.51
+
+=== 4. all methods on the same nuclei ===
+  rms error in MeV.  The first four are linear in their terms,
+  the next three learn the binding energy from N and Z, the
+  last four learn the residual of the liquid drop.
+   method                      train    test    edge
+   liquid drop, 5 terms        2.706   2.886   4.419
+   least squares, 19 terms     1.035   1.136   3.754
+   Ridge, 19 terms             1.062   1.130   1.907
+   Lasso, 19 terms             1.065   1.128   1.948
+   random forest on BE         1.131   3.572  13.307
+   gradient boosting on BE     0.142   1.453   8.529
+   network on BE               5.860   6.102  17.502
+   4 nearest neighbours        0.375   0.466   2.135
+   random forest               0.191   0.440   2.018
+   gradient boosting           0.113   0.294   0.920
+   network                     0.189   0.308   0.883
+  edge nuclei by steps beyond the last training isotope
+   method                     1 step 2 steps 3 steps
+   liquid drop, 5 terms         3.85    4.36    4.97
+   least squares, 19 terms      1.57    2.37    5.85
+   Ridge, 19 terms              1.57    1.84    2.25
+   Lasso, 19 terms              1.59    1.88    2.30
+   random forest on BE          6.76   12.04   18.46
+   gradient boosting on BE      4.31    7.65   11.88
+   network on BE               13.22   16.82   21.48
+   4 nearest neighbours         1.30    1.99    2.83
+   random forest                1.14    1.87    2.73
+   gradient boosting            0.50    0.76    1.31
+   network                      0.65    0.86    1.08
+  best three on the test nuclei:
+    gradient boosting; network; random forest
+  best three on the edge nuclei:
+    network; gradient boosting; Ridge, 19 terms
+
+=== 5. tin, beyond the last measured isotope ===
+  measured tin isotopes: N = 50 to 85
+  predicted binding energy minus the liquid drop, MeV
+     N  measured   Ridge  forest  boosting  network   +-
+    60      1.13    1.14    0.91      1.20     1.18 0.07
+    70      0.06    0.78   -0.10     -0.02     0.08 0.05
+    82     13.81    9.44   12.78     13.81    13.58 0.09
+    88         -    6.38    4.74      7.82     7.75 0.58
+    90         -    5.19    2.80      6.32     5.91 0.79
+    95         -    1.62    0.77      4.47     2.27 1.53
+   100         -   -2.85    0.29      2.39     0.57 2.13
+   110         -  -12.95   -0.03     -0.45    -0.09 2.51

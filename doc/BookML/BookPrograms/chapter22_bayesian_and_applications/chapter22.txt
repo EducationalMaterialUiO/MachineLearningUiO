@@ -1,0 +1,255 @@
+=== 1. Beliefs and bandits
+Ten observations with 7 successes, three priors:
+  uniform Beta(1, 1)     mean 0.667, std 0.131, 95% interval [0.390, 0.891]
+  optimistic Beta(8, 2)  mean 0.750, std 0.094, 95% interval [0.544, 0.909]
+  skeptical Beta(2, 8)   mean 0.450, std 0.109, 95% interval [0.244, 0.665]
+  uniform prior,  100 observations with 70% successes: std 0.0453
+  uniform prior, 1000 observations with 70% successes: std 0.0145
+Five arms [0.15 0.3  0.45 0.55 0.6 ]: Lai-Robbins constant c = 15.67
+Regret after 100, 1000 and 5000 rounds, mean of 1000 runs; the share of
+the pulls on the best arm; the largest regret of a single run
+  greedy         5.7    39.8   188.1    52.0%    1498.5
+  eps-greedy     6.9    39.6   141.4    75.5%     537.6
+  ucb1          12.7    70.3   175.7    66.2%     242.2
+  bayes-ucb      7.9    29.1    55.6    86.5%     287.8
+  thompson       9.1    30.8    51.5    87.7%     289.5
+  c ln T        72.2   108.3   133.5
+greedy: 48% of runs pulled a suboptimal arm most often
+=== 2. Calibrating a pulse
+Best excitation probability: 0.9551 to 0.9795 over the prior;
+  for Omega = 2.0 the best pulse length is 1.5 (pi / Omega = 1.571), p = 0.9686;
+  with the pulse length for Omega = 2.0 on a device with Omega = 1.6: p = 0.847
+Excess failure probability summed over shots (pseudo-regret), mean of
+1000 devices, after 100, 340, 1000 shots; largest single device
+  sweep, 20 shots each     22.1   77.2   90.7    210.8
+  sweep, 5 shots each      20.3   35.3   76.7    522.5
+  Thompson, 17 arms        11.1   19.3   30.8     64.0
+  Thompson, model           2.5    4.5    7.2     27.2   std of Omega after 100 shots 0.104
+  greedy, model             2.3    5.6   12.4     69.0   std of Omega after 100 shots 0.170
+=== 3. Posterior sampling on the frozen lake
+Best probability of reaching the goal in 100 steps (known model): 0.7442
+Share of successful episodes in episodes 1-100, 101-300, 301-1000, and
+the shortfall (best probability minus success, summed over 1000 episodes);
+mean of 20 seeds, with the smallest and largest regret
+  posterior sampling  0.421  0.691  0.728   regret   54.5  (31, 85)
+  posterior mean      0.484  0.580  0.607   regret  154.5  (6, 532)
+  Q-learning          0.030  0.049  0.133   regret  638.5  (534, 693)
+  psrl  seed 0: 100% of the pairs (s, a) tried, error of the model 0.234
+  mean  seed 0: 59% of the pairs (s, a) tried, error of the model 0.371
+=== 4. Beliefs as states
+Sensing before committing (sensor correct with probability 0.76, cost 0.08):
+  Reading budget 0: value at b = 0.5 is 0.000 (left); sensing grid points none
+  Reading budget 1: value at b = 0.5 is 0.440 (sense); sensing grid points [0.2805, 0.7195]
+  Reading budget 2: value at b = 0.5 is 0.440 (sense); sensing grid points [0.1745, 0.8255]
+  Reading budget 3: value at b = 0.5 is 0.521 (sense); sensing grid points [0.1600, 0.8400]
+  net gain from allowing three readings at b = 0.5: 0.521
+  net gain from allowing three readings at b = 0.7: 0.162
+  net gain from allowing three readings at b = 0.9: 0.000
+  cost 0.02: sensing grid points with 3 readings [0.0610, 0.9390]
+  cost 0.2: sensing grid points with 3 readings [0.3115, 0.6885]
+  cost 0.3: sensing grid points with 3 readings [0.3905, 0.6095]
+The Bayes-adaptive bandit, two arms, uniform priors.  Bayesian regret
+(expected successes of knowing the best arm, 2T/3, minus those of the rule):
+  T =  20 (10626 belief states): optimal 0.902, greedy 0.968, thompson 1.42 (0.01), bayes-ucb 0.96 (0.01), ucb1 1.82 (0.01)
+    untried arm against an arm with n pulls: largest posterior mean of the
+    tested arm at which the optimal rule still pulls the untried one: n = 2: 0.500, n = 10: 0.667
+  T = 100 (4598126 belief states): optimal 1.748, greedy 2.691, thompson 2.82 (0.02), bayes-ucb 2.06 (0.01), ucb1 5.60 (0.02)
+    untried arm against an arm with n pulls: largest posterior mean of the
+    tested arm at which the optimal rule still pulls the untried one: n = 2: 0.500, n = 10: 0.750, n = 30: 0.812
+  T = 300 (348881876 belief states): optimal 2.566, greedy 6.472, thompson 4.09 (0.03), bayes-ucb 3.29 (0.02), ucb1 10.85 (0.03)
+  T = 100, first pull done on arm 1: Q(arm 1) - Q(arm 2) after a success +0.071, after a failure -0.117
+=== 5. A corridor with an uncertain jump
+Walking only: score 0.720. First discounted jump on the probability grid at p = 0.738; the prior mean is 0.5.
+World with p = 0.85: score with p known 0.779
+  method       mean score, episodes 1-20 and 21-200; failed jumps in 200
+              episodes (mean, largest); runs which never jumped; final belief
+  mean       0.720  0.720      0.0     0   100%   0.500
+  sampling   0.747  0.776    101.9   135     0%   0.843
+  optimism   0.772  0.780    116.6   164     0%   0.845
+World with p = 0.45: score with p known 0.720
+  method       mean score, episodes 1-20 and 21-200; failed jumps in 200
+              episodes (mean, largest); runs which never jumped; final belief
+  mean       0.720  0.720      0.0     0   100%   0.500
+  sampling   0.642  0.716     14.1    45     0%   0.451
+  optimism   0.627  0.720     11.5    37     0%   0.454
+=== 6. Circuits for three qubits
+Reachable states: 1080; number of states at distance 0, 1, 2, ...:
+   [1, 3, 8, 20, 47, 92, 161, 248, 283, 185, 32]
+GHZ state: 3 gates, ['H0', 'CX01', 'CX12']
+A state at the largest distance: 10 gates, ['H0', 'H1', 'H2', 'S0', 'H0', 'S1', 'H1', 'S2', 'H2', 'CX10']
+Q-learning, 4000 episodes of at most 12 gates, 5 seeds: length of the greedy
+circuit at the end (0: target not reached), first episode with an optimal
+greedy circuit, distinct states seen; random circuits: share which hit, best
+  GHZ      optimum 3: greedy [3, 3, 3, 3, 3], first optimal [5, 51, 21, 37, 21], states [547, 534, 537, 535, 541]; random 5.0%, best 3
+  hardest  optimum 10: greedy [0, 10, 0, 0, 0], first optimal [0, 2429, 3998, 0, 3969], states [1051, 1040, 1062, 1054, 1049]; random 0.0%, best 0
+=== 7. A robust pulse
+Infidelity 1 - F of the X gate, averaged over detunings U[-0.3, 0.3]
+  plain pi pulse         0.02940   at delta = 0.3: 0.08695   total angle 180 degrees
+  CORPSE                 0.00094   at delta = 0.3: 0.00630   total angle 780 degrees
+  direct search          0.00015   angles   59.9  290.5  410.9   phases   180.0     0.0   180.0
+Policy gradient from the plain pulse, 600 updates of 16 pulses, 5 seeds (mean):
+  simulator, delta = 0   0.03101  (0.02934 to 0.03338)
+  randomized detuning    0.03182  (0.02956 to 0.03623)
+  device, 60 trials      0.03049  (0.02898 to 0.03295)
+Policy gradient from 12 random pulses (infidelity at the start 0.85 on average):
+  randomized detuning    sorted: 0.0020 0.0023 0.0276 0.0290 0.0292 0.0306 0.0315 0.0317 0.0332 0.0335 0.0343 0.0424
+      2 of 12 below 0.005; best: angles   60.3  289.1   60.1   phases   -14.7  -165.5   -15.7, total angle 409 degrees
+  device, 60 trials      sorted: 0.0051 0.0079 0.0089 0.0129 0.0290 0.0299 0.0308 0.0322 0.0324 0.0349 0.0350 0.0369
+      0 of 12 below 0.005; best: angles   43.1  278.4   72.5   phases   -32.4  -164.4   -16.4, total angle 394 degrees
+  one run on the device: 576000 shots.  Standard deviation of one fidelity
+  estimate from 60 shots at F = 0.97: 0.027
+A gap between simulator and device: pulses 5% too strong on the device (eps = 0.05)
+  plain pi pulse             simulator 0.02940   device 0.03609
+  CORPSE                     simulator 0.00094   device 0.01177
+  learned in the simulator   simulator 0.00204   device 0.00924
+  fine-tuned on the device,  10 updates (  9600 shots): 0.00466  (0.00328 to 0.00590)
+  fine-tuned on the device,  50 updates ( 48000 shots): 0.00228  (0.00168 to 0.00300)
+  fine-tuned on the device, 200 updates (192000 shots): 0.00214  (0.00173 to 0.00285)
+=== 8. Decoding a repetition code
+Logical failure rate after 30 rounds (p = 0.02), in percent; 100 000 runs,
+Monte Carlo standard error at most 0.16 percentage points (fixed decoder)
+  syndrome error q          0.0   0.02   0.05    0.1    0.2
+  none                    28.50  28.50  28.50  28.50  28.50
+  lookup                   3.40  12.25  25.20  40.47  49.79
+  repeat                   8.57   9.17  10.83  15.44  28.27
+  filter                   3.40   9.09  10.71  13.88  19.47
+  learned, k = 1           3.40  12.25  31.30  40.47  28.50
+  learned, k = 2           3.41  10.75  12.58  14.91  25.27
+  learned, k = 3           3.56   9.37  13.12  17.25  26.76
+  learned, k = 2, sparse   3.40  11.38  15.14  16.68  31.16
+  one unprotected bit, 30 rounds: 35.31%
+Corrections per round at q = 0.05: lookup 0.224, repeat 0.058, filter 0.076
+Learned decoder, k = 2, q = 0.05: action for (previous syndrome, syndrome) if the
+previous action was 'nothing' (0: nothing; 1, 2, 3: flip that qubit; lookup: 0 3 1 2)
+  previous 00: 00 -> 0  01 -> 0  10 -> 0  11 -> 2
+  previous 01: 00 -> 0  01 -> 3  10 -> 0  11 -> 0
+  previous 10: 00 -> 0  01 -> 0  10 -> 1  11 -> 0
+  previous 11: 00 -> 0  01 -> 0  10 -> 0  11 -> 2
+=== 9. A heated rod
+Unrestricted cost 0.06631164, power-bounded cost 0.06726681, KKT residual 2.2e-16, first four powers [4.        4.        4.        3.7865061]
+Cost of an episode and highest temperature (limit 1.05):
+  hold a = 1                     cost 0.1662   peak 0.922
+  clipped LQR, full field    cost 0.0673   peak 1.153
+Surrogate fitted to n episodes of data (20 data sets): cost and peak without filter;
+with the safety filter and a margin of 0, 0.03: cost, highest peak, data sets with the
+limit exceeded
+  n =  1: 0.0674 1.124 | margin 0: 0.0681 1.073 20 of 20 | margin 0.03: 0.0688 1.050  0 of 20
+  n =  2: 0.0674 1.124 | margin 0: 0.0681 1.072 20 of 20 | margin 0.03: 0.0688 1.049  0 of 20
+  n =  5: 0.0674 1.123 | margin 0: 0.0681 1.071 20 of 20 | margin 0.03: 0.0688 1.048  0 of 20
+  n = 20: 0.0673 1.124 | margin 0: 0.0681 1.070 20 of 20 | margin 0.03: 0.0688 1.048  0 of 20
+  margin 0, n = 5: the peak 1.071 is at x = 0.225; the true field at x = 0.2 reaches 1.055
+Model-free search for a constant gain (5 seeds, 40 updates of 16 episodes): cost after
+5, 10, 20, 40 updates; peak at the end; training episodes above the limit (of 640)
+  no constraint        0.0679 0.0673 0.0673 0.0673   peak 1.152   unsafe 579
+  penalty 10           0.1045 0.0830 0.0724 0.0693   peak 1.030   unsafe 48
+  filter, margin 0.03  0.0690 0.0690 0.0689 0.0688   peak 1.048   unsafe 188
+  filter, margin 0.05  0.0697 0.0697 0.0697 0.0696   peak 1.032   unsafe 0
+=== 10. Sampling a free-energy landscape
+Wells at x = [0.175, 0.508, 0.842], free energy [1.0, 0.5, 0.0] kT; barriers of 10.0 kT
+Mean number of steps from the left well to the middle one: 5.83e+05, to the right one: 1.52e+06; budget 80000
+50 runs: wells found (of 3); runs with every relevant bin connected; median error of
+the free energy (kT) from transitions and from a histogram; trajectories started above
+14.0 kT; trajectory at which the third well was found (median)
+  continue  1.12     0%     nan    nan     0%   nan
+  random    2.50    24%    1.32   0.95     4%   310
+  counts    3.00   100%    0.52   1.01    51%   56
+  relevant  3.00   100%    0.56   1.06     5%   64
+The rule 'counts' with a growing budget: error from transitions, from a histogram
+   100 trajectories ( 70% complete): 1.12  0.96
+   200 trajectories (100% complete): 0.76  0.99
+   400 trajectories (100% complete): 0.48  1.01
+   800 trajectories (100% complete): 0.36  1.06
+=== 11. Learning from records
+Probability of recovery: clinicians 0.543, optimal 0.681, never treat 0.367, always high dose 0.521
+  the optimal action for mild, moderate, severe at t = 0: [1, 2, 2]  at the last step: [1, 0, 0]
+1. Value of the optimal policy from 1000 records (200 data sets): mean and standard deviation
+   importance sampling            0.688 +- 1.039
+   weighted importance sampling   0.768 +- 0.161
+   fitted model                   0.680 +- 0.021
+   patients whose record agrees with the policy in every step: 10.5%
+   known behavior probabilities, ordinary IS 0.686 +- 0.964
+2. Offline learning (200 data sets each): true value of the greedy policy, the value
+   its model promised, true value of the pessimistic policy, pairs (s, a) without data
+   n =   30: greedy 0.601 (promised 0.739)   pessimistic 0.612   no data  5%
+   n =  100: greedy 0.623 (promised 0.702)   pessimistic 0.645   no data  0%
+   n =  300: greedy 0.668 (promised 0.685)   pessimistic 0.669   no data  0%
+   n = 1000: greedy 0.679 (promised 0.683)   pessimistic 0.678   no data  0%
+   n = 3000: greedy 0.681 (promised 0.682)   pessimistic 0.681   no data  0%
+3. Hidden frailty (30% of the patients), 200 000 records. The clinicians achieve 0.448.
+   Value of a policy according to the records, fitted to randomized actions, and true:
+   always no treatment        0.335  0.306  0.303
+   always low dose            0.481  0.467  0.462
+   always high dose           0.281  0.411  0.416
+   learned from the records   0.513  0.516  0.513
+   learned from a trial       0.491  0.563  0.557
+   learned from the records, t = 0: [0, 1, 2]   from the trial: [1, 2, 2]
+=== 12. Five arms: regret after 5000 rounds
+  rule         mean regret   largest   on the best arm
+  greedy            188.1    1498.5        52.0%
+  eps-greedy        141.4     537.6        75.5%
+  ucb1              175.7     242.2        66.2%
+  bayes-ucb          55.6     287.8        86.5%
+  thompson           51.5     289.5        87.7%
+  Lai-Robbins constant 15.67, c ln T = 133.5
+=== 13. Calibration: regret after 1000 shots
+  sweep, 20 shots each           90.7
+  Thompson, 17 arms              30.8
+  greedy, model                  12.4   std of Omega 0.113
+  Thompson, model                 7.2   std of Omega 0.050
+=== 14. Frozen lake with unknown transitions
+  best probability of success 0.744
+  method               success, 301-1000   regret
+  posterior sampling               0.728     54.5
+  posterior mean                   0.607    154.5
+  Q-learning                       0.133    638.5
+=== 15. Decoders: failures in percent after 30 rounds
+  syndrome error    0.0   0.02   0.05    0.1    0.2
+  none             28.5   28.5   28.5   28.5   28.5
+  lookup            3.4   12.3   25.2   40.5   49.8
+  repeat            8.6    9.2   10.8   15.4   28.3
+  filter            3.4    9.1   10.7   13.9   19.5
+  learned           3.4   10.7   12.6   14.9   25.3
+=== 16. An ensemble of Q-networks
+Ensembles of 5 Q-networks: return of the greedy policy of the mean on the
+test starts; then, against the interpolated grid values at t = 0: RMS error,
+bias, spread of the members, and how often |error| < 2 spreads
+  sample  120 batches: -0.515  (-0.511, -0.517, -0.516)
+      inside   RMS error 0.138, bias +0.091, spread 0.053, covered 29% (2%, 11%, 73%)
+      outside  RMS error 0.342, bias +0.226, spread 0.162, covered 61% (53%, 50%, 80%)
+  sample  600 batches: -0.498  (-0.503, -0.497, -0.493)
+      inside   RMS error 0.009, bias +0.000, spread 0.019, covered 100% (100%, 100%, 100%)
+      outside  RMS error 0.309, bias +0.199, spread 0.100, covered 54% (100%, 50%, 13%)
+  ucb     120 batches: -0.639  (-0.613, -0.789, -0.515)
+      inside   RMS error 0.319, bias +0.309, spread 0.158, covered 44% (91%, 40%, 0%)
+      outside  RMS error 0.492, bias +0.181, spread 0.369, covered 73% (93%, 100%, 28%)
+=== 17. Circuits, pulses, the rod, the records
+Q-learning by distance of the target: targets, optimal circuit found, a longer
+circuit found, target not reached by the greedy policy
+  distance  1:  3  3  0  0
+  distance  2:  8  8  0  0
+  distance  3:  8  8  0  0
+  distance  4:  8  7  1  0
+  distance  5:  8  7  1  0
+  distance  6:  8  6  2  0
+  distance  7:  8  4  4  0
+  distance  8:  8  7  1  0
+  distance  9:  8  3  4  1
+  distance 10:  8  0  0  8
+  pulses from 12 random starts, infidelity: 0.0020 0.0023 0.0276 0.0290 0.0292 0.0306 0.0315 0.0317 0.0332 0.0335 0.0343 0.0424
+  the rod: cost, highest temperature, largest power
+    hold                 0.1662  0.922  1.00
+    reference            0.0673  1.153  4.00
+    surrogate            0.0673  1.125  4.00
+    filter, margin 0     0.0681  1.071  4.00
+    filter, margin 0.03  0.0688  1.048  4.00
+    search, no constraint : cost after 80, 160, 640 episodes 0.0679 0.0673 0.0673; peak 1.152; unsafe episodes 579
+    search, penalty       : cost after 80, 160, 640 episodes 0.1045 0.0830 0.0693; peak 1.030; unsafe episodes 48
+    search, filter        : cost after 80, 160, 640 episodes 0.0697 0.0697 0.0696; peak 1.032; unsafe episodes 0
+  importance sampling: 12% of 200 estimates outside [0, 1], median 0.498
+=== 18. The Bayes-adaptive bandit: Bayesian regret
+  rounds T       10     20     50    100    200    300
+  optimal     0.645  0.902  1.337  1.748  2.239  2.566
+  greedy      0.661  0.968  1.672  2.691  4.606  6.472
+  thompson    0.975  1.424  2.156  2.818  3.589  4.087
+  bayes-ucb   0.661  0.957  1.502  2.056  2.783  3.291
+  ucb1        1.073  1.819  3.533  5.601  8.589 10.845

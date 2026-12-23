@@ -1,0 +1,74 @@
+=== 1. the data ===
+  360 training and 40 validation runs of 201 frames,
+  interval 0.05; test run of 601 frames (t = 0 to 30)
+  rms error per coordinate of the next frame, validation runs
+    x_(n+1) = x_n                    4.91e-03
+    x_(n+1) = 2 x_n - x_(n-1)        1.53e-03
+  force at the start of the test run: |F - F_harm| / |F| = 0.29
+
+=== 2. a linear recurrence with two delays ===
+  one-step rms error, validation     7.91e-04
+  free rollout of the test run, rms distance
+        t=1     t=5    t=10    t=20    t=30
+    2.6e-02 4.3e-02 2.9e-02 3.5e-02 4.2e-02
+
+=== 3. a gated recurrent unit on positions ===
+  128 hidden units, trained on windows of 40 frames
+  one-step rms error, validation,
+    predictions 11 and later         5.58e-04
+  linear readout of central velocities from n = 10 (R^2)
+    from the positions x_n alone       -0.034
+    from the hidden state h_n          0.974
+  free rollout after 10 true frames, rms distance
+        t=1     t=5    t=10    t=20    t=30
+    6.2e-03 2.1e-02 3.6e-02 8.7e-01 7.7e+00
+
+=== 4. the Verlet recurrence as a cell ===
+  x_(n+1) = 2 x_n - x_(n-1) + dt^2 F(x_n), dt = 0.05:
+  rms error of one step on the validation runs, rms
+  distance to the reference after initialization with
+  first two frames, largest change of estimated Gupta energy
+  force               one step     t=1     t=5    t=30   energy
+  exact force          2.6e-05 5.0e-04 3.1e-03 2.5e-02  2.0e-03
+  network force        2.9e-04 5.7e-03 4.0e-02 1.9e+00  2.5e+03
+
+=== 5. the force as the gradient of a learned energy ===
+  the same cell; the network returns one number, of the 21
+  coordinates or of the 21 distances between the atoms
+  force               one step     t=1     t=5    t=30   energy
+  energy, coord.       2.9e-04 9.0e-03 4.4e-02 7.9e-02  9.7e-03
+  energy, dist.        7.7e-05 7.4e-04 4.0e-03 2.4e-02  2.5e-03
+
+=== 6. what the models were not told ===
+  rms distance at t = 1 and t = 5 of the free rollout of
+  the test run, of the same run rotated as a whole, of the
+  same run with atoms 1 and 2 relabelled, and of a run that
+  starts twice as far from the minimum
+                      GRU      energy, coord.  energy, dist.
+                   t=1    t=5     t=1    t=5     t=1    t=5
+  as trained       6e-03  2e-02   9e-03  4e-02   7e-04  4e-03
+  rotated          4e-01  3e+00   1e-01  1e+00   7e-04  4e-03
+  atoms swapped    4e-01  4e+00   1e-01  1e+00   2e-01  1e+00
+  twice as far     4e-02  8e-02   2e-02  2e-01   5e-03  7e-02
+  twice as far, to t = 30: largest change of estimated Gupta energy
+    energy of distances 6.8e-02, exact force 1.2e-02
+    exact force: rms distance 2e-03 (t = 1), 1e-02 (t = 5)
+
+=== 7. side by side: rms distance to the reference run ===
+ model                     t=1     t=5    t=10    t=20    t=30
+ linear, two delays    2.6e-02 4.3e-02 2.9e-02 3.5e-02 4.2e-02
+ GRU                   6.2e-03 2.1e-02 3.6e-02 8.7e-01 7.7e+00
+ cell: exact force     5.0e-04 3.1e-03 6.5e-03 2.0e-02 2.5e-02
+ cell: network force   5.7e-03 4.0e-02 1.9e-01 1.1e+00 1.9e+00
+ cell: energy, coord.  9.0e-03 4.4e-02 7.6e-02 7.3e-02 7.9e-02
+ cell: energy, dist.   7.4e-04 4.0e-03 8.1e-03 2.0e-02 2.4e-02
+ Chapter 14, Verlet    2.7e-03 5.5e-03 7.7e-03 3.6e-02 4.5e-02
+  largest change of estimated Gupta energy along the rollout
+    linear, two delays          9.9e-02
+    GRU                         8.4e+01
+    cell: exact force           2.0e-03
+    cell: network force         2.5e+03
+    cell: energy, coord.        9.7e-03
+    cell: energy, dist.         2.5e-03
+  (rms motion 0.033; independent draws from the same
+  empirical distribution differ by 0.047 rms)

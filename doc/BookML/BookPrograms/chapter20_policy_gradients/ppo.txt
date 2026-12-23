@@ -1,0 +1,68 @@
+Chapter 20, run_ppo.py: policy gradient methods
+PyTorch 2.15.0
+
+=== 1. the identities behind the policy gradient ===
+  logits (-0.2, 0.3, 0.8): pi = [0.1863 0.3072 0.5065]
+  softmax score, autograd against the formula: 2.8e-17
+  |sum_a pi(a) grad log pi(a)| = 2.5e-17
+  bandit with rewards (-10, -11, -9): J = -9.8007
+    exact gradient           [-0.0371 -0.3684  0.4055]
+    estimate, no baseline    [-0.0399 -0.3823  0.4222]
+    estimate, baseline b = J [-0.0366 -0.3691  0.4057]
+    mean component SD: 4.544 and 0.225
+  surrogate against policy gradient at the old parameters:
+    largest component 0.0208, largest difference 0.0e+00
+  GAE(1) against G - V:  4.4e-15
+  GAE(0) against delta:  0.0e+00
+
+=== 2. three ways to use the same episode budget ===
+  mean return on the 256 test starts, three seeds: mean,
+  standard deviation over the seeds, and final radius
+                      sampled actions       greedy actions
+  REINFORCE         -1.036 (0.018) 0.194  -0.911 (0.120) 0.090
+  with baseline     -0.885 (0.032) 0.164  -0.527 (0.030) 0.057
+  PPO, 120 batches  -0.557 (0.007) 0.097  -0.545 (0.013) 0.102
+  PPO, 600 batches  -0.492 (0.001) 0.043  -0.490 (0.001) 0.045
+  no force          -2.760
+  feedback          -0.689
+  grid DP           -0.478
+  LQR bound         -0.396
+  one-step methods with alpha = 3e-4 (seed 7):
+    REINFORCE -3.36, with baseline -4.14
+  references on the 128 validation starts
+  no force          -2.936
+  feedback          -0.729
+  grid DP           -0.518
+  LQR bound         -0.419
+
+=== 3. inside one PPO run (seed 7, 600 batches) ===
+    batch   entropy      KL    outside   critic MSE
+        1    1.098   0.0007     0.0%    3.44e+01
+       20    1.040   0.0045     3.2%    6.83e-02
+      120    0.324   0.0010     0.2%    2.36e-03
+      300    0.098   0.0006     0.7%    9.97e-04
+      600    0.056   0.0004     0.2%    5.31e-04
+  entropy of the uniform policy: log 3 = 1.099
+  largest KL divergence 0.0074 (threshold 0.02);
+  ratios outside: mean 1.0%, largest 7.3%;
+  epochs used per batch: [4]
+
+=== 4. the network against the grid policy ===
+  same force as dynamic programming at t = 0, in % of the
+  starting region and of the square [-2.5, 2.5]^2
+    PPO, 120 batches    92    94
+    PPO, 600 batches    95    92
+  one episode from (1.2, 0.6), sampled actions
+    PPO, 120 batches      G_0 = -1.226
+    PPO, 600 batches      G_0 = -1.143
+    dynamic programming   G_0 = -1.132
+  PPO (600) at (x, v, t) = (1, 0, 0): pi = [1. 0. 0.] critic -0.678
+
+=== 5. generalized advantage estimates in PPO, 120 batches ===
+    lambda    mean      seed 7   seed 19   seed 42
+     0.00    -22.822    -30.884   -36.272    -1.310
+     0.50    -10.654     -8.547   -21.633    -1.783
+     0.80     -1.090     -1.394    -0.994    -0.882
+     0.90     -0.633     -0.655    -0.615    -0.629
+     0.95     -0.554     -0.557    -0.543    -0.562
+     1.00     -0.557     -0.561    -0.549    -0.560

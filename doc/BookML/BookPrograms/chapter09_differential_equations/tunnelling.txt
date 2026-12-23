@@ -1,0 +1,90 @@
+=== 1. the reference solution ===
+  exact propagation of the finite-difference Hamiltonian
+     nodes   P(x > b) at t = 1   distance to finest
+       401            0.050990       1.89e-02
+       801            0.051421       4.52e-03
+      1601            0.051528       9.07e-04
+      3201            0.051555              -
+  Crank-Nicolson, 801 nodes, time step 5e-4:
+    distance to exact propagation on the same grid : 1.5e-04
+    norm - 1 at t = 1                              : +2.4e-12
+    distance to the reference                      : 4.6e-03
+    P(x > b) at t = 1                              : 0.05142
+  forward Euler, 401 nodes, time step 1e-5:
+    norm at t = 1                                  : 1.1e+31
+
+=== 2. where the transmitted probability comes from ===
+  central energy E0 = 12.5, barrier V0 = 20
+  transmission coefficient at E0             : 0.00162
+  part of the packet with energy above V0    : 0.0980
+  transmission averaged over the packet      : 0.0551
+    of which from energies above V0          : 0.89
+  the reference solution in time:
+      t   P(x > b)   inside the barrier
+    0.2     0.0000         0.0208
+    0.4     0.0028         0.2643
+    0.6     0.0273         0.1673
+    0.8     0.0457         0.0148
+    1.0     0.0516         0.0098
+
+=== 3. an ordinary network fitted to reference values ===
+  two hidden layers of 48 tanh units, as the networks of
+  block 4; n values of the reference at random (x, t)
+  (fit rms: misfit at these points; error: distance to the
+  reference, its largest value over time and at t = 1)
+   inputs       n  times   fit rms    error   at t=1   P(x>b)
+   plain     4000  0-1.0   1.9e-02   0.2163   0.2163   0.0438
+   physics    250  0-1.0   3.3e-04   0.7548   0.7548   0.1489
+   physics   1000  0-1.0   2.4e-03   0.0770   0.0770   0.0499
+   physics   4000  0-1.0   3.0e-03   0.0318   0.0318   0.0529
+   physics   4000  0-0.5   1.4e-03   1.5137   1.5137   0.8227
+   reference P(x > b) at t = 1: 0.0516
+  the equation, which these networks were never shown:
+   inputs       n  times   L<|r|^2>/E0^2   largest |norm-1|
+   plain     4000  0-1.0        6.32e-02             0.0717
+   physics    250  0-1.0        3.17e+00             0.3071
+   physics   1000  0-1.0        6.32e-02             0.0331
+   physics   4000  0-1.0        1.07e-02             0.0048
+   physics   4000  0-0.5        7.16e-01             0.5995
+
+=== 4. physics-informed networks ===
+  no reference values enter the training; the single
+  network with physics inputs gets as many optimisation
+  steps as the ten together, the one with plain inputs as
+  many as one of the ten
+   network                      L<|r|^2>/E0^2 |norm-1| minutes
+   plain inputs, one network          1.6e-02   0.9953     1.9
+   physics inputs, one network        5.4e-04   0.0810    16.2
+   physics inputs, ten networks       3.1e-04   0.0039    16.3
+  distance to the reference, largest and at t = 1:
+   network                        largest    at t=1    P(x>b)
+   plain inputs, one network       0.9957    0.9940    0.0004
+   physics inputs, one network     0.1939    0.1939    0.0144
+   physics inputs, ten networks    0.0326    0.0326    0.0499
+   reference P(x > b) at t = 1: 0.0516
+
+=== 5. an error bound that needs no reference ===
+  ten networks; all columns are L2 norms over the box
+      t   start+jumps   int ||r||     bound   true error
+    0.1        0.0005      0.0084    0.0089       0.0037
+    0.2        0.0010      0.0169    0.0180       0.0045
+    0.3        0.0017      0.0257    0.0274       0.0062
+    0.4        0.0024      0.0371    0.0396       0.0100
+    0.5        0.0035      0.0497    0.0531       0.0127
+    0.6        0.0043      0.0639    0.0682       0.0165
+    0.7        0.0055      0.0800    0.0855       0.0200
+    0.8        0.0067      0.0987    0.1054       0.0245
+    0.9        0.0078      0.1192    0.1270       0.0290
+    1.0        0.0092      0.1390    0.1483       0.0326
+  the same at t = 1 for the networks covering all times:
+   plain inputs, one network    bound   1.278   true  0.994
+   physics inputs, one network  bound   0.275   true  0.194
+
+=== 6. the methods side by side, at t = 1 ===
+   method                          error    P(x>b)   seconds
+   Crank-Nicolson, 801 nodes       0.0046    0.0514      0.11
+   network fitted to 4000 values   0.0318    0.0529        24
+   the same, values up to t=0.5    1.5137    0.8227        26
+   PINN, one network               0.1939    0.0144       974
+   PINN, ten networks              0.0326    0.0499       976
+   reference                                 0.0516

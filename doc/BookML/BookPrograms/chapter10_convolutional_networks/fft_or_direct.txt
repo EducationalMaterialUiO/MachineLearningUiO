@@ -1,0 +1,20 @@
+direct sum or FFT: one channel, periodic, milliseconds
+  28 x 28
+     F   direct (SciPy)   direct (PyTorch)   FFT (NumPy)
+     3          0.019            0.008           0.048
+     5          0.035            0.011           0.049
+     7          0.058            0.015           0.048
+    11          0.130            0.031           0.049
+    15          0.242            0.053           0.049
+    21          0.524            0.201           0.049
+    the FFT is faster from F = 7 (SciPy), F = 15 (PyTorch)
+  256 x 256
+     F   direct (SciPy)   direct (PyTorch)   FFT (NumPy)
+     3          1.354            0.416           0.811
+     5          2.738            1.140           0.860
+     7          4.768            2.099           0.837
+    11         10.194           10.566           1.112
+    15         22.891           45.394           1.089
+    31         81.891          196.999           0.863
+    the FFT is faster from F = 3 (SciPy), F = 5 (PyTorch)
+  largest difference between the routes: 3.1e-13

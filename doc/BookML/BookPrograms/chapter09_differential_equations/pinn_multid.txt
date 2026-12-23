@@ -1,0 +1,30 @@
+A. Diffusion equation u_t = 0.1 Laplace u on [0,1]^d, T = 1;
+   network [d+1, 64, 64, 1], 5000 Adam steps of 1024 random points
+     d  parameters  rel. error  max error  seconds
+     1        4417    8.89e-04   9.84e-04       37
+     2        4481    3.96e-03   3.86e-03       58
+     3        4545    4.56e-03   3.14e-03       56
+     5        4673    2.62e-02   1.86e-02       82
+   explicit finite differences, h = 1/50
+     d    unknowns  time steps  rel. error  seconds
+     1          49         556    5.52e-04     0.00
+     2        2401        1112    1.10e-03     0.06
+     3      117649        1667    1.66e-03     1.87
+     5   282475249        2778  (not run: 2.8e8 unknowns)
+
+B. Poisson equation in two dimensions (5000 Adam steps on the
+   square, 6000 on the annulus)
+                                     max error  rel. error
+   unit square, trial solution        4.28e-03    4.06e-03
+   unit square, five-point, h=1/100   2.80e-04
+   annulus, soft constraints          1.38e-02    7.94e-03
+   annulus, largest boundary value    1.39e-02
+
+C. Burgers' equation, nu = 0.01/pi, network [2, 32, 32, 32, 32, 1],
+   15000 Adam steps of 2000 random points
+      t   rel. error  max error
+   0.25    1.27e-02   3.35e-02
+   0.50    7.73e-03   3.51e-02
+   0.75    2.46e-02   1.67e-01
+   1.00    3.44e-02   1.69e-01
+   seconds: 140

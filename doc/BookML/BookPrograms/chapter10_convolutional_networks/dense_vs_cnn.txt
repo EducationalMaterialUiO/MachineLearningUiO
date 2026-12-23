@@ -1,0 +1,10 @@
+MNIST, 60000 training / 10000 test images, seed 1; 5 epochs unless stated
+code / model                             parameters test acc. errors s/epoch
+NumPy   dense 784-100-10, SGD                 79510    0.9745    255       1
+PyTorch dense 784-100-10, Adam                79510    0.9720    280       1
+Keras   dense 784-100-10, Adam                79510    0.9720    280       3
+PyTorch CNN of the listings                 3241354    0.9873    127      47
+Keras   CNN of the listings                 3241354    0.9916     84      33
+PyTorch CNN, global average pooling           19466    0.9342    658      18
+Keras   CNN, global average pooling           19466    0.9399    601      18
+NumPy   CNN K=8,16 (3 epochs)                  9098    0.9858    142      72

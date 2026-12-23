@@ -1,0 +1,45 @@
+Operator learning for -(a u')' = 1, a = exp(g): 1000 training
+and 200 test functions on 64 grid points
+contrast max a / min a: median 4.7, largest 80
+
+1. Mean relative L2 error on the test functions
+   best possible in 16 POD modes     7.03e-04
+   POD + linear regression           8.95e-02
+   POD + network                     6.67e-03
+   DeepONet, trunk sees x only       2.74e-02
+   DeepONet, Fourier-feature trunk   7.41e-03
+   Fourier neural operator           4.98e-03
+   parameters: DeepONet 50880, FNO 103713
+   training time: DeepONet 39 s, FNO 69 s
+
+2. Other resolutions (same test functions, trained on 64 points)
+   points   DeepONet (output)   FNO (input and output)
+       64            7.41e-03                 4.98e-03
+      128            7.41e-03                 5.08e-03
+      256            7.41e-03                 5.12e-03
+
+3. Other input distributions (trained on sigma = 0.5)
+   sigma   POD + linear   DeepONet        FNO
+    0.25       6.31e-02   3.65e-03   2.12e-03
+    0.50       9.80e-02   7.75e-03   5.10e-03
+    0.75       1.82e-01   3.05e-02   1.90e-02
+    1.00       2.86e-01   8.94e-02   6.85e-02
+
+4. The amount of data (test error, same number of steps)
+   functions   POD + linear   DeepONet        FNO
+          30       8.74e-02   9.82e-02   5.80e-02
+         100       8.53e-02   6.02e-02   1.74e-02
+         300       8.54e-02   1.27e-02   7.63e-03
+        1000       8.95e-02   7.41e-03   4.98e-03
+
+5. Cost of one solution, 5000 new coefficients
+   quadrature on 4097 points     191 microseconds
+   DeepONet                     43.2 microseconds
+   DeepONet error on these 5000: 7.76e-03
+
+6. A distribution of coefficients pushed through the operator
+   (5000 samples; u in units of 1/8)
+                         exact solver   DeepONet
+   mean of u(1/2)              1.0491     1.0509
+   std of u(1/2)               0.2432     0.2426
+   95% quantile, max u         1.5322     1.5335

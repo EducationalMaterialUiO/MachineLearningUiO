@@ -1,0 +1,84 @@
+=== 1. References and the action gap
+  controller   validation     test
+  no force         -2.936   -2.760
+  feedback         -0.729   -0.689
+  grid DP          -0.518   -0.478
+  mean of |max_a q_grid(S_0, a)|   0.487
+  mean gap to the second best  0.0563
+  median gap                   0.0357
+=== 2. A value network for the random policy
+  RMS error on the test states after
+  batches of 2560 transitions      10     50    100    300
+  Monte Carlo                  2.15   0.80   0.55   0.57
+  TD                           2.83   1.79   1.41   0.85
+  TD, copy every batch         3.79   1.66   0.97   0.54
+  TD, copy every 5             4.27   3.64   2.97   0.94
+  Monte Carlo, 3 alpha         1.34   0.65   0.52   0.71
+  TD, 3 alpha                  2.48   2.23   2.79   2.36
+=== 3. Deep Q-networks
+  return of the greedy policy on the 256 test starts
+  variant               mean   three seeds
+  DQN                 -0.498   -0.498 -0.499 -0.496
+  online target       -0.541   -0.531 -0.531 -0.561
+  short replay        -0.826   -1.056 -0.673 -0.749
+  online + short      -1.619   -1.800 -2.327 -0.729
+  Double DQN          -0.503   -0.502 -0.509 -0.498
+  DQN, 600 batches    -0.514   -0.497 -0.526 -0.519
+=== 4. What the Q-network believes
+  mean of max_a q(S_0, a) on the test starts, the return,
+  and the share of starts with a positive estimate
+  DQN                 -0.390  -0.498    28%  16%  12%
+  Double DQN          -0.364  -0.503    30%  27%  15%
+  DQN, 600 batches    -0.504  -0.514     0%   0%   0%
+  DQN: largest belief in training -0.182
+  DQN, 600 batches: largest belief in training -0.166
+=== 5. Linear function approximation: three reference fits
+  v_pi on the test states: mean -3.395, std 2.828
+  RMS error    d  episodes   best  Monte Carlo     TD
+  quadratic   16       100  0.171        0.593  0.398
+  quadratic   16      1000  0.166        0.186  0.175
+  quadratic   16      4000  0.162        0.166  0.164
+  rbf        180       100  0.453        1.118  0.676
+  rbf        180      1000  0.364        0.604  0.473
+  rbf        180      4000  0.340        0.401  0.428
+  table      968       100  1.657        1.932  1.952
+  table      968      1000  0.828        1.018  1.395
+  table      968      4000  0.628        0.698  1.320
+  table, 4000 episodes: mean error in a time bin
+                    all   first   fifth    last
+  Monte Carlo       0.021   0.401   0.072  -0.355
+  TD fixed point   -0.353   0.000  -0.305  -0.724
+=== 6. Divergence
+  two states, one weight, alpha = 0.1, w_0 = 1
+  gamma = 0.4: w after 10, 50 cycles   0.817    0.364
+  gamma = 0.5: w after 10, 50 cycles   1.000    1.000
+  gamma = 0.9: w after 10, 50 cycles   2.159   46.902
+  gamma = 0.9, both states:         0.0131  3.8e-10
+  Baird, largest |w| after      0    100    500   1000 steps
+  expected, behavior      10.00   9.97  76.83 335.00
+  expected, target        10.00   9.88   9.47   9.06
+  sampled                 10.00   9.98  70.21 344.66
+  sampled, a table         1.00   1.00   1.00   0.99
+  value of the seventh state after 1000 steps: 676.9
+=== 7. A continuous force
+  reference                  test  validation
+  LQR, any force           -0.396      -0.419
+  LQR, clipped             -0.456      -0.497
+  grid DP,  3 forces       -0.478      -0.518
+  grid DP,  5 forces       -0.462      -0.503
+  grid DP,  9 forces       -0.458      -0.499
+  grid DP, 17 forces       -0.456      -0.497
+  grid DP, 33 forces       -0.456      -0.497
+  Gaussian PPO, mean force -0.459   -0.461 -0.458 -0.459
+  Gaussian PPO, sampled    -0.471   -0.471 -0.470 -0.471
+  after  20 batches: validation -0.622, sigma 0.914
+  after 120 batches: validation -0.502, sigma 0.505
+  after 600 batches: validation -0.500, sigma 0.188
+=== 8. A qubit and any target state
+  mean fidelity over 4096 random targets, pulses used
+  no pulse                     0.5010   0.0
+  random pulses                0.4979   9.6
+  one step ahead               0.9880   4.7
+  PPO, shaped    300 batches   0.9820   3.8
+  PPO, shaped   1000 batches   0.9868   4.3
+  PPO, terminal  300 batches   0.9839   3.9

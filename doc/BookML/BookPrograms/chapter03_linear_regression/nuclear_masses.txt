@@ -1,0 +1,150 @@
+=== 1. the data ===
+  nuclei with measured mass, N, Z >= 8  : 2408
+  mass numbers                          : 16 to 270
+  elements (values of Z)                : 101
+  binding energy, MeV                   : 127.6 to 1958.5
+  experimental uncertainty, MeV, median : 0.0068
+                           90 per cent  : 0.0530
+                           largest      : 1.337
+  training nuclei                       : 1498
+  interior test nuclei                  : 364
+  edge test nuclei (3 at each end)      : 546
+
+=== 2. the liquid-drop model by least squares ===
+   term             coefficient   nominal s.e.
+   A                   15.7980        0.0307
+   A^2/3               18.1418        0.0981
+   Z(Z-1)/A^1/3         0.7192        0.0021
+   (N-Z)^2/A           23.3218        0.0745
+   delta/A^1/2         11.9229        1.0110
+  R^2 on the training nuclei : 0.999963
+  rms error, MeV  train 2.706   test 2.886   edge 4.419
+  largest |residual|, MeV    : 18.36
+
+=== 3. are the coefficients determined? ===
+  correlation of the estimates of the volume term with
+    surface 0.995   Coulomb 0.986   asymmetry 0.896
+  condition number, columns of unit length : 159
+  the same five terms on parts of the training set:
+   nuclei         n    a_v    a_s    a_c    a_a   rms
+   all         1498  15.80  18.14  0.719  23.32  2.71
+   A < 100      415  14.81  15.82  0.612  19.72  1.84
+   A >= 100    1083  15.74  17.88  0.716  23.27  2.78
+  adding terms to the five, all training nuclei:
+   terms    a_v    a_s    a_c    a_a   train    test
+       5  15.80  18.14  0.719  23.32   2.706   2.886
+       6  14.58  10.74  0.672  21.59   2.617   2.815
+       7  15.19  14.57  0.690  25.47   2.493   2.729
+       8  16.18  21.50  0.716  33.91   2.314   2.541
+       9  16.31  24.69  0.742  32.75   2.285   2.493
+
+=== 4. the residuals are not noise ===
+  rms residual / median measurement error : 396
+  median of |residual| / its own error    : 239
+  median of the squared ratio             : 57214
+  R^2 of the one-line model BE = 8 A MeV  : 0.9857
+  correlation of residuals, N and N+1       : 0.968
+  correlation of residuals, N and N+2       : 0.900
+  mean residual, both numbers magic +-1   : +5.67 (55 nuclei)
+  mean residual, both six or more away    : -1.53 (825 nuclei)
+    O-16    residual  +3.05 MeV
+    Ca-48   residual  +1.89 MeV
+    Sn-132  residual +13.81 MeV
+    Pb-208  residual  +9.86 MeV
+  standard errors    a_v     a_s     a_c     a_a
+   nominal         0.031   0.098   0.002   0.075
+   by element      0.052   0.162   0.004   0.145
+
+=== 5. a dictionary of nineteen terms ===
+  terms 19, training nuclei 1498
+  largest singular value 126.6, smallest 7.1e-05,
+  condition number of the standardised design 1.8e+06
+  least squares, rms error, MeV:
+    train 1.035   test 1.136   edge 3.754
+  largest standardised coefficients:
+    Z^4/3/A^1/3         96235.1
+    Z^2/A              -55608.9
+    A                  -42635.3
+    Z(Z-1)/A^1/3        -9656.9
+    Z^2/A^1/3            9414.5
+  (the binding energies have standard deviation 443 MeV)
+  the four weakest directions of the design: rms size of their
+  contribution to the prediction, MeV
+   sigma      coefficient    train     test     edge
+    3.4e-01       -468.9    4.113    4.179   26.495
+    4.2e-02       -594.6    0.648    0.612    2.615
+    5.0e-04      -3979.6    0.052    0.064    0.533
+    7.1e-05    -119771.0    0.219    0.259    3.819
+  largest components of the weakest direction:
+    Z^4/3/A^1/3 (-0.80), Z^2/A (+0.46)
+
+=== 6. choosing the penalties without the test nuclei ===
+  validation rms error in MeV, two designs: five random folds
+  of the training nuclei, and its peeled edge (438 nuclei)
+     lambda     Ridge            Lasso
+              random  peeled   random  peeled
+      0e+00   1.066   1.203   (least squares)
+      1e-10   1.090   1.161
+      1e-09   1.090   1.158
+      1e-08   1.090   1.155
+      1e-07   1.091   1.138
+      1e-06   1.135   1.207
+      1e-05   1.354   2.182    1.090   1.156
+      1e-04   3.149   6.470    1.093   1.141
+      1e-03   7.661  12.532    1.102   1.150
+      1e-02  11.716  17.563    1.355   1.927
+      1e-01  22.750  25.254    4.600   6.476
+      1e+00  65.185  64.779    9.975  14.023
+  ridge: minimum at lambda = 1.0e-10 (random), 1.8e-07 (peeled)
+  lasso: minimum at lambda = 1.0e-05 (random), 1.8e-04 (peeled)
+  Lasso optimality residual at the chosen penalty: 6e-13
+     of coordinate descent after 10^6 sweeps: 1e-04
+
+=== 7. the three estimators on the dictionary ===
+  penalties from the peeled validation, refitted on all
+  training nuclei; rms error in MeV
+   estimator      terms    train     test     edge
+   liquid drop       5    2.706    2.886    4.419
+   OLS              19    1.035    1.136    3.754
+   Ridge            19    1.062    1.130    1.907
+   Lasso            17    1.065    1.128    1.948
+  standardised coefficients of the two Coulomb twins:
+   estimator       Z^2/A^1/3  Z(Z-1)/A^1/3        sum
+   OLS                9414.5       -9656.9     -242.3
+   Ridge              -154.6        -153.2     -307.8
+   Lasso                 0.0        -303.1     -303.1
+   Lasso, 1e-04       -162.2        -147.8     -309.9
+   Lasso, 3e-05       -316.1           0.0     -316.1
+  terms the Lasso sets to zero: Z^2/A^1/3, Z^2/A
+  along the path (test and edge shown, never used to choose):
+     lambda    Ridge test    edge   Lasso test    edge  terms
+      1e-10         1.139   1.551
+      1e-09         1.141   1.712
+      1e-08         1.141   1.762
+      1e-07         1.134   1.839
+      1e-06         1.128   2.562
+      1e-05         1.287   5.361        1.140   1.758     17
+      1e-04         3.043  14.789        1.133   1.848     18
+      1e-03         7.432  20.347        1.128   2.140     16
+      1e-02        11.328  27.623        1.377   3.928     16
+      1e-01        21.797  48.188        4.518   8.431     12
+      1e+00        65.869 102.536        9.861  22.180      6
+
+=== 8. does the Lasso find the liquid drop? ===
+  first five terms on the Lasso path (lambda = 1.99):
+    A, A^2/3, (N-Z)^2/A, vn^2, vp vn
+  refitted by least squares, rms 9.87 MeV
+  the liquid-drop five, refitted the same way: 2.66 MeV,
+    place 52 of 11628 subsets of five terms
+  the three best subsets of five:
+    2.15  A, A^1/3, Z(Z-1)/A^1/3, (N-Z)^2/A, vp vn/(vp+vn)
+    2.15  A, A^1/3, Z^2/A^1/3, (N-Z)^2/A, vp vn/(vp+vn)
+    2.21  A, A^1/3, Z^2/A^1/3, (N-Z)^2/A, vn
+
+=== 9. error against distance from the training isotopes ===
+  edge nuclei, by steps beyond the last training isotope
+   estimator       1 step  2 steps  3 steps
+   liquid drop       3.85     4.36     4.97
+   OLS               1.57     2.37     5.85
+   Ridge             1.57     1.84     2.25
+   Lasso             1.59     1.88     2.30

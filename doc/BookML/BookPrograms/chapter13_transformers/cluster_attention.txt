@@ -1,0 +1,42 @@
+=== 1. frames as tokens ===
+  two transformer blocks, d = 64, two heads; the last
+  K frames in, the next frame out
+   K   one step     t=1     t=5   attention of the newest
+                                  frame, newest first
+   1    4.9e-03 5.2e-02 5.6e-02   1.00
+   2    8.1e-04 2.2e-02 8.8e-02   0.00 1.00
+   4    7.1e-04 1.3e-02 2.5e-02   0.00 0.00 0.00 1.00
+  (attention in the second block, mean over heads and over
+  the validation windows)
+
+=== 2. atoms as tokens ===
+  one block, d = 32, two heads; the output is an energy and
+  the force of the Verlet cell is minus its gradient
+  parameters                          10168
+  one-step rms error, validation      2.5e-05
+  free rollout of the test run, rms distance
+        t=1     t=5    t=10    t=20    t=30
+    4.7e-04 1.8e-03 6.0e-03 4.6e-02 4.4e-02
+  largest change of estimated energy  3.2e-03
+  attention on the neighbours closer than 1.2 (4.3 of the six
+  other atoms on average): head 1 0.75, head 2 0.75
+
+=== 3. what the two models were not told ===
+  rms distance of the free rollout, as in Chapter 11
+                   frames, K = 2     atoms as tokens
+                   t=1     t=5       t=1     t=5
+  as trained       2e-02   9e-02     5e-04   2e-03
+  rotated          4e+00   7e+04     5e-04   2e-03
+  atoms swapped    3e+00   4e+04     5e-04   2e-03
+  twice as far     8e-02   2e-01     1e-03   4e-02
+  twice as far, atoms as tokens: largest change of the
+  estimated energy to t = 30: 2.8e-02
+
+=== 4. side by side: rms distance to the reference run ===
+ model                     t=1     t=5    t=10    t=20    t=30
+ frames as tokens, K=2 2.2e-02 8.8e-02 2.8e-01 2.0e-01 2.1e-01
+ atoms as tokens       4.7e-04 1.8e-03 6.0e-03 4.6e-02 4.4e-02
+ Chapter 11: GRU       6.2e-03 2.1e-02 3.6e-02 8.7e-01 7.7e+00
+   energy, distances   7.4e-04 4.0e-03 8.1e-03 2.0e-02 2.4e-02
+   exact force in cell 5.0e-04 3.1e-03 6.5e-03 2.0e-02 2.5e-02
+ Chapter 14, Verlet    2.7e-03 5.5e-03 7.7e-03 3.6e-02 4.5e-02
