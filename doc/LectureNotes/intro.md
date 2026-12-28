@@ -1,11 +1,10 @@
 # Machine Learning and the Physical Sciences
 
-## Applied Data Analysis and Machine Learning — FYS-STK3155/4155
 
 This Jupyter Book accompanies *Machine Learning and the Physical Sciences*.
 The [Introduction](introduction.ipynb) suggests reading routes and gives one
 question for each of the 24 chapters. In the [concluding chapter](conclusions.ipynb)
-we return to the experiments and ask which checks to carry over to a new problem.
+we return to the experiments and ask which checks to carry over to a new problem. These notes cover material from three courses at the university of Oslo. These courses are: FYS-STK3155/4155 (chapters 1-11), FYS5429/9429 *Advanced Machine Learning for the Physical Sciences* (chapters 8-18), and FYS4425/9425 *Reinforcement Learning and Agentic AI for the Physical Sciences* (chapters 19-23).
 
 ## How the material is organised
 
