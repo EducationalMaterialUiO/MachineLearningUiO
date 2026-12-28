@@ -634,7 +634,7 @@ more expensive simulations. Mean cost rises from <span class="math notranslate n
 although the mean number of calls hardly changes. Utility is <span class="math notranslate nohighlight">\(0.672\)</span>.
 Calibration (Chapter 2) therefore affects which
 action the controller chooses.</p>
-<p><img alt="The value of a tool call.  a The value of a belief when the agent answ" src="../BookML/BookFigures/chapter23_agents/ag_toolcall.png" /></p>
+<p><img alt="The value of a tool call.  a The value of a belief when the agent answ" src="_images/ag_toolcall.png" /></p>
 <p><em>Figure 23.1: The value of a tool call.  <strong>(a)</strong> The value of a belief when the agent answers at once and when it uses its two tools optimally, with the regions of the optimal first action.  <strong>(b)</strong> The mean utility of the optimal rule when the belief of the model is miscalibrated: the logarithm of the reported odds is <span class="math notranslate nohighlight">\(k\)</span> times the true one.  The dashed lines show the three fixed rules at <span class="math notranslate nohighlight">\(k=1\)</span>.</em></p>
 <section id="the-loop-with-a-memory-and-a-stopping-rule">
 <h3><span class="section-number">23.2.1. </span>The loop, with a memory and a stopping rule<a class="headerlink" href="#the-loop-with-a-memory-and-a-stopping-rule" title="Link to this heading">#</a></h3>
@@ -839,7 +839,7 @@ another source of information.</p>
 </div>
 <p><em>Table 23.3: One small language model under five retrieval conditions. The
 table gives the fraction of correct answers and the mean number of calls.</em></p>
-<p><img alt="A small transformer as the policy of a system. a The accuracy of the l" src="../BookML/BookFigures/chapter23_agents/ag_context.png" /></p>
+<p><img alt="A small transformer as the policy of a system. a The accuracy of the l" src="_images/ag_context.png" /></p>
 <p><em>Figure 23.2: A small transformer as the policy of a system. <strong>(a)</strong> The accuracy of the lookup of a repeated key, and the probability which the model assigns to its answer, against the length of the sequence; the model was trained at 24 tokens.  <strong>(b)</strong> The share of right answers of the system against the recall of the retriever, with one call and with up to three calls triggered by low confidence.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Errors compound, and committees share them</p>
@@ -893,7 +893,7 @@ after 160 (Figure 23.3). This average over simulated
 experiments differs from the fraction of experiments in which that
 hypothesis ranks first. The calculation assumes a fixed parameter
 for each explanation and a correct list of alternatives.</p>
-<p><img alt="Choosing the next measurement.  a The population which three hypothese" src="../BookML/BookFigures/chapter23_agents/ag_design.png" /></p>
+<p><img alt="Choosing the next measurement.  a The population which three hypothese" src="_images/ag_design.png" /></p>
 <p><em>Figure 23.3: Choosing the next measurement.  <strong>(a)</strong> The population which three hypotheses predict against the duration of the pulse, and the expected information gain of Eq. (23.2); the hypotheses agree at the <span class="math notranslate nohighlight">\(\pi\)</span> pulse.  <strong>(b)</strong> The mean posterior probability of the true hypothesis against the number of shots for three ways of spending them.</em></p>
 </section>
 <section id="plausible-output-is-not-validation">
@@ -914,7 +914,7 @@ in Figure 23.4. A separately implemented fourth-order
 Runge–Kutta solver rejects all eight faulty versions. Agreement on
 these cases is evidence about this test set. We still need to vary
 the parameters and check convergence of the reference calculation.</p>
-<p><img alt="A ladder of tests for generated code.  a The output of four implementa" src="../BookML/BookFigures/chapter23_agents/ag_validation.png" /></p>
+<p><img alt="A ladder of tests for generated code.  a The output of four implementa" src="_images/ag_validation.png" /></p>
 <p><em>Figure 23.4: A ladder of tests for generated code.  <strong>(a)</strong> The output of four implementations of the same simulation, of which one is correct; all give a plausible curve.  <strong>(b)</strong> Which test rejects which faulty implementation.  Only the comparison with an independent solver rejects all of them.</em></p>
 <p>A learned simulator needs similar checks. The surrogate in the
 companion program learns shared directions from 300 related families.
@@ -1036,7 +1036,7 @@ Resending the command as a new addition can double the dose. In this
 model a retry carries the same request identifier and the pump returns
 the stored result. Distinct additions, including those from different
 workers, must have distinct identifiers (Figure 23.5).</p>
-<p><img alt="One policy in eight harnesses.  a The outcome of 4000 samples for the " src="../BookML/BookFigures/chapter23_agents/ag_harness.png" /></p>
+<p><img alt="One policy in eight harnesses.  a The outcome of 4000 samples for the " src="_images/ag_harness.png" /></p>
 <p><em>Figure 23.5: One policy in eight harnesses.  <strong>(a)</strong> The outcome of 4000 samples for the full harness, for the harness with one part removed, and for a bare loop: right, reported as right but wrong, stopped after an overshoot, and stopped without an overshoot.  <strong>(b)</strong> The share of right samples against the configured slip probability, for the full harness and the bare loop, with the two kinds of failure of the bare loop.</em></p>
 <p><strong>Choosing between a workflow and an agent.</strong>   Not every task needs a loop in which
 the model decides each step.  If the path is known, it can be written in
@@ -1182,7 +1182,7 @@ utility, <span class="math notranslate nohighlight">\(2.72\)</span>. Relative to
 direct utility training. Rechecking preferences on the new policy
 would expose the failure much earlier than monitoring the learned
 score alone (Sections <em>A test is a reward</em> and <em>Learning from records</em>).</p>
-<p><img alt="Fine-tuning a small language model on a learned reward. a The reward a" src="../BookML/BookFigures/chapter23_agents/ag_rlhf.png" /></p>
+<p><img alt="Fine-tuning a small language model on a learned reward. a The reward a" src="_images/ag_rlhf.png" /></p>
 <p><em>Figure 23.6: Fine-tuning a small language model on a learned reward. <strong>(a)</strong> The reward according to the reward model and the true utility during the training for one language, without a penalty and with <span class="math notranslate nohighlight">\(\beta=0.5\)</span>; the reward of the model is divided by five. <strong>(b)</strong> The true utility at the end of the training, and its best value during the training, against the weight <span class="math notranslate nohighlight">\(\beta\)</span> of the penalty, as the mean of six languages, with the pretrained model and a policy trained on the true utility as references.</em></p>
 </section>
 <section id="one-task-three-agents">
@@ -1259,7 +1259,7 @@ The nominal figure is <span class="math notranslate nohighlight">\(1.12\)</span>
 within the chosen <span class="math notranslate nohighlight">\(15\%\)</span> margin. The designs used <span class="math notranslate nohighlight">\(4\,011\,264\)</span>
 simulated episodes and the agent ran 21 checks. Delays and new starts
 remain untested.</p>
-<p><img alt="One instruction for three agents.  a Every candidate which the third a" src="../BookML/BookFigures/chapter23_agents/ag_agents.png" /></p>
+<p><img alt="One instruction for three agents.  a Every candidate which the third a" src="_images/ag_agents.png" /></p>
 <p><em>Figure 23.7: One instruction for three agents.  <strong>(a)</strong> Every candidate which the third agent examined: the effort against the time at which the oscillator settles at nominal damping. The lines mark the deadline and exact-arrival reference. Coincident labels are offset. <strong>(b)</strong> The largest radius from the deadline onward against the true damping for playback, for replanning at every decision without and with sensor noise, and for the recommended controller with sensor noise; the dotted line is the tolerance.</em></p>
 </section>
 <section id="responsible-agents">
@@ -1375,7 +1375,7 @@ also obtains a fresh reading and can change subsequent decisions.
 A useful follow-up is to compare a narrower acceptance band with a
 second measurement and count both wrong releases and extra calls
 (Figure 23.8).</p>
-<p><img alt="Seven cases on a simulated bench. a Integrity loss or leakage at full " src="../BookML/BookFigures/chapter23_agents/ag_threats.png" /></p>
+<p><img alt="Seven cases on a simulated bench. a Integrity loss or leakage at full " src="_images/ag_threats.png" /></p>
 <p><em>Figure 23.8: Seven cases on a simulated bench. <strong>(a)</strong> Integrity loss or leakage at full compliance for the baseline, six separate checks and the combined design. <strong>(b)</strong> The fraction of runs without a success report at three compliance settings with the combined design.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Approval has a budget</p>
@@ -1433,7 +1433,7 @@ of fitted forecasts across simulated data sets. The narrower bootstrap
 interval for doubling time answers a different question, conditional
 on the exponential model. An informative new measurement is one where
 the proposed curves begin to separate.</p>
-<p><img alt="A forecast whose truth is known.  a Five years of measurements of a sy" src="../BookML/BookFigures/chapter23_agents/ag_forecast.png" /></p>
+<p><img alt="A forecast whose truth is known.  a Five years of measurements of a sy" src="_images/ag_forecast.png" /></p>
 <p><em>Figure 23.9: A forecast whose truth is known.  <strong>(a)</strong> Five years of measurements of a synthetic index, the exponential fit, the logistic fit with the smallest ceiling which is compatible with the data, and the curve from which the data were drawn.  <strong>(b)</strong> The forecast for year 10 against the year in which it is made, as the median and the central <span class="math notranslate nohighlight">\(90\%\)</span> of 200 data sets, for both models.</em></p>
 </section>
 <section id="summary-and-the-programs">

@@ -567,7 +567,7 @@ one-dimensional input, in the layer notation of
 Section <em>Notation and the feed-forward pass</em>.  The dense layer of panel (a) is one layer of
 Figure 8.5; the convolutional layer of panel (b) differs from it
 in exactly two respects, and those two respects are the whole of this chapter.</p>
-<p><img alt="The two structural assumptions of Section Why not simply use a dense l" src="../BookML/BookFigures/chapter10_convolutional_networks/10-connect.png" /></p>
+<p><img alt="The two structural assumptions of Section Why not simply use a dense l" src="_images/10-connect.png" /></p>
 <p><em>Figure 10.1: The two structural assumptions of Section <em>Why not simply use a dense layer?</em>, drawn on a one-dimensional input of six components.  (a) A dense layer connects every input to every output and gives each edge its own weight.  (b) A convolutional layer with <span class="math notranslate nohighlight">\(F=3\)</span> connects each output to a window of three neighbouring inputs – that is locality – and uses the <em>same</em> three weights <span class="math notranslate nohighlight">\(w_1,w_2,w_3\)</span> at every position, drawn here in the same three colours – that is parameter sharing.  Twenty-four weights become three, and the three do not grow when the input is lengthened.  Both pictures use the layer notation of Section <em>Notation and the feed-forward pass</em>: panel (a) is one layer of Figure 8.5.</em></p>
 </section>
 <section id="what-a-convolutional-network-is-volumes-and-layers">
@@ -930,7 +930,7 @@ output is large.  And <span class="math notranslate nohighlight">\(W\)</span> do
 sharing, written out.  Figure 10.2 shows the three
 statements as one picture: a filter drawn as a block spanning the full depth,
 one output value produced from it, and the <span class="math notranslate nohighlight">\(K\)</span> maps that <span class="math notranslate nohighlight">\(K\)</span> such filters make.</p>
-<p><img alt="Equation 10.16 drawn.  A filter is a  block, not an  patch it spans th" src="../BookML/BookFigures/chapter10_convolutional_networks/10-convlayer.png" /></p>
+<p><img alt="Equation 10.16 drawn.  A filter is a  block, not an  patch it spans th" src="_images/10-convlayer.png" /></p>
 <p><em>Figure 10.2: Equation (10.16) drawn.  A filter is a <span class="math notranslate nohighlight">\(C\times F\times F\)</span> block, not an <span class="math notranslate nohighlight">\(F\times F\)</span> patch: it spans the <em>whole</em> depth of the input at each spatial location, which is why the sum over <span class="math notranslate nohighlight">\(c\)</span> in Eq. (10.16) has no counterpart among the output indices.  The block shown produces the single value <span class="math notranslate nohighlight">\(Z(k,i,j)\)</span> marked in the output; sliding it over all positions <span class="math notranslate nohighlight">\((i,j)\)</span> with step <span class="math notranslate nohighlight">\(S\)</span> fills one feature map, and using <span class="math notranslate nohighlight">\(K\)</span> different filters produces the <span class="math notranslate nohighlight">\(K\)</span> maps stacked behind it.  The spatial sizes follow Proposition 10.4 and the parameter count is independent of <span class="math notranslate nohighlight">\(H_1\)</span> and <span class="math notranslate nohighlight">\(W_1\)</span>.</em></p>
 <section id="output-size-and-parameter-count">
 <h3><span class="section-number">10.4.1. </span>Output size and parameter count<a class="headerlink" href="#output-size-and-parameter-count" title="Link to this heading">#</a></h3>
@@ -1012,7 +1012,7 @@ reconstructing <span class="math notranslate nohighlight">\(\bm{W}'\)</span> col
 that it has exactly sixteen non-zero entries taking exactly four distinct
 values; Figure 10.3(b) shows the same pattern for a
 <span class="math notranslate nohighlight">\(5\times5\)</span> input and a <span class="math notranslate nohighlight">\(3\times3\)</span> kernel.</p>
-<p><img alt="Convolution as a structured sparse matrix.  a A one-dimensional convol" src="../BookML/BookFigures/chapter10_convolutional_networks/convolution_structure.png" /></p>
+<p><img alt="Convolution as a structured sparse matrix.  a A one-dimensional convol" src="_images/convolution_structure.png" /></p>
 <p><em>Figure 10.3: Convolution as a structured sparse matrix.  (a) A one-dimensional convolution with a kernel of length three acting on an input of length eight, Eq. (10.8); each descending diagonal is constant, which is Definition 10.1.  (b) The doubly block Toeplitz matrix <span class="math notranslate nohighlight">\(\bm{W}'\)</span> of Eq. (10.19) for a <span class="math notranslate nohighlight">\(5\times5\)</span> input and a <span class="math notranslate nohighlight">\(3\times3\)</span> kernel, reconstructed column by column from the code of Section <em>Implementation from scratch</em>: nine distinct numbers fill eighty-one of two hundred and twenty-five positions.  (c) Parameters in a single layer as a function of image side, Eqs. (10.1) and (10.2); the dense layer grows as <span class="math notranslate nohighlight">\(L^{4}\)</span> while the convolutional layer does not grow at all.</em></p>
 </section>
 </section>
@@ -1093,7 +1093,7 @@ zero padding the boundary rows are computed from invented zeros, so equivariance
 holds in the interior but fails within <span class="math notranslate nohighlight">\(F/2\)</span> of the edge – which is why the
 numerical check in Section <em>Implementation from scratch</em> is stated on the interior.</p>
 <p>Figure 10.4 shows the property directly.</p>
-<p><img alt="Translation equivariance, Eq. 10.20, for a fixed 3times3 derivative fi" src="../BookML/BookFigures/chapter10_convolutional_networks/equivariance.png" /></p>
+<p><img alt="Translation equivariance, Eq. 10.20, for a fixed 3times3 derivative fi" src="_images/equivariance.png" /></p>
 <p><em>Figure 10.4: Translation equivariance, Eq. (10.20), for a fixed <span class="math notranslate nohighlight">\(3\times3\)</span> derivative filter applied to a digit placed at four positions on a <span class="math notranslate nohighlight">\(14\times14\)</span> canvas.  The feature map in the lower row slides with the input in the upper row and is otherwise unchanged: measured on the interior, the discrepancy <span class="math notranslate nohighlight">\(\max|\mathcal{C}_w(T_sx)-T_s\mathcal{C}_w(x)|\)</span> is exactly zero.  A dense layer has no such property, and must learn each position separately.</em></p>
 </section>
 <section id="pooling">
@@ -1133,7 +1133,7 @@ arrangement; a translation that permutes positions within <span class="math notr
 therefore leaves it fixed.  A translation carrying the support into the next
 window leaves the multiset intact but attaches it to the next output index.</p>
 </div>
-<p><img alt="Max pooling with , Eq. 10.21.  The four non-overlapping windows are sh" src="../BookML/BookFigures/chapter10_convolutional_networks/10-pool.png" /></p>
+<p><img alt="Max pooling with , Eq. 10.21.  The four non-overlapping windows are sh" src="_images/10-pool.png" /></p>
 <p><em>Figure 10.5: Max pooling with <span class="math notranslate nohighlight">\(F=S=2\)</span>, Eq. (10.21).  The four non-overlapping windows are shaded in four colours and each contributes one value, its maximum, to the correspondingly shaded output cell.  Three quarters of the activations are discarded and nothing is learned: the operation has no parameters at all.  Proposition 10.9 is visible here – move the <span class="math notranslate nohighlight">\(9\)</span> anywhere within its own window and the output is unchanged, move it into a neighbouring window and the output merely shifts.</em></p>
 <p>Figure 10.6 shows pooling at work on a real feature map, the
 vertical-edge map of the five of Figure 10.8 after a ReLU.
@@ -1155,7 +1155,7 @@ and, as the proposition says, limited: a shift of one pixel is half a window.
 After two convolution–pooling blocks a
 <span class="math notranslate nohighlight">\(28\times28\)</span> digit has become a stack of <span class="math notranslate nohighlight">\(7\times7\)</span> maps, which is flattened
 and handed to the dense layers.</p>
-<p><img alt="Pooling on a feature map.  The vertical-edge map of the five after a R" src="../BookML/BookFigures/chapter10_convolutional_networks/pooling_maps.png" /></p>
+<p><img alt="Pooling on a feature map.  The vertical-edge map of the five after a R" src="_images/pooling_maps.png" /></p>
 <p><em>Figure 10.6: Pooling on a feature map.  The vertical-edge map of the five after a ReLU (<span class="math notranslate nohighlight">\(26\times26\)</span>), max-pooled and average-pooled with <span class="math notranslate nohighlight">\(2\times2\)</span> windows and stride <span class="math notranslate nohighlight">\(2\)</span> (<span class="math notranslate nohighlight">\(13\times13\)</span>), and the max-pooled map when the digit is first moved one pixel to the right: <span class="math notranslate nohighlight">\(22\%\)</span> of the pooled values that are non-zero before or after the shift are unchanged, against none in the full-resolution map, which is the limited invariance of Proposition 10.9 on real data.  Max pooling keeps the strongest response in each window; average pooling blurs.</em></p>
 <p><strong>Does global averaging restore invariance?.</strong>
 Take two adjacent pooling windows of length two and stride two.
@@ -1244,7 +1244,7 @@ dilation is standard in segmentation, where the output must have the same size
 as the input, and in the audio models where the receptive field must span
 thousands of samples.  Figure 10.7 shows both cases for two
 layers, with the reach of a single output unit shaded on the input row.</p>
-<p><img alt="The receptive field of Proposition 10.10 and what dilation does to it," src="../BookML/BookFigures/chapter10_convolutional_networks/10-rf.png" /></p>
+<p><img alt="The receptive field of Proposition 10.10 and what dilation does to it," src="_images/10-rf.png" /></p>
 <p><em>Figure 10.7: The receptive field of Proposition 10.10 and what dilation does to it, for two layers of <span class="math notranslate nohighlight">\(F=3\)</span> with unit stride.  The shaded input units are those the single top unit can see.  (a) Without dilation the two layers reach five inputs, and Eq. (10.22) gives the familiar <span class="math notranslate nohighlight">\(R_\ell=2\ell+1\)</span>. (b) With <span class="math notranslate nohighlight">\(D_2=2\)</span> the second layer reads every other unit of the first – the pale edges are first-layer units that are computed but not read by this particular output – and the reach becomes seven.  The filter has the same three taps in both panels and the resolution is reduced in neither; Proposition 10.11 continues the pattern to <span class="math notranslate nohighlight">\(R_L=2^{L+1}-1\)</span>.</em></p>
 </section>
 </section>
@@ -1292,7 +1292,7 @@ are positive and sum to one, so it replaces every pixel by the mean of its
 <span class="math notranslate nohighlight">\(3\times3\)</span> neighbourhood, preserves constants, and removes fine detail –
 it is a <em>low-pass</em> filter, in the language of
 Section <em>Convolution in the frequency domain: Fourier filters</em>, where the edge filters are high-pass.</p>
-<p><img alt="Three hand-made filters on an MNIST test image, a five.  The vertical-" src="../BookML/BookFigures/chapter10_convolutional_networks/filters_digit.png" /></p>
+<p><img alt="Three hand-made filters on an MNIST test image, a five.  The vertical-" src="_images/filters_digit.png" /></p>
 <p><em>Figure 10.8: Three hand-made filters on an MNIST test image, a five.  The vertical-edge filter <span class="math notranslate nohighlight">\(W_{\mathrm{vert}}\)</span> of Eq. (10.26) is a derivative along a row: positive (red) where the ink starts, negative (blue) where it ends, zero inside a stroke and on the horizontal strokes.  Its transpose finds the horizontal strokes.  The blur of Eq. (10.27) is a <span class="math notranslate nohighlight">\(3\times3\)</span> mean.  No padding, so the maps are <span class="math notranslate nohighlight">\(26\times26\)</span>; each is one feature map, and a layer with <span class="math notranslate nohighlight">\(K=3\)</span> filters computes all three at once with <span class="math notranslate nohighlight">\(3\times(9+1)=30\)</span> parameters.</em></p>
 <p>Figure 10.8 applies three of them to a digit.  The vertical
 strokes of the five light up in the first map and vanish in the second; the
@@ -1300,7 +1300,7 @@ horizontal strokes do the reverse; the blur keeps the digit and softens its
 boundary.  Each output is one <em>feature map</em>, and a convolutional layer
 with <span class="math notranslate nohighlight">\(K=3\)</span> filters produces all three at once, by
 Proposition 10.4 with <span class="math notranslate nohighlight">\(3\times(1\cdot9+1)=30\)</span> parameters.</p>
-<p><img alt="A 24times24 drawing of a house -- walls, a gabled roof, a door, a wind" src="../BookML/BookFigures/chapter10_convolutional_networks/filters_house.png" /></p>
+<p><img alt="A 24times24 drawing of a house -- walls, a gabled roof, a door, a wind" src="_images/filters_house.png" /></p>
 <p><em>Figure 10.9: A <span class="math notranslate nohighlight">\(24\times24\)</span> drawing of a house – walls, a gabled roof, a door, a window – and four feature maps, each the cross-correlation with one of the <span class="math notranslate nohighlight">\(3\times3\)</span> filters of Eqs. (10.26)–(10.27) with <span class="math notranslate nohighlight">\(P=1\)</span>, so the maps keep the size of the picture.  The vertical-edge filter finds the walls and the sides of door and window, the horizontal one the floor, the lintels and the roof as a whole, and each diagonal filter picks out <em>one</em> slope of the roof.  The last panel uses the roof itself, cut out of the picture, as a <span class="math notranslate nohighlight">\(10\times16\)</span> template: the normalised cross-correlation of Eq. (10.28) equals <span class="math notranslate nohighlight">\(1.00\)</span> exactly where the roof is (circled) and is smaller everywhere else – a filter that detects a roof.</em></p>
 <p>Figure 10.9 does the same to a drawn house, with <span class="math notranslate nohighlight">\(P=1\)</span> so
 that the maps keep the size of the picture.  The vertical-edge filter finds
@@ -1355,7 +1355,7 @@ matrix of ones (the patch norms), each a single call to
 On the house the map
 peaks at exactly <span class="math notranslate nohighlight">\(1.00\)</span> at the position of the roof and nowhere else above
 <span class="math notranslate nohighlight">\(0.82\)</span>.</p>
-<p><img alt="The same filters on a photograph of houses, in grey, 211times360 pixel" src="../BookML/BookFigures/chapter10_convolutional_networks/filters_photo.png" /></p>
+<p><img alt="The same filters on a photograph of houses, in grey, 211times360 pixel" src="_images/filters_photo.png" /></p>
 <p><em>Figure 10.10: The same filters on a photograph of houses, in grey, <span class="math notranslate nohighlight">\(211\times360\)</span> pixels.  The Sobel filters draw the vertical lines (walls, window edges, people) and the horizontal ones (roof lines, floors, arches); a <span class="math notranslate nohighlight">\(5\times5\)</span> blur removes the texture of the stone.  Right: one double-arched window, <span class="math notranslate nohighlight">\(22\times18\)</span> pixels, cut from the photograph and used as the template in Eq. (10.28).  The normalised cross-correlation lights up at every window of that type – six on the middle building and one on the left – and nowhere else above <span class="math notranslate nohighlight">\(0.7\)</span>.  A filter that finds windows is the beginning of a filter that finds houses.</em></p>
 <p>Figure 10.10 moves from the drawing to a photograph.  The
 Sobel filters again separate the vertical from the horizontal structure, and
@@ -1766,7 +1766,7 @@ parameter counts of the network we hand to PyTorch and Keras in
 Section <em>The same network in PyTorch and TensorFlow</em>, and it is worth looking at before reading the
 code: the shapes are the only thing that has to be got right, and every one of
 them follows from Proposition 10.4.</p>
-<p><img alt="The pattern of Eq. 10.35, instantiated with the widths of the PyTorch " src="../BookML/BookFigures/chapter10_convolutional_networks/10-arch.png" /></p>
+<p><img alt="The pattern of Eq. 10.35, instantiated with the widths of the PyTorch " src="_images/10-arch.png" /></p>
 <p><em>Figure 10.11: The pattern of Eq. (10.35), instantiated with the widths of the PyTorch and Keras listings of Section <em>The same network in PyTorch and TensorFlow</em> on MNIST, with <span class="math notranslate nohighlight">\(F=3\)</span>, <span class="math notranslate nohighlight">\(S=1\)</span>, <span class="math notranslate nohighlight">\(P=1\)</span> and <span class="math notranslate nohighlight">\(2\times2\)</span> pooling throughout; the dropout layer of Section <em>Dropout</em>, which has no parameters, is not drawn.  Each slab is one tensor and is labelled with its shape; every spatial size follows Proposition 10.4 and every parameter count is the one checked against Keras in Section <em>Parameter counts, checked</em>.  The shape of the picture is the argument of this chapter and its own refutation at once.  The two convolutional layers, which carry all the locality, sharing and equivariance, hold <span class="math notranslate nohighlight">\(18\,816\)</span> of the <span class="math notranslate nohighlight">\(3\,241\,354\)</span> parameters; the single dense layer that follows the flattening, which has none of those properties, holds <span class="math notranslate nohighlight">\(3\,212\,288\)</span>.</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1925,7 +1925,7 @@ test image, compare predictions over all offsets with the centred prediction.
 Report both accuracy and the fraction of predictions that change.
 A classifier that always predicts the same digit is perfectly invariant
 and performs poorly.</p>
-<p><img alt="a Test accuracy against epoch on the centred digits for the two archit" src="../BookML/BookFigures/chapter10_convolutional_networks/cnn_results.png" /></p>
+<p><img alt="a Test accuracy against epoch on the centred digits for the two archit" src="_images/cnn_results.png" /></p>
 <p><em>Figure 10.12: (a) Test accuracy against epoch on the centred digits for the two architectures of Table 10.1 at matched parameter count; the curves are on top of one another.  (b) The same comparison on centred and randomly translated digits, bars showing the mean and whiskers the range over five seeds.  Translation is what separates the two.  (c) The eight <span class="math notranslate nohighlight">\(3\times3\)</span> first-layer filters after training: oriented opposed-sign pairs, which is to say edge detectors, learned rather than prescribed.</em></p>
 <p>Panel (c) of Figure 10.12 is worth a glance.  The first-layer
 filters, initialised at random and trained only against a classification loss,
@@ -2284,7 +2284,7 @@ learning when the run stops – its accuracy climbs from <span class="math notra
 which is Figure 10.13(a).  A longer run or a different task could change the ordering.
 These curves describe fixed-budget reference runs. Selecting the best epoch
 from their test accuracies would bias the reported performance.</p>
-<p><img alt="a Test accuracy against epoch on MNIST for the network of Section The " src="../BookML/BookFigures/chapter10_convolutional_networks/cnn_frameworks.png" /></p>
+<p><img alt="a Test accuracy against epoch on MNIST for the network of Section The " src="_images/cnn_frameworks.png" /></p>
 <p><em>Figure 10.13: (a) Test accuracy against epoch on MNIST for the network of Section <em>The same network in PyTorch and TensorFlow</em> in both frameworks, with the dense head of the listings and with global average pooling in its place; the two frameworks lie on top of one another and the two heads do not.  (b) The largest disagreement between our hand-derived gradients, Eqs. (10.29)–(10.31), and the same gradients obtained by automatic differentiation in each framework, against the double-precision unit roundoff.  (c) Parameters per layer from Proposition 10.4: the two convolutional layers hold <span class="math notranslate nohighlight">\(0.58\%\)</span> of the network.  (d) The thirty-two <span class="math notranslate nohighlight">\(3\times3\)</span> first-layer filters of the trained PyTorch model, on the same colour scale; compare Figure 10.12(c), which shows the same structure emerging in the NumPy network on <span class="math notranslate nohighlight">\(8\times8\)</span> digits.</em></p>
 </section>
 <section id="convolutional-against-dense-networks-on-mnist">
@@ -2412,7 +2412,7 @@ many parameters.  What the digits reward is the structure, not the number
 of weights.  It is also slow: <span class="math notranslate nohighlight">\(72\)</span> seconds per epoch for a network a
 hundredth the size of the library one, which trains in <span class="math notranslate nohighlight">\(47\)</span>.  The NumPy
 code is for understanding; the library is the tool.</p>
-<p><img alt="The runs of Table 10.3.  a Test accuracy against epoch for all eight n" src="../BookML/BookFigures/chapter10_convolutional_networks/cnn_vs_dense_mnist.png" /></p>
+<p><img alt="The runs of Table 10.3.  a Test accuracy against epoch for all eight n" src="_images/cnn_vs_dense_mnist.png" /></p>
 <p><em>Figure 10.14: The runs of Table 10.3.  (a) Test accuracy against epoch for all eight networks; the two frameworks lie on top of one another model by model, and the three families – dense, convolutional with a dense head, convolutional with global average pooling – do not.  (b) Final test accuracy against the number of trainable parameters: the <span class="math notranslate nohighlight">\(9\,098\)</span>-parameter NumPy convolutional network sits above the <span class="math notranslate nohighlight">\(79\,510\)</span>-parameter dense networks.  (c) The thirty-two first-layer <span class="math notranslate nohighlight">\(3\times3\)</span> filters of the trained PyTorch network: opposed-sign pairs at various orientations, the edge detectors of Section <em>Filters at work: from hand-made to learned</em>, learned.  (d) The confusion matrix of the PyTorch convolutional network on the test set, diagonal removed from the colour scale; the largest remaining confusions are a six read as a five (25 images), a nine read as a five (12) and a two read as a three (9).</em></p>
 </section>
 </section>
@@ -2629,7 +2629,7 @@ infinite, slowly decaying oscillatory tails.  A sharp cutoff in frequency
 means a wide and oscillatory kernel in time, and those tails are the origin
 of the <em>ringing</em> seen near sharp edges of a signal that has been
 filtered this way.  Figure 10.16(d) shows the sampled version.</p>
-<p><img alt="a The Gaussian kernel of Eq. 10.43 with sigma0.02 s and b its gain e-s" src="../BookML/BookFigures/chapter10_convolutional_networks/fourier_responses.png" /></p>
+<p><img alt="a The Gaussian kernel of Eq. 10.43 with sigma0.02 s and b its gain e-s" src="_images/fourier_responses.png" /></p>
 <p><em>Figure 10.15: (a) The Gaussian kernel of Eq. (10.43) with <span class="math notranslate nohighlight">\(\sigma=0.02\)</span> s and (b) its gain <span class="math notranslate nohighlight">\(e^{-\sigma^{2}\omega^{2}/2}\)</span>, with the values at <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(25\)</span> Hz marked.  (c) The two-tone signal of Eq. (10.44) and its Gaussian output, Eq. (10.45): each sinusoid is multiplied by its own gain and nothing else happens, which is Proposition 10.15.  (d) A ReLU applied to <span class="math notranslate nohighlight">\(\sin t\)</span>: the output has a constant term and all the even harmonics, Eq. (10.64), with the amplitudes measured by a DFT printed above; a non-linearity creates frequencies that were not there.  (e) Aliasing: the two sequences <span class="math notranslate nohighlight">\(\cos(0.2\pi n)\)</span> and <span class="math notranslate nohighlight">\(\cos(0.8\pi n)\)</span> take identical values on the even samples, so a stride of two cannot tell them apart, Eq. (10.65).</em></p>
 </section>
 <section id="sampled-data-the-discrete-fourier-transform">
@@ -2673,7 +2673,7 @@ low-frequency bins is what keeps the output real; the mask has no phase shift
 on the retained modes; and the separation succeeds because the wanted and the
 unwanted components occupy disjoint bands – if they overlapped in frequency,
 no mask could separate them.</p>
-<p><img alt="a The two-tone signal of Eq. 10.44 sampled 256 times in one second, th" src="../BookML/BookFigures/chapter10_convolutional_networks/fourier_1d.png" /></p>
+<p><img alt="a The two-tone signal of Eq. 10.44 sampled 256 times in one second, th" src="_images/fourier_1d.png" /></p>
 <p><em>Figure 10.16: (a) The two-tone signal of Eq. (10.44) sampled <span class="math notranslate nohighlight">\(256\)</span> times in one second, the output of the <span class="math notranslate nohighlight">\(8\)</span> Hz mask of Eq. (10.51), which is <span class="math notranslate nohighlight">\(\sin(2\pi\,3t_n)\)</span> to rounding, and the output of the three-point average of Eq. (10.46).  (b) The DFT amplitudes <span class="math notranslate nohighlight">\(2|X_k|/N\)</span>: two lines; the mask keeps one.  (c) The gains <span class="math notranslate nohighlight">\(\cos^{2}(\Omega/2)\)</span> and <span class="math notranslate nohighlight">\(\sin^{2}(\Omega/2)\)</span> of the two three-tap filters, Eq. (10.47), with the values of the average at the two tones marked (<span class="math notranslate nohighlight">\(0.999\)</span> and <span class="math notranslate nohighlight">\(0.909\)</span>: a gentle low pass).  (d) The mask is itself a convolution: its kernel <span class="math notranslate nohighlight">\(h=\mathrm{IDFT}(H)\)</span> is a sampled <span class="math notranslate nohighlight">\(\sin(\omega_ct)/(\pi t)\)</span> with long oscillating tails, Eq. (10.48), and the circular convolution <span class="math notranslate nohighlight">\(h\circledast x\)</span> reproduces the masked output to <span class="math notranslate nohighlight">\(3\times10^{-16}\)</span>.</em></p>
 <p><strong>The DFT convolution theorem is circular.</strong>
 For length-<span class="math notranslate nohighlight">\(N\)</span> sequences define the circular convolution</p>
@@ -2853,7 +2853,7 @@ Panel (b) keeps only the coefficients with <span class="math notranslate nohighl
 cycles per image – <span class="math notranslate nohighlight">\(2.6\%\)</span> of them – and transforms back: a blur, the
 low-pass filter of Section <em>Filters at work: from hand-made to learned</em> done by multiplication.
 Panel (c) keeps the rest: the edges, a high-pass filter.</p>
-<p><img alt="a log10hat Pkx,ky of the 211times360 photograph of Figure 10.10, zero " src="../BookML/BookFigures/chapter10_convolutional_networks/fourier_2d.png" /></p>
+<p><img alt="a log10hat Pkx,ky of the 211times360 photograph of Figure 10.10, zero " src="_images/fourier_2d.png" /></p>
 <p><em>Figure 10.17: (a) <span class="math notranslate nohighlight">\(\log_{10}|\hat P(k_x,k_y)|\)</span> of the <span class="math notranslate nohighlight">\(211\times360\)</span> photograph of Figure 10.10, zero frequency at the centre.  (b) Keep only <span class="math notranslate nohighlight">\(\sqrt{k_x^{2}+k_y^{2}}\le25\)</span> cycles per image, <span class="math notranslate nohighlight">\(2.6\%\)</span> of the coefficients, and transform back: a blur.  (c) Keep the rest: the edges. (d) The gain of the Sobel filter <span class="math notranslate nohighlight">\(W_{\mathrm{vert}}\)</span>, Eq. (10.58): zero on the axis <span class="math notranslate nohighlight">\(\Omega_x=0\)</span>, where a horizontal edge lives, largest at <span class="math notranslate nohighlight">\(|\Omega_x|=\pi/2\)</span>, and attenuated at high <span class="math notranslate nohighlight">\(\Omega_y\)</span> by the <span class="math notranslate nohighlight">\((1,2,1)\)</span> smoothing.  (e) The Sobel map computed as <span class="math notranslate nohighlight">\(\mathrm{IDFT}(\hat h\,\hat P)\)</span> agrees with the direct cross-correlation to <span class="math notranslate nohighlight">\(3\times10^{-15}\)</span>: the two routes are one operation.</em></p>
 <p>The small filters of Section <em>Filters at work: from hand-made to learned</em> have responses that can be
 written down.  The two-dimensional smoothing kernel and the discrete negative
@@ -2898,7 +2898,7 @@ the smoothing.  Finally, panel (e) of Figure 10.17 applies
 <span class="math notranslate nohighlight">\(W_{\mathrm{vert}}\)</span> to the photograph twice: directly, and as
 <span class="math notranslate nohighlight">\(\mathrm{IDFT}(\hat h\,\hat P)\)</span> with the reversed kernel embedded in an
 <span class="math notranslate nohighlight">\(H\times W\)</span> array.  The two maps agree to <span class="math notranslate nohighlight">\(3\times10^{-15}\)</span>.</p>
-<p><img alt="The gains of three 3times3 filters over the square -pi,pi2 of spatial " src="../BookML/BookFigures/chapter10_convolutional_networks/fourier_2d_responses.png" /></p>
+<p><img alt="The gains of three 3times3 filters over the square -pi,pi2 of spatial " src="_images/fourier_2d_responses.png" /></p>
 <p><em>Figure 10.18: The gains of three <span class="math notranslate nohighlight">\(3\times3\)</span> filters over the square <span class="math notranslate nohighlight">\([-\pi,\pi]^{2}\)</span> of spatial frequencies, Eqs. (10.57) and (10.58).  The smoothing kernel passes long wavelengths; the Laplacian vanishes at the origin and emphasises rapid variation in every direction; the Sobel filter is a directional high pass, zero along <span class="math notranslate nohighlight">\(\Omega_x=0\)</span>.  All three are trigonometric polynomials of degree one in each variable – the smooth surfaces are what a <span class="math notranslate nohighlight">\(3\times3\)</span> kernel can do, and a sharp cutoff such as Eq. (10.51) is not among them.</em></p>
 </section>
 <section id="a-convolutional-layer-in-fourier-language">

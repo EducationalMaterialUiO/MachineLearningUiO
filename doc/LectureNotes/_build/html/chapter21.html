@@ -544,7 +544,7 @@ to this network.</p>
 and ordinary TD. The TD curve fluctuates substantially
 (Figure 21.1). A finite run can reveal this sensitivity
 without settling the question of convergence.</p>
-<p><img alt="The error of a value network for the random policy of the oscillator a" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_value.png" /></p>
+<p><img alt="The error of a value network for the random policy of the oscillator a" src="_images/drl_value.png" /></p>
 <p><em>Figure 21.1: The error of a value network for the random policy of the oscillator against the number of transitions, for three seeds and their mean, measured against the exact value function of Eq. (21.1).  <strong>(a)</strong> The targets of Section <em>A value function as a network</em> with learning rate <span class="math notranslate nohighlight">\(10^{-3}\)</span>. The longer interval between copies delays early progress. <strong>(b)</strong> At <span class="math notranslate nohighlight">\(3\times 10^{-3}\)</span> the TD errors fluctuate more strongly.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">What does one copy accomplish?</p>
@@ -753,7 +753,7 @@ batches. At batch 120 it still chooses randomly with probability about
 effect of further training one could save both checkpoints on a single
 run with a prescribed schedule. For deployment, select a checkpoint
 using the validation starts and reserve the test starts for reporting.</p>
-<p><img alt="Deep Q-learning for the controlled oscillator.  The mean cost of the g" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_dqn.png" /></p>
+<p><img alt="Deep Q-learning for the controlled oscillator.  The mean cost of the g" src="_images/drl_dqn.png" /></p>
 <p><em>Figure 21.2: Deep Q-learning for the controlled oscillator.  The mean cost of the greedy policy on 128 validation starts during the training, for three seeds, against the references of Chapter 19. <strong>(a)</strong> Individual DQN runs and their mean. <strong>(b)</strong> Mean costs when we change the target refresh interval, the replay capacity or both.</em></p>
 </section>
 <section id="what-a-q-network-believes">
@@ -805,7 +805,7 @@ experiment Double DQN predicts <span class="math notranslate nohighlight">\(-0.3
 Separating the two operations has not closed the gap. These measurements
 alone cannot tell us how much comes from maximization, errors in fitting
 the values or propagation of errors through the targets.</p>
-<p><img alt="Belief and result of a deep Q-network trained for 600 batches. a The m" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_belief.png" /></p>
+<p><img alt="Belief and result of a deep Q-network trained for 600 batches. a The m" src="_images/drl_belief.png" /></p>
 <p><em>Figure 21.3: Belief and result of a deep Q-network trained for 600 batches. <strong>(a)</strong> The mean of <span class="math notranslate nohighlight">\(\max_a\hat q(S_0,a)\)</span> over the validation starts, the return of the greedy policy on the same starts and the return of the grid controller. <strong>(b)</strong> The greedy force at <span class="math notranslate nohighlight">\(t=0\)</span> for seed 7. The black curves mark the switching boundaries from grid DP.</em></p>
 <p>To understand how the network can make good decisions despite these
 errors, consider the action values computed on the DP grid.</p>
@@ -955,7 +955,7 @@ prediction over the training episodes equals their mean observed
 return. The first-step test error of <span class="math notranslate nohighlight">\(0.000\)</span> is a rounded average.
 Individual states can still have large errors, and there is no analogous
 cancellation for the last step alone.</p>
-<p><img alt="Linear function approximation for the value of the random policy. a Te" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_linear.png" /></p>
+<p><img alt="Linear function approximation for the value of the random policy. a Te" src="_images/drl_linear.png" /></p>
 <p><em>Figure 21.4: Linear function approximation for the value of the random policy. <strong>(a)</strong> Test errors of the three fits as the training set grows. <strong>(b)</strong> Online updates with radial basis functions. Dividing each update by <span class="math notranslate nohighlight">\(\bm{\phi}_t^T\bm{\phi}_t\)</span> normalizes the change in the current prediction but reweights the samples. The dotted lines show the unweighted batch solutions for comparison.</em></p>
 </section>
 <section id="divergence-and-the-deadly-triad">
@@ -1047,7 +1047,7 @@ so its prediction is multiplied by <span class="math notranslate nohighlight">\(
 step. The six other predictions need not approach zero. With one weight
 per state the same sampled transitions produce no such growth
 (Figure 21.5).</p>
-<p><img alt="Divergence of semi-gradient temporal-difference learning. a The two-st" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_divergence.png" /></p>
+<p><img alt="Divergence of semi-gradient temporal-difference learning. a The two-st" src="_images/drl_divergence.png" /></p>
 <p><em>Figure 21.5: Divergence of semi-gradient temporal-difference learning. <strong>(a)</strong> The two-state example of Proposition 21.1 for three discount factors, and with the update of the second state added. <strong>(b)</strong> The eight weights of Baird’s counterexample with expected updates under the behavior distribution, and one weight with data from the target policy.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">What should we monitor?</p>
@@ -1179,7 +1179,7 @@ from 1 to <span class="math notranslate nohighlight">\(0.188\)</span>. In genera
 from the force obtained by applying the Gaussian mean. The two rows
 therefore evaluate different policies. Figure 21.6
 shows how the learned mean follows the clipped regulator in one episode.</p>
-<p><img alt="A continuous force.  a The mean cost on the validation starts during t" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_continuous.png" /></p>
+<p><img alt="A continuous force.  a The mean cost on the validation starts during t" src="_images/drl_continuous.png" /></p>
 <p><em>Figure 21.6: A continuous force.  <strong>(a)</strong> The mean cost on the validation starts during the training of a Gaussian policy with proximal policy optimization, for three seeds. The references use grid DP with 3 or 33 forces and unrestricted LQR. <strong>(b)</strong> The first five time units of an episode with the learned mean, clipped LQR and three-force grid DP.</em></p>
 <p>When the dynamics and cost are known, the regulator is particularly
 economical. The learning algorithm uses neither the matrices of the
@@ -1268,7 +1268,7 @@ targets and the same sequence of random detunings.</p>
 evaluation of the greedy policy. The angle dependence suggests a further
 test. Repeat the comparison with the detuning set to zero to separate
 the effects of the noise and the discrete pulse set.</p>
-<p><img alt="State preparation for a qubit with a goal-conditioned policy. a The in" src="../BookML/BookFigures/chapter21_deep_reinforcement_learning/drl_qubit.png" /></p>
+<p><img alt="State preparation for a qubit with a goal-conditioned policy. a The in" src="_images/drl_qubit.png" /></p>
 <p><em>Figure 21.7: State preparation for a qubit with a goal-conditioned policy. <strong>(a)</strong> The infidelity of the sampled policy during training, for the shaped and the terminal reward (three seeds each) and for one longer run. <strong>(b)</strong> The infidelity against the polar angle between the starting state and the target, for the policy of the longer run and for the rule which looks one step ahead with the model.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Reinforcement learning and optimal control</p>

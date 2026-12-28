@@ -676,7 +676,7 @@ zero-gain split and stop only when no admissible split exists, leaving the
 regularisation to the depth and leaf-size limits; <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> does
 exactly this (its <code class="docutils literal notranslate"><span class="pre">min_impurity_decrease</span></code> defaults to zero), and so
 does the implementation of Section <em>Implementing a decision tree</em>.</p>
-<p><img alt="The three impurity measures of Eqs. 7.6-7.8 for a node with a fraction" src="../BookML/BookFigures/chapter07_trees_and_ensembles/impurity_measures.png" /></p>
+<p><img alt="The three impurity measures of Eqs. 7.6-7.8 for a node with a fraction" src="_images/impurity_measures.png" /></p>
 <p><em>Figure 7.1: The three impurity measures of Eqs. (7.6)-(7.8) for a node with a fraction <span class="math notranslate nohighlight">\(p\)</span> of one class.  The misclassification rate is piecewise linear, the Gini index and entropy strictly concave.</em></p>
 </section>
 <section id="the-cart-algorithm">
@@ -1123,7 +1123,7 @@ narrow rectangular islands around individual training points – visibly fitting
 noise, and the geometric signature of the variance term.  Note also that every
 boundary is a staircase of axis-aligned steps, since a tree can only ask
 questions of the form <span class="math notranslate nohighlight">\(x_j\le t\)</span>.</p>
-<p><img alt="Decision boundaries of a single tree at four depths on the moons data." src="../BookML/BookFigures/chapter07_trees_and_ensembles/tree_depth_boundary.png" /></p>
+<p><img alt="Decision boundaries of a single tree at four depths on the moons data." src="_images/tree_depth_boundary.png" /></p>
 <p><em>Figure 7.2: Decision boundaries of a single tree at four depths on the moons data.  Growing the tree without limit produces isolated regions around individual points.  All boundaries are unions of axis-aligned rectangles.</em></p>
 </section>
 <section id="strengths-and-weaknesses-of-trees">
@@ -1230,7 +1230,7 @@ it approaches the dotted asymptote <span class="math notranslate nohighlight">\(
 trees sharing one dominant predictor – eighty per cent of the variance survives
 however many trees are grown.  That floor is what the random forest is designed
 to lower.</p>
-<p><img alt="The variance of an average of B predictors, Eq. 7.17, for four values " src="../BookML/BookFigures/chapter07_trees_and_ensembles/ensemble_variance.png" /></p>
+<p><img alt="The variance of an average of B predictors, Eq. 7.17, for four values " src="_images/ensemble_variance.png" /></p>
 <p><em>Figure 7.3: The variance of an average of <span class="math notranslate nohighlight">\(B\)</span> predictors, Eq. (7.17), for four values of the pairwise correlation <span class="math notranslate nohighlight">\(\rho\)</span>.  Dotted lines mark the floor <span class="math notranslate nohighlight">\(\rho\sigma^{2}\)</span>, which no number of members can cross.</em></p>
 <p><strong>An aside on voting.</strong>
 For classification there is a complementary argument.  Suppose <span class="math notranslate nohighlight">\(B\)</span> independent
@@ -1827,7 +1827,7 @@ these choices on the same data.</p>
 averages over repeated samples. The right panel shows that AdaBoost can
 continue reducing training error with little improvement on held-out
 observations. Use a validation set to select a stopping time.</p>
-<p><img alt="Left test accuracy of bagging and of a random forest against the numbe" src="../BookML/BookFigures/chapter07_trees_and_ensembles/ensembles_and_boosting.png" /></p>
+<p><img alt="Left test accuracy of bagging and of a random forest against the numbe" src="_images/ensembles_and_boosting.png" /></p>
 <p><em>Figure 7.4: Left: test accuracy of bagging and of a random forest against the number of trees, with the single tree marked.  Right: AdaBoost training and test error against the number of stumps.  The two panels contrast variance reduction with bias reduction.</em></p>
 </section>
 <section id="xgboost-extreme-gradient-boosting">
@@ -2500,7 +2500,7 @@ the choice has been made.</p>
    <span class="n">N</span> <span class="mf">0.12</span>  <span class="n">A</span> <span class="mf">0.08</span>  <span class="n">pairing</span> <span class="mf">0.00</span>
 </pre></div>
 </div>
-<p><img alt="Left the tin isotopes, Z50.  Symbols are the measured binding energies" src="../BookML/BookFigures/chapter07_trees_and_ensembles/masses_trees.png" /></p>
+<p><img alt="Left the tin isotopes, Z50.  Symbols are the measured binding energies" src="_images/masses_trees.png" /></p>
 <p><em>Figure 7.5: Left: the tin isotopes, <span class="math notranslate nohighlight">\(Z=50\)</span>.  Symbols are the measured binding energies minus the liquid-drop fit, for training, test and edge nuclei; lines are the predictions of a random forest trained on the binding energy, and of a random forest and gradient boosting trained on the residual.  Right: the error of the boosted model on the three sets against the number of trees.</em></p>
 <p>With seven inputs the boosted model improves from <span class="math notranslate nohighlight">\(0.379\)</span> to
 <span class="math notranslate nohighlight">\(0.294\)</span> MeV inside the chart and from <span class="math notranslate nohighlight">\(0.979\)</span> to <span class="math notranslate nohighlight">\(0.920\)</span> MeV at the

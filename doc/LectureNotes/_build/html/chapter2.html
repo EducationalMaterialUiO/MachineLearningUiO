@@ -652,7 +652,7 @@ the likelihood amounts to minimising the residual sum of squares.</p>
 </div>
 </div>
 </div>
-<p><img alt="The Gaussian density 2.7 for three parameter pairs.  Changing mu trans" src="../BookML/BookFigures/chapter02_statistics/gaussian_distributions.png" /></p>
+<p><img alt="The Gaussian density 2.7 for three parameter pairs.  Changing mu trans" src="_images/gaussian_distributions.png" /></p>
 <p><em>Figure 2.1: The Gaussian density (2.7) for three parameter pairs.  Changing <span class="math notranslate nohighlight">\(\mu\)</span> translates the curve, changing <span class="math notranslate nohighlight">\(\sigma\)</span> both widens it and lowers its peak, the area remaining unity.</em></p>
 <p><strong>The multivariate Gaussian.</strong></p>
 <p>The generalisation to <span class="math notranslate nohighlight">\(p\)</span> correlated variables collected in a vector
@@ -941,7 +941,7 @@ Its characteristic function is <span class="math notranslate nohighlight">\(e^{-
 of the average is <span class="math notranslate nohighlight">\((e^{-|t|/m})^m=e^{-|t|}\)</span> for every <span class="math notranslate nohighlight">\(m\)</span>.
 Dependence is a different issue.  Correlated observations can still obey a
 central limit theorem, but we must account for their covariances.</p>
-<p><img alt="Sample means of m independent draws.  The uniform and exponential mean" src="../BookML/BookFigures/chapter02_statistics/central_limit_theorem.png" /></p>
+<p><img alt="Sample means of m independent draws.  The uniform and exponential mean" src="_images/central_limit_theorem.png" /></p>
 <p><em>Figure 2.2: Sample means of <span class="math notranslate nohighlight">\(m\)</span> independent draws.  The uniform and exponential means concentrate as <span class="math notranslate nohighlight">\(m\)</span> increases.  The Cauchy means retain the original distribution.  The plots show central ranges only.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">How accurately have we measured a test error?</p>
@@ -1109,7 +1109,7 @@ With <span class="math notranslate nohighlight">\(\phi=-0.5\)</span> we get <spa
 in Eq. (2.33) over <span class="math notranslate nohighlight">\(n-d\)</span> pairs.  Estimates at large lags are
 noisy.  Figure 2.3 stops at lag 59.  Vary the cutoff and
 compare with the estimate from independent runs before quoting an error bar.</p>
-<p><img alt="Autocorrelation function 2.35 of an autoregressive sequence with phi0." src="../BookML/BookFigures/chapter02_statistics/autocorrelation_ar1.png" /></p>
+<p><img alt="Autocorrelation function 2.35 of an autoregressive sequence with phi0." src="_images/autocorrelation_ar1.png" /></p>
 <p><em>Figure 2.3: Autocorrelation function (2.35) of an autoregressive sequence with <span class="math notranslate nohighlight">\(\phi=0.9\)</span>, compared with the exact <span class="math notranslate nohighlight">\(\phi^{d}\)</span>.  The measured correlation time agrees with the prediction <span class="math notranslate nohighlight">\((1+\phi)/(1-\phi)\)</span>.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Which observations should be held out?</p>
@@ -1605,7 +1605,7 @@ For <span class="math notranslate nohighlight">\(m\)</span> grid points the exac
 <span class="math notranslate nohighlight">\(\sigma^2\|\bm{S}\|_F^2/m\)</span>.  The squared gap to the simulated mean
 includes a small Monte Carlo contribution of order <span class="math notranslate nohighlight">\(1/B\)</span> for <span class="math notranslate nohighlight">\(B\)</span>
 independent fits.  This is why we interpret nearby minima cautiously.</p>
-<p><img alt="Polynomial regression at fixed training inputs.  Prediction risk is th" src="../BookML/BookFigures/chapter02_statistics/bias_variance_tradeoff.png" /></p>
+<p><img alt="Polynomial regression at fixed training inputs.  Prediction risk is th" src="_images/bias_variance_tradeoff.png" /></p>
 <p><em>Figure 2.4: Polynomial regression at fixed training inputs.  Prediction risk is the sum of squared bias, prediction variance and fresh noise variance, averaged over 201 grid points.  The vertical scale is logarithmic.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
@@ -2113,7 +2113,7 @@ batches to estimate their variance.  Agreement across widths is a useful
 check, although a chain trapped in one mode can still be misleading.
 Figure 2.5 compares the trace and histogram with the
 known target.</p>
-<p><img alt="Metropolis sampling of an unnormalised standard Gaussian, Eq. 2.64.  L" src="../BookML/BookFigures/chapter02_statistics/metropolis_sampling.png" /></p>
+<p><img alt="Metropolis sampling of an unnormalised standard Gaussian, Eq. 2.64.  L" src="_images/metropolis_sampling.png" /></p>
 <p><em>Figure 2.5: Metropolis sampling of an unnormalised standard Gaussian, Eq. (2.64).  Left: the first <span class="math notranslate nohighlight">\(600\)</span> states of the chain, showing the correlation between successive samples.  Right: the sampled histogram against the exact density.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>

@@ -647,7 +647,7 @@ zero.</p>
 </div>
 </div>
 </div>
-<p><img alt="The logistic function 5.3 with its derivative sigmasigma1-sigma, the s" src="../BookML/BookFigures/chapter05_logistic_regression/activation_functions.png" /></p>
+<p><img alt="The logistic function 5.3 with its derivative sigmasigma1-sigma, the s" src="_images/activation_functions.png" /></p>
 <p><em>Figure 5.1: The logistic function (5.3) with its derivative <span class="math notranslate nohighlight">\(\sigma'=\sigma(1-\sigma)\)</span>, the step function of the perceptron, and <span class="math notranslate nohighlight">\(\tanh\)</span>.  The derivative attains its maximum of <span class="math notranslate nohighlight">\(1/4\)</span> at the origin and decays rapidly, a fact that returns when deep networks are trained.</em></p>
 </section>
 <section id="maximum-likelihood-and-the-cross-entropy">
@@ -689,7 +689,7 @@ smoothly across the boundary at a rate set by <span class="math notranslate nohi
 contours at <span class="math notranslate nohighlight">\(p=0.1\)</span> and <span class="math notranslate nohighlight">\(p=0.9\)</span> mark the region in which the model declines to
 commit itself, and it is exactly this graded output – rather than the hard
 assignment of the perceptron – that a soft classifier provides.</p>
-<p><img alt="Fitted probability py1midbmx for two Gaussian classes.  The solid line" src="../BookML/BookFigures/chapter05_logistic_regression/logistic_decision_boundary.png" /></p>
+<p><img alt="Fitted probability py1midbmx for two Gaussian classes.  The solid line" src="_images/logistic_decision_boundary.png" /></p>
 <p><em>Figure 5.2: Fitted probability <span class="math notranslate nohighlight">\(p(y=1\mid\bm{x})\)</span> for two Gaussian classes.  The solid line is the decision boundary <span class="math notranslate nohighlight">\(p=\tfrac12\)</span>, a straight line; the dashed contours at <span class="math notranslate nohighlight">\(p=0.1\)</span> and <span class="math notranslate nohighlight">\(0.9\)</span> bound the region of genuine uncertainty.</em></p>
 <p><strong>The likelihood.</strong>
 For a data set <span class="math notranslate nohighlight">\(\mathcal{D}=\{(y_i,x_i)\}\)</span> with binary labels and independent
@@ -781,7 +781,7 @@ the decisive one.  In the shaded region the model is confidently wrong, and
 there the squared-error gradient has collapsed almost to zero – the model
 receives little signal from its worst mistakes – while the cross-entropy gradient
 is at its largest.</p>
-<p><img alt="Cross entropy and squared error for a single observation with y1 left " src="../BookML/BookFigures/chapter05_logistic_regression/crossentropy_vs_squared.png" /></p>
+<p><img alt="Cross entropy and squared error for a single observation with y1 left " src="_images/crossentropy_vs_squared.png" /></p>
 <p><em>Figure 5.3: Cross entropy and squared error for a single observation with <span class="math notranslate nohighlight">\(y=1\)</span> (left) and the magnitudes of their gradients with respect to <span class="math notranslate nohighlight">\(t=\bm{x}^{T}\bm{\theta}\)</span> (right).  In the shaded region the prediction is confidently wrong, and the squared-error gradient vanishes there.</em></p>
 </section>
 <section id="gradients-the-hessian-and-convexity">
@@ -1360,7 +1360,7 @@ intercept <span class="math notranslate nohighlight">\(\theta_0\)</span> is its 
 function</em> and <span class="math notranslate nohighlight">\(z\)</span> its <em>pre-activation</em>.  Logistic regression is a
 neural network with a single neuron and no hidden layer; nothing in this
 chapter needs to be renamed when we get there.</p>
-<p><img alt="Logistic regression drawn as a single artificial neuron, Eq. 5.35 the " src="../BookML/BookFigures/chapter05_logistic_regression/5-neuron.png" /></p>
+<p><img alt="Logistic regression drawn as a single artificial neuron, Eq. 5.35 the " src="_images/5-neuron.png" /></p>
 <p><em>Figure 5.4: Logistic regression drawn as a single artificial neuron, Eq. (5.35): the features <span class="math notranslate nohighlight">\(x_j\)</span> enter on the left, the edges carry the parameters <span class="math notranslate nohighlight">\(\theta_j\)</span>, the intercept <span class="math notranslate nohighlight">\(\theta_0\)</span> is the weight of an input permanently fixed at one, the node <span class="math notranslate nohighlight">\(\Sigma\)</span> forms the linear predictor <span class="math notranslate nohighlight">\(z\)</span> and the activation <span class="math notranslate nohighlight">\(\sigma\)</span> turns it into the probability <span class="math notranslate nohighlight">\(\hat p\)</span>.  Attaching the label <span class="math notranslate nohighlight">\(y\)</span> and the cross entropy of Eq. (5.14) on the right gives the cost of one observation.  With the step function in place of <span class="math notranslate nohighlight">\(\sigma\)</span> this is Rosenblatt’s perceptron.  Read from right to left, the same diagram is the reverse sweep of Section <em>The same algorithm by automatic differentiation</em>: the sensitivity of the cost to the pre-activation is the residual <span class="math notranslate nohighlight">\(\hat p-y\)</span>, and the gradient with respect to <span class="math notranslate nohighlight">\(\theta_j\)</span> is that residual times the input <span class="math notranslate nohighlight">\(x_j\)</span> on the corresponding edge.</em></p>
 <p><strong>The perceptron learning rule.</strong>
 The picture makes the gradient obvious.  The cost of one observation
@@ -1482,7 +1482,7 @@ derivatives are</p>
   \end{gathered}\tag{5.39}
 \end{equation*}\]</div>
 <p>and everything that follows combines these eight numbers.</p>
-<p><img alt="The computational graph of the cross entropy of one observation, trace" src="../BookML/BookFigures/chapter05_logistic_regression/5-logreggraph.png" /></p>
+<p><img alt="The computational graph of the cross entropy of one observation, trace" src="_images/5-logreggraph.png" /></p>
 <p><em>Figure 5.5: The computational graph of the cross entropy of one observation, trace (5.38).  The inputs are the two parameters; the data <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> enter as constants on the edges.  The linear predictor <span class="math notranslate nohighlight">\(z=v_2\)</span> fans out into the softplus branch along the top and the label branch along the bottom, and the reverse sweep of Eq. (5.41) sums the two when it reaches <span class="math notranslate nohighlight">\(v_2\)</span>, producing the residual <span class="math notranslate nohighlight">\(p-y\)</span>.</em></p>
 <p><strong>Forward mode.</strong>
 A forward sweep, Eq. (4.81), needs a seed.  Seeding the
@@ -1804,7 +1804,7 @@ is measured; the Hessian there has condition number <span class="math notranslat
 excess cost of <span class="math notranslate nohighlight">\(\bm{\theta}_{\mathrm{true}}\)</span> is <span class="math notranslate nohighlight">\(2.7\times10^{-4}\)</span>, close
 to <span class="math notranslate nohighlight">\(p/(2n)=2\times10^{-4}\)</span>. The dotted line in
 Figure 5.6 marks the observed value.</p>
-<p><img alt="Excess cross entropy Cbmtheta-Chatbmtheta against passes over the data" src="../BookML/BookFigures/chapter05_logistic_regression/logreg_sgd_vs_gd.png" /></p>
+<p><img alt="Excess cross entropy Cbmtheta-Chatbmtheta against passes over the data" src="_images/logreg_sgd_vs_gd.png" /></p>
 <p><em>Figure 5.6: Excess cross entropy <span class="math notranslate nohighlight">\(C(\bm{\theta})-C(\hat{\bm{\theta}})\)</span> against passes over the data for the logistic regression problem of Section <em>Gradient descent against SGD, measured</em> (<span class="math notranslate nohighlight">\(n=50\,000\)</span>, <span class="math notranslate nohighlight">\(p=20\)</span>, <span class="math notranslate nohighlight">\(\kappa=173\)</span>). Gradient descent uses the learning rate (5.46); the SGD runs use minibatches of <span class="math notranslate nohighlight">\(M=32\)</span>, the cost being recorded ten times per epoch, at three constant learning rates and with the decaying schedule <span class="math notranslate nohighlight">\(\gamma_t=0.1\cdot10^{3}/(t+10^{3})\)</span>.  The dotted line is the excess cost of the parameters that generated the data, about <span class="math notranslate nohighlight">\(p/(2n)\)</span>.  After a single epoch every SGD run is where gradient descent is after twenty.  The constant-rate runs then equilibrate in a cloud whose size grows with <span class="math notranslate nohighlight">\(\gamma\)</span>, as Eq. (4.50) predicts, the smallest rate reaching within twenty epochs the level gradient descent needs two hundred for; only the decaying schedule continues downwards.</em></p>
 <p>Figure 5.6 and the first block of the output below tell
 the same story.  Gradient descent reduces the excess cost to
@@ -1850,7 +1850,7 @@ raw data carry.  For each method the constant learning rate was chosen from
 a grid of five values a factor of <span class="math notranslate nohighlight">\(\sqrt{10}\)</span> apart as the one with the
 smallest mean excess cost over epochs <span class="math notranslate nohighlight">\(15\)</span> to <span class="math notranslate nohighlight">\(20\)</span>; the listing below runs
 the winners, and Table 5.1 collects the numbers.</p>
-<p><img alt="Plain SGD, AdaGrad, RMSProp and Adam, all with M32 and each at the bes" src="../BookML/BookFigures/chapter05_logistic_regression/logreg_adaptive.png" /></p>
+<p><img alt="Plain SGD, AdaGrad, RMSProp and Adam, all with M32 and each at the bes" src="_images/logreg_adaptive.png" /></p>
 <p><em>Figure 5.7: Plain SGD, AdaGrad, RMSProp and Adam, all with <span class="math notranslate nohighlight">\(M=32\)</span> and each at the best of five constant learning rates, against gradient descent at the learning rate (5.46), on the logistic regression problem of Section <em>Gradient descent against SGD, measured</em>.  Left: standardised features, <span class="math notranslate nohighlight">\(\kappa=173\)</span>.  Right: the same data with each feature column multiplied by a random factor between <span class="math notranslate nohighlight">\(0.1\)</span> and <span class="math notranslate nohighlight">\(10\)</span>, which raises the condition number of the Hessian at the optimum to <span class="math notranslate nohighlight">\(4.4\times10^{4}\)</span> and the excess cost of the two plain-gradient methods by nearly two orders of magnitude, while the three adaptive methods lose less than one.  On standardised features the four stochastic methods are indistinguishable after ten epochs.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -2007,7 +2007,7 @@ run.  A decaying schedule would reconcile the two, at the price of two more
 constants to tune; on the standardised features none of this is needed.
 Standardising the inputs makes a common learning rate easier to use
 without removing all correlations between features.</p>
-<p><img alt="Adam with M32 followed for sixty epochs on the standardised features g" src="../BookML/BookFigures/chapter05_logistic_regression/logreg_adam_scales.png" /></p>
+<p><img alt="Adam with M32 followed for sixty epochs on the standardised features g" src="_images/logreg_adam_scales.png" /></p>
 <p><em>Figure 5.8: Adam with <span class="math notranslate nohighlight">\(M=32\)</span> followed for sixty epochs on the standardised features (<span class="math notranslate nohighlight">\(\gamma=10^{-3}\)</span>) and on the raw ones (<span class="math notranslate nohighlight">\(\gamma=3\times10^{-3}\)</span>), the learning rates of Table 5.1.  Left: excess cost at the end of each epoch; the dashed line marks the twenty epochs of the table, the dotted line the floor <span class="math notranslate nohighlight">\(p/(2n)\)</span>.  Right: root-mean-square error of each parameter of the raw run, converted to standardised units, against the scale <span class="math notranslate nohighlight">\(s_j\)</span> of its column, over three windows of epochs; the band is the range of the standardised run and the dotted line the length <span class="math notranslate nohighlight">\(\gamma s_j\)</span> of one step in these units, Eq. (5.47).  The parameters of the small columns arrive late, those of the large columns never stop rattling.</em></p>
 <p>The listing runs every method of Table 5.1.  The
 optimiser is the step function of Section <em>Implementations</em>; the data
@@ -2274,7 +2274,7 @@ value of the linear predictor that minimises the expected loss at a point,
 Proposition 5.1; for the focal loss <span class="math notranslate nohighlight">\(p\)</span> denotes the
 probability assigned to the correct class.  Only the losses whose <span class="math notranslate nohighlight">\(\sigma(t^{*})\)</span>
 column reads <span class="math notranslate nohighlight">\(\eta\)</span> estimate the class probability directly.</em></p>
-<p><img alt="Left the loss functions of Table 5.2 against the margin, for a point o" src="../BookML/BookFigures/chapter05_logistic_regression/margin_losses.png" /></p>
+<p><img alt="Left the loss functions of Table 5.2 against the margin, for a point o" src="_images/margin_losses.png" /></p>
 <p><em>Figure 5.9: Left: the loss functions of Table 5.2 against the margin, for a point of class <span class="math notranslate nohighlight">\(\tilde y=+1\)</span>; the 0–1 loss is dotted.  Right: the probability <span class="math notranslate nohighlight">\(\sigma(\bm{x}^{T}\hat{\bm{\theta}})\)</span> obtained by minimising each loss with a linear model on <span class="math notranslate nohighlight">\(400\)</span> points drawn from a true logistic model, plotted against the true probability.  The cross entropy and the squared error follow the diagonal; the exponential loss recovers half the log-odds, so its curve is the diagonal compressed towards <span class="math notranslate nohighlight">\(\tfrac12\)</span>; the squared hinge and the focal loss are compressed further; the hinge loss does not estimate a probability at all.</em></p>
 <p>A few features of the picture are worth pointing out before the algebra.  All
 the surrogates agree on the sign of what they want – push the margin
@@ -3153,7 +3153,7 @@ Figure 5.10 shows the ranking and one operating point.</p>
 The folds share training observations, so this spread is not a confidence
 interval. The held-out set contains only 143 cases. A single changed
 prediction moves accuracy by about <span class="math notranslate nohighlight">\(0.007\)</span>.</p>
-<p><img alt="Logistic regression on the Wisconsin test set.  Left the ROC curve, wi" src="../BookML/BookFigures/chapter05_logistic_regression/wisconsin_roc_confusion.png" /></p>
+<p><img alt="Logistic regression on the Wisconsin test set.  Left the ROC curve, wi" src="_images/wisconsin_roc_confusion.png" /></p>
 <p><em>Figure 5.10: Logistic regression on the Wisconsin test set.  Left: the ROC curve, with AUC <span class="math notranslate nohighlight">\(=0.9914\)</span>.  Right: the confusion matrix, whose off-diagonal entries are the two kinds of error and are not equally costly.</em></p>
 </section>
 <section id="summary-and-the-programs">

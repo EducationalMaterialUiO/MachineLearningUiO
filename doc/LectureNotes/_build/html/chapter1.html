@@ -1673,7 +1673,7 @@ the quantity plotted in every scree plot.  We develop this properly in
 Section <em>Principal component analysis</em>, having first obtained it more stably from the singular
 value decomposition.</p>
 </div>
-<p><img alt="Six hundred samples from a Gaussian with covariance bmSigmabiglbeginsm" src="../BookML/BookFigures/chapter01_linear_algebra/pca_principal_axes.png" /></p>
+<p><img alt="Six hundred samples from a Gaussian with covariance bmSigmabiglbeginsm" src="_images/pca_principal_axes.png" /></p>
 <p><em>Figure 1.1: Six hundred samples from a Gaussian with covariance <span class="math notranslate nohighlight">\(\bm{\Sigma}=\bigl(\begin{smallmatrix}3&amp;2\\2&amp;2\end{smallmatrix}\bigr)\)</span>, with the two eigenvectors of the sample covariance matrix drawn as arrows of length proportional to <span class="math notranslate nohighlight">\(\sqrt{\lambda_i}\)</span>.  The principal directions are orthogonal because <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span> is symmetric, Section <em>The spectral decomposition of symmetric matrices</em>.</em></p>
 </section>
 <section id="the-covariance-matrix">
@@ -2082,7 +2082,7 @@ the monomial design grows rapidly.  With 100 equally spaced points,
 Near this threshold even the computed condition number of the rounded
 Gram matrix can be unreliable.  Estimate it from the singular values of
 <span class="math notranslate nohighlight">\(\bm{X}\)</span> instead.</p>
-<p><img alt="Condition number of the Vandermonde matrix of a polynomial fit to 100 " src="../BookML/BookFigures/chapter01_linear_algebra/vandermonde_conditioning.png" /></p>
+<p><img alt="Condition number of the Vandermonde matrix of a polynomial fit to 100 " src="_images/vandermonde_conditioning.png" /></p>
 <p><em>Figure 1.2: Condition number of the Vandermonde matrix of a polynomial fit to <span class="math notranslate nohighlight">\(100\)</span> points on <span class="math notranslate nohighlight">\([0,1]\)</span>, against the polynomial degree.  Forming the Gram matrix in exact arithmetic squares the condition number, Eq. (1.118); the dashed line marks the reciprocal of the machine epsilon, beyond which no correct digits are guaranteed in the worst case.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
@@ -2968,7 +2968,7 @@ logarithmic scale.  The table reveals a relative error of about
 <span class="math notranslate nohighlight">\(3\times10^{-4}\)</span> in the smallest singular value from the Gram matrix.
 When <span class="math notranslate nohighlight">\(\sigma_i\)</span> approaches <span class="math notranslate nohighlight">\(\sqrt{\varepsilon_{\rm mach}}\sigma_0\)</span>,
 its square can be comparable to roundoff in the Gram matrix.</p>
-<p><img alt="Singular values of a 60times12 matrix constructed with sigmai spread l" src="../BookML/BookFigures/chapter01_linear_algebra/singular_values_accuracy.png" /></p>
+<p><img alt="Singular values of a 60times12 matrix constructed with sigmai spread l" src="_images/singular_values_accuracy.png" /></p>
 <p><em>Figure 1.3: Singular values of a <span class="math notranslate nohighlight">\(60\times12\)</span> matrix constructed with <span class="math notranslate nohighlight">\(\sigma_i\)</span> spread logarithmically between <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(10^{-7}\)</span>.  Differences near the lower end are easier to see numerically, as anticipated by Table 1.2.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
@@ -3144,7 +3144,7 @@ the second of Eqs. (1.124) together with
 Eq. (1.74) says precisely how much has been given up:
 the fraction of the squared Frobenius norm retained is
 <span class="math notranslate nohighlight">\(\sum_{k&lt;\chi}\sigma_k^2/\sum_k\sigma_k^2\)</span>.</p>
-<p><img alt="Truncations of a 256times256 array.  At chi20 the factors store 202562" src="../BookML/BookFigures/chapter01_linear_algebra/low_rank_approximation.png" /></p>
+<p><img alt="Truncations of a 256times256 array.  At chi20 the factors store 202562" src="_images/low_rank_approximation.png" /></p>
 <p><em>Figure 1.4: Truncations of a <span class="math notranslate nohighlight">\(256\times256\)</span> array.  At <span class="math notranslate nohighlight">\(\chi=20\)</span> the factors store <span class="math notranslate nohighlight">\(20(256+256+1)\)</span> numbers, about <span class="math notranslate nohighlight">\(15.7\%\)</span> of the original count. For this particular array even <span class="math notranslate nohighlight">\(\chi=5\)</span> suffices to reach roundoff.</em></p>
 <p>Why does the error in Figure 1.4 drop so quickly?
 The array is the sum of two Gaussian peaks and a sinusoidal pattern.
@@ -3153,7 +3153,7 @@ column.  The rank is therefore at most three in exact arithmetic.
 The tiny tail in Figure 1.5 reflects roundoff.
 For a measured image the decay is usually more gradual.  The discarded
 squared singular values still give the exact squared reconstruction error.</p>
-<p><img alt="Singular value spectrum of the array of Figure 1.4 left axis, logarith" src="../BookML/BookFigures/chapter01_linear_algebra/singular_value_spectrum.png" /></p>
+<p><img alt="Singular value spectrum of the array of Figure 1.4 left axis, logarith" src="_images/singular_value_spectrum.png" /></p>
 <p><em>Figure 1.5: Singular value spectrum of the array of Figure 1.4 (left axis, logarithmic) and the cumulative fraction of <span class="math notranslate nohighlight">\(\|\bm{A}\|_F^2\)</span> retained by a rank-<span class="math notranslate nohighlight">\(k\)</span> truncation (right axis).</em></p>
 <p>The theorem is the mathematical justification for a large part of applied
 machine learning.  Compressing an image means truncating the SVD of its pixel

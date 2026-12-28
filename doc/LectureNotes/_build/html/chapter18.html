@@ -735,7 +735,7 @@ is about <span class="math notranslate nohighlight">\(0.9\)</span>.  Such points
 The formula for <span class="math notranslate nohighlight">\(D^*\)</span> still applies there, but the approximation learned
 from a finite sample can be poor.
 The last two lines of the output anticipate the next section.</p>
-<p><img alt="a The two one-dimensional distributions used to test Proposition 18.1," src="../BookML/BookFigures/chapter18_gan/gan_discriminator.png" /></p>
+<p><img alt="a The two one-dimensional distributions used to test Proposition 18.1," src="_images/gan_discriminator.png" /></p>
 <p><em>Figure 18.1: (a) The two one-dimensional distributions used to test Proposition 18.1, with their overlap shaded.  (b) The trained discriminator against the closed form <span class="math notranslate nohighlight">\(p_r/(p_r+p_g)\)</span> of Eq. (18.6); the shaded band marks where the mixture density exceeds one per cent of its peak.  Inside it the agreement is <span class="math notranslate nohighlight">\(0.024\)</span> rms; the fit is less accurate in the sparsely sampled tails. (c) The ratio of the two generator gradients of Section <em>The non-saturating generator loss</em>, measured while training the discriminator alone against a frozen generator, against the reference curve <span class="math notranslate nohighlight">\((1-D)/D\)</span> evaluated at the batch mean, using the pointwise formula of Eq. (18.19).</em></p>
 </section>
 <section id="the-objective-is-a-jensen-shannon-divergence">
@@ -1070,7 +1070,7 @@ so we cannot read this gap as twice the Jensen–Shannon divergence.
 Conversely, a classifier that always returns <span class="math notranslate nohighlight">\(\tfrac12\)</span> gives <span class="math notranslate nohighlight">\(-2\log2\)</span>
 for <em>any</em> generator.  We therefore inspect the samples and count
 modes as well (Figure 18.2).</p>
-<p><img alt="A non-saturating GAN on a mixture of eight Gaussians, trained for 4000" src="../BookML/BookFigures/chapter18_gan/gan_equilibrium.png" /></p>
+<p><img alt="A non-saturating GAN on a mixture of eight Gaussians, trained for 4000" src="_images/gan_equilibrium.png" /></p>
 <p><em>Figure 18.2: A non-saturating GAN on a mixture of eight Gaussians, trained for <span class="math notranslate nohighlight">\(4000\)</span> alternating steps.  (a) Data and generated samples; all eight modes are covered, with <span class="math notranslate nohighlight">\(86\%\)</span> of samples within <span class="math notranslate nohighlight">\(0.5\)</span> of a mode centre and some points between modes.  (b) <span class="math notranslate nohighlight">\(D(\bm{x})\)</span> and <span class="math notranslate nohighlight">\(D(G(\bm{z}))\)</span> against iteration; both hover around the equilibrium value <span class="math notranslate nohighlight">\(\tfrac{1}{2}\)</span> of Theorem 18.3 without settling on it.  (c) The value function <span class="math notranslate nohighlight">\(V(G,D)\)</span> against the predicted <span class="math notranslate nohighlight">\(-2\log2=-1.386\)</span>.</em></p>
 </section>
 </section>
@@ -1209,9 +1209,9 @@ neither forces the visible filaments nor gives a minimum probability
 for the regions between modes.  For example, <span class="math notranslate nohighlight">\(G(z)=\tanh(az)\)</span> with a
 standard Gaussian input retains connected support for every <span class="math notranslate nohighlight">\(a&gt;0\)</span>,
 yet <span class="math notranslate nohighlight">\(\Pr(|G(z)|&lt;1/2)\)</span> tends to zero as <span class="math notranslate nohighlight">\(a\)</span> increases.</p>
-<p><img alt="Mode collapse on a 5times5 grid of narrow Gaussians.  a The target.  b" src="../BookML/BookFigures/chapter18_gan/gan_collapse.png" /></p>
+<p><img alt="Mode collapse on a 5times5 grid of narrow Gaussians.  a The target.  b" src="_images/gan_collapse.png" /></p>
 <p><em>Figure 18.3: Mode collapse on a <span class="math notranslate nohighlight">\(5\times5\)</span> grid of narrow Gaussians.  (a) The target.  (b) The non-saturating GAN after <span class="math notranslate nohighlight">\(8000\)</span> steps: fifteen of the twenty-five modes are visited, and the samples lie along connected curves rather than on islands.  (c) The same with a wider discriminator, a larger discriminator learning rate and three discriminator steps per generator step: the imbalance is worse and the energy distance rises from <span class="math notranslate nohighlight">\(0.080\)</span> to <span class="math notranslate nohighlight">\(0.121\)</span>. (d) WGAN-GP, which covers eleven modes with an energy statistic of <span class="math notranslate nohighlight">\(0.060\)</span>. The thin bridges show where this generator puts mass between modes.</em></p>
-<p><img alt="How the five thousand generated samples of Figure 18.3 are distributed" src="../BookML/BookFigures/chapter18_gan/gan_modecounts.png" /></p>
+<p><img alt="How the five thousand generated samples of Figure 18.3 are distributed" src="_images/gan_modecounts.png" /></p>
 <p><em>Figure 18.4: How the five thousand generated samples of Figure 18.3 are distributed over the twenty-five modes, sorted from most to least visited for each objective.  The line at <span class="math notranslate nohighlight">\(200\)</span> marks the expected number of draws per component before the distance cut. Ranks are computed separately, so adjacent bars need not refer to the same physical centre.</em></p>
 <p>The standard mitigations follow the diagnosis.  <em>Minibatch discrimination</em>
 gives the discriminator access to statistics across a batch rather than single
@@ -1339,7 +1339,7 @@ the critic would introduce cross terms, so we omit it.</p>
 </div>
 </div>
 </div>
-<p><img alt="Why the Jensen-Shannon divergence gives up.  a prU0,1 against pgUtheta" src="../BookML/BookFigures/chapter18_gan/gan_divergences.png" /></p>
+<p><img alt="Why the Jensen-Shannon divergence gives up.  a prU0,1 against pgUtheta" src="_images/gan_divergences.png" /></p>
 <p><em>Figure 18.5: Why the Jensen-Shannon divergence gives up.  (a) <span class="math notranslate nohighlight">\(p_r=U[0,1]\)</span> against <span class="math notranslate nohighlight">\(p_g=U[\theta,\theta+1]\)</span>: Eq. (18.26) makes <span class="math notranslate nohighlight">\(D_{\mathrm{JS}}\)</span> constant at <span class="math notranslate nohighlight">\(\log2\)</span> for <span class="math notranslate nohighlight">\(\theta&gt;1\)</span>, so the objective has no gradient there, while <span class="math notranslate nohighlight">\(W=\theta\)</span> has slope <span class="math notranslate nohighlight">\(1\)</span> everywhere.  (b) The same comparison for <span class="math notranslate nohighlight">\(\mathcal{N}(0,1)\)</span> against <span class="math notranslate nohighlight">\(\mathcal{N}(\mu,1)\)</span>, computed by quadrature: the supports overlap so <span class="math notranslate nohighlight">\(D_{\mathrm{JS}}\)</span> approaches <span class="math notranslate nohighlight">\(\log2\)</span> asymptotically instead of reaching it, but by <span class="math notranslate nohighlight">\(\mu=4\)</span> it is already within <span class="math notranslate nohighlight">\(0.061\)</span> of the ceiling.</em></p>
 </section>
 <section id="evaluating-a-model-with-no-likelihood">

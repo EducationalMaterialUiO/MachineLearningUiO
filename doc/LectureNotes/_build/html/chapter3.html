@@ -1656,7 +1656,7 @@ the transition is centred on <span class="math notranslate nohighlight">\(\sigma
 slides the switch to the right, discarding progressively more of the spectrum.
 Truncated SVD regression replaces this smooth curve by a step, which is the
 only difference between the two methods.</p>
-<p><img alt="The Ridge shrinkage factor sigmai2sigmai2lambda of Eq. 3.48 against th" src="../BookML/BookFigures/chapter03_linear_regression/ridge_shrinkage.png" /></p>
+<p><img alt="The Ridge shrinkage factor sigmai2sigmai2lambda of Eq. 3.48 against th" src="_images/ridge_shrinkage.png" /></p>
 <p><em>Figure 3.1: The Ridge shrinkage factor <span class="math notranslate nohighlight">\(\sigma_i^{2}/(\sigma_i^{2}+\lambda)\)</span> of Eq. (3.48) against the singular value, for four penalties.  The transition is centred on <span class="math notranslate nohighlight">\(\sigma_i=\sqrt{\lambda}\)</span>.</em></p>
 <p><strong>An instructive special case.</strong>
 Suppose the design matrix is orthonormal, <span class="math notranslate nohighlight">\(\bm{X}^{T}\bm{X}=\bm{I}\)</span>.  Then
@@ -1991,7 +1991,7 @@ precisely the subdifferential condition that the next paragraph derives:
 Proposition 3.7’s statement that a coefficient stays at zero
 as long as <span class="math notranslate nohighlight">\(|\tfrac{2}{n}\bm{x}_j^T\bm{r}|\le\lambda\)</span> is the algebraic form of
 “the gradient points into the cone”.</p>
-<p><img alt="The constrained forms of Ridge and Lasso for two parameters.  Both pan" src="../BookML/BookFigures/chapter03_linear_regression/ridge_lasso_geometry.png" /></p>
+<p><img alt="The constrained forms of Ridge and Lasso for two parameters.  Both pan" src="_images/ridge_lasso_geometry.png" /></p>
 <p><em>Figure 3.2: The constrained forms of Ridge and Lasso for two parameters.  Both panels share the same squared-error contours – ellipses centred on <span class="math notranslate nohighlight">\(\hat{\bm{\theta}}_{\mathrm{OLS}}=(2.0,\,0.5)\)</span> with shape given by the Hessian <span class="math notranslate nohighlight">\(\bm{X}^T\bm{X}\)</span> – and the same budget <span class="math notranslate nohighlight">\(t=1\)</span>; the heavier contour is the first to touch each constraint region, and the touching point is the exactly computed constrained solution.  On the Ridge circle (left) the contact is a tangency at a generic point and both coordinates remain non-zero.  On the Lasso rhombus (right) the contour reaches the corner <span class="math notranslate nohighlight">\((1,\,0)\)</span> first, so that <span class="math notranslate nohighlight">\(\hat\theta_2=0\)</span> exactly: the corner solves the problem for a whole cone of gradient directions, which is the geometric origin of the selection property.</em></p>
 <p><strong>Optimality conditions, done properly.</strong>
 Equation (3.59) was obtained by ignoring the point at
@@ -2231,7 +2231,7 @@ eliminated at <span class="math notranslate nohighlight">\(\lambda=4\)</span> an
 three coefficient paths against <span class="math notranslate nohighlight">\(\lambda\)</span> shows the distinction at a glance:
 the Ridge curves approach the axis asymptotically, the Lasso curves reach it
 and stop.</p>
-<p><img alt="Coefficient paths for the toy problem 3.70.  The Ridge coefficients le" src="../BookML/BookFigures/chapter03_linear_regression/ridge_lasso_paths.png" /></p>
+<p><img alt="Coefficient paths for the toy problem 3.70.  The Ridge coefficients le" src="_images/ridge_lasso_paths.png" /></p>
 <p><em>Figure 3.3: Coefficient paths for the toy problem (3.70).  The Ridge coefficients (left) follow the analytical result (3.73), shown dotted, and approach zero only asymptotically.  The Lasso coefficients (right) reach zero at the finite thresholds <span class="math notranslate nohighlight">\(\lambda=4\)</span> and <span class="math notranslate nohighlight">\(\lambda=16\)</span> predicted by Eq. (3.63).</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -3409,7 +3409,7 @@ trade the rule offers: a measurably simpler model for a barely measurable loss
 of accuracy.  For Ridge, whose thirty coefficients are all non-zero at every
 <span class="math notranslate nohighlight">\(\lambda\)</span>, the same rule moves the penalty from <span class="math notranslate nohighlight">\(0.013\)</span> to <span class="math notranslate nohighlight">\(0.042\)</span> and the
 true error from <span class="math notranslate nohighlight">\(1.316\)</span> to <span class="math notranslate nohighlight">\(1.338\)</span>.</p>
-<p><img alt="Five-fold cross-validation of Ridge left and the Lasso right on the sp" src="../BookML/BookFigures/chapter03_linear_regression/cv_ridge_lasso.png" /></p>
+<p><img alt="Five-fold cross-validation of Ridge left and the Lasso right on the sp" src="_images/cv_ridge_lasso.png" /></p>
 <p><em>Figure 3.4: Five-fold cross-validation of Ridge (left) and the Lasso (right) on the sparse problem of the text: <span class="math notranslate nohighlight">\(n=100\)</span>, <span class="math notranslate nohighlight">\(p=30\)</span>, correlation <span class="math notranslate nohighlight">\(0.7^{|i-j|}\)</span>, eight non-zero coefficients, <span class="math notranslate nohighlight">\(\sigma=1\)</span>.  The cross-validation error (3.92) is shown with its one-standard-error band (3.93); the dashed curve estimates the expected test error of the model refitted at each <span class="math notranslate nohighlight">\(\lambda\)</span>, measured on <span class="math notranslate nohighlight">\(20\,000\)</span> fresh observations, and the dotted curve the training error.  The horizontal line is the noise floor <span class="math notranslate nohighlight">\(\sigma^{2}=1\)</span>.  The vertical lines mark <span class="math notranslate nohighlight">\(\lambda_{\min}\)</span> of Eq. (3.94) and <span class="math notranslate nohighlight">\(\lambda_{1\mathrm{SE}}\)</span> of Eq. (3.96); for the Lasso the number of non-zero coefficients is drawn against the right-hand axis.</em></p>
 <p>How convincing is the difference between the two Ridge fits?
 On each of the fifty independent test cases subtract the squared loss of
@@ -3675,7 +3675,7 @@ worse than the count of distinct points suggests: a replica is a weighted
 least-squares problem with integer weights, so its design matrix has the
 column space of the <span class="math notranslate nohighlight">\(63\)</span> distinct rows but a distorted geometry, and for the
 Lasso the duplicates change which variables enter.</p>
-<p><img alt="Four estimates of the test error of Ridge left and the Lasso right alo" src="../BookML/BookFigures/chapter03_linear_regression/cv_versus_bootstrap.png" /></p>
+<p><img alt="Four estimates of the test error of Ridge left and the Lasso right alo" src="_images/cv_versus_bootstrap.png" /></p>
 <p><em>Figure 3.5: Four estimates of the test error of Ridge (left) and the Lasso (right) along the penalty grid, for the training set of Figure 3.4: the training error, five-fold cross-validation (3.92), the leave-one-out bootstrap (3.98) and the .632 estimator (3.99), with <span class="math notranslate nohighlight">\(B=100\)</span> replicas per grid point.  The dashed curve is the true expected test error.  Dots mark the minimum of each curve: the .632 minimum sits to the left of the true one because the estimator inherits <span class="math notranslate nohighlight">\(0.368\)</span> of the training error, which decreases towards <span class="math notranslate nohighlight">\(\lambda=0\)</span>.</em></p>
 <p>A single training set cannot separate bias from luck, so we repeat the
 comparison over a hundred fresh training sets at a fixed penalty and record,
@@ -3846,7 +3846,7 @@ cannot be captured by a low-order polynomial and is well captured by a
 moderate one.  Adding Gaussian noise gives us a problem with a known truth, a
 known noise level and a tunable complexity – everything needed to see the
 bias-variance trade-off of Section <em>The bias-variance tradeoff</em> in action.</p>
-<p><img alt="The Franke function 3.100 on the unit square left and a contour view w" src="../BookML/BookFigures/chapter03_linear_regression/franke_function.png" /></p>
+<p><img alt="The Franke function 3.100 on the unit square left and a contour view w" src="_images/franke_function.png" /></p>
 <p><em>Figure 3.6: The Franke function (3.100) on the unit square (left) and a contour view with the <span class="math notranslate nohighlight">\(n=100\)</span> noisy samples used in this section marked (right).  Two peaks, a saddle and a depression make it too rich for a low-order polynomial and well within reach of a moderate one.</em></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -3961,7 +3961,7 @@ each other over the sampled region, so repeating the experiment can change
 the selected terms. Try recording their selection frequencies across
 resamples. If the scientific question concerns extrapolation to a new
 region, replace the random split by a spatial holdout.</p>
-<p><img alt="Five-fold validation MSE at each degree after minimising over the pena" src="../BookML/BookFigures/chapter03_linear_regression/franke_model_selection.png" /></p>
+<p><img alt="Five-fold validation MSE at each degree after minimising over the pena" src="_images/franke_model_selection.png" /></p>
 <p><em>Figure 3.7: Five-fold validation MSE at each degree after minimising over the penalty (left, logarithmic scale). The dashed line marks the noise variance. The right panel compares the number of non-zero Lasso slopes after refitting with the total number available. Neither panel uses the twenty test responses.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
@@ -4101,7 +4101,7 @@ denominators are zero, and the pseudoinverse of
 Section <em>Ordinary least squares</em> handles them by declaring the corresponding coefficients
 to be zero – the minimum-norm choice.  That convention is about to have a
 visible physical consequence.</p>
-<p><img alt="Singular values of the 10000times1600 Ising design matrix 3.103 for L4" src="../BookML/BookFigures/chapter03_linear_regression/ising_spectrum.png" /></p>
+<p><img alt="Singular values of the 10000times1600 Ising design matrix 3.103 for L4" src="_images/ising_spectrum.png" /></p>
 <p><em>Figure 3.8: Singular values of the <span class="math notranslate nohighlight">\(10000\times1600\)</span> Ising design matrix (3.103) for <span class="math notranslate nohighlight">\(L=40\)</span>.  The spectrum collapses precisely at the index <span class="math notranslate nohighlight">\(L(L-1)/2+1=781\)</span> predicted by Proposition 3.14: the rank deficiency is a property of the features, not of the sample.</em></p>
 </section>
 <section id="fitting-four-coefficients-per-training-observation">
@@ -4131,7 +4131,7 @@ data it has never seen, using <span class="math notranslate nohighlight">\(78\)<
 were found. Group the two orientations of each bond and check the off-band
 coefficients separately. Figure 3.9 shows the three recovered
 coupling matrices, and the difference is not subtle.</p>
-<p><img alt="Signed coefficients Cjk-Jjk fitted on 400 configurations. Minimum-norm" src="../BookML/BookFigures/chapter03_linear_regression/ising_couplings.png" /></p>
+<p><img alt="Signed coefficients Cjk-Jjk fitted on 400 configurations. Minimum-norm" src="_images/ising_couplings.png" /></p>
 <p><em>Figure 3.9: Signed coefficients <span class="math notranslate nohighlight">\(C_{jk}=-J_{jk}\)</span> fitted on 400 configurations. Minimum-norm OLS and Ridge split each pair equally. The cyclic Lasso solver can split a bond unequally while preserving its total weight.</em></p>
 </section>
 <section id="why-the-symmetry-and-why-only-for-two-of-the-three">
@@ -4265,7 +4265,7 @@ Eq. (3.66). On active coordinates the residual is
 it is <span class="math notranslate nohighlight">\(\max(0,|g_j|-\lambda)\)</span>. We require the largest residual to be
 below <span class="math notranslate nohighlight">\(10^{-7}\)</span> throughout the scan. These checks use only training data.
 For large penalties even the true interactions shrink towards zero.</p>
-<p><img alt="Training and test R2 on a prescribed penalty grid. Ridge changes littl" src="../BookML/BookFigures/chapter03_linear_regression/ising_penalty.png" /></p>
+<p><img alt="Training and test R2 on a prescribed penalty grid. Ridge changes littl" src="_images/ising_penalty.png" /></p>
 <p><em>Figure 3.10: Training and test <span class="math notranslate nohighlight">\(R^2\)</span> on a prescribed penalty grid. Ridge changes little for small penalties. The Lasso predicts almost perfectly over several decades. The dashed curve counts individual non-zero entries, which depend on how the solver divides a pair’s weight.</em></p>
 </section>
 <section id="what-the-example-is-for">
@@ -4427,7 +4427,7 @@ last training isotope of its element.</p>
 <span class="n">edge</span>    <span class="mi">546</span> <span class="n">nuclei</span><span class="p">,</span> <span class="n">rms</span> <span class="n">error</span> <span class="mf">4.419</span> <span class="n">MeV</span>
 </pre></div>
 </div>
-<p><img alt="Left the 2408 nuclei with a measured mass and N,Zgeq8, divided into tr" src="../BookML/BookFigures/chapter03_linear_regression/masses_chart.png" /></p>
+<p><img alt="Left the 2408 nuclei with a measured mass and N,Zgeq8, divided into tr" src="_images/masses_chart.png" /></p>
 <p><em>Figure 3.11: Left: the <span class="math notranslate nohighlight">\(2408\)</span> nuclei with a measured mass and <span class="math notranslate nohighlight">\(N,Z\geq8\)</span>, divided into training nuclei, a random interior test set and the edge set formed by the three outermost isotopes at either end of each element’s chain.  Right: the residual of the five-term liquid-drop fit.  The dotted lines mark the magic numbers <span class="math notranslate nohighlight">\(8\)</span>, <span class="math notranslate nohighlight">\(20\)</span>, <span class="math notranslate nohighlight">\(28\)</span>, <span class="math notranslate nohighlight">\(50\)</span>, <span class="math notranslate nohighlight">\(82\)</span> and <span class="math notranslate nohighlight">\(126\)</span>.</em></p>
 <p>Five coefficients reproduce binding energies between <span class="math notranslate nohighlight">\(128\)</span> and <span class="math notranslate nohighlight">\(1958\)</span> MeV
 to within <span class="math notranslate nohighlight">\(2.7\)</span> MeV, and the values are those of every textbook of nuclear
@@ -4647,7 +4647,7 @@ directions.  Equation (3.42) said that the variance of the
 least-squares estimator is dominated by the directions with the smallest
 singular values.  Here there is no variance in the sampling sense, and the
 same directions do their damage in another way, through extrapolation.</p>
-<p><img alt="Left the residual of the liquid-drop fit against the neutron number, w" src="../BookML/BookFigures/chapter03_linear_regression/masses_directions.png" /></p>
+<p><img alt="Left the residual of the liquid-drop fit against the neutron number, w" src="_images/masses_directions.png" /></p>
 <p><em>Figure 3.12: Left: the residual of the liquid-drop fit against the neutron number, with the magic numbers marked.  Right: the root-mean-square contribution of each singular direction of the standardised nineteen-column design to the least-squares prediction, on the training, test and edge nuclei.  For the directions with small singular values the contribution at the edge exceeds that inside the chart by an order of magnitude.</em></p>
 </section>
 <section id="ridge-the-lasso-and-how-to-choose-a-penalty">
@@ -4753,7 +4753,7 @@ having found that the Coulomb energy goes as <span class="math notranslate nohig
       <span class="mf">1e+00</span>        <span class="mf">65.869</span> <span class="mf">102.536</span>        <span class="mf">9.861</span>  <span class="mf">22.180</span>      <span class="mi">6</span>
 </pre></div>
 </div>
-<p><img alt="Root-mean-square error against the penalty for Ridge left and the Lass" src="../BookML/BookFigures/chapter03_linear_regression/masses_penalty.png" /></p>
+<p><img alt="Root-mean-square error against the penalty for Ridge left and the Lass" src="_images/masses_penalty.png" /></p>
 <p><em>Figure 3.13: Root-mean-square error against the penalty for Ridge (left) and the Lasso (right) on the nineteen-term dictionary: the two validation curves, which use training nuclei only, and the errors on the test and the edge nuclei, which were not used to choose anything.  The dotted vertical lines mark the penalties selected by the peeled validation.  The validation and test curves are flat over several decades in which the edge error changes.</em></p>
 <p>The paths, in the table and in Fig. 3.13, contain the
 caution that belongs with this success.  For Ridge penalties between

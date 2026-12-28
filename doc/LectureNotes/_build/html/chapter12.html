@@ -489,7 +489,7 @@ the data.  Figure 12.1 draws the network in the notation of
 Section <em>Notation and the feed-forward pass</em>: it is the feed-forward network of
 Figure 8.5 with two changes, a narrow layer in the middle and a
 target that is the input.</p>
-<p><img alt="An undercomplete autoencoder in the layer notation of Section Notation" src="../BookML/BookFigures/chapter12_autoencoders/12-ae.png" /></p>
+<p><img alt="An undercomplete autoencoder in the layer notation of Section Notation" src="_images/12-ae.png" /></p>
 <p><em>Figure 12.1: An undercomplete autoencoder in the layer notation of Section <em>Notation and the feed-forward pass</em>, with <span class="math notranslate nohighlight">\(d=6\)</span> and <span class="math notranslate nohighlight">\(p=2\)</span>.  Read left to right it is an ordinary feed-forward network of Figure 8.5; what makes it an autoencoder is the dashed arrow at the bottom, which says that the target of example <span class="math notranslate nohighlight">\(n\)</span> is example <span class="math notranslate nohighlight">\(n\)</span> itself.  No labels enter anywhere, which is the content of the word <em>self-supervised</em>.  Everything the network knows about <span class="math notranslate nohighlight">\(\bm{x}\)</span> after the encoder must pass through the two orange units, and the reconstruction is built from those two numbers alone.</em></p>
 <p>The layer that produces <span class="math notranslate nohighlight">\(\bm{z}\)</span> is the <em>bottleneck</em>, and its width <span class="math notranslate nohighlight">\(p\)</span> is
 the single most important architectural choice.  Three regimes are worth naming.</p>
@@ -504,7 +504,7 @@ and the decoder can discard them. The round trip then reproduces
 any input exactly. Section <em>Regularised autoencoders</em> introduces additional
 constraints to encourage a useful representation.</p></li>
 </ul>
-<p><img alt="The three regimes of the bottleneck width, drawn as the width of the r" src="../BookML/BookFigures/chapter12_autoencoders/12-regimes.png" /></p>
+<p><img alt="The three regimes of the bottleneck width, drawn as the width of the r" src="_images/12-regimes.png" /></p>
 <p><em>Figure 12.2: The three regimes of the bottleneck width, drawn as the width of the representation against depth.  The orange bar indicates the code layer. Only the first architecture reduces the number of coordinates. Actual storage also depends on how many bits are used for each coordinate.</em></p>
 <p>The two halves are often <em>mirrored</em>. Reversing the layer widths
 gives equal numbers of dense weights, although bias counts can differ.
@@ -555,7 +555,7 @@ Then Pythagoras gives</p>
 <p>The crucial step is orthogonality of each residual to its reconstruction.
 For a general autoencoder this cross term need not vanish. We show below
 why an orthogonal projector suffices to solve the linear problem.</p>
-<p><img alt="What a linear autoencoder does, in  with , on centred data -- which is" src="../BookML/BookFigures/chapter12_autoencoders/12-proj.png" /></p>
+<p><img alt="What a linear autoencoder does, in  with , on centred data -- which is" src="_images/12-proj.png" /></p>
 <p><em>Figure 12.3: What a linear autoencoder does, in <span class="math notranslate nohighlight">\(d=2\)</span> with <span class="math notranslate nohighlight">\(p=1\)</span>, on centred data – which is why the subspace passes through the origin. Lemma 12.1 says that the best reconstruction of a given rank can always be taken to be an orthogonal projection, so <span class="math notranslate nohighlight">\(\hat{\bm{x}}\)</span> is the foot of the perpendicular from <span class="math notranslate nohighlight">\(\bm{x}\)</span> to the subspace, and Theorem 12.5 identifies the subspace that minimises the total squared residual as the principal one.  Dividing the three sums by <span class="math notranslate nohighlight">\(N\)</span> gives Eq. (12.5).</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Reconstruction is not representation</p>
@@ -1027,7 +1027,7 @@ values would allow a rotation within the subspace. The direct comparison
 norm, yet its distance to the span of that basis is only
 <span class="math notranslate nohighlight">\(2.5\times10^{-3}\)</span>. A new initialisation can change the coordinates
 while retaining nearly the same subspace.</p>
-<p><img alt="a The eigenvalue spectrum of bmS on a logarithmic scale the red bars a" src="../BookML/BookFigures/chapter12_autoencoders/ae_pca.png" /></p>
+<p><img alt="a The eigenvalue spectrum of bmS on a logarithmic scale the red bars a" src="_images/ae_pca.png" /></p>
 <p><em>Figure 12.4: (a) The eigenvalue spectrum of <span class="math notranslate nohighlight">\(\bm{S}\)</span> on a logarithmic scale; the red bars are the discarded eigenvalues whose sum is the error floor of Eq. (12.14).  (b) The autoencoder’s reconstruction error minus that floor during training: it approaches zero from above and never crosses, as Theorem 12.5 guarantees.  (c) Singular values of the trained product <span class="math notranslate nohighlight">\(\bm{W}_e\bm{W}_d\)</span>. The leading three are close to one and the rest are at rounding level.</em></p>
 </section>
 <section id="beyond-pca">
@@ -1115,7 +1115,7 @@ test errors range from <span class="math notranslate nohighlight">\(0.1267\)</sp
 matters. The eigenvalue tail determines
 the training error of PCA. We evaluate the fitted map on independent
 helix points to estimate its predictive error.</p>
-<p><img alt="a The data, coloured by position along the curve, with the one-dimensi" src="../BookML/BookFigures/chapter12_autoencoders/ae_nonlinear.png" /></p>
+<p><img alt="a The data, coloured by position along the curve, with the one-dimensi" src="_images/ae_nonlinear.png" /></p>
 <p><em>Figure 12.5: (a) The data, coloured by position along the curve, with the one-dimensional PCA reconstruction in red: a straight line through a helix. (b) The same data with the one-dimensional nonlinear autoencoder reconstruction, which follows the curve.  (c) The learned code <span class="math notranslate nohighlight">\(z\)</span> against the true parameter <span class="math notranslate nohighlight">\(t\)</span>.  The relation is monotone in stretches but saturates at <span class="math notranslate nohighlight">\(\pm1\)</span> and changes rapidly between branches. the reconstruction is good and the coordinate is not.</em></p>
 <p>Panel (c) of Figure 12.5 is the honest part, and it is the
 notebox of Section <em>Reconstruction, projection and representation</em> made visible.  The autoencoder
@@ -1190,7 +1190,7 @@ and compensating in an unconstrained decoder can also reduce the penalty.
 Figure 12.6 draws the denoising and the contractive geometry
 next to one another, which is the quickest way to see why the two are so nearly
 the same construction.</p>
-<p><img alt="The geometry behind the two regularisers of Section Regularised autoen" src="../BookML/BookFigures/chapter12_autoencoders/12-manifold.png" /></p>
+<p><img alt="The geometry behind the two regularisers of Section Regularised autoen" src="_images/12-manifold.png" /></p>
 <p><em>Figure 12.6: The geometry behind the two regularisers of Section <em>Regularised autoencoders</em>, drawn for data concentrated near a curve in the plane.  (a) Denoising, Eq. (12.17): the corrupted input <span class="math notranslate nohighlight">\(\tilde{\bm{x}}\)</span> is displaced off the data by an amount of order <span class="math notranslate nohighlight">\(\sigma\)</span>, and the network is scored on how well it recovers the clean <span class="math notranslate nohighlight">\(\bm{x}\)</span>, so it must learn the map that points back towards where the data are. Equation (12.18) identifies that map, through its displacement, with the score of the noisy density.  (b) Contraction, Eq. (12.20): reconstruction needs the encoder to respond to displacements <em>along</em> the data, while the penalty asks it to respond to nothing at all; the compromise keeps <span class="math notranslate nohighlight">\(\bm{J}_f\)</span> large on the tangent and small on the normal, so the ellipse of responses is flattened onto the manifold. Proposition 12.8 makes the resemblance precise to order <span class="math notranslate nohighlight">\(\sigma^{2}\)</span>, with the two caveats recorded there: the denoising penalty falls on <span class="math notranslate nohighlight">\(\bm{J}_r\)</span>, the sensitivity of the round trip, and not on <span class="math notranslate nohighlight">\(\bm{J}_f\)</span>, and it comes with a second term of the same order that is weighted by the reconstruction error.</em></p>
 <p>How closely does the denoising loss resemble a derivative penalty?
 The expansion below distinguishes sensitivity of the whole reconstruction
@@ -1838,7 +1838,7 @@ ReLU preactivation is strictly negative on every training input, its
 derivative vanishes and ordinary gradient descent cannot revive the
 encoder. A zero count at a reporting threshold alone does not establish
 this condition. Check the preactivations and any optimiser momentum.</p>
-<p><img alt="a Reconstruction error against code dimension on MNIST, Table 12.2, fo" src="../BookML/BookFigures/chapter12_autoencoders/ae_frameworks.png" /></p>
+<p><img alt="a Reconstruction error against code dimension on MNIST, Table 12.2, fo" src="_images/ae_frameworks.png" /></p>
 <p><em>Figure 12.7: (a) Reconstruction error against code dimension on MNIST, Table 12.2, for PCA and the two PyTorch models. (b) The largest principal angle between the encoder subspace and the span of the top <span class="math notranslate nohighlight">\(p\)</span> eigenvectors, against training iteration, in both frameworks: Theorem 12.5 being reached, not assumed.  (c) Test images and their reconstructions at <span class="math notranslate nohighlight">\(p=16\)</span>.  (d) The largest disagreement between our gradients and each framework’s, against the double-precision machine epsilon.</em></p>
 </section>
 </section>

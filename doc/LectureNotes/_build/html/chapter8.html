@@ -523,7 +523,7 @@ needed in Section <em>Scaling, centring and the intercept</em>: without it the n
 constrained to pass through the origin.  Figure 8.1 is
 Eq. (8.1) drawn: the weighted sum on the left, the bias entering
 as an input of its own, and the non-linearity on the right.</p>
-<p><img alt="The artificial neuron of Eq. 8.1.  The inputs  are combined linearly w" src="../BookML/BookFigures/chapter08_neural_networks/8-neuron.png" /></p>
+<p><img alt="The artificial neuron of Eq. 8.1.  The inputs  are combined linearly w" src="_images/8-neuron.png" /></p>
 <p><em>Figure 8.1: The artificial neuron of Eq. (8.1).  The inputs <span class="math notranslate nohighlight">\(x_i\)</span> are combined linearly with the weights <span class="math notranslate nohighlight">\(w_i\)</span>, the bias <span class="math notranslate nohighlight">\(b\)</span> is added – it is drawn as a separate input because that is what it is, an input permanently fixed at one – and the resulting pre-activation <span class="math notranslate nohighlight">\(z\)</span> is passed through the non-linear activation function <span class="math notranslate nohighlight">\(f\)</span> to give the output <span class="math notranslate nohighlight">\(y\)</span>.  Taking <span class="math notranslate nohighlight">\(f\)</span> to be the identity gives linear regression, the logistic function gives logistic regression, and the step function gives Rosenblatt’s perceptron.</em></p>
 <p>Equation (8.1) is not new.  Taking <span class="math notranslate nohighlight">\(f\)</span> to be the identity gives
 the linear model of Chapter 3; taking <span class="math notranslate nohighlight">\(f=\sigma\)</span>, the logistic
@@ -649,7 +649,7 @@ both filled squares on one side and both circles on the other.  The failure is
 geometric, and it is complete: it is not that training was insufficient or the
 learning rate poorly chosen, but that the model class does not contain a
 solution.</p>
-<p><img alt="The three gates of Table 8.1 in the plane.  AND and OR are linearly se" src="../BookML/BookFigures/chapter08_neural_networks/xor_problem.png" /></p>
+<p><img alt="The three gates of Table 8.1 in the plane.  AND and OR are linearly se" src="_images/xor_problem.png" /></p>
 <p><em>Figure 8.2: The three gates of Table 8.1 in the plane.  AND and OR are linearly separable and a single neuron suffices; XOR is not, and no straight line separates the two classes.</em></p>
 <p>We can construct a hidden layer before we learn to train one. Let
 <span class="math notranslate nohighlight">\(s=x_1+x_2\)</span> and write <span class="math notranslate nohighlight">\([u]_+=\max(0,u)\)</span>. Two hidden units compute
@@ -1171,7 +1171,7 @@ width.  The mechanism is always the one in Lemma 8.5:
 composition <em>multiplies</em> the number of pieces, addition merely adds them.
 This is the result the name of the field refers to, and it is the one Cybenko’s
 statement cannot see.</p>
-<p><img alt="Depth against width.  a The sawtooth sk of Definition 8.4, computed ex" src="../BookML/BookFigures/chapter08_neural_networks/depth_separation.png" /></p>
+<p><img alt="Depth against width.  a The sawtooth sk of Definition 8.4, computed ex" src="_images/depth_separation.png" /></p>
 <p><em>Figure 8.3: Depth against width.  (a) The sawtooth <span class="math notranslate nohighlight">\(s_k\)</span> of Definition 8.4, computed exactly by a rectified network of depth <span class="math notranslate nohighlight">\(k\)</span> with two units per layer; the number of teeth doubles with each layer while the number of units grows by two.  (b) Single-hidden-layer fits of <span class="math notranslate nohighlight">\(s_3\)</span>: at <span class="math notranslate nohighlight">\(N=4\)</span> and <span class="math notranslate nohighlight">\(N=8\)</span> the network is flat at about <span class="math notranslate nohighlight">\(1/2\)</span>, which is the best a function with too few pieces can do, and at <span class="math notranslate nohighlight">\(N=32\)</span> it reproduces <span class="math notranslate nohighlight">\(s_3\)</span> exactly. (c) The measured supremum error against the width, with the threshold <span class="math notranslate nohighlight">\(N=2^{k}-1\)</span> of Theorem 8.6 marked by the dotted vertical lines and the guaranteed error <span class="math notranslate nohighlight">\(1/2\)</span> by the horizontal one.</em></p>
 </section>
 <section id="representability-is-not-learnability">
@@ -1206,7 +1206,7 @@ mean squared error on a grid, whereas the table reports the largest
 absolute error on a finer grid. The discrepancy reflects both the choice
 of objective and the difficulty of optimisation.
 Figure 8.4 collects the three measurements.</p>
-<p><img alt="The quantitative content of Section The universal approximation theore" src="../BookML/BookFigures/chapter08_neural_networks/universal_construction.png" /></p>
+<p><img alt="The quantitative content of Section The universal approximation theore" src="_images/universal_construction.png" /></p>
 <p><em>Figure 8.4: The quantitative content of Section <em>The universal approximation theorem</em>.  (a) The network of Eq. (8.8), whose weights are written down rather than trained, for <span class="math notranslate nohighlight">\(N=4\)</span> and <span class="math notranslate nohighlight">\(N=16\)</span> hidden rectified units; the markers are the knots <span class="math notranslate nohighlight">\(t_k\)</span> at which it interpolates.  (b) Supremum error against width: the bound (8.7), the constructed network for a smooth and for a worst-case Lipschitz target, and what Adam achieves at the same widths from two initialisations.  The gap between the solid and the dashed curves is the distance between representability and learnability.  (c) Barron’s rate (8.14) measured in <span class="math notranslate nohighlight">\(d=1\)</span>, <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(20\)</span> for two values of the Barron norm; the slope is the predicted <span class="math notranslate nohighlight">\(-1\)</span> and it does not change with the dimension.</em></p>
 </section>
 </section>
@@ -1248,9 +1248,9 @@ subscript names the node it <em>leaves</em> and the second the node it arrives
 at, and that the sum in Eq. (8.18) is therefore over the first
 index.  Every other convention in circulation is a permutation of this one, and
 the only thing that matters is to choose one and never deviate from it.</p>
-<p><img alt="A fully connected feed-forward network in the notation of Section Nota" src="../BookML/BookFigures/chapter08_neural_networks/8-mlp.png" /></p>
+<p><img alt="A fully connected feed-forward network in the notation of Section Nota" src="_images/8-mlp.png" /></p>
 <p><em>Figure 8.5: A fully connected feed-forward network in the notation of Section <em>Notation and the feed-forward pass</em>, here with <span class="math notranslate nohighlight">\(L=3\)</span>.  Layer <span class="math notranslate nohighlight">\(l\)</span> has <span class="math notranslate nohighlight">\(M_l\)</span> nodes and node <span class="math notranslate nohighlight">\(j\)</span> of that layer carries the output <span class="math notranslate nohighlight">\(a_j^{l}\)</span> of Eq. (8.19); the input layer holds <span class="math notranslate nohighlight">\(a_i^{0}=x_i\)</span> and the output layer the prediction <span class="math notranslate nohighlight">\(\tilde{\bm{y}}=\bm{a}^{L}\)</span>.  Every node of one layer is connected to every node of the next, and the highlighted edge carries the weight <span class="math notranslate nohighlight">\(w_{23}^{2}\)</span>, from node <span class="math notranslate nohighlight">\(i=2\)</span> of layer <span class="math notranslate nohighlight">\(l-1=1\)</span> to node <span class="math notranslate nohighlight">\(j=3\)</span> of layer <span class="math notranslate nohighlight">\(l=2\)</span>: the superscript names the <em>receiving</em> layer and the first index names the <em>sending</em> node.</em></p>
-<p><img alt="The index convention of Eqs. 8.18 and 8.19, seen from a single node.  " src="../BookML/BookFigures/chapter08_neural_networks/8-node.png" /></p>
+<p><img alt="The index convention of Eqs. 8.18 and 8.19, seen from a single node.  " src="_images/8-node.png" /></p>
 <p><em>Figure 8.6: The index convention of Eqs. (8.18) and (8.19), seen from a single node.  Node <span class="math notranslate nohighlight">\(j\)</span> of layer <span class="math notranslate nohighlight">\(l\)</span> collects the outputs <span class="math notranslate nohighlight">\(a_i^{l-1}\)</span> of all <span class="math notranslate nohighlight">\(M_{l-1}\)</span> nodes of the previous layer, weighted by <span class="math notranslate nohighlight">\(w_{ij}^{l}\)</span>, adds its own bias <span class="math notranslate nohighlight">\(b_j^{l}\)</span> to form the pre-activation <span class="math notranslate nohighlight">\(z_j^{l}\)</span>, and applies <span class="math notranslate nohighlight">\(f\)</span> to obtain <span class="math notranslate nohighlight">\(a_j^{l}\)</span>, which it then sends on to every node of layer <span class="math notranslate nohighlight">\(l+1\)</span> through the weights <span class="math notranslate nohighlight">\(w_{jk}^{l+1}\)</span>.  The first index of a weight always refers to the layer below and the second to the layer above, so that the sum in Eq. (8.18) runs over the first index and the sum in the backpropagation equation (8.64) runs over the second.</em></p>
 <p>The cost of one forward pass is dominated by the matrix products: layer <span class="math notranslate nohighlight">\(l\)</span>
 requires <span class="math notranslate nohighlight">\(M_{l-1}M_l\)</span> multiplications, so the whole pass costs
@@ -1505,7 +1505,7 @@ the images on which only the first network is correct and those on which
 only the second is correct. Their difference determines the accuracy gap.
 For model selection, repeat the comparison on validation folds and reserve
 a separate test set for the selected procedure.</p>
-<p><img alt="The data of Table 8.2 plotted with error bars of one standard deviatio" src="../BookML/BookFigures/chapter08_neural_networks/activation_comparison.png" /></p>
+<p><img alt="The data of Table 8.2 plotted with error bars of one standard deviatio" src="_images/activation_comparison.png" /></p>
 <p><em>Figure 8.7: The data of Table 8.2 plotted with error bars of one standard deviation over five seeds.  The shaded band spans the means of the seven alternatives to the sigmoid.</em></p>
 <p>Three further caveats apply to the literature ordering.  It is confounded with
 architecture, since GELU rose to prominence together with transformers and is
@@ -1520,7 +1520,7 @@ with respect to inputs, as in Chapter 9, the curvature of
 the activation matters. A ReLU network is piecewise affine and its second
 derivative vanishes away from the kinks. Smooth activations such as
 <span class="math notranslate nohighlight">\(\tanh\)</span> and GELU allow the network to represent nonzero curvature there.</p>
-<p><img alt="Left GELU, Swish and Mish against ReLU, with the minimum of each marke" src="../BookML/BookFigures/chapter08_neural_networks/gelu_detail.png" /></p>
+<p><img alt="Left GELU, Swish and Mish against ReLU, with the minimum of each marke" src="_images/gelu_detail.png" /></p>
 <p><em>Figure 8.8: Left: GELU, Swish and Mish against ReLU, with the minimum of each marked – all three dip below zero and are therefore non-monotone.  Right: the error of the <span class="math notranslate nohighlight">\(\tanh\)</span> approximation (8.27) to the exact GELU (8.26), which nowhere exceeds <span class="math notranslate nohighlight">\(4.7\times10^{-4}\)</span>.</em></p>
 <p>Figure 8.9 collects the three families with their
 derivatives.  The bottom row is the one to study.  The saturating functions
@@ -1531,7 +1531,7 @@ functions have derivatives that rise slightly <em>above</em> one near the origin
 and decay smoothly on both sides.  Reading the recursion (8.66)
 through these three panels explains the empirical ordering better than any
 list of benchmark numbers.</p>
-<p><img alt="Nine activation functions in three families top and their derivatives " src="../BookML/BookFigures/chapter08_neural_networks/activation_families.png" /></p>
+<p><img alt="Nine activation functions in three families top and their derivatives " src="_images/activation_families.png" /></p>
 <p><em>Figure 8.9: Nine activation functions in three families (top) and their derivatives (bottom).  Only the derivative enters the backpropagation recursion (8.66).  Dotted lines mark <span class="math notranslate nohighlight">\(\max\sigma'=1/4\)</span> in the left panel and <span class="math notranslate nohighlight">\(f'=1\)</span> in the other two.</em></p>
 <p><strong>The output layer is not a free choice.</strong>
 Everything above concerns hidden layers.  The output activation is fixed by the
@@ -1691,7 +1691,7 @@ inputs.  One sweep gives both gradients; the forward mode of
 Eq. (4.81) would need one sweep per parameter, the same
 comparison as in Section <em>The same algorithm by automatic differentiation</em>.  Backpropagation, we shall see,
 is this sweep continued through as many layers as the network has.</p>
-<p><img alt="The two scalar networks of Section Two scalar examples no hidden layer" src="../BookML/BookFigures/chapter08_neural_networks/8-scalargraph.png" /></p>
+<p><img alt="The two scalar networks of Section Two scalar examples no hidden layer" src="_images/8-scalargraph.png" /></p>
 <p><em>Figure 8.10: The two scalar networks of Section <em>Two scalar examples: no hidden layer and one hidden layer</em>, drawn in the style of Figure 5.4.  Black arrows are the forward pass: each neuron forms <span class="math notranslate nohighlight">\(z^{l}=w^{l}a^{l-1}+b^{l}\)</span> from its input and its bias (the weight of an input fixed at one) and emits <span class="math notranslate nohighlight">\(a^{l}=\sigma(z^{l})\)</span>; the dashed box is the squared-error loss.  Red dashed arrows are the reverse sweep: the adjoint of the cost is one, it becomes the residual <span class="math notranslate nohighlight">\(a^{L}-y\)</span> at the loss node, the error <span class="math notranslate nohighlight">\(\delta^{L}=\bar z^{L}\)</span> after the activation, and is then multiplied by whatever sits on the edge it travels along – the input <span class="math notranslate nohighlight">\(x\)</span> or <span class="math notranslate nohighlight">\(a^{1}\)</span> to reach a weight, the constant <span class="math notranslate nohighlight">\(1\)</span> to reach a bias, and the weight <span class="math notranslate nohighlight">\(w^{2}\)</span> to reach the hidden neuron, where a further factor <span class="math notranslate nohighlight">\(\sigma'(z^{1})\)</span> produces <span class="math notranslate nohighlight">\(\delta^{1}\)</span>.  The bottom panel is Eq. (8.43); with several nodes per layer the single edge <span class="math notranslate nohighlight">\(w^{2}\)</span> becomes the sum over <span class="math notranslate nohighlight">\(k\)</span> in Eq. (8.64).</em></p>
 <p><strong>One hidden layer.</strong>
 Now place a second neuron in front of the first, so that the network has one
@@ -2028,7 +2028,7 @@ in the blue curve near iteration <span class="math notranslate nohighlight">\(25
 <span class="math notranslate nohighlight">\(\partial C/\partial w^{1}\)</span>, plotted in absolute value.)  Every gradient in
 the figure was again compared with <code class="docutils literal notranslate"><span class="pre">jax.grad</span></code> at every iteration; the
 largest discrepancy over the whole run was <span class="math notranslate nohighlight">\(3\times10^{-17}\)</span>.</p>
-<p><img alt="The two scalar networks of Figure 8.10 trained by plain gradient desce" src="../BookML/BookFigures/chapter08_neural_networks/scalar_backprop.png" /></p>
+<p><img alt="The two scalar networks of Figure 8.10 trained by plain gradient desce" src="_images/scalar_backprop.png" /></p>
 <p><em>Figure 8.11: The two scalar networks of Figure 8.10 trained by plain gradient descent, Eq. (8.37), on <span class="math notranslate nohighlight">\(n=20\)</span> scalar observations <span class="math notranslate nohighlight">\(y_i=\sigma(2x_i-1)+\varepsilon_i\)</span> with <span class="math notranslate nohighlight">\(\gamma=2\)</span> and <span class="math notranslate nohighlight">\(1000\)</span> iterations, starting from <span class="math notranslate nohighlight">\(w^{1}=0.25\)</span>, <span class="math notranslate nohighlight">\(b^{1}=0.5\)</span> (and <span class="math notranslate nohighlight">\(w^{2}=1\)</span>, <span class="math notranslate nohighlight">\(b^{2}=-0.5\)</span> for the hidden-layer network).  Left: the cost surface <span class="math notranslate nohighlight">\(C(w^{1},b^{1})\)</span> of the single neuron and the descent path from the starting point (circle) to its end (square); the cross marks the parameters used to generate the targets.  Middle: the cost against iteration for both networks. Right: the magnitude of the gradient reaching the first weight, <span class="math notranslate nohighlight">\(\delta^{1}x\)</span> in both cases, but with <span class="math notranslate nohighlight">\(\delta^{1}=\delta^{2}w^{2}\sigma'(z^{1})\)</span> in the deeper network, Eq. (8.43); the extra factor <span class="math notranslate nohighlight">\(w^{2}\sigma'(z^{2})\)</span> attenuates the signal that trains the hidden neuron, a first glimpse of Section <em>Vanishing and exploding gradients</em>.  Generated by <code class="docutils literal notranslate"><span class="pre">BookFigures/ch08_scalar_backprop_figures.py</span></code>.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">What the general case adds</p>
@@ -2093,7 +2093,7 @@ z^{2} = w_{1}^{2}a_1^{1} + w_{2}^{2}a_2^{1} + b^{2},
   b_1^{1},b_2^{1},w_1^{2},w_2^{2},b^{2}\right\},\tag{8.47}
 \]</div>
 <p>and the forward pass stores <span class="math notranslate nohighlight">\(z_1^{1},z_2^{1},a_1^{1},a_2^{1},z^{2},a^{2}\)</span>.</p>
-<p><img alt="The network of Section Two inputs, two hidden nodes, one output two in" src="../BookML/BookFigures/chapter08_neural_networks/8-twotwo.png" /></p>
+<p><img alt="The network of Section Two inputs, two hidden nodes, one output two in" src="_images/8-twotwo.png" /></p>
 <p><em>Figure 8.12: The network of Section <em>Two inputs, two hidden nodes, one output</em>: two inputs, one hidden layer of two sigmoid nodes and one output node, nine parameters in all.  The weight <span class="math notranslate nohighlight">\(w_{ij}^{1}\)</span> leaves input <span class="math notranslate nohighlight">\(i\)</span> and arrives at hidden node <span class="math notranslate nohighlight">\(j\)</span>, as in Fig. 8.6.  Red: the backward pass of Eqs. (8.48) and (8.52).  The output error <span class="math notranslate nohighlight">\(\delta^{2}\)</span> travels back along each of the two edges <span class="math notranslate nohighlight">\(w_j^{2}\)</span> separately, and each hidden node multiplies what arrives by its own <span class="math notranslate nohighlight">\(\sigma'(z_j^{1})\)</span>; the gradient of every weight is then the error at the node the weight arrives at times the signal at the node it leaves, Eq. (8.53).</em></p>
 <p><strong>The output layer.</strong>
 As in the scalar case, the cost depends on the output parameters only through
@@ -2419,7 +2419,7 @@ layer above, pulled back through the transpose of the weights and modulated by
 the local derivative of the activation.  Figure 8.13 draws it
 next to the forward pass of Figure 8.6: the same graph, the same
 weights, the arrows reversed.</p>
-<p><img alt="The backward pass of Eq. 8.64, drawn on the same network as Fig. 8.6 b" src="../BookML/BookFigures/chapter08_neural_networks/8-backprop.png" /></p>
+<p><img alt="The backward pass of Eq. 8.64, drawn on the same network as Fig. 8.6 b" src="_images/8-backprop.png" /></p>
 <p><em>Figure 8.13: The backward pass of Eq. (8.64), drawn on the same network as Fig. 8.6 but with the arrows reversed.  The error <span class="math notranslate nohighlight">\(\delta_j^{l}\)</span> of node <span class="math notranslate nohighlight">\(j\)</span> in layer <span class="math notranslate nohighlight">\(l\)</span> receives a contribution from <em>every</em> node <span class="math notranslate nohighlight">\(k\)</span> of layer <span class="math notranslate nohighlight">\(l+1\)</span>, weighted by the same <span class="math notranslate nohighlight">\(w_{jk}^{l+1}\)</span> that carried <span class="math notranslate nohighlight">\(a_j^{l}\)</span> forward, and the sum is then modulated by the local derivative <span class="math notranslate nohighlight">\(f'(z_j^{l})\)</span>.  Comparing with Fig. 8.6 shows what backpropagation is: the identical graph traversed in the opposite direction, with the transpose of each weight matrix in place of the matrix itself.  A saturated node, one with <span class="math notranslate nohighlight">\(f'(z_j^{l})\approx0\)</span>, blocks the flow entirely, which is the mechanism of Section <em>Vanishing and exploding gradients</em>.</em></p>
 </section>
 <section id="the-four-equations-of-backpropagation">
@@ -2584,7 +2584,7 @@ the attenuation – at eight hidden layers the first layer receives a gradient
 several orders of magnitude smaller than the last, so it is effectively frozen.
 With ReLU the profile is far flatter and the early layers continue to receive a
 usable signal.  This is Eq. (8.71) made visible.</p>
-<p><img alt="Norm of the weight gradient at each layer after one backward pass, for" src="../BookML/BookFigures/chapter08_neural_networks/vanishing_gradients.png" /></p>
+<p><img alt="Norm of the weight gradient at each layer after one backward pass, for" src="_images/vanishing_gradients.png" /></p>
 <p><em>Figure 8.14: Norm of the weight gradient at each layer after one backward pass, for networks of <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(4\)</span> and <span class="math notranslate nohighlight">\(8\)</span> hidden layers of <span class="math notranslate nohighlight">\(30\)</span> units on the digits data.  Left: sigmoid activations, showing severe attenuation towards the input.  Right: ReLU, which preserves the gradient far better.</em></p>
 </section>
 <section id="weight-initialisation">
@@ -2996,7 +2996,7 @@ raises the training accuracy towards unity while test accuracy levels
 off. The gap on a single split cannot tell us the variance in
 Eq. (2.52). To measure that variance we would refit on
 independent training sets and compare predictions at fixed inputs.</p>
-<p><img alt="Left regularised training objective against epoch for three hidden act" src="../BookML/BookFigures/chapter08_neural_networks/digits_training.png" /></p>
+<p><img alt="Left regularised training objective against epoch for three hidden act" src="_images/digits_training.png" /></p>
 <p><em>Figure 8.15: Left: regularised training objective against epoch for three hidden activations on the digits data, with the resulting test accuracies.  Right: training and test accuracy against the width of the single hidden layer.</em></p>
 <p><strong>Using established libraries.</strong>
 For anything beyond a teaching example one uses a framework, which supplies
@@ -3211,7 +3211,7 @@ interpolates every noisy label exactly, predicts two and a half times better
 than the best model of the classical regime.
 Figure 8.16 shows the two branches; the shape is known as
 the double descent [belkin2019].</p>
-<p><img alt="The double descent for the random-feature network 8.80 with d5, n100 a" src="../BookML/BookFigures/chapter08_neural_networks/double_descent.png" /></p>
+<p><img alt="The double descent for the random-feature network 8.80 with d5, n100 a" src="_images/double_descent.png" /></p>
 <p><em>Figure 8.16: The double descent for the random-feature network (8.80) with <span class="math notranslate nohighlight">\(d=5\)</span>, <span class="math notranslate nohighlight">\(n=100\)</span> and noise <span class="math notranslate nohighlight">\(\sigma=0.1\)</span>; medians over fifty draws.  (a) Training and test error of the minimum-norm least-squares fit against the number of hidden units.  To the left of the interpolation threshold <span class="math notranslate nohighlight">\(N=n\)</span> the test error has the classical U shape; to the right the training error is zero and the test error falls below its classical minimum.  The star is the same model at <span class="math notranslate nohighlight">\(N=n\)</span> trained by gradient descent from zero and stopped after <span class="math notranslate nohighlight">\(1000\)</span> steps.  (b) The norm of the fitted output weights, which peaks where the test error does.</em></p>
 <p>The last column of the table, plotted in panel (b), explains the shape.  At
 <span class="math notranslate nohighlight">\(N=n\)</span> the matrix <span class="math notranslate nohighlight">\(\bm{\Phi}\)</span> is square and nearly singular, there is exactly
@@ -3403,7 +3403,7 @@ at <span class="math notranslate nohighlight">\(N=10^{4}\)</span>, here a decay 
 <span class="math notranslate nohighlight">\(N^{-1/2}\)</span>, and at the largest width the trained network and the kernel
 prediction differ by <span class="math notranslate nohighlight">\(10^{-3}\)</span>: panels (a) and (b) of
 Figure 8.17.</p>
-<p><img alt="Lazy training and the spectral bias.  a Relative change of the tangent" src="../BookML/BookFigures/chapter08_neural_networks/ntk_lazy.png" /></p>
+<p><img alt="Lazy training and the spectral bias.  a Relative change of the tangent" src="_images/ntk_lazy.png" /></p>
 <p><em>Figure 8.17: Lazy training and the spectral bias.  (a) Relative change of the tangent kernel, of the parameters, and the distance between the trained network and the prediction of the kernel frozen at initialisation, against the width <span class="math notranslate nohighlight">\(N\)</span> of the network (8.86); the grey lines have slopes <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(-\tfrac12\)</span>.  (b) The trained network and the frozen-kernel prediction for <span class="math notranslate nohighlight">\(N=10\)</span>, where they differ visibly, and for <span class="math notranslate nohighlight">\(N=10^{4}\)</span>, where they coincide.  (c) A network of width <span class="math notranslate nohighlight">\(4000\)</span> trained on <span class="math notranslate nohighlight">\(\sum_{k=1}^{3}\sin2\pi kx\)</span>: the fraction of each frequency left in the residual against the number of gradient-descent steps, with the corresponding Rayleigh quotient of the kernel in the legend.  The dips are sign changes of the residual component.</em></p>
 <p>Two conclusions follow, and one warning.  First, for a wide network gradient
 descent converges to a global minimum of a non-convex cost, for a reason that
@@ -3729,7 +3729,7 @@ The spacing of allowed energies is therefore <span class="math notranslate nohig
 the single-bond cost as its unit. Small changes in numerical arithmetic
 can change the final digits of a long training run.</p>
 <p>Figure 8.18 collects the three studies.</p>
-<p><img alt="Learning the Ising energy with a one-hidden-layer network.  a Test R2 " src="../BookML/BookFigures/chapter08_neural_networks/ising_network.png" /></p>
+<p><img alt="Learning the Ising energy with a one-hidden-layer network.  a Test R2 " src="_images/ising_network.png" /></p>
 <p><em>Figure 8.18: Learning the Ising energy with a one-hidden-layer network.  (a) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against epoch for the <span class="math notranslate nohighlight">\(L=40\)</span> raw spins and for the <span class="math notranslate nohighlight">\(L^{2}=1600\)</span> products of Section <em>A second example: the one-dimensional Ising model</em>, both from <span class="math notranslate nohighlight">\(400\)</span> training configurations. (b) Width study on the raw spins; the dashed line marks the <span class="math notranslate nohighlight">\(2L\)</span> units that suffice for the exact representation of Proposition 8.9.  (c) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against the number of training configurations: the limitation is data, not capacity.</em></p>
 <p>The gap between <span class="math notranslate nohighlight">\(R^{2}=1\)</span>, which a network of <span class="math notranslate nohighlight">\(80\)</span> units achieves with the
 right weights, and <span class="math notranslate nohighlight">\(R^{2}=0.28\)</span>, which a network of <span class="math notranslate nohighlight">\(200\)</span> units achieves after
@@ -3765,7 +3765,7 @@ network must infer which products matter from only <span class="math notranslate
 Figure 8.19 shows the same numbers, together with the
 network’s score once it is given <span class="math notranslate nohighlight">\(8000\)</span> configurations instead of <span class="math notranslate nohighlight">\(400\)</span>,
 which is where the ordering starts to reverse.</p>
-<p><img alt="Every model of Section A second example the one-dimensional Ising mode" src="../BookML/BookFigures/chapter08_neural_networks/ising_comparison.png" /></p>
+<p><img alt="Every model of Section A second example the one-dimensional Ising mode" src="_images/ising_comparison.png" /></p>
 <p><em>Figure 8.19: Every model of Section <em>A second example: the one-dimensional Ising model</em> and this section on the same problem.  Blue: linear models.  Orange: trained networks.  Green: the exact network of Proposition 8.9.  All bars use <span class="math notranslate nohighlight">\(400\)</span> training configurations and the same <span class="math notranslate nohighlight">\(9600\)</span> test configurations except the hatched one, which uses <span class="math notranslate nohighlight">\(8000\)</span> training configurations and a separate held-out set of <span class="math notranslate nohighlight">\(2000\)</span>.  Negative scores are drawn as zero and labelled.</em></p>
 <p>The same experiment in PyTorch, with an independent initialisation and an
 independent shuffle, agrees:</p>
@@ -4082,7 +4082,7 @@ and every tuning decision taken on the training nuclei.</p>
    <span class="n">network</span>                      <span class="mf">0.65</span>    <span class="mf">0.86</span>    <span class="mf">1.08</span>
 </pre></div>
 </div>
-<p><img alt="Root-mean-square errors of all methods on the interior test nuclei and" src="../BookML/BookFigures/chapter08_neural_networks/masses_compare.png" /></p>
+<p><img alt="Root-mean-square errors of all methods on the interior test nuclei and" src="_images/masses_compare.png" /></p>
 <p><em>Figure 8.20: Root-mean-square errors of all methods on the interior test nuclei and on the edge nuclei, on a logarithmic scale.  From the top: linear models, flexible models trained on the binding energy, and models trained on the residual of the liquid-drop fit.</em></p>
 <p>The linear models illustrate the value of regularisation at the edge.
 Ridge and ordinary least squares have similar interior errors, but Ridge
@@ -4142,7 +4142,7 @@ deviation over the eight networks.</p>
    <span class="mi">110</span>         <span class="o">-</span>  <span class="o">-</span><span class="mf">12.95</span>   <span class="o">-</span><span class="mf">0.03</span>     <span class="o">-</span><span class="mf">0.45</span>    <span class="o">-</span><span class="mf">0.09</span> <span class="mf">2.51</span>
 </pre></div>
 </div>
-<p><img alt="The tin isotopes.  Symbols measured binding energy minus the liquid-dr" src="../BookML/BookFigures/chapter08_neural_networks/masses_tin.png" /></p>
+<p><img alt="The tin isotopes.  Symbols measured binding energy minus the liquid-dr" src="_images/masses_tin.png" /></p>
 <p><em>Figure 8.21: The tin isotopes.  Symbols: measured binding energy minus the liquid-drop fit, for training, test and edge nuclei.  Lines: the same quantity predicted by Ridge regression on the nineteen-term dictionary, by the random forest and gradient boosting of Section <em>An extended example: nuclear binding energies</em>, and by the average of eight networks with a band of two standard deviations of the eight.  In the shaded region no mass has been measured.</em></p>
 <p>At <span class="math notranslate nohighlight">\(N=82\)</span> the measured residual is <span class="math notranslate nohighlight">\(13.81\)</span> MeV, close to both
 the network and boosting predictions. At <span class="math notranslate nohighlight">\(N=90\)</span> the four predictions

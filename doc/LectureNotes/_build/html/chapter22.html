@@ -640,7 +640,7 @@ to explore even after finding the best arm. Since the average arm pays
 bonus. Both posterior-based exploration rules fall below <span class="math notranslate nohighlight">\(133.5\)</span>, the
 asymptotic coefficient times <span class="math notranslate nohighlight">\(\ln(5000)\)</span>, consistent with
 Theorem 22.1.</p>
-<p><img alt="Five rules on a bandit with five arms, 1000 runs. a The mean regret of" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_bandit.png" /></p>
+<p><img alt="Five rules on a bandit with five arms, 1000 runs. a The mean regret of" src="_images/brl_bandit.png" /></p>
 <p><em>Figure 22.1: Five rules on a bandit with five arms, 1000 runs. <strong>(a)</strong> The mean regret of Eq. (22.2) against the number of rounds.  <strong>(b)</strong> The regret of the single runs after 5000 rounds, sorted separately for each rule. The long upper tail for greedy play raises its mean well above its median.</em></p>
 </section>
 <section id="calibrating-a-pulse-with-a-shared-physical-model">
@@ -697,7 +697,7 @@ falls to <span class="math notranslate nohighlight">\(0.781\)</span> while the i
 response with respect to duration concerns <span class="math notranslate nohighlight">\(\partial_\tau p\)</span>. Sensitivity
 to the unknown frequency concerns a different derivative. Thompson
 sampling trades off these effects indirectly through the posterior.</p>
-<p><img alt="Calibrating a pi pulse as a bandit problem.  a The excitation probabil" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_calibration.png" /></p>
+<p><img alt="Calibrating a pi pulse as a bandit problem.  a The excitation probabil" src="_images/brl_calibration.png" /></p>
 <p><em>Figure 22.2: Calibrating a <span class="math notranslate nohighlight">\(\pi\)</span> pulse as a bandit problem.  <strong>(a)</strong> The excitation probability of Eq. (22.4) against the pulse length for several Rabi frequencies; the 17 arms are the marked pulse lengths. <strong>(b)</strong> The mean regret of four strategies over 1000 devices. <strong>(c)</strong> The posterior standard deviation of the Rabi frequency for the two strategies which use the model.</em></p>
 </section>
 <section id="posterior-sampling-for-markov-decision-processes">
@@ -752,7 +752,7 @@ may prevent a return visit. The model-free baseline learns a stationary
 Q-table with <span class="math notranslate nohighlight">\(\varepsilon=0.1\)</span>, whereas the planners know the map and
 use the remaining horizon. The comparison therefore changes both the
 exploration rule and the information used for planning.</p>
-<p><img alt="The frozen lake with unknown transition probabilities. a The share of " src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_lake.png" /></p>
+<p><img alt="The frozen lake with unknown transition probabilities. a The share of " src="_images/brl_lake.png" /></p>
 <p><em>Figure 22.3: The frozen lake with unknown transition probabilities. <strong>(a)</strong> The share of the episodes which reach the goal, in a window of 50 episodes, as the mean of 20 seeds; the dotted line is the optimum for the true model. <strong>(b)</strong> Estimated shortfalls in successes for the 20 seeds and their mean.</em></p>
 </section>
 <section id="the-belief-as-state">
@@ -856,7 +856,7 @@ the prior, <span class="math notranslate nohighlight">\(\sum_o P(o\mid b)b'_o=b\
 <p>Information can only help a decision maker who is free to ignore it, and
 the proposition is the general form of this statement for partially
 observed problems [kaelbling1998].  What limits its use is its cost.</p>
-<p><img alt="Sensing before committing.  a The value of a belief with 0 to 3 readin" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_sensing.png" /></p>
+<p><img alt="Sensing before committing.  a The value of a belief with 0 to 3 readin" src="_images/brl_sensing.png" /></p>
 <p><em>Figure 22.4: Sensing before committing.  <strong>(a)</strong> The value of a belief with 0 to 3 readings allowed, for a sensor which is right with probability <span class="math notranslate nohighlight">\(0.76\)</span> and costs <span class="math notranslate nohighlight">\(0.08\)</span>; the value is convex, Proposition 22.2.  <strong>(b)</strong> The interval of beliefs in which a reading is the optimal action, against the cost of a reading, for three accuracies of the sensor and three readings allowed.</em></p>
 <p>For two Bernoulli arms with independent uniform priors, let <span class="math notranslate nohighlight">\(D\)</span> be the
 four counts of successes and failures, and <span class="math notranslate nohighlight">\(m_a=(1+s_a)/(2+s_a+f_a)\)</span>.
@@ -993,7 +993,7 @@ interpolated grid values at <span class="math notranslate nohighlight">\(t=0\)</
 greedy policy of the mean on test starts, the root-mean-square discrepancy
 of <span class="math notranslate nohighlight">\(\bar v\)</span>, mean spread <span class="math notranslate nohighlight">\(d\)</span>, and fraction with <span class="math notranslate nohighlight">\(|\bar v-V_{\rm grid}|&lt;2d\)</span>
 (mean of three seeds, with the range of the seeds in parentheses).</em></p>
-<p><img alt="An ensemble of Q-networks as a measure of uncertainty. a The mean esti" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_ensemble.png" /></p>
+<p><img alt="An ensemble of Q-networks as a measure of uncertainty. a The mean esti" src="_images/brl_ensemble.png" /></p>
 <p><em>Figure 22.5: An ensemble of Q-networks as a measure of uncertainty. <strong>(a)</strong> The mean estimate of the return, its spread over the five members and the return which the policy collects, during training. <strong>(b)</strong> Absolute discrepancy from the interpolated grid value against ensemble spread, inside and outside the starting region. Points above the line are states where the error exceeds two spreads.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">How much does a spread tell us?</p>
@@ -1069,7 +1069,7 @@ Averaging five seeds with separately annealed schedules of 10 and 50
 updates gives <span class="math notranslate nohighlight">\(0.00466\)</span> and <span class="math notranslate nohighlight">\(0.00228\)</span> after 9600 and <span class="math notranslate nohighlight">\(48\,000\)</span> shots.
 The Week 9 learning curve instead takes checkpoints within a 100-update
 schedule, so the exploration widths at the same shot count differ.</p>
-<p><img alt="A pulse which is robust against an unknown detuning. a The infidelity," src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_pulses.png" /></p>
+<p><img alt="A pulse which is robust against an unknown detuning. a The infidelity," src="_images/brl_pulses.png" /></p>
 <p><em>Figure 22.6: A pulse which is robust against an unknown detuning. <strong>(a)</strong> The infidelity, averaged over the detuning, during a policy gradient from twelve random starting pulses; most runs stay on the plateau of the plain pulse. The two best runs are highlighted.  <strong>(b)</strong> The infidelity against the detuning for the plain pulse, the composite pulse CORPSE, the best learned pulse and a multistart numerical search; the shaded band is the training range. Values below <span class="math notranslate nohighlight">\(10^{-6}\)</span> fall outside the logarithmic scale.</em></p>
 <p><strong>Decoding.</strong>   The three-qubit repetition code protects one bit
 against bit flips.  In every round each qubit flips with probability
@@ -1128,7 +1128,7 @@ by summing over all eight patterns, including double flips.</p>
 qubit 2 after <span class="math notranslate nohighlight">\(11\)</span> has probability <span class="math notranslate nohighlight">\(0.793\)</span>. These are first-round
 probabilities. Later the prior depends on the entire history, which
 the short Q-table retains only in part.</p>
-<p><img alt="Five decoders for the three-qubit repetition code with a flip probabil" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_qec.png" /></p>
+<p><img alt="Five decoders for the three-qubit repetition code with a flip probabil" src="_images/brl_qec.png" /></p>
 <p><em>Figure 22.7: Five decoders for the three-qubit repetition code with a flip probability of <span class="math notranslate nohighlight">\(0.02\)</span> per round.  <strong>(a)</strong> Logical failures after 30 rounds against the probability of a wrong syndrome bit. <strong>(b)</strong> Logical failures against the number of rounds for a syndrome error of <span class="math notranslate nohighlight">\(0.05\)</span>.</em></p>
 </section>
 <section id="fields-landscapes-and-records">
@@ -1195,7 +1195,7 @@ the mean numbers of unsafe episodes out of 640 are 579 without a
 constraint, 48 with a penalty and 188 with a filter margin of <span class="math notranslate nohighlight">\(0.03\)</span>.
 At margin <span class="math notranslate nohighlight">\(0.05\)</span> we observe none. The margin needed during exploration
 can exceed the one that worked for the fitted controller.</p>
-<p><img alt="A limit on the temperature of the rod.  a The highest temperature in t" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_safety.png" /></p>
+<p><img alt="A limit on the temperature of the rod.  a The highest temperature in t" src="_images/brl_safety.png" /></p>
 <p><em>Figure 22.8: A limit on the temperature of the rod.  <strong>(a)</strong> The highest temperature in the rod against time for the clipped full-field feedback, and behind a safety filter with margins of 0 and <span class="math notranslate nohighlight">\(0.03\)</span>; the filter with no margin exceeds the limit which it was given.  <strong>(b)</strong> The cost during a model-free search for a feedback gain, without a constraint, with a penalty, and behind the filter with a margin of <span class="math notranslate nohighlight">\(0.05\)</span>.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Which temperature is constrained?</p>
@@ -1273,7 +1273,7 @@ A pessimistic rule that penalizes poorly sampled actions achieves
 <span class="math notranslate nohighlight">\(0.612\)</span>. With 1000 records the two values are <span class="math notranslate nohighlight">\(0.679\)</span> and <span class="math notranslate nohighlight">\(0.678\)</span>.
 The small difference illustrates why pessimism should be tested against
 a baseline across data budgets.</p>
-<p><img alt="Learning from the records of a treatment problem. a Three estimates of" src="../BookML/BookFigures/chapter22_bayesian_and_applications/brl_offline.png" /></p>
+<p><img alt="Learning from the records of a treatment problem. a Three estimates of" src="_images/brl_offline.png" /></p>
 <p><em>Figure 22.9: Learning from the records of a treatment problem. <strong>(a)</strong> Three estimates of the value of the optimal policy from 1000 records, for 200 data sets: importance sampling, weighted importance sampling and a fitted model. The dotted line is the true value. <strong>(b)</strong> The true value of a policy learned from the records against their number, for the greedy and the pessimistic variant, with the value which the model of the greedy policy promised.</em></p>
 <p>Now suppose <span class="math notranslate nohighlight">\(30\%\)</span> of simulated patients have a persistent hidden
 frailty that affects both treatment and response. With <span class="math notranslate nohighlight">\(200\,000\)</span>

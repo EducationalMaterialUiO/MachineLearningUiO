@@ -484,7 +484,7 @@ The circled points lie exactly on the dashed lines, which is the content of the
 complementary slackness condition (6.19); and there are only three of
 them out of sixty, so fifty-seven of the observations could be deleted without
 moving the boundary at all.</p>
-<p><img alt="The maximum-margin hyperplane for two separable classes.  Dashed lines" src="../BookML/BookFigures/chapter06_support_vector_machines/max_margin_support_vectors.png" /></p>
+<p><img alt="The maximum-margin hyperplane for two separable classes.  Dashed lines" src="_images/max_margin_support_vectors.png" /></p>
 <p><em>Figure 6.1: The maximum-margin hyperplane for two separable classes.  Dashed lines are the margin hyperplanes <span class="math notranslate nohighlight">\(\bm{w}^{T}\bm{x}+b=\pm1\)</span>, separated by <span class="math notranslate nohighlight">\(2/\|\bm{w}\|\)</span>; circled points are the support vectors, the only observations entering Eq. (6.16).</em></p>
 <p><strong>The geometry.</strong>
 Following the conventions of Chapter 1, define the function</p>
@@ -904,7 +904,7 @@ fraction of the data lies inside it as bound support vectors; at <span class="ma
 margin is narrow and supported by fewer points.  The decision boundary itself
 barely moves in this example. With a different distribution of outliers,
 its location and orientation can change substantially.</p>
-<p><img alt="Soft-margin solutions for three values of C on overlapping classes.  C" src="../BookML/BookFigures/chapter06_support_vector_machines/soft_margin_C.png" /></p>
+<p><img alt="Soft-margin solutions for three values of C on overlapping classes.  C" src="_images/soft_margin_C.png" /></p>
 <p><em>Figure 6.2: Soft-margin solutions for three values of <span class="math notranslate nohighlight">\(C\)</span> on overlapping classes.  Circled points are support vectors.  Decreasing <span class="math notranslate nohighlight">\(C\)</span> widens the margin and admits more violations, in accordance with the three KKT cases of Section <em>The soft margin</em>.</em></p>
 </section>
 <section id="kernels-and-non-linearity">
@@ -1065,7 +1065,7 @@ producing a boundary that follows the data closely.  The panels show training ac
 vectors here, but also uses <span class="math notranslate nohighlight">\(C=5\)</span> compared with <span class="math notranslate nohighlight">\(C=1\)</span> for the linear
 and Gaussian fits. The plot alone cannot identify the best predictor on
 new data.</p>
-<p><img alt="Decision functions for three kernels on the moons data, all fitted wit" src="../BookML/BookFigures/chapter06_support_vector_machines/kernel_decision_boundaries.png" /></p>
+<p><img alt="Decision functions for three kernels on the moons data, all fitted wit" src="_images/kernel_decision_boundaries.png" /></p>
 <p><em>Figure 6.3: Decision functions for three kernels on the moons data, all fitted with the solver of Section <em>Implementation</em>.  Solid contour: the boundary; dashed: the <span class="math notranslate nohighlight">\(\pm1\)</span> margins; circles: support vectors.  Colour shows the value of Eq. (6.33) before the sign is taken.</em></p>
 </section>
 </section>
@@ -1634,7 +1634,7 @@ are at least one. The natural-log logistic loss is only <span class="math notran
 Dividing it by <span class="math notranslate nohighlight">\(\ln 2\)</span> gives an upper bound on the error indicator, but
 also changes its weight relative to a fixed penalty. We plot the unscaled
 loss. Squared loss grows again for <span class="math notranslate nohighlight">\(t&gt;1\)</span>, whereas the hinge stays zero.</p>
-<p><img alt="The hinge, logistic and squared losses as functions of the margin yf, " src="../BookML/BookFigures/chapter06_support_vector_machines/loss_functions.png" /></p>
+<p><img alt="The hinge, logistic and squared losses as functions of the margin yf, " src="_images/loss_functions.png" /></p>
 <p><em>Figure 6.4: The hinge, logistic and squared losses as functions of the margin <span class="math notranslate nohighlight">\(yf\)</span>, with the <span class="math notranslate nohighlight">\(0/1\)</span> misclassification loss for comparison.  Only the hinge vanishes identically beyond <span class="math notranslate nohighlight">\(yf=1\)</span>; only the squared loss grows again for large positive margin.</em></p>
 <p><strong>Solving the primal directly.</strong>
 Because Eq. (6.48) is unconstrained, the methods of

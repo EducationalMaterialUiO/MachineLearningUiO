@@ -601,7 +601,7 @@ describe the same computation.  The folded one is how the network is
 <em>stored</em> – one copy of <span class="math notranslate nohighlight">\(\bm{U},\bm{W},\bm{V}\)</span> – and the unrolled one is
 how it is <em>executed</em>, and Section <em>Backpropagation through time</em> will show that the
 unrolled picture is also how it is differentiated.</p>
-<p><img alt="The recurrent network of Eq. 11.4, folded on the left and unrolled on " src="../BookML/BookFigures/chapter11_recurrent_networks/rnnunroll.png" /></p>
+<p><img alt="The recurrent network of Eq. 11.4, folded on the left and unrolled on " src="_images/rnnunroll.png" /></p>
 <p><em>Figure 11.1: The recurrent network of Eq. (11.4), folded on the left and unrolled on the right.  The input matrix <span class="math notranslate nohighlight">\(\bm{U}\)</span>, the recurrent matrix <span class="math notranslate nohighlight">\(\bm{W}\)</span> and the output matrix <span class="math notranslate nohighlight">\(\bm{V}\)</span> are the <em>same</em> arrays at every step; the unrolled diagram repeats them but does not duplicate them.  Unrolling turns the network into a feed-forward graph of depth <span class="math notranslate nohighlight">\(T\)</span> with tied weights, which is what makes backpropagation applicable and what makes Theorem 11.1 unavoidable.</em></p>
 <p>Three properties of Eq. (11.4) are worth stating explicitly, because
 each is a deliberate design decision and each has a consequence.</p>
@@ -935,7 +935,7 @@ attached.  Each hidden state has two outgoing arrows – one to its own readout
 and one to the next state – and this is the whole geometry of
 backpropagation through time: a loss at step <span class="math notranslate nohighlight">\(t\)</span> reaches <span class="math notranslate nohighlight">\(\bm{h}^{(t)}\)</span>
 directly, and reaches every earlier state through the chain of <span class="math notranslate nohighlight">\(\bm{W}\)</span> arrows.</p>
-<p><img alt="The unrolled network of Eq. 11.4 with the weighted losses of Eq. 11.23" src="../BookML/BookFigures/chapter11_recurrent_networks/rnnlosspaths.png" /></p>
+<p><img alt="The unrolled network of Eq. 11.4 with the weighted losses of Eq. 11.23" src="_images/rnnlosspaths.png" /></p>
 <p><em>Figure 11.2: The unrolled network of Eq. (11.4) with the weighted losses of Eq. (11.23) attached.  Every occurrence of <span class="math notranslate nohighlight">\(\bm{U}\)</span>, <span class="math notranslate nohighlight">\(\bm{W}\)</span> and <span class="math notranslate nohighlight">\(\bm{V}\)</span> is the same parameter.  The folded cell of Figure 11.1 has a loop; its unrolled computation has no directed cycle, which is what allows the chain rule to be applied step by step.  Each loss also receives its target <span class="math notranslate nohighlight">\(\bm{y}^{(t)}\)</span>, not drawn.</em></p>
 <p><strong>The error supplied by the readout.</strong>
 Write <span class="math notranslate nohighlight">\(\bm{e}^{(t)}=\nabla_{\bm{o}^{(t)}}\mathcal{L}=\alpha_t\,\partial
@@ -1561,7 +1561,7 @@ alone does not establish the hypothesis. Detaching at fixed chunk
 boundaries can also discard short paths crossing a boundary, even a
 one-step path. Section <em>Truncated BPTT in practice: carrying, detaching and resetting</em> examines that distinction.</p>
 </div>
-<p><img alt="a The spectral norm of the Jacobian product 11.38 against the lag T-t," src="../BookML/BookFigures/chapter11_recurrent_networks/rnn_gradients.png" /></p>
+<p><img alt="a The spectral norm of the Jacobian product 11.38 against the lag T-t," src="_images/rnn_gradients.png" /></p>
 <p><em>Figure 11.3: (a) The spectral norm of the Jacobian product (11.38) against the lag <span class="math notranslate nohighlight">\(T-t\)</span>, for four values of the spectral radius of <span class="math notranslate nohighlight">\(\bm{W}\)</span>.  (b) Spectral norm of the direct LSTM cell path in Eq. (11.53) for three forget biases. The dashed line repeats the simple RNN at <span class="math notranslate nohighlight">\(\rho=0.5\)</span>. (c) Global norm clipping of synthetic heavy-tailed gradients. Values below <span class="math notranslate nohighlight">\(\theta=2\)</span> are unchanged.</em></p>
 </section>
 <section id="gradient-clipping">
@@ -1863,7 +1863,7 @@ an exact two-delay predictor exists for the unforced motion.
 The oscillator remains the right first test of the machinery, because every
 quantity in it can be checked; the experiment that shows what the
 architecture is <em>for</em> is the one of Section <em>The experiment the theory demands</em>.</p>
-<p><img alt="a The damped oscillator 11.8 with eta0.2, integrated by fourth-order R" src="../BookML/BookFigures/chapter11_recurrent_networks/rnn_oscillator.png" /></p>
+<p><img alt="a The damped oscillator 11.8 with eta0.2, integrated by fourth-order R" src="_images/rnn_oscillator.png" /></p>
 <p><em>Figure 11.4: (a) The damped oscillator (11.8) with <span class="math notranslate nohighlight">\(\eta=0.2\)</span>, integrated by fourth-order Runge-Kutta; the network sees only <span class="math notranslate nohighlight">\(x(t)\)</span>.  (b) The training cost under BPTT with clipping at <span class="math notranslate nohighlight">\(\theta=1\)</span>.  (c) One-step predictions on a trajectory with an initial condition the network never saw, against the Runge-Kutta solution.</em></p>
 </section>
 <section id="one-step-fit-versus-free-rollout">
@@ -1997,7 +1997,7 @@ hangs off that line rather than lying on it.</p>
 <p>Contrast the same picture for the simple RNN, which would have the state line
 running through a matrix multiplication and a <span class="math notranslate nohighlight">\(\tanh\)</span> at every step.  The LSTM
 did not remove those operations; it moved them off the memory path.</p>
-<p><img alt="The LSTM cell of Eqs. 11.49--11.52.  The four boxes along the bottom a" src="../BookML/BookFigures/chapter11_recurrent_networks/lstmcell.png" /></p>
+<p><img alt="The LSTM cell of Eqs. 11.49--11.52.  The four boxes along the bottom a" src="_images/lstmcell.png" /></p>
 <p><em>Figure 11.5: The LSTM cell of Eqs. (11.49)–(11.52).  The four boxes along the bottom are the gates: <span class="math notranslate nohighlight">\(\sigma_f\)</span> the forget gate, <span class="math notranslate nohighlight">\(\sigma_i\)</span> and <span class="math notranslate nohighlight">\(\tanh_g\)</span> the two halves of the input gate, and <span class="math notranslate nohighlight">\(\sigma_o\)</span> the output gate, each taking <span class="math notranslate nohighlight">\(\bm{x}^{(t)}\)</span> and <span class="math notranslate nohighlight">\(\bm{h}^{(t-1)}\)</span> and each with its own weights.  The circled <span class="math notranslate nohighlight">\(\times\)</span> and <span class="math notranslate nohighlight">\(+\)</span> are elementwise product and sum.  The horizontal line carrying <span class="math notranslate nohighlight">\(\bm{c}^{(t-1)}\)</span> to <span class="math notranslate nohighlight">\(\bm{c}^{(t)}\)</span> is the <em>constant error carousel</em>: it meets one multiplication and one addition and no weight matrix, which is the content of Eq. (11.53) and the reason gradients survive along it.</em></p>
 <section id="why-it-works-and-by-how-much">
 <h3><span class="section-number">11.7.1. </span>Why it works, and by how much<a class="headerlink" href="#why-it-works-and-by-how-much" title="Link to this heading">#</a></h3>
@@ -2566,7 +2566,7 @@ leaves the LSTM and GRU with more trainable parameters. Repeat the
 experiment at matched parameter counts before attributing the entire
 gap to gating. The horizon bound alone cannot predict a failure length
 for trained nonlinear networks.</p>
-<p><img alt="a One-step-ahead forecasts of the sine wave of Section Forecasting a s" src="../BookML/BookFigures/chapter11_recurrent_networks/rnn_frameworks.png" /></p>
+<p><img alt="a One-step-ahead forecasts of the sine wave of Section Forecasting a s" src="_images/rnn_frameworks.png" /></p>
 <p><em>Figure 11.6: (a) One-step-ahead forecasts of the sine wave of Section <em>Forecasting a sine wave</em> on the held-out segment, from <code class="docutils literal notranslate"><span class="pre">nn.RNN</span></code> and from <code class="docutils literal notranslate"><span class="pre">SimpleRNN</span></code>. The forecasts nearly overlap the signal.  (b) Test accuracy against epoch for MNIST read row by row, Table 11.1.  (c) The adding problem: mean squared error against sequence length for the three cells, with the error of predicting the mean shown dotted.  The simple RNN leaves the dotted line only at <span class="math notranslate nohighlight">\(T=10\)</span>.  (d) The largest disagreement between our BPTT recursion, Eqs. (11.19)–(11.22), and the same gradients from automatic differentiation, against the double-precision unit roundoff.</em></p>
 </section>
 </section>
@@ -3045,7 +3045,7 @@ the depth.  In the libraries the construction is the argument
 <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> of <code class="docutils literal notranslate"><span class="pre">nn.RNN</span></code> and <code class="docutils literal notranslate"><span class="pre">nn.LSTM</span></code>, and in Keras a
 sequence of recurrent layers with <code class="docutils literal notranslate"><span class="pre">return_sequences=True</span></code> on all but
 the last.</p>
-<p><img alt="a The fixed points of the scalar map 11.61 against the recurrent weigh" src="../BookML/BookFigures/chapter11_recurrent_networks/rnn_dynamics.png" /></p>
+<p><img alt="a The fixed points of the scalar map 11.61 against the recurrent weigh" src="_images/rnn_dynamics.png" /></p>
 <p><em>Figure 11.7: (a) The fixed points of the scalar map (11.61) against the recurrent weight, with the approximation <span class="math notranslate nohighlight">\(h^{\star2}\simeq3(w-1)/w^{3}\)</span> dotted.  (b) The distance between two states of a driven network with <span class="math notranslate nohighlight">\(n_h=20\)</span> that start apart and receive the same inputs, for four scalings of <span class="math notranslate nohighlight">\(\bm{W}\)</span>, with the bound of Proposition 11.5 for <span class="math notranslate nohighlight">\(\sigma_{\max}=0.9\)</span> dotted. (c) The root-mean-square error of the one-step prediction of the position, for the linear oscillator and for a pendulum: a linear recurrence with two delays, random recurrent weights with a fitted readout (<span class="math notranslate nohighlight">\(16\)</span> and <span class="math notranslate nohighlight">\(100\)</span> units), and a network of <span class="math notranslate nohighlight">\(16\)</span> units trained by backpropagation through time for <span class="math notranslate nohighlight">\(3000\)</span> and <span class="math notranslate nohighlight">\(20\,000\)</span> steps.  (d) Rollouts with <span class="math notranslate nohighlight">\(\Delta t=0.2\)</span> of two networks trained on data sampled at <span class="math notranslate nohighlight">\(\Delta t=0.1\)</span>, one inside a forward Euler step and one inside a Runge-Kutta step, against the exact solution.</em></p>
 </section>
 </section>
@@ -3397,7 +3397,7 @@ evaluated on the single test run.</p>
 <span class="n">largest</span> <span class="n">estimated</span> <span class="n">energy</span> <span class="n">change</span><span class="p">:</span> <span class="mf">3.5e-03</span>
 </pre></div>
 </div>
-<p><img alt="Free rollouts from the start of Section Forces, and molecular dynamics" src="../BookML/BookFigures/chapter11_recurrent_networks/cluster_sequences.png" /></p>
+<p><img alt="Free rollouts from the start of Section Forces, and molecular dynamics" src="_images/cluster_sequences.png" /></p>
 <p><em>Figure 11.8: Free rollouts from the start of Section <em>Forces, and molecular dynamics</em>. (a) The GRU and four Verlet cells are compared with the fine reference. The dotted curve compares graph-network and Gupta forces with the same step of <span class="math notranslate nohighlight">\(0.01\)</span> in Chapter 14.  The dashed line marks the rms separation of independent reference frames. (b) Absolute change of the estimated Gupta total energy relative to the first interior frame, for the GRU and four cells.  Both panels omit zero values on their logarithmic axes.</em></p>
 </section>
 <section id="what-the-models-were-not-told">

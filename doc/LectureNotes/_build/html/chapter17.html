@@ -866,7 +866,7 @@ diagonal distances.  Smaller values indicate closer agreement.</p>
 <p>The twenty-step sampler uses one tenth as many network evaluations.
 The small difference between twenty and fifty steps illustrates why a
 ranking needs repeated draws and a data-versus-data baseline.</p>
-<p><img alt="a Two-dimensional data with samples from the trained model DDPM with T" src="../BookML/BookFigures/chapter17_diffusion/diffusion.png" /></p>
+<p><img alt="a Two-dimensional data with samples from the trained model DDPM with T" src="_images/diffusion.png" /></p>
 <p><em>Figure 17.1: (a) Two-dimensional data with samples from the trained model: DDPM with <span class="math notranslate nohighlight">\(T=200\)</span> ancestral steps and DDIM with <span class="math notranslate nohighlight">\(20\)</span>.  (b) Energy distance against the number of network evaluations in a single run.  (c) Signal-to-noise ratio (17.3) for two schedules of length <span class="math notranslate nohighlight">\(200\)</span>.</em></p>
 <p>The implementation is short, because the forward process needs no network:</p>
 <div class="cell docutils container">

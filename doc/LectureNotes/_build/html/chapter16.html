@@ -1035,7 +1035,7 @@ information about the input, as the example in Section <em>The two terms</em>
 shows. The test score drops by <span class="math notranslate nohighlight">\(0.32\)</span> nats in this run. To assess the
 difference, repeat training over seeds and estimate the test ELBO with
 several draws per observation.</p>
-<p><img alt="a Training ELBO estimates on binary digits. b Average KL per coordinat" src="../BookML/BookFigures/chapter16_vae/vae_training.png" /></p>
+<p><img alt="a Training ELBO estimates on binary digits. b Average KL per coordinat" src="_images/vae_training.png" /></p>
 <p><em>Figure 16.1: (a) Training ELBO estimates on binary digits. (b) Average KL per coordinate, sorted within each model. (c) The first two principal components of the ten-dimensional encoder means on test images. Colours show class labels used only for display.</em></p>
 <p>Some digit classes form clusters in the projection, while others
 overlap. Compare the full codes with their projection by fitting the
@@ -1285,7 +1285,7 @@ Raising <span class="math notranslate nohighlight">\(\beta\)</span> from two to 
 from 43 to 19, yet increases the mean KL among the remaining coordinates.
 The population being averaged has changed. Week 14 uses five epochs
 and a separate training implementation. Compare trends within each run.</p>
-<p><img alt="a Estimated PyTorch importance-weighted bounds. b Encoder gradient var" src="../BookML/BookFigures/chapter16_vae/vae_frameworks.png" /></p>
+<p><img alt="a Estimated PyTorch importance-weighted bounds. b Encoder gradient var" src="_images/vae_frameworks.png" /></p>
 <p><em>Figure 16.2: (a) Estimated PyTorch importance-weighted bounds. (b) Encoder gradient variance without a score baseline. (c) Sorted per-coordinate KL at <span class="math notranslate nohighlight">\(d_h=50\)</span> and <span class="math notranslate nohighlight">\(\beta=1\)</span>. (d) Test digits, probabilities decoded at their encoder means and probabilities decoded at independent prior draws for <span class="math notranslate nohighlight">\(d_h=10\)</span>. The last two rows show conditional means.</em></p>
 </section>
 </section>
@@ -1368,7 +1368,7 @@ for the arbitrary orientation of a latent axis. With one coordinate
 this correlation is about <span class="math notranslate nohighlight">\(0.98\)</span>. The network has learned a useful
 proxy for the order parameter. Does it also retain the local order
 measured by the energy?</p>
-<p><img alt="A VAE trained on configurations of the 16times16 Ising model at sixtee" src="../BookML/BookFigures/chapter16_vae/vae_ising.png" /></p>
+<p><img alt="A VAE trained on configurations of the 16times16 Ising model at sixtee" src="_images/vae_ising.png" /></p>
 <p><em>Figure 16.3: A VAE trained on configurations of the <span class="math notranslate nohighlight">\(16\times16\)</span> Ising model at sixteen temperatures, without being given the temperature.  (a) The encoder mean of the single latent variable against the magnetisation per spin, for the <span class="math notranslate nohighlight">\(3200\)</span> test configurations, coloured by temperature.  (b) <span class="math notranslate nohighlight">\(\langle|m|\rangle\)</span> and <span class="math notranslate nohighlight">\(\langle|\mu|\rangle\)</span>, the latter scaled to one at <span class="math notranslate nohighlight">\(T=1\)</span>, against temperature; the dotted line is <span class="math notranslate nohighlight">\(T_c\)</span> of the infinite lattice.  (c) The energy per spin of the test configurations and of configurations drawn from the decoder after encoding each test configuration. The dashed line is the uniform independent-spin reference <span class="math notranslate nohighlight">\(-2\langle m^2\rangle\)</span>.</em></p>
 <p><strong>Testing short-range order.</strong>
 For an input at known temperature draw <span class="math notranslate nohighlight">\(h\sim q_\phi(h\mid x)\)</span> and

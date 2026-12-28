@@ -667,7 +667,7 @@ units, initialised as in Section <em>Weight initialisation</em>, and evaluating
 derivative at initialisation tells us that the network can supply curvature.
 It does not predict the accuracy after training.  We use <span class="math notranslate nohighlight">\(\tanh\)</span> because
 it is smooth and bounded, with <span class="math notranslate nohighlight">\(f'=1-f^2\)</span> and <span class="math notranslate nohighlight">\(f''=-2ff'\)</span>.</p>
-<p><img alt="Largest second derivative of a randomly initialised network with two h" src="../BookML/BookFigures/chapter09_differential_equations/second_derivative_activations.png" /></p>
+<p><img alt="Largest second derivative of a randomly initialised network with two h" src="_images/second_derivative_activations.png" /></p>
 <p><em>Figure 9.1: Largest second derivative of a randomly initialised network with two hidden layers of twenty units, by activation function.  The rectified activations, in red, give exactly zero because <span class="math notranslate nohighlight">\(f''\equiv0\)</span> in Eq. (9.6).</em></p>
 <p><strong>Implementation.</strong>
 The recursions (9.5) and (9.6) are a
@@ -1059,7 +1059,7 @@ plotted markers.  The middle panel also shows the forward Euler solution with
 ten steps, whose visible lag behind the exact curve is the <span class="math notranslate nohighlight">\(\bigO(\Delta t)\)</span>
 error of a first-order scheme; the network, with fifty collocation points and
 no notion of a time step, has no such systematic bias.</p>
-<p><img alt="The three ordinary differential equations of Sections Exponential deca" src="../BookML/BookFigures/chapter09_differential_equations/ode_solutions.png" /></p>
+<p><img alt="The three ordinary differential equations of Sections Exponential deca" src="_images/ode_solutions.png" /></p>
 <p><em>Figure 9.2: The three ordinary differential equations of Sections <em>Exponential decay</em>–<em>The one-dimensional Poisson equation</em>, with the network solution against the exact one.  The middle panel adds the forward Euler solution with ten steps for comparison.</em></p>
 <p>For a one-dimensional boundary-value problem on a simple domain, the classical
 method wins decisively, and it would be dishonest to present this example as a
@@ -1304,7 +1304,7 @@ domain.  The error map is worth studying: it vanishes identically along all
 three edges where conditions were imposed – <span class="math notranslate nohighlight">\(t=0\)</span>, <span class="math notranslate nohighlight">\(x=0\)</span> and <span class="math notranslate nohighlight">\(x=1\)</span> – which is
 the trial solution (9.29) doing its work, and it is largest at
 small non-zero times where the solution changes fastest.</p>
-<p><img alt="Left time slices of the diffusion solution against the exact e-pi2tsin" src="../BookML/BookFigures/chapter09_differential_equations/pde_solutions.png" /></p>
+<p><img alt="Left time slices of the diffusion solution against the exact e-pi2tsin" src="_images/pde_solutions.png" /></p>
 <p><em>Figure 9.3: Left: time slices of the diffusion solution against the exact <span class="math notranslate nohighlight">\(e^{-\pi^{2}t}\sin(\pi x)\)</span>.  Centre: absolute error over the space-time domain, vanishing identically on the three edges where conditions are imposed.  Right: time slices of the wave solution against <span class="math notranslate nohighlight">\(\cos(\pi t)\sin(\pi x)\)</span>.</em></p>
 </section>
 <section id="when-is-this-worth-doing">
@@ -1595,7 +1595,7 @@ amounts, and they do not fall smoothly.  Choosing the weights automatically,
 by balancing gradient magnitudes or by using the neural tangent kernel of
 Section <em>Optimisation: wide networks and the neural tangent kernel</em> [wang2022ntk], is an active area of research and
 is not a solved problem.</p>
-<p><img alt="The diffusion equation solved with soft constraints.  a The four terms" src="../BookML/BookFigures/chapter09_differential_equations/pinn_diffusion.png" /></p>
+<p><img alt="The diffusion equation solved with soft constraints.  a The four terms" src="_images/pinn_diffusion.png" /></p>
 <p><em>Figure 9.4: The diffusion equation solved with soft constraints.  (a) The four terms of Eq. (9.38) during training, with <span class="math notranslate nohighlight">\(\lambda=10\)</span>; they descend at different rates and the intermittent spikes are the terms trading against one another.  (b) Absolute error of the converged solution, largest in the fast-decaying region near <span class="math notranslate nohighlight">\(t=0\)</span> rather than on the boundaries.  (c) The initial condition at <span class="math notranslate nohighlight">\(t=0\)</span>: the soft formulation misses it by up to <span class="math notranslate nohighlight">\(7\times10^{-3}\)</span>, while the hard formulation of Section <em>The diffusion equation</em> satisfies it identically, for every value of the parameters.</em></p>
 <p>Panel (c) of the figure makes the comparison as sharply as it can be made.  The
 hard-constraint curve is not small; it is zero, and it would be zero for an
@@ -1766,7 +1766,7 @@ as well, measurements at several times help separate its amplitude from
 the decay rate. The code estimates <span class="math notranslate nohighlight">\(D\)</span> without a sign constraint. To
 enforce positivity we can optimise <span class="math notranslate nohighlight">\(\eta=\log D\)</span> and use <span class="math notranslate nohighlight">\(D=\exp(\eta)\)</span>
 in the residual.</p>
-<p><img alt="Recovering an unknown diffusion coefficient from forty noisy observati" src="../BookML/BookFigures/chapter09_differential_equations/pinn_inverse.png" /></p>
+<p><img alt="Recovering an unknown diffusion coefficient from forty noisy observati" src="_images/pinn_inverse.png" /></p>
 <p><em>Figure 9.5: Recovering an unknown diffusion coefficient from forty noisy observations.  (a) The estimate of <span class="math notranslate nohighlight">\(D\)</span> during training from three different starting values, converging to <span class="math notranslate nohighlight">\(D\approx0.515\)</span> against a true value of <span class="math notranslate nohighlight">\(0.5\)</span>. (b) The recovered solution at three times, solid, against the exact solution, dashed, with the observations shaded by the time at which they were taken.  The gap at <span class="math notranslate nohighlight">\(t=0.05\)</span> reflects errors in the fitted field and coefficient.</em></p>
 <p>The result should not be oversold.  Inverse problems are ill-posed, and the
 recovered coefficient degrades quickly as the data get noisier:</p>
@@ -2120,7 +2120,7 @@ one way to test whether the local error can be reduced. Away from the kink, at
 <span class="math notranslate nohighlight">\(t&lt;0.5\)</span> or more than three units of price from the strike, the error falls by
 a factor of two to three.  Figure 9.6(b) shows the whole error surface
 and the point where it peaks.</p>
-<p><img alt="Black-Scholes by a physics-informed network.  a The option price at th" src="../BookML/BookFigures/chapter09_differential_equations/blackscholes.png" /></p>
+<p><img alt="Black-Scholes by a physics-informed network.  a The option price at th" src="_images/blackscholes.png" /></p>
 <p><em>Figure 9.6: Black-Scholes by a physics-informed network.  (a) The option price at three times, network solid and Eq. (9.49) dashed, with the terminal payoff (9.46) dotted; the vertical line is the strike. (b) Absolute error over the whole domain, peaking at the starred point <span class="math notranslate nohighlight">\(S=K\)</span>, <span class="math notranslate nohighlight">\(t=T\)</span> where the payoff has its kink and the exact solution is not differentiable.  (c) The hedge ratio <span class="math notranslate nohighlight">\(\Delta=\partial C/\partial S\)</span> obtained by differentiating the trained network, against the exact <span class="math notranslate nohighlight">\(N(d_1)\)</span>.  The network reproduces it without having been asked to, but goes slightly negative near <span class="math notranslate nohighlight">\(S=2\)</span>, which no true option price can do.</em></p>
 <p><strong>The Greeks come for free.</strong>
 A practitioner needs not only the price but its sensitivities, of which the most
@@ -2308,7 +2308,7 @@ With <span class="math notranslate nohighlight">\(h=0.01\)</span> and <span clas
 Eq. (9.54) is at most <span class="math notranslate nohighlight">\(0.0025\)</span>. Without such control,
 a grid maximum is a diagnostic. For a related analysis based on stability
 and quadrature estimates see Mishra and Molinaro [mishra2023].</p>
-<p><img alt="The error analysis of Section What can be proved about a physics-infor" src="../BookML/BookFigures/chapter09_differential_equations/pinn_theory.png" /></p>
+<p><img alt="The error analysis of Section What can be proved about a physics-infor" src="_images/pinn_theory.png" /></p>
 <p><em>Figure 9.7: The error analysis of Section <em>What can be proved about a physics-informed network?</em> for the Poisson problem.  (a) The true error of the network during training and the a-posteriori bound (9.54), computed from the residual and the boundary values on a fine grid.  (b) The residual after training with three and with forty collocation points.  With three points (markers) the residual is small at the training points and is of order one in between.  (c) The deep Ritz method of Section <em>The deep Ritz method</em>: the excess energy <span class="math notranslate nohighlight">\(E[g_t]-E[g]\)</span> during training and half the squared error of the derivative, which Proposition 9.2 says are the same number.</em></p>
 </section>
 </section>
@@ -2567,7 +2567,7 @@ accuracy is that of a Monte Carlo method, per cent rather than
 equations; for non-linear ones it has to be replaced by backward stochastic
 differential equations [han2018].  Within those limits it is the
 cleanest example we know of a network doing something that no mesh can.</p>
-<p><img alt="Extensions of the physics-informed network.  a The two-scale problem 9" src="../BookML/BookFigures/chapter09_differential_equations/pinn_extensions.png" /></p>
+<p><img alt="Extensions of the physics-informed network.  a The two-scale problem 9" src="_images/pinn_extensions.png" /></p>
 <p><em>Figure 9.8: Extensions of the physics-informed network.  (a) The two-scale problem (9.56): the exact solution, the plain network and the network with the Fourier features (9.58), <span class="math notranslate nohighlight">\(s=1\)</span>, after the same <span class="math notranslate nohighlight">\(20\,000\)</span> steps.  (b) Pointwise error of the Fourier-feature networks for three values of the scale <span class="math notranslate nohighlight">\(s\)</span>; with too large a scale a smooth error of order one remains. (c) Relative error of the heat equation in <span class="math notranslate nohighlight">\(d\)</span> dimensions solved by regression on samples of the Feynman-Kac formula (9.62), with the error of a single sample for comparison; the budget is the same for every <span class="math notranslate nohighlight">\(d\)</span>.</em></p>
 <p><strong>What the three extensions leave open.</strong>
 Fourier features, the energy functional and the Feynman-Kac formula each
@@ -2763,7 +2763,7 @@ Section <em>Solutions with several scales: Fourier features</em> the last thing 
 finite-difference scheme has its own difficulties with such a front – it
 must resolve it or add numerical viscosity – so that this is a problem on
 which the two approaches are closer to each other than on the smooth ones.</p>
-<p><img alt="Beyond one dimension, boxes and linear equations.  a The diffusion equ" src="../BookML/BookFigures/chapter09_differential_equations/pinn_multid.png" /></p>
+<p><img alt="Beyond one dimension, boxes and linear equations.  a The diffusion equ" src="_images/pinn_multid.png" /></p>
 <p><em>Figure 9.9: Beyond one dimension, boxes and linear equations.  (a) The diffusion equation (9.64) in <span class="math notranslate nohighlight">\(d\)</span> space dimensions: relative error of the network at a fixed budget and of the explicit finite-difference scheme with <span class="math notranslate nohighlight">\(h=1/50\)</span>; the number of unknowns of the latter is written at each point.  (b) The Poisson equation (9.66) on an annulus with soft constraints: absolute error at <span class="math notranslate nohighlight">\(8000\)</span> random points, largest at the outer circle.  (c) Burgers’ equation (9.68) at four times, network solid and the exact Cole-Hopf solution dashed.</em></p>
 </section>
 </section>
@@ -3044,7 +3044,7 @@ answer in real time, or the sampling of the next section.  The accounting is
 that of Section <em>When is this worth doing?</em>, one level up: the training cost is paid
 once per family of equations and not once per equation, and it has to be
 recovered from the number of queries.</p>
-<p><img alt="Learning the solution operator of Eq. 9.72.  a Three test coefficients" src="../BookML/BookFigures/chapter09_differential_equations/operator_learning.png" /></p>
+<p><img alt="Learning the solution operator of Eq. 9.72.  a Three test coefficients" src="_images/operator_learning.png" /></p>
 <p><em>Figure 9.10: Learning the solution operator of Eq. (9.72).  (a) Three test coefficients <span class="math notranslate nohighlight">\(a(x)=e^{g(x)}\)</span>.  (b) The corresponding exact solutions, solid, with the predictions of the DeepONet, dashed, and of the Fourier neural operator, dotted.  (c) Relative test error against the amplitude <span class="math notranslate nohighlight">\(\sigma\)</span> of the random field (9.74); the networks were trained at <span class="math notranslate nohighlight">\(\sigma=0.5\)</span>, marked by the vertical line.</em></p>
 </section>
 </section>
@@ -3389,7 +3389,7 @@ should be tried first, the comparison with it reported, and numerical,
 statistical and model errors kept apart: a more expressive model is not
 automatically a better one.</p>
 </div>
-<p><img alt="From solutions to distributions.  a Mean and standard deviation of the" src="../BookML/BookFigures/chapter09_differential_equations/generative_links.png" /></p>
+<p><img alt="From solutions to distributions.  a Mean and standard deviation of the" src="_images/generative_links.png" /></p>
 <p><em>Figure 9.11: From solutions to distributions.  (a) Mean and standard deviation of the solution of the diffusion problem of Section <em>A test problem with an exact operator</em> for a random coefficient, from <span class="math notranslate nohighlight">\(5000\)</span> exact solutions and from the DeepONet. (b) The inverse problem of Section <em>Inverse problems with noise: Bayesian inference</em> for one field: the five noisy observations, the exact posterior mean with a band of two posterior standard deviations, and the mean and the band predicted by the likelihood network.  (c) The diffusion model of Section <em>A diffusion model is a differential equation</em>: variance of each Fourier mode of the generated fields against the exact variances, with two generated fields in the inset.</em></p>
 </section>
 </section>
@@ -3605,7 +3605,7 @@ first.  Two independent calculations of the answer now agree, we know
 which part of the solution carries it, a high-momentum tail with a
 shorter wavelength than the carrier, and we know that a number near
 <span class="math notranslate nohighlight">\(0.05\)</span> is what the networks should produce.</p>
-<p><img alt="The tunnelling problem.  a The probability density of the reference so" src="../BookML/BookFigures/chapter09_differential_equations/tunnelling_problem.png" /></p>
+<p><img alt="The tunnelling problem.  a The probability density of the reference so" src="_images/tunnelling_problem.png" /></p>
 <p><em>Figure 9.12: The tunnelling problem.  (a) The probability density of the reference solution at four times; the barrier is shaded, and the inset enlarges the transmitted part at <span class="math notranslate nohighlight">\(t=1\)</span>.  (b) The momentum distribution of the initial packet, the transmission coefficient (9.91) on a logarithmic scale, and their product, each of the two distributions scaled to unit maximum.  The dotted line marks the momentum at which the energy equals the height of the barrier.</em></p>
 </section>
 <section id="an-ordinary-network-fitted-to-the-solution">
@@ -3963,7 +3963,7 @@ the true error are, at the end of every interval:</p>
    <span class="n">physics</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">one</span> <span class="n">network</span>  <span class="n">bound</span>   <span class="mf">0.275</span>   <span class="n">true</span>  <span class="mf">0.194</span>
 </pre></div>
 </div>
-<p><img alt="The networks of Sections An ordinary network, fitted to the solution t" src="../BookML/BookFigures/chapter09_differential_equations/tunnelling_networks.png" /></p>
+<p><img alt="The networks of Sections An ordinary network, fitted to the solution t" src="_images/tunnelling_networks.png" /></p>
 <p><em>Figure 9.13: The networks of Sections <em>An ordinary network, fitted to the solution</em> to <em>How wrong can it be? An error bound without a reference</em> against the reference.  (a) The probability density at <span class="math notranslate nohighlight">\(t=1\)</span>.  (b) The probability beyond the barrier, Eq. (9.89), in time; the curve that leaves the frame belongs to the network fitted to values with <span class="math notranslate nohighlight">\(t\le0.5\)</span>.  (c) The error in the norm of Proposition 9.3: the true error of the ten networks, the bound (9.96) computed without the reference, the part of the bound due to the initial misfit and the jumps between networks, and the true errors of the single network and of the network fitted to <span class="math notranslate nohighlight">\(4000\)</span> values.</em></p>
 <p>The bound holds at every interval, as it must, and it is useful: without
 any reference we would know that the ten networks are within <span class="math notranslate nohighlight">\(0.15\)</span> of the
@@ -4340,7 +4340,7 @@ over long times for smooth bounded motion with a sufficiently small step.
 It does not conserve the total energy exactly.  We can monitor energy
 without a reference, but even an orbit with the right energy can have
 the wrong phase.</p>
-<p><img alt="Newtons equations for the seven-atom cluster of Section Forces, and mo" src="../BookML/BookFigures/chapter09_differential_equations/cluster_newton.png" /></p>
+<p><img alt="Newtons equations for the seven-atom cluster of Section Forces, and mo" src="_images/cluster_newton.png" /></p>
 <p><em>Figure 9.14: Newton’s equations for the seven-atom cluster of Section <em>Forces, and molecular dynamics</em>.  (a) Distance to the reference trajectory for the harmonic approximation, the network solution of Eq. (9.98), velocity Verlet with <span class="math notranslate nohighlight">\(\Delta t=0.01\)</span>, and velocity Verlet with the learned forces of Chapter 14. The reference uses Gupta forces with step <span class="math notranslate nohighlight">\(0.00125\)</span> for the first three curves and <span class="math notranslate nohighlight">\(0.01\)</span> for the learned forces.  The dashed line gives the rms scale for independent frames from the fine reference. (b) Growth of a perturbation of <span class="math notranslate nohighlight">\(10^{-8}\)</span> of the starting positions, for the run of Chapter 14 and for one that starts twice as far from the minimum.  (c) Change of the total energy along the network solution and along velocity Verlet.</em></p>
 </section>
 <section id="how-wrong-can-it-be">

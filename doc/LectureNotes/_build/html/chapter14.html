@@ -963,9 +963,9 @@ Section <em>Molecular dynamics: a network as the solution, or a network in the e
 as the solution. Sections <em>A cluster of atoms as a sequence</em> and <em>Attention over time or over atoms: a cluster in motion</em>
 learn the dynamics from positions alone, with a recurrent cell and with
 attention over the atoms.</p>
-<p><img alt="Graph networks for the energy of a cluster of atoms.  a The seven-atom" src="../BookML/BookFigures/chapter14_graph_networks/gnn_clusters.png" /></p>
+<p><img alt="Graph networks for the energy of a cluster of atoms.  a The seven-atom" src="_images/gnn_clusters.png" /></p>
 <p><em>Figure 14.1: Graph networks for the energy of a cluster of atoms.  (a) The seven-atom cluster of the molecular-dynamics run as a graph: thick edges join atoms closer than <span class="math notranslate nohighlight">\(1.15\)</span>, thin ones all other pairs within the cutoff. (b) Error of the energy per atom on test clusters, for the pair model and for message-passing networks with one and two layers; the networks were trained on three to six atoms only.  (c) The distance between two atoms of the cluster during the dynamics, with the exact forces and with the forces of the network.</em></p>
-<p><img alt="Seven atoms evolved from identical initial conditions. Left, each tota" src="../BookML/BookFigures/chapter14_graph_networks/gnn_rollout.png" /></p>
+<p><img alt="Seven atoms evolved from identical initial conditions. Left, each tota" src="_images/gnn_rollout.png" /></p>
 <p><em>Figure 14.2: Seven atoms evolved from identical initial conditions. Left, each total energy is centred on its own time average. The reference energy varies much more along the learned trajectory than along the reference trajectory. Right, position error at equal times. The oscillations show why a single final displacement can be misleading.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">From a demonstration to a simulation</p>

@@ -668,7 +668,7 @@ R_{ij}=A_{ij}\left(D_{ij}-\sum_\ell A_{i\ell}D_{i\ell}\right),\qquad
 <p>Each row of <span class="math notranslate nohighlight">\(R\)</span> sums to zero because a common shift of its scores leaves
 the probabilities unchanged. Saturation can suppress the gradients of
 queries and keys while gradients still reach the selected values.</p>
-<p><img alt="a Variance of the attention logits against head dimension.  The unscal" src="../BookML/BookFigures/chapter13_transformers/attention_scaling.png" /></p>
+<p><img alt="a Variance of the attention logits against head dimension.  The unscal" src="_images/attention_scaling.png" /></p>
 <p><em>Figure 13.1: (a) Variance of the attention logits against head dimension.  The unscaled dot product follows the prediction <span class="math notranslate nohighlight">\(d_k\)</span> of Proposition 13.4 closely. Dividing by <span class="math notranslate nohighlight">\(\sqrt{d_k}\)</span> flattens it to one.  (b) Frobenius norm of the softmax Jacobian against the scale of the logits: in this sample the softmax saturates and the gradient collapses, reaching <span class="math notranslate nohighlight">\(10^{-36}\)</span> by scale <span class="math notranslate nohighlight">\(64\)</span>.  (c) An attention matrix <span class="math notranslate nohighlight">\(A_{ij}\)</span> for an untrained network: every row sums to one, by Proposition 13.1.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Two routes to small gradients</p>
@@ -775,7 +775,7 @@ lets it rotate a query at <span class="math notranslate nohighlight">\(m\)</span
 key then attains the maximum possible dot product. A finite softmax still
 mixes positions. A learned table can approximate the same pattern on a
 finite context, although its construction imposes no shift identity.</p>
-<p><img alt="a An attention matrix under the causal mask of Eq. 13.8 the strict upp" src="../BookML/BookFigures/chapter13_transformers/attention_masks.png" /></p>
+<p><img alt="a An attention matrix under the causal mask of Eq. 13.8 the strict upp" src="_images/attention_masks.png" /></p>
 <p><em>Figure 13.2: (a) An attention matrix under the causal mask of Eq. (13.8): the strict upper triangle is exactly zero, measured to <span class="math notranslate nohighlight">\(0\)</span>.  (b) The sinusoidal positional encoding of Eq. (13.9), channels against position; low channels vary rapidly, high channels fast. (c) The inner product of the encoding at position <span class="math notranslate nohighlight">\(32\)</span> with every other position: a similarity kernel peaked on the diagonal, which is how relative distance reaches the dot product of Eq. (13.4).</em></p>
 </section>
 <section id="multi-head-attention-and-the-transformer-block">
@@ -1468,7 +1468,7 @@ identical weights tests implementation. Training from different random
 starts also tests optimisation. To isolate a framework effect, transfer
 the starting weights, replay identical batches and compare the first
 parameter update before comparing long runs.</p>
-<p><img alt="a The entropy of an attention row against dk, with and without the 1sq" src="../BookML/BookFigures/chapter13_transformers/attention_frameworks.png" /></p>
+<p><img alt="a The entropy of an attention row against dk, with and without the 1sq" src="_images/attention_frameworks.png" /></p>
 <p><em>Figure 13.3: (a) The entropy of an attention row against <span class="math notranslate nohighlight">\(d_k\)</span>, with and without the <span class="math notranslate nohighlight">\(1/\sqrt{d_k}\)</span> of Eq. (13.5), measured in PyTorch; the dashed line is <span class="math notranslate nohighlight">\(\log 64\)</span>, the entropy of a uniform row.  (b) The largest weight in a row and the norm of the softmax Jacobian: unscaled, the row becomes a hard maximum and the derivative disappears with it.  (c) Associative recall, Table 13.2. At four pairs the largest gain occurs with two blocks and sinusoidal positions. (d) The largest disagreement between our gradients through a whole block and PyTorch’s, against the double-precision machine epsilon.</em></p>
 </section>
 </section>
@@ -1671,7 +1671,7 @@ put <span class="math notranslate nohighlight">\(0.75\)</span> there (Figure 13.
 preference is modest.  To isolate the contribution of the weights,
 repeat the prediction with uniform attention while keeping the learned
 values and all other parameters fixed.</p>
-<p><img alt="Attention on the seven-atom cluster of Section Forces, and molecular d" src="../BookML/BookFigures/chapter13_transformers/cluster_attention.png" /></p>
+<p><img alt="Attention on the seven-atom cluster of Section Forces, and molecular d" src="_images/cluster_attention.png" /></p>
 <p><em>Figure 13.4: Attention on the seven-atom cluster of Section <em>Forces, and molecular dynamics</em>.  (a) Free rollouts of the frame models, the atom model and the Gupta-force cell against the fine reference. The dotted curve compares graph-network and Gupta forces with the same step of <span class="math notranslate nohighlight">\(0.01\)</span> in Chapter 14.  The dashed line marks the rms separation of independent reference frames. (b) Mean attention against mean distance for each ordered pair of distinct atoms over <span class="math notranslate nohighlight">\(31\)</span> reference frames.  The dashed line gives the uniform weight <span class="math notranslate nohighlight">\(1/6\)</span>.</em></p>
 </section>
 <section id="the-same-tests-as-before">

@@ -531,7 +531,7 @@ S_0,\,A_0,\,R_1,\,S_1,\,A_1,\,R_2,\,S_2,\,A_2,\,R_3,\,\dots,\tag{19.1}
 finite number of steps, when a goal is reached or the time is up.  One such
 run from a starting state to the end is an <em>episode</em>, and the learner
 improves by running many episodes.</p>
-<p><img alt="The interaction of agent and environment.  The agent observes the stat" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_loop.png" /></p>
+<p><img alt="The interaction of agent and environment.  The agent observes the stat" src="_images/rl_loop.png" /></p>
 <p><em>Figure 19.1: The interaction of agent and environment.  The agent observes the state and chooses an action with its policy <span class="math notranslate nohighlight">\(\pi(a\mid s)\)</span>; the environment answers with a reward and the next state, drawn from <span class="math notranslate nohighlight">\(p(s',r\mid s,a)\)</span>.  The sequence of Eq. (19.1) is produced by going around this loop, and it is the only source of data in reinforcement learning.</em></p>
 <p>Everything the agent is supposed to achieve has to be expressed through the
 rewards: the agent maximizes the expected sum of rewards and nothing else.
@@ -1048,7 +1048,7 @@ converges geometrically with the rate of Section <em>The Bellman equation as a l
 value iteration propagates the goal reward along shortest paths in this
 particular grid. Determinism alone does not guarantee finite convergence.
 A single state with a self-loop paying one forever gives a geometric sum.</p>
-<p><img alt="Dynamic programming on the 5times5 grid world with gamma0.95 obstacles" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_gridworld.png" /></p>
+<p><img alt="Dynamic programming on the 5times5 grid world with gamma0.95 obstacles" src="_images/rl_gridworld.png" /></p>
 <p><em>Figure 19.2: Dynamic programming on the <span class="math notranslate nohighlight">\(5\times5\)</span> grid world with <span class="math notranslate nohighlight">\(\gamma=0.95\)</span>; obstacles are dark and the goal is marked G.  (a) The values <span class="math notranslate nohighlight">\(v_\pi\)</span> of the uniform random policy from the linear system of Eq. (19.15). (b) The optimal values <span class="math notranslate nohighlight">\(v_*\)</span>, an optimal policy (arrows) and the path it takes from the start cell in the lower left corner.  (c) The largest error over the states against the number of sweeps: iterative evaluation of the random policy decays with the rate <span class="math notranslate nohighlight">\(0.9407\)</span> (dotted line), and value iteration reaches <span class="math notranslate nohighlight">\(v_*\)</span> exactly after eight sweeps.</em></p>
 <section id="a-finite-horizon">
 <h3><span class="section-number">19.4.1. </span>A finite horizon<a class="headerlink" href="#a-finite-horizon" title="Link to this heading">#</a></h3>
@@ -1246,7 +1246,7 @@ to more than half of the region with two decisions left and to almost all of
 it at the last decision, when there is no time left in which a push could
 pay.  We
 will use this in Section <em>The oscillator with a table</em>.</p>
-<p><img alt="The oscillator solved by dynamic programming on a grid of 321 by 321 p" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_oscillator_dp.png" /></p>
+<p><img alt="The oscillator solved by dynamic programming on a grid of 321 by 321 p" src="_images/rl_oscillator_dp.png" /></p>
 <p><em>Figure 19.3: The oscillator solved by dynamic programming on a grid of 321 by 321 points.  (a) The position during one episode from <span class="math notranslate nohighlight">\((x_0,v_0)=(1.2,0.6)\)</span> without force, with the feedback rule and with the grid policy, and (b) the forces of the two controllers.  (c) The selected force as a function of the state at the start of an episode, and (d) with two decisions left; red is <span class="math notranslate nohighlight">\(f=-2\)</span>, blue <span class="math notranslate nohighlight">\(f=+2\)</span> and white no force.  The dashed box is the region in which episodes start.</em></p>
 </section>
 <section id="a-bound-from-linear-control-theory">
@@ -1416,7 +1416,7 @@ have estimated the value of one state of a continuous system without a grid.
 But the returns are broadly distributed, <span class="math notranslate nohighlight">\(\sigma=3.9\)</span> for a mean of <span class="math notranslate nohighlight">\(-6.2\)</span>,
 because one return sums the randomness of eighty decisions.  An error of
 <span class="math notranslate nohighlight">\(0.04\)</span> needs <span class="math notranslate nohighlight">\(10^4\)</span> episodes, for a single state and a single policy.</p>
-<p><img alt="Monte Carlo prediction of vpi1,0,0 for the oscillator under the unifor" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_montecarlo.png" /></p>
+<p><img alt="Monte Carlo prediction of vpi1,0,0 for the oscillator under the unifor" src="_images/rl_montecarlo.png" /></p>
 <p><em>Figure 19.4: Monte Carlo prediction of <span class="math notranslate nohighlight">\(v_\pi(1,0,0)\)</span> for the oscillator under the uniform random policy.  (a) The returns of <span class="math notranslate nohighlight">\(10\,000\)</span> episodes; the red line is the exact value <span class="math notranslate nohighlight">\(-6.25\)</span>.  (b) The running mean of Eq. (19.27) against the number of episodes, with the band <span class="math notranslate nohighlight">\(v_\pi\pm\sigma/\sqrt{N}\)</span> for <span class="math notranslate nohighlight">\(\sigma=3.86\)</span>.</em></p>
 <section id="monte-carlo-control">
 <h3><span class="section-number">19.5.1. </span>Monte Carlo control<a class="headerlink" href="#monte-carlo-control" title="Link to this heading">#</a></h3>
@@ -1581,7 +1581,7 @@ the goal, and all it can do is to count how often each state was followed by
 a success.  TD(0) moves each state towards the value of its successor, so
 that a success which was observed once is stored in <span class="math notranslate nohighlight">\(V\)</span> and handed backwards
 by all later episodes which pass by, whatever their own outcome.</p>
-<p><img alt="Prediction of vpi for the uniform random policy on the frozen lake.  a" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_tdprediction.png" /></p>
+<p><img alt="Prediction of vpi for the uniform random policy on the frozen lake.  a" src="_images/rl_tdprediction.png" /></p>
 <p><em>Figure 19.5: Prediction of <span class="math notranslate nohighlight">\(v_\pi\)</span> for the uniform random policy on the frozen lake.  (a) Root-mean-square error of <span class="math notranslate nohighlight">\(V\)</span> over the eleven non-terminal states against the number of episodes, mean of 20 runs, for Monte Carlo and TD(0) with two step sizes each.  (b) The mean error over the first 500 episodes for the <span class="math notranslate nohighlight">\(n\)</span>-step targets of Eq. (19.31) as a function of the step size.</em></p>
 <p>The <span class="math notranslate nohighlight">\(n\)</span>-step targets interpolate, as Figure 19.5(b) and
 the table show:</p>
@@ -1722,7 +1722,7 @@ run. The fixed step size and exploration rate here do not meet the
 diminishing-step and greedy-limit assumptions. The difference matters
 whenever the rewards earned during learning are real: in an experiment, or
 for a robot which can be damaged.</p>
-<p><img alt="SARSA, Q-learning and Expected SARSA on the cliff walk with varepsilon" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_cliff.png" /></p>
+<p><img alt="SARSA, Q-learning and Expected SARSA on the cliff walk with varepsilon" src="_images/rl_cliff.png" /></p>
 <p><em>Figure 19.6: SARSA, Q-learning and Expected SARSA on the cliff walk with <span class="math notranslate nohighlight">\(\varepsilon=0.1\)</span> and <span class="math notranslate nohighlight">\(\alpha=0.5\)</span>.  (a) The sum of rewards per episode while learning, mean of 20 runs, smoothed over ten episodes.  (b) The paths of the greedy policies after 500 episodes, with their returns: Q-learning walks along the edge, SARSA along the top row.</em></p>
 </section>
 <section id="the-oscillator-with-a-table">
@@ -1760,7 +1760,7 @@ amount of data and two of the learned policies.  The switching curve of
 Figure 19.3(c) is found where episodes pass.  Outside that
 region the cells are visited too seldom, and the greedy force of the table is
 noise.</p>
-<p><img alt="Tabular Q-learning for the oscillator.  a Mean cost on the test starts" src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_tdoscillator.png" /></p>
+<p><img alt="Tabular Q-learning for the oscillator.  a Mean cost on the test starts" src="_images/rl_tdoscillator.png" /></p>
 <p><em>Figure 19.7: Tabular Q-learning for the oscillator.  (a) Mean cost on the test starts against the number of training episodes for four table sizes (three seeds); the horizontal line is the grid estimate of Eq. (19.23). (b) and (c) The greedy force of the tables with <span class="math notranslate nohighlight">\(21^2\)</span> and <span class="math notranslate nohighlight">\(81^2\)</span> cells after <span class="math notranslate nohighlight">\(65\,536\)</span> episodes, and (d) the optimal force from dynamic programming at <span class="math notranslate nohighlight">\(t=0\)</span>; colors as in Figure 19.3.</em></p>
 </section>
 </section>
@@ -1854,7 +1854,7 @@ have this problem, since the return at the end of the episode is credited to
 all twelve decisions at once, and it reaches <span class="math notranslate nohighlight">\(0.94\)</span> with the terminal reward
 and <span class="math notranslate nohighlight">\(0.97\)</span> with the shaped one.  The preference for bootstrapping which we
 found on the lake is reversed when the reward comes only at the end.</p>
-<p><img alt="Inversion of a qubit with twelve noisy pulses.  a Fidelity at the end " src="../BookML/BookFigures/chapter19_reinforcement_learning/rl_qubit.png" /></p>
+<p><img alt="Inversion of a qubit with twelve noisy pulses.  a Fidelity at the end " src="_images/rl_qubit.png" /></p>
 <p><em>Figure 19.8: Inversion of a qubit with twelve noisy pulses.  (a) Fidelity at the end of the episode during training for five combinations of method and reward, mean of five seeds, smoothed over 50 episodes; the dotted line is the fixed sequence of six pulses.  (b) Infidelity <span class="math notranslate nohighlight">\(1-F\)</span> of the greedy policies after 2500 episodes on 500 new episodes; the bars are means and the ticks the five seeds.</em></p>
 <p>On resonance a <span class="math notranslate nohighlight">\(+x\)</span> pulse rotates the Bloch vector by <span class="math notranslate nohighlight">\(\Omega\tau=0.5\)</span>
 radians. Six pulses therefore give <span class="math notranslate nohighlight">\(F=\sin^2(1.5)\simeq0.995\)</span> in the

@@ -957,7 +957,7 @@ rewarded for it.</p>
 constant for further increases. With <span class="math notranslate nohighlight">\(\tilde A=-2\)</span> it is
 <span class="math notranslate nohighlight">\(\min(-3,-2.4)=-3\)</span>, which still has slope <span class="math notranslate nohighlight">\(-2\)</span> with respect to <span class="math notranslate nohighlight">\(\rho\)</span>.
 Both ratios lie outside the interval. Only the first is on a flat branch.</p>
-<p><img alt="The contribution of one transition to the clipped objective of Eq. 20." src="../BookML/BookFigures/chapter20_policy_gradients/pg_clipping.png" /></p>
+<p><img alt="The contribution of one transition to the clipped objective of Eq. 20." src="_images/pg_clipping.png" /></p>
 <p><em>Figure 20.1: The contribution of one transition to the clipped objective of Eq. (20.12) as a function of the probability ratio <span class="math notranslate nohighlight">\(\rho\)</span> of Eq. (20.10), for (a) a positive and (b) a negative advantage. The dotted lines are <span class="math notranslate nohighlight">\(\rho=0.8\)</span> and <span class="math notranslate nohighlight">\(\rho=1.2\)</span> and the red dot is the old policy, <span class="math notranslate nohighlight">\(\rho=1\)</span>, where the clipped and the unclipped objective have the same value and the same slope.</em></p>
 <p>The complete loss which the optimizer minimizes has three terms,</p>
 <div class="math notranslate nohighlight">
@@ -1085,7 +1085,7 @@ At 120 batches the one-step methods take 120 optimizer steps and PPO can
 take up to 4800. The methods have the same interaction budget but different
 computational costs. To isolate the effect of a baseline, first compare
 gradient estimates at fixed parameters as in the bandit example.</p>
-<p><img alt="Training a network policy for the oscillator.  The mean cost -G0 of th" src="../BookML/BookFigures/chapter20_policy_gradients/pg_methods.png" /></p>
+<p><img alt="Training a network policy for the oscillator.  The mean cost -G0 of th" src="_images/pg_methods.png" /></p>
 <p><em>Figure 20.2: Training a network policy for the oscillator.  The mean cost <span class="math notranslate nohighlight">\(-G_0\)</span> of the sampled policy on 128 validation starts against the number of training transitions; horizontal lines are the reference controllers on the same starts.  (a) REINFORCE, the policy gradient with a baseline, and PPO, each with three seeds (thin lines) and their mean (thick lines).  (b) PPO for 600 batches, three seeds; the dotted vertical line marks 120 batches.</em></p>
 <p>Should we stop at 120 batches? On the 128 validation starts, the mean
 cost in Figure 20.2 falls from <span class="math notranslate nohighlight">\(0.593\)</span> at batch 120 to
@@ -1129,7 +1129,7 @@ example with <span class="math notranslate nohighlight">\(\rho=1.5\)</span> show
 often the actor gradient vanished on the clipped branch. The critic’s
 in-batch mean squared error against sampled targets falls by almost five
 orders of magnitude. It includes noise in the returns.</p>
-<p><img alt="One PPO run of 600 batches seed 7.  a The entropy of the policy, avera" src="../BookML/BookFigures/chapter20_policy_gradients/pg_diagnostics.png" /></p>
+<p><img alt="One PPO run of 600 batches seed 7.  a The entropy of the policy, avera" src="_images/pg_diagnostics.png" /></p>
 <p><em>Figure 20.3: One PPO run of 600 batches (seed 7).  (a) The entropy of the policy, averaged over the states of each batch; the dotted line is <span class="math notranslate nohighlight">\(\log3\)</span>.  (b) The Kullback-Leibler divergence between the policy before and after the update; the threshold <span class="math notranslate nohighlight">\(0.02\)</span> is the dotted line.  (c) The fraction of probability ratios outside <span class="math notranslate nohighlight">\([0.8,1.2]\)</span> after the update.  (d) The mean squared error of the critic on the batch.</em></p>
 <p>Finally we compare the policy of the network with the grid policy, state by
 state:</p>
@@ -1154,7 +1154,7 @@ the count to points <em>outside</em> the dashed box in
 Figure 20.4, agreement falls from <span class="math notranslate nohighlight">\(94.2\%\)</span> to <span class="math notranslate nohighlight">\(91.3\%\)</span>
 as training continues. A policy can improve on the starting distribution
 while agreeing less often with the reference elsewhere.</p>
-<p><img alt="The policy at t0 as a function of the state the most probable force of" src="../BookML/BookFigures/chapter20_policy_gradients/pg_policymaps.png" /></p>
+<p><img alt="The policy at t0 as a function of the state the most probable force of" src="_images/pg_policymaps.png" /></p>
 <p><em>Figure 20.4: The policy at <span class="math notranslate nohighlight">\(t=0\)</span> as a function of the state: the most probable force of the PPO network after (a) 120 and (b) 600 batches (seed 7), and (c) the force selected by grid dynamic programming; red is <span class="math notranslate nohighlight">\(f=-2\)</span>, blue <span class="math notranslate nohighlight">\(f=+2\)</span> and white no force.  (d) The largest of the three probabilities of the network of panel (b): the policy is undecided only in thin bands along the switching curves.  The dashed box is the region in which episodes start.</em></p>
 <div class="tip admonition">
 <p class="admonition-title">Reading a learning curve</p>
@@ -1258,7 +1258,7 @@ changes the regression target <span class="math notranslate nohighlight">\(V_t+\
 cannot separate these two effects. On the frozen lake we evaluated a
 fixed policy with a table. Here both the policy and the shared features
 change during training.</p>
-<p><img alt="PPO for the oscillator with the generalized advantage estimate of Eq. " src="../BookML/BookFigures/chapter20_policy_gradients/pg_gae.png" /></p>
+<p><img alt="PPO for the oscillator with the generalized advantage estimate of Eq. " src="_images/pg_gae.png" /></p>
 <p><em>Figure 20.5: PPO for the oscillator with the generalized advantage estimate of Eq. (20.14).  (a) The mean cost on the test starts after 120 batches for six values of <span class="math notranslate nohighlight">\(\lambda\)</span> and three seeds; each dot is one seed and the line is the grid cost. (b) The learning curves on the validation starts, means of three seeds, for <span class="math notranslate nohighlight">\(\lambda\ge0.5\)</span>.</em></p>
 <section id="a-short-training-experiment">
 <h3><span class="section-number">20.6.1. </span>A short training experiment<a class="headerlink" href="#a-short-training-experiment" title="Link to this heading">#</a></h3>
