@@ -434,7 +434,8 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-errors">8.15.1. Three errors</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generalisation-beyond-counting-parameters">8.15.2. Generalisation: beyond counting parameters</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optimisation-wide-networks-and-the-neural-tangent-kernel">8.15.3. Optimisation: wide networks and the neural tangent kernel</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depth-dimension-and-what-remains-open">8.15.4. Depth, dimension, and what remains open</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-tangent-kernel-to-the-natural-gradient">8.15.4. From the tangent kernel to the natural gradient</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depth-dimension-and-what-remains-open">8.15.5. Depth, dimension, and what remains open</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-a-top-down-view">8.16. Limitations, and a top-down view</a></li>
@@ -497,9 +498,11 @@ function to arbitrary accuracy, which none of the linear models of the previous
 chapters can do.  What it costs is every guarantee we have relied on.  The cost
 function is no longer convex, so Section <em>Convexity</em> no longer applies
 and we can no longer say that the minimum we find is the minimum that exists.
-There is no closed form, no analogue of the normal equations, and no
-Karush-Kuhn-Tucker conditions to check the answer against.  We are left with
-gradient descent and the chain rule.</p>
+A nonlinear network generally has no closed-form least-squares
+solution.  Linearising its outputs, however, brings the normal equations
+back at each training step.  We shall see in Section <em>From the tangent kernel to the natural gradient</em>
+what can be learned from those equations even when we prefer to train by
+gradient descent.</p>
 <p>Fortunately the chain rule is enough.  The central result of this chapter,
 backpropagation, is nothing more than Eq. (1.51) applied
 systematically to a composition of layers, arranged so that the gradient with
@@ -806,7 +809,7 @@ sigmoid output could never represent a function taking the value <span class="ma
 between the approximation error <span class="math notranslate nohighlight">\(\epsilon\)</span> and the number of hidden nodes</em>,
 nor any bound on the magnitudes of <span class="math notranslate nohighlight">\(\bm{W}\)</span> and <span class="math notranslate nohighlight">\(\bm{b}\)</span>.  The required width
 may grow exponentially with the input dimension.  This gap can be closed, and
-Section <em>How wide?  A constructive bound</em> closes it for the rectifier in one dimension
+Section <em>How wide? A constructive bound</em> closes it for the rectifier in one dimension
 with an explicit construction and an explicit width.  Worse, the theorems are pure
 existence results: they assert that suitable weights exist and say nothing
 whatever about whether gradient descent, on a non-convex cost, will find them.
@@ -823,7 +826,7 @@ representable by a deep network with a number of units polynomial in the depth
 which provably require exponentially many units in a shallow one.  The
 classical theorem, which concerns a single hidden layer, says nothing about
 this – so the result that justifies the field’s name is precisely the one the
-theorem does not cover.  Section <em>Why depth?  An exact separation</em> gives a case where
+theorem does not cover.  Section <em>Why depth? An exact separation</em> gives a case where
 the separation can be proved in half a page.</p>
 <div class="tip admonition">
 <p class="admonition-title">Machine learning connection</p>
@@ -871,7 +874,7 @@ and every breakpoint lies in the set <span class="math notranslate nohighlight">
 open intervals, and on each of them every summand of
 Eq. (8.6) is affine; a finite sum of affine functions is
 affine.  Continuity is inherited from the continuity of the rectifier.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>The converse is equally elementary – any continuous piecewise linear function
 with <span class="math notranslate nohighlight">\(N\)</span> breakpoints can be written in the form (8.6) – and
@@ -919,7 +922,7 @@ F(x)-g(x) = (1-\theta)\left(F(x)-F(t_m)\right)
 \left|F(x)-g(x)\right| \le 2\theta(1-\theta)Lh \le \frac{Lh}{2},\tag{8.10}
 \]</div>
 <p>the last step because <span class="math notranslate nohighlight">\(\theta(1-\theta)\le1/4\)</span> on <span class="math notranslate nohighlight">\([0,1]\)</span>.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>Equation (8.7) is the missing relation.  Inverting it, accuracy
 <span class="math notranslate nohighlight">\(\epsilon\)</span> is reached with</p>
@@ -1102,7 +1105,7 @@ of <span class="math notranslate nohighlight">\(s_k\)</span> compressed by a fac
 reflected copy: <span class="math notranslate nohighlight">\(2^{k}+2^{k}=2^{k+1}\)</span> pieces in all, each of slope
 <span class="math notranslate nohighlight">\(\pm2\cdot2^{k}\)</span>.  The points <span class="math notranslate nohighlight">\(j/2^{k+1}\)</span> are the preimages of the points
 <span class="math notranslate nohighlight">\(j/2^{k}\)</span>, and the alternation of the values is preserved by both branches.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <div class="important admonition">
 <p class="admonition-title">Theorem 8.6 (Depth against width)</p>
@@ -1128,7 +1131,7 @@ with two distinct zeros and hence identically zero there; but
 strict inequality above.  The <span class="math notranslate nohighlight">\(2^{k}\)</span> zeros therefore lie in <span class="math notranslate nohighlight">\(2^{k}\)</span> distinct
 pieces, so <span class="math notranslate nohighlight">\(g\)</span> has at least <span class="math notranslate nohighlight">\(2^{k}\)</span> pieces, and Lemma 8.1 gives
 <span class="math notranslate nohighlight">\(N+1\ge2^{k}\)</span>.  This contradicts <span class="math notranslate nohighlight">\(N\le2^{k}-2\)</span>.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>The separation is exponential and it is exact.  A network of depth <span class="math notranslate nohighlight">\(k\)</span> with two
 units per layer – <span class="math notranslate nohighlight">\(2k\)</span> units, growing <em>linearly</em> in <span class="math notranslate nohighlight">\(k\)</span> – reproduces
@@ -1571,14 +1574,16 @@ Different initialisations can lead to different fitted functions.
 The parametrisation also has symmetries. For instance,
 permuting the units within a hidden layer, together with the corresponding
 weights, leaves the function computed by the network unchanged, so every
-minimum comes with a large family of equivalent copies.  And it has <em>very
-many parameters</em>, so the Hessian of Section <em>Newton’s method</em> is out of the
-question and we are restricted to the first-order methods of
-Sections <em>Stochastic gradient descent</em> to <em>Adam</em>.</p>
-<p>That we nonetheless train such networks successfully is an empirical fact
-rather than a theorem.  Part of the explanation is that in high dimensions
-strict local minima are rare relative to saddle points, and that the many
-symmetric copies of a good solution make some good solution easy to reach.</p>
+minimum comes with a large family of equivalent copies.  For a large network the storage required for the
+full Hessian of Section <em>Newton’s method</em> grows quadratically with the
+number of parameters.  This motivates the first-order methods of
+Sections <em>Stochastic gradient descent</em> to <em>Adam</em>.  For the small networks of
+Section <em>From the tangent kernel to the natural gradient</em> we can afford to examine the curvature
+explicitly.</p>
+<p>The symmetry of the parametrisation alone gives no guarantee that
+gradient descent reaches a good solution.  In Section <em>Optimisation: wide networks and the neural tangent kernel</em> we
+shall identify a regime in which the evolution of the training error
+can be calculated explicitly.</p>
 </section>
 <section id="backpropagation">
 <h2><span class="section-number">8.8. </span>Backpropagation<a class="headerlink" href="#backpropagation" title="Link to this heading">#</a></h2>
@@ -3067,10 +3072,11 @@ inequality, and then measure each of its terms in an experiment small enough
 to be run in a minute and to be understood completely.  Three phenomena come
 out of it that are worth having seen with one’s own numbers: the <em>double
 descent</em> of the test error, the <em>implicit bias</em> of gradient descent, and
-the <em>lazy training</em> of wide networks with the <em>spectral bias</em> that
-follows from it.  The last one is the reason why the networks of
-Chapter 9 find some differential equations easy and others
-nearly impossible.</p>
+the <em>lazy training</em> of wide networks.  For the last experiment
+we also study the <em>spectral bias</em> of gradient descent.  We then ask how much of the observed ordering of
+learning speeds comes from the choice of optimisation method.  This
+question will help us interpret the differential equations of
+Chapter 9.</p>
 <section id="three-errors">
 <h3><span class="section-number">8.15.1. </span>Three errors<a class="headerlink" href="#three-errors" title="Link to this heading">#</a></h3>
 <p>Let the data <span class="math notranslate nohighlight">\((\bm{x}_i,y_i)\)</span>, <span class="math notranslate nohighlight">\(i=1,\dots,n\)</span>, be independent draws from a
@@ -3276,7 +3282,7 @@ is orthogonal to <span class="math notranslate nohighlight">\(\mathrm{range}(\bm
 <span class="math notranslate nohighlight">\(\bm{\theta}_\infty-\bm{\theta}_0\)</span>, so that
 <span class="math notranslate nohighlight">\(\|\bm{\theta}_\infty+\bm{v}-\bm{\theta}_0\|^{2}
 =\|\bm{\theta}_\infty-\bm{\theta}_0\|^{2}+\|\bm{v}\|^{2}\)</span>.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>The second experiment of the program checks the statement on <span class="math notranslate nohighlight">\(n=40\)</span> equations
 in <span class="math notranslate nohighlight">\(N=400\)</span> unknowns:</p>
@@ -3311,11 +3317,10 @@ the three terms of (8.77) cannot be minimised one at a time.</p>
 </section>
 <section id="optimisation-wide-networks-and-the-neural-tangent-kernel">
 <h3><span class="section-number">8.15.3. </span>Optimisation: wide networks and the neural tangent kernel<a class="headerlink" href="#optimisation-wide-networks-and-the-neural-tangent-kernel" title="Link to this heading">#</a></h3>
-<p>The random-feature model is linear in its parameters, which is why everything
-about it could be computed.  A network in which all layers are trained is not.
-There is nevertheless a regime in which it behaves as if it were, and in that
-regime the convergence of gradient descent on a non-convex cost can be
-understood completely.</p>
+<p>The random-feature model is linear in its parameters.  When we train
+every layer of a network, the features themselves can move.  How
+accurately can we predict the change of the network output using only
+its first derivatives at initialisation?</p>
 <p>For a scalar network <span class="math notranslate nohighlight">\(f(\bm{x};\bm{\Theta})\)</span>, take the summed loss
 <span class="math notranslate nohighlight">\(C=\tfrac12\sum_i(f(\bm{x}_i;\bm{\Theta})-y_i)^{2}\)</span>, and let the parameters
 follow the gradient continuously in time,
@@ -3341,10 +3346,12 @@ outputs with respect to the parameters, and the residual
 \[
 \frac{\mathrm{d}\bm{r}}{\mathrm{d}t} = -\bm{K}_t\,\bm{r}.\tag{8.84}
 \]</div>
-<p>Nothing has been approximated so far; Eq. (8.84) holds for
-any differentiable model.  Its content is that the non-convexity of <span class="math notranslate nohighlight">\(C\)</span> as a
-function of <span class="math notranslate nohighlight">\(\bm{\Theta}\)</span> has moved into the time dependence of a matrix that
-is always positive semi-definite.  If that matrix did not move at all,
+<p>Equation (8.84) is exact for gradient flow at any
+width, wherever the model is differentiable.  The matrix is positive
+semi-definite, since <span class="math notranslate nohighlight">\(\bm{z}^{T}\bm{K}_t\bm{z}=\|\bm{J}_t^T\bm{z}\|^2\)</span>.
+Consequently <span class="math notranslate nohighlight">\(\mathrm{d}C/\mathrm{d}t=-\|\bm{J}_t^T\bm{r}\|^2\leq 0\)</span>.
+The derivative can vanish at a non-zero residual if the latter is
+orthogonal to all the columns of <span class="math notranslate nohighlight">\(\bm{J}_t\)</span>.  If the matrix stayed fixed,
 <span class="math notranslate nohighlight">\(\bm{K}_t=\bm{K}_0\)</span>, the equation would be linear with the solution</p>
 <div class="math notranslate nohighlight">
 \[
@@ -3352,10 +3359,11 @@ is always positive semi-definite.  If that matrix did not move at all,
   = \sum_{i=1}^{n} e^{-\lambda_it}\,\big(\bm{v}_i^{T}\bm{r}(0)\big)\,\bm{v}_i,\tag{8.85}
 \]</div>
 <p>in terms of the eigenvalues <span class="math notranslate nohighlight">\(\lambda_i\)</span> and eigenvectors <span class="math notranslate nohighlight">\(\bm{v}_i\)</span> of
-<span class="math notranslate nohighlight">\(\bm{K}_0\)</span>: if <span class="math notranslate nohighlight">\(\bm{K}_0\)</span> is positive definite the training error goes to zero
-exponentially, a <em>global</em> minimum is reached, and each eigen-direction of
-the residual decays at its own rate <span class="math notranslate nohighlight">\(\lambda_i\)</span>.  For gradient descent with a
-finite learning rate the exponential is replaced by <span class="math notranslate nohighlight">\((1-\gamma\lambda_i)^{k}\)</span>,
+<span class="math notranslate nohighlight">\(\bm{K}_0\)</span>.  If <span class="math notranslate nohighlight">\(\bm{K}_0\)</span> is positive definite the training error
+in this fixed-kernel model tends exponentially to zero and each
+eigen-direction decays at its own rate <span class="math notranslate nohighlight">\(\lambda_i\)</span>.  For the model
+linearised about the initial parameters, gradient descent with a finite
+learning rate replaces the exponential by <span class="math notranslate nohighlight">\((1-\gamma\lambda_i)^{k}\)</span>,
 which is the recursion in the proof of Proposition 8.7
 with <span class="math notranslate nohighlight">\(\bm{K}_0\)</span> in the place of <span class="math notranslate nohighlight">\(\bm{\Phi}\bm{\Phi}^{T}\)</span>.</p>
 <p>For the linearised model this gives a direct stability test. A positive
@@ -3365,23 +3373,49 @@ keeps its initial residual. With eigenvalues <span class="math notranslate nohig
 the three factors are <span class="math notranslate nohighlight">\(1,0.85,-0.5\)</span>. The last mode alternates in sign.
 If we average the loss over <span class="math notranslate nohighlight">\(n\)</span> examples, the factors become
 <span class="math notranslate nohighlight">\(1-\gamma\lambda_i/n\)</span> for the same unnormalised kernel.</p>
-<p>The theorem of Jacot, Gabriel and Hongler [jacot2018] is that this
-idealisation becomes exact for wide networks.  With the parameters drawn from
-a standard normal distribution and the output scaled as</p>
+<p><strong>When may we freeze the kernel?</strong>
+Consider a network with one hidden layer and standard normal,
+independently drawn initial parameters,</p>
 <div class="math notranslate nohighlight">
 \[
-f(x;\bm{\Theta}) = \frac{1}{\sqrt{N}}\sum_{j=1}^{N}a_j\,\sigma(w_jx+b_j),\tag{8.86}
+f(x;\bm{\Theta}) = \frac{1}{\sqrt{N}}\sum_{j=1}^{N}a_j\,\sigma(w_jx+b_j).\tag{8.86}
 \]</div>
-<p>and correspondingly for deeper networks, the kernel at initialisation
-converges to a deterministic limit as <span class="math notranslate nohighlight">\(N\rightarrow\infty\)</span> and does not move
-during training in that limit; at finite width the change of the kernel over
-the whole training is bounded by a term of order <span class="math notranslate nohighlight">\(N^{-1/2}\)</span>.  The mechanism is elementary.  Each of the <span class="math notranslate nohighlight">\(3N\)</span> parameters has to
-move only by <span class="math notranslate nohighlight">\(\bigO(N^{-1/2})\)</span> for the output, a sum of <span class="math notranslate nohighlight">\(N\)</span> terms, to move by
-<span class="math notranslate nohighlight">\(\bigO(1)\)</span>; the features <span class="math notranslate nohighlight">\(\sigma(w_jx+b_j)\)</span> are then almost unchanged, and so
-is the kernel, which is built from them.  The network fits the data while
-hardly leaving its tangent plane at <span class="math notranslate nohighlight">\(\bm{\Theta}_0\)</span>, which is why the regime
-is called <em>lazy training</em> [chizat2019].</p>
-<p>The third experiment measures it.  The network (8.86) with
+<p>Each parameter derivative carries the factor <span class="math notranslate nohighlight">\(1/\sqrt{N}\)</span>, so the
+initial kernel is an average of <span class="math notranslate nohighlight">\(N\)</span> independent contributions.  For
+fixed inputs and smooth <span class="math notranslate nohighlight">\(\sigma\)</span> with bounded first derivative these
+contributions have finite expectation.  The law of large numbers gives
+a deterministic limit.  After the first update, the units share a
+common residual, and this independence argument no longer suffices.</p>
+<p>Theorems 1 and 2 of Jacot, Gabriel and Hongler [jacot2018] address
+initialisation and training separately.  They use a particular scaling
+of fully connected layers and take their hidden widths to infinity
+successively at fixed depth.  For the training result the activation is
+Lipschitz and twice differentiable with bounded second derivative.
+On a fixed time interval where the integrated norm of the training
+direction stays bounded in probability, the kernel converges in
+probability to its deterministic limit uniformly in training time.
+This is one route to <em>lazy training</em> [chizat2019].</p>
+<p>At finite width we can test the approximation directly.  Denote the
+frozen prediction by <span class="math notranslate nohighlight">\(\bm{r}_{\rm fr}(t)=e^{-t\bm{K}_0}\bm{r}(0)\)</span>.
+Subtract its differential equation from Eq. (8.84)
+and multiply by the integrating factor <span class="math notranslate nohighlight">\(e^{t\bm{K}_0}\)</span>.  This gives</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{r}(t)-\bm{r}_{\rm fr}(t)
+  =-\int_0^t e^{-(t-s)\bm{K}_0}
+       (\bm{K}_s-\bm{K}_0)\bm{r}(s)\,\mathrm{d}s .\tag{8.87}
+\]</div>
+<p>The exponential in the integral has operator norm at most one.
+Since the residual norm cannot increase along the flow,</p>
+<div class="math notranslate nohighlight">
+\[
+\|\bm{r}(t)-\bm{r}_{\rm fr}(t)\|
+ \leq \|\bm{r}(0)\|\int_0^t\|\bm{K}_s-\bm{K}_0\|_2\,\mathrm{d}s .
+\]</div>
+<p>The entire history matters.  A small change at the last step alone
+cannot establish the accuracy of the frozen prediction.</p>
+<p>The third experiment measures the final change and the prediction
+error for discrete steps.  The network (8.86) with
 <span class="math notranslate nohighlight">\(\sigma=\tanh\)</span> is trained by gradient descent with
 <span class="math notranslate nohighlight">\(\gamma=1/\lambda_{\max}(\bm{K}_0)\)</span> for <span class="math notranslate nohighlight">\(2000\)</span> steps on <span class="math notranslate nohighlight">\(n=10\)</span> points of
 <span class="math notranslate nohighlight">\(\sin\pi x\)</span>, and compared with the prediction of the kernel frozen at
@@ -3397,48 +3431,42 @@ Eq. (8.85):</p>
 <p>The columns are the relative change of the kernel matrix,
 <span class="math notranslate nohighlight">\(\|\bm{K}_T-\bm{K}_0\|_F/\|\bm{K}_0\|_F\)</span>, the relative change of the parameter
 vector, and the largest difference on <span class="math notranslate nohighlight">\([-1,1]\)</span> between the trained network and
-the frozen-kernel prediction.  The parameters move as <span class="math notranslate nohighlight">\(N^{-1/2}\)</span>, as the
-argument above says.  The kernel changes by <span class="math notranslate nohighlight">\(130\%\)</span> at <span class="math notranslate nohighlight">\(N=10\)</span> and by <span class="math notranslate nohighlight">\(0.18\%\)</span>
-at <span class="math notranslate nohighlight">\(N=10^{4}\)</span>, here a decay closer to <span class="math notranslate nohighlight">\(N^{-1}\)</span> than to the guaranteed
-<span class="math notranslate nohighlight">\(N^{-1/2}\)</span>, and at the largest width the trained network and the kernel
-prediction differ by <span class="math notranslate nohighlight">\(10^{-3}\)</span>: panels (a) and (b) of
-Figure 8.17.</p>
+the frozen-kernel prediction.  The relative parameter change follows <span class="math notranslate nohighlight">\(N^{-1/2}\)</span>
+approximately in this experiment.  The kernel changes by <span class="math notranslate nohighlight">\(130\%\)</span>
+at <span class="math notranslate nohighlight">\(N=10\)</span> and by <span class="math notranslate nohighlight">\(0.18\%\)</span> at <span class="math notranslate nohighlight">\(N=10^4\)</span>.  At the largest width the
+trained network and the kernel prediction differ by about <span class="math notranslate nohighlight">\(10^{-3}\)</span>
+in panels (a) and (b) of Figure 8.17.</p>
 <p><img alt="Lazy training and the spectral bias.  a Relative change of the tangent" src="_images/ntk_lazy.png" /></p>
 <p><em>Figure 8.17: Lazy training and the spectral bias.  (a) Relative change of the tangent kernel, of the parameters, and the distance between the trained network and the prediction of the kernel frozen at initialisation, against the width <span class="math notranslate nohighlight">\(N\)</span> of the network (8.86); the grey lines have slopes <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(-\tfrac12\)</span>.  (b) The trained network and the frozen-kernel prediction for <span class="math notranslate nohighlight">\(N=10\)</span>, where they differ visibly, and for <span class="math notranslate nohighlight">\(N=10^{4}\)</span>, where they coincide.  (c) A network of width <span class="math notranslate nohighlight">\(4000\)</span> trained on <span class="math notranslate nohighlight">\(\sum_{k=1}^{3}\sin2\pi kx\)</span>: the fraction of each frequency left in the residual against the number of gradient-descent steps, with the corresponding Rayleigh quotient of the kernel in the legend.  The dips are sign changes of the residual component.</em></p>
-<p>Two conclusions follow, and one warning.  First, for a wide network gradient
-descent converges to a global minimum of a non-convex cost, for a reason that
-can be written in one line, Eq. (8.85).  Second, the
-function it converges to is the one a <em>kernel method</em> with the kernel
-<span class="math notranslate nohighlight">\(K_0\)</span> would give, so that Proposition 8.7 applies with
-the tangent features in the place of <span class="math notranslate nohighlight">\(\bm{\Phi}\)</span>: the wide network returns the
-interpolant closest to its initial function, and the generalisation of an
-overparametrised network is the benign overfitting of
-Eq. (8.81) once more.  The kernel methods of
-Section <em>Kernel methods: regression without coordinates</em> and the networks of this chapter meet here.
-The warning is that the explanation proves too much.  In the lazy regime the
-hidden features do not change, so the network learns no representation, and a
-kernel fixed in advance would do the same job.  Networks of practical width
-are not in this regime – the first row of the table is one of them – and
-that their features <em>do</em> move is generally taken to be why they
-outperform kernel methods on images and text.  The theory of that regime is
-much less complete [berner2022].</p>
+<p>For a positive definite training kernel and a step in the stability
+interval, gradient descent on the linearised model converges to an
+interpolant.  By Proposition 8.7 its parameter
+change is the minimum-norm solution in the initial tangent features.
+This connects the kernel methods of Section <em>Kernel methods: regression without coordinates</em>
+with neural networks.  Generalisation requires a separate argument
+about the target, the kernel and the noise.  Even a perfect account of
+the training residual does not settle the test error.  At practical
+widths the features themselves may change substantially, as the first
+row of the table illustrates [berner2022].</p>
 <p><strong>The spectral bias.</strong></p>
-<p>Equation (8.85) says more than that training converges.  It
-says in which order things are learned: the component of the target along an
-eigenvector with a large eigenvalue is fitted first, and a component with a
-small eigenvalue needs of the order of <span class="math notranslate nohighlight">\(1/(\gamma\lambda_i)\)</span> steps.  For
-networks with smooth activations on low-dimensional inputs the eigenvectors
-are ordered by smoothness.  The leading ones are slowly varying functions and
-the eigenvalues fall quickly as the eigenvectors oscillate faster; for a
+<p>The initial <em>residual</em> along a kernel eigenvector decays
+according to Eq. (8.85) in the fixed-kernel model.
+For <span class="math notranslate nohighlight">\(0&lt;\gamma\lambda_i\ll 1\)</span> it takes about <span class="math notranslate nohighlight">\(1/(\gamma\lambda_i)\)</span>
+steps to reduce this component by a factor of <span class="math notranslate nohighlight">\(e\)</span>.  In many examples
+with smooth activations and low-dimensional inputs the leading
+eigenvectors vary slowly across the sample.  For a
 network of width <span class="math notranslate nohighlight">\(4000\)</span> on <span class="math notranslate nohighlight">\(64\)</span> points of <span class="math notranslate nohighlight">\([0,1]\)</span> the program prints, relative
 to the largest,</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">six</span> <span class="n">largest</span> <span class="n">kernel</span> <span class="n">eigenvalues</span> <span class="o">/</span> <span class="n">largest</span><span class="p">:</span>
    <span class="mf">1.0e+00</span> <span class="mf">1.2e-01</span> <span class="mf">2.0e-02</span> <span class="mf">6.8e-03</span> <span class="mf">2.2e-03</span> <span class="mf">8.9e-04</span>
 </pre></div>
 </div>
-<p>The consequence is that a network learns low frequencies first, a fact
-observed before it was explained and known as the spectral
-bias [rahaman2019].  Training that network on the sum of three sines
+<p>The tendency to learn low frequencies first is called
+<em>spectral bias</em> [rahaman2019].  A sampled sine <span class="math notranslate nohighlight">\(\bm{u}\)</span>
+generally contains several kernel eigenvectors.  Its Rayleigh quotient
+<span class="math notranslate nohighlight">\(\bm{u}^T\bm{K}_0\bm{u}/\|\bm{u}\|^2\)</span> gives the initial fractional
+decay rate of its projection for <span class="math notranslate nohighlight">\(\bm{r}(0)=\bm{u}\)</span>.  A mixture of
+sines can also have cross terms.  Training that network on the sum of three sines
 gives</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="n">Rayleigh</span> <span class="n">quotient</span> <span class="n">of</span> <span class="n">the</span> <span class="n">three</span> <span class="n">sines</span> <span class="o">/</span> <span class="n">largest</span> <span class="n">eigenvalue</span><span class="p">:</span>
    <span class="mf">8.6e-02</span> <span class="mf">1.7e-02</span> <span class="mf">6.8e-03</span>
@@ -3454,18 +3482,201 @@ gives</p>
 <p>After ten steps the lowest frequency is five sixths done and the highest has
 hardly been touched; after ten thousand, one per cent of the first is left and
 a third of the third, see Figure 8.17(c).</p>
-<p>The spectral bias cuts both ways.  When the data are a smooth signal plus
-noise it is a blessing: the noise lives in the high frequencies, they are
-learned last, and stopping early leaves them out.  This is the same mechanism
-as the early stopping at the interpolation threshold above, and one reason why
-overparametrised networks generalise.  When the <em>solution itself</em> has
-fine structure it is a curse, because the fine structure is exactly what the
-optimiser postpones.  That is the situation of a differential equation with
-more than one length scale, and we shall meet it, and a repair for it, in
-Section <em>Solutions with several scales: Fourier features</em>.</p>
+<p>When a smooth signal dominates the leading kernel modes, early
+stopping can reduce the influence of noise in the slower ones.  When
+the signal itself has fine structure, slow modes may carry essential
+information.  This is one difficulty with differential equations on
+several length scales, as we shall see in Section <em>Solutions with several scales: Fourier features</em>.</p>
+</section>
+<section id="from-the-tangent-kernel-to-the-natural-gradient">
+<h3><span class="section-number">8.15.4. </span>From the tangent kernel to the natural gradient<a class="headerlink" href="#from-the-tangent-kernel-to-the-natural-gradient" title="Link to this heading">#</a></h3>
+<p>Can we make the slow components of the residual decay faster without
+changing the network?  To answer this question, we need to specify what
+we mean by a small step.  A small change of the weights may have a large
+effect on some predictions and almost no effect on others.</p>
+<p><strong>One Jacobian and two spaces.</strong>
+Return to the mean half-squared error of Eq. (8.32).  We write
+<span class="math notranslate nohighlight">\(M\)</span> for the number of samples, since in Chapter 9 these will
+be points at which we test a differential equation.  Stack all components
+of the outputs in <span class="math notranslate nohighlight">\(\bm{f}(\bm{\Theta})\in\mathbb R^m\)</span> and put
+<span class="math notranslate nohighlight">\(\bm{r}=\bm{f}-\bm{y}\)</span>.  With <span class="math notranslate nohighlight">\(d\)</span> components per sample, <span class="math notranslate nohighlight">\(m=Md\)</span>.
+For <span class="math notranslate nohighlight">\(p\)</span> weights and biases the Jacobian <span class="math notranslate nohighlight">\(\bm{J}\)</span> is <span class="math notranslate nohighlight">\(m\times p\)</span>.
+We use the normalisation</p>
+<div class="math notranslate nohighlight">
+\[
+C=\frac{\|\bm{r}\|^2}{2M},\qquad
+ \bm{K}=\frac{\bm{J}\bm{J}^T}{M},\qquad
+ \bm{G}=\frac{\bm{J}^T\bm{J}}{M}.\tag{8.88}
+\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(\bm{K}\)</span> is the training matrix of Eq. (8.83) divided
+by <span class="math notranslate nohighlight">\(M\)</span>.  A change <span class="math notranslate nohighlight">\(\bm{h}\)</span> of the parameters changes the predictions
+by <span class="math notranslate nohighlight">\(\bm{J}\bm{h}\)</span> to first order.  Their mean squared change is, to
+leading order, <span class="math notranslate nohighlight">\(\bm{h}^T\bm{G}\bm{h}\)</span>.  It vanishes in directions in
+the null space of <span class="math notranslate nohighlight">\(\bm{J}\)</span>.  We can measure distances locally by this
+quadratic form once we identify changes with the same first-order effect.</p>
+<p><strong>When does the Hessian enter?</strong>
+Assume that the predictions are twice continuously differentiable in
+the parameters near the point considered.  Differentiating <span class="math notranslate nohighlight">\(C\)</span> first
+once and then twice gives</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{g}=\nabla C=\frac{\bm{J}^T\bm{r}}{M},\qquad
+ \nabla^2 C=\bm{G}+\frac{1}{M}\sum_{i=1}^m r_i\nabla^2 f_i .\tag{8.89}
+\]</div>
+<p>The first term is the <em>Gauss–Newton matrix</em>.  It is the Hessian
+we obtain if we linearise the predictions before squaring the residual.
+By the triangle and Cauchy–Schwarz inequalities,</p>
+<div class="math notranslate nohighlight">
+\[
+\|\nabla^2 C-\bm{G}\|_2
+ \leq \frac{\|\bm{r}\|_2}{M}
+         \left(\sum_i\|\nabla^2 f_i\|_2^2\right)^{1/2}.
+\]</div>
+<p>The two matrices agree at an exact fit.  At a stationary point we only
+know that <span class="math notranslate nohighlight">\(\bm{J}^T\bm{r}=0\)</span>, which allows a non-zero correction.
+Even a small correction in norm can matter in a direction where
+<span class="math notranslate nohighlight">\(\bm{G}\)</span> has a very small eigenvalue.</p>
+<p><strong>When is this Fisher information?</strong>
+Suppose that at fixed inputs we observe
+<span class="math notranslate nohighlight">\(\bm{Y}=\bm{f}(\bm{\Theta})+\bm{\varepsilon}\)</span> with
+<span class="math notranslate nohighlight">\(\bm{\varepsilon}\sim\mathcal N(\bm{0},\sigma^2\bm{I})\)</span> and known
+<span class="math notranslate nohighlight">\(\sigma&gt;0\)</span>.  The score, the gradient of the log likelihood, is
+<span class="math notranslate nohighlight">\(\bm{s}=\bm{J}^T(\bm{Y}-\bm{f})/\sigma^2\)</span>.  Taking the expectation
+at the parameter value used to generate <span class="math notranslate nohighlight">\(\bm{Y}\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{\mathcal I}=\mathbb E[\bm{s}\bm{s}^T]
+ =\frac{\bm{J}^T\mathbb E[\bm{\varepsilon}\bm{\varepsilon}^T]\bm{J}}
+        {\sigma^4}
+ =\frac{M}{\sigma^2}\bm{G}.\tag{8.90}
+\]</div>
+<p>Equivalently, take the expectation of the negative log likelihood
+Hessian.  The residual term in Eq. (8.89) has zero
+mean.  We recover Eq. (3.30) for linear regression.  For
+a fixed positive definite covariance <span class="math notranslate nohighlight">\(\bm{\Sigma}\)</span>, the same calculation
+gives <span class="math notranslate nohighlight">\(\bm{J}^T\bm{\Sigma}^{-1}\bm{J}\)</span>.  A deterministic sum of squares
+already defines <span class="math notranslate nohighlight">\(\bm{G}\)</span>.  A statistical interpretation requires us to
+specify the observation model [martens2020].</p>
+<p><strong>Choosing the step.</strong>
+How far have we moved the probability distribution of the data?
+Let <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(p_{\bm{h}}\)</span> denote the isotropic Gaussian densities at
+<span class="math notranslate nohighlight">\(\bm{\Theta}\)</span> and <span class="math notranslate nohighlight">\(\bm{\Theta}+\bm{h}\)</span>.  Their Kullback–Leibler
+divergence is the expected log likelihood ratio.  Writing
+<span class="math notranslate nohighlight">\(\Delta\bm{f}=\bm{f}(\bm{\Theta}+\bm{h})-\bm{f}(\bm{\Theta})\)</span> gives</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\begin{aligned}
+ \mathbb E_p\!\left[\log\frac{p(\bm{Y})}{p_{\bm{h}}(\bm{Y})}\right]
+ &amp;=\frac{\mathbb E_p[\|\bm{\varepsilon}-\Delta\bm{f}\|^2
+                       -\|\bm{\varepsilon}\|^2]}{2\sigma^2}\\
+ &amp;=\frac{\|\Delta\bm{f}\|^2}{2\sigma^2}
+ =\tfrac12\bm{h}^T\bm{\mathcal I}\bm{h}+\bigO(\|\bm{h}\|^3).
+ \end{aligned}\tag{8.91}
+\end{equation*}\]</div>
+<p>The cross term vanishes because the noise has zero mean.  The last
+equality uses <span class="math notranslate nohighlight">\(\Delta\bm{f}=\bm{J}\bm{h}+\bigO(\|\bm{h}\|^2)\)</span>.
+This gives a statistical meaning to the metric of the natural
+gradient [amari1998].</p>
+<p>In the isotropic Gaussian example we absorb the constant <span class="math notranslate nohighlight">\(M/\sigma^2\)</span>
+into the learning rate.  We seek a decrease of the loss to first order
+while penalising the local change of distribution.  With an optional
+additional penalty on the step in parameter space, this gives</p>
+<div class="math notranslate nohighlight">
+\[
+\min_{\bm{h}}\left\{
+ \bm{g}^T\bm{h}+\frac{1}{2}\bm{h}^T\bm{G}\bm{h}
+                   +\frac{\mu}{2}\|\bm{h}\|^2\right\},\qquad \mu\geq 0 .\tag{8.92}
+\]</div>
+<p>Adding <span class="math notranslate nohighlight">\(C\)</span> inside the braces gives exactly
+<span class="math notranslate nohighlight">\(\|\bm{r}+\bm{J}\bm{h}\|^2/(2M)+\mu\|\bm{h}\|^2/2\)</span>.
+The derivative with respect to <span class="math notranslate nohighlight">\(\bm{h}\)</span> gives the damped
+Gauss–Newton equations</p>
+<div class="math notranslate nohighlight">
+\[
+(\bm{G}+\mu\bm{I})\bm{h}_\mu=-\bm{g}.
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\mu=0\)</span> choose the minimum Euclidean norm solution.  For <span class="math notranslate nohighlight">\(\mu&gt;0\)</span>
+the solution is unique and depends on the scale chosen for each weight.</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition 8.8 (Which part of the residual can one step remove?)</p>
+<p>Let <span class="math notranslate nohighlight">\(\bm{J}/\sqrt M=\bm{U}\bm{S}\bm{V}^T\)</span> be the compact singular
+value decomposition, retaining only positive singular values <span class="math notranslate nohighlight">\(s_i\)</span>.
+The positive eigenvalues of both <span class="math notranslate nohighlight">\(\bm{K}\)</span> and <span class="math notranslate nohighlight">\(\bm{G}\)</span> are
+<span class="math notranslate nohighlight">\(\lambda_i=s_i^2\)</span>.  In the linearised model the change of residual is</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{J}\bm{h}_\mu
+ =-\sum_i \frac{\lambda_i}{\lambda_i+\mu}\,
+             \bm{u}_i(\bm{u}_i^T\bm{r}),\tag{8.93}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\bm{u}_i\)</span> are the columns of <span class="math notranslate nohighlight">\(\bm{U}\)</span>.  At zero damping the
+remaining residual is the orthogonal projection onto <span class="math notranslate nohighlight">\(\ker\bm{J}^T\)</span>.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>Substitution gives <span class="math notranslate nohighlight">\(\bm{K}=\bm{U}\bm{S}^2\bm{U}^T\)</span> and
+<span class="math notranslate nohighlight">\(\bm{G}=\bm{V}\bm{S}^2\bm{V}^T\)</span>.  The gradient is
+<span class="math notranslate nohighlight">\(\bm{V}\bm{S}\bm{U}^T\bm{r}/\sqrt M\)</span>, so the solution in the span of
+the columns of <span class="math notranslate nohighlight">\(\bm{V}\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{h}_\mu=-\frac{1}{\sqrt M}\,
+ \bm{V}(\bm{S}^2+\mu\bm{I})^{-1}\bm{S}\bm{U}^T\bm{r}.
+\]</div>
+<p>At <span class="math notranslate nohighlight">\(\mu=0\)</span> this is <span class="math notranslate nohighlight">\(-\bm{J}^+\bm{r}\)</span>.  Any other solution differs by
+a vector in <span class="math notranslate nohighlight">\(\ker\bm{J}\)</span>, orthogonal to this one.  Multiplying by
+<span class="math notranslate nohighlight">\(\bm{J}\)</span> gives Eq. (8.93).  At <span class="math notranslate nohighlight">\(\mu=0\)</span> the remaining
+residual is <span class="math notranslate nohighlight">\((\bm{I}-\bm{U}\bm{U}^T)\bm{r}\)</span>.
+<span class="math notranslate nohighlight">\(\square\)</span></p>
+</div>
+<p>For a step <span class="math notranslate nohighlight">\(\gamma\bm{h}_\mu\)</span>, an accessible residual component is
+therefore multiplied in the linearised model by
+<span class="math notranslate nohighlight">\(1-\gamma\lambda_i/(\lambda_i+\mu)\)</span>.  Ordinary gradient descent gives
+<span class="math notranslate nohighlight">\(1-\gamma\lambda_i\)</span>.  The undamped step treats all accessible directions
+equally, but a small <span class="math notranslate nohighlight">\(s_i\)</span> can make the corresponding weight change
+large.  For a nonlinear network the actual change differs from
+<span class="math notranslate nohighlight">\(\gamma\bm{J}\bm{h}_\mu\)</span> by <span class="math notranslate nohighlight">\(\bigO(\gamma^2\|\bm{h}_\mu\|^2)\)</span> locally.
+Checking the actual decrease of <span class="math notranslate nohighlight">\(C\)</span> is therefore essential.  In
+numerical work we can use the singular values of <span class="math notranslate nohighlight">\(\bm{J}\)</span> directly,
+as in Section <em>Rank, the pseudoinverse and ill-conditioned design matrices</em>.</p>
+<p><strong>A calculation with three points.</strong>
+Take <span class="math notranslate nohighlight">\(x=-1,0,1\)</span> and <span class="math notranslate nohighlight">\(y=1+x+x^2\)</span>.  Starting at <span class="math notranslate nohighlight">\(a=b=0\)</span>, fit
+<span class="math notranslate nohighlight">\(f=a+\epsilon b x\)</span> with <span class="math notranslate nohighlight">\(\epsilon=1/10\)</span>.  We can decompose the data as</p>
+<div class="math notranslate nohighlight">
+\[
+\bm{y}=\frac53\bm{1}+\bm{x}+\bm{q},\qquad
+ \bm{q}=\tfrac13(1,-2,1)^T .
+\]</div>
+<p>These three directions are mutually orthogonal.  The columns of the
+Jacobian are <span class="math notranslate nohighlight">\(\bm{1}\)</span> and <span class="math notranslate nohighlight">\(\epsilon\bm{x}\)</span>, so the kernel eigenvalues
+in the three directions are <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\epsilon^2/3=1/150\)</span> and <span class="math notranslate nohighlight">\(0\)</span>.
+A unit gradient step fits the constant and only <span class="math notranslate nohighlight">\(1/150\)</span> of the slope.
+An undamped Gauss–Newton step fits both.  For <span class="math notranslate nohighlight">\(\mu=1/150\)</span> the fractions
+fitted are <span class="math notranslate nohighlight">\(150/151\)</span> and <span class="math notranslate nohighlight">\(1/2\)</span>.  All three steps leave the quadratic
+component untouched.  Changing <span class="math notranslate nohighlight">\(\epsilon\)</span> to one describes precisely
+the same set of straight lines, yet the gradient step now fits <span class="math notranslate nohighlight">\(2/3\)</span>
+of the slope.  Even in this simple example the rate of learning is
+partly a property of the parametrisation.</p>
+<p><strong>From observations to equations of motion.</strong>
+Consider a trial displacement <span class="math notranslate nohighlight">\(x_{\bm{\Theta}}(t)\)</span> and the equation
+residual <span class="math notranslate nohighlight">\(\rho=\ddot x_{\bm{\Theta}}+b\dot x_{\bm{\Theta}}
++kx_{\bm{\Theta}}-f(t)\)</span>, with fixed <span class="math notranslate nohighlight">\(b,k\)</span> and prescribed force.
+Here <span class="math notranslate nohighlight">\(t\)</span> denotes physical time.  When parameter and time derivatives
+commute, each column obeys</p>
+<div class="math notranslate nohighlight">
+\[
+\partial_{\Theta_j}\rho
+ =(\partial_t^2+b\partial_t+k)\partial_{\Theta_j}x_{\bm{\Theta}} .
+\]</div>
+<p>We can apply Proposition 8.8 to the sampled
+equation residual by changing the Jacobian.  A different question
+is how much measurements of the displacement tell us about the
+spring constant <span class="math notranslate nohighlight">\(k\)</span>.  For that we need derivatives of the physical
+solution with respect to <span class="math notranslate nohighlight">\(k\)</span>.  Section <em>What does a physics-informed network learn about an oscillator?</em>
+compares these two questions for one and two oscillators.</p>
 </section>
 <section id="depth-dimension-and-what-remains-open">
-<h3><span class="section-number">8.15.4. </span>Depth, dimension, and what remains open<a class="headerlink" href="#depth-dimension-and-what-remains-open" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">8.15.5. </span>Depth, dimension, and what remains open<a class="headerlink" href="#depth-dimension-and-what-remains-open" title="Link to this heading">#</a></h3>
 <p>Two of the questions on the list of [berner2022] were already answered in
 part in Section <em>The universal approximation theorem</em>.  <em>What does depth buy?</em>
 Theorem 8.6 gave an exact separation: functions that a deep
@@ -3492,9 +3703,10 @@ not predict generalisation; past the interpolation threshold more parameters
 can mean a smaller test error, because the algorithm selects a small-norm
 solution among the many that fit.  (3) That selection is made by gradient
 descent itself, and it depends on the initialisation and on when we stop.
-(4) A sufficiently wide network trains like a linear model with a fixed
-kernel, which explains both why the non-convex optimisation succeeds and in
-which order the features of the target are learned – smooth ones first.
+(4) In the fixed-kernel limit the positive kernel eigenvalues set
+the convergence rates of gradient flow.  The Gauss–Newton step
+changes those rates locally, as shown in
+Proposition 8.8.
 (5) Each of these statements is proved in a simplified setting; none of them
 is yet a theory of the networks used in practice, and the honest summary of
 the field is that the experiments are ahead of the theorems.</p>
@@ -3537,11 +3749,11 @@ Section <em>The Lasso</em>, given features a physicist chose, reaches
 <div class="math notranslate nohighlight">
 \[
 H(\bm{s}) \;=\; -J\sum_{j=1}^{L}s_j s_{j+1},
-  \qquad s_j\in\{-1,+1\},\quad s_{L+1}\equiv s_1,\tag{8.87}
+  \qquad s_j\in\{-1,+1\},\quad s_{L+1}\equiv s_1,\tag{8.94}
 \]</div>
 <p>by linear regression, and the Lasso recovered it almost exactly.  It did so
 because someone had first replaced the <span class="math notranslate nohighlight">\(L\)</span> spins by the <span class="math notranslate nohighlight">\(L^{2}\)</span> products
-<span class="math notranslate nohighlight">\(s_js_k\)</span>, at which point Eq. (8.87) became a linear function of
+<span class="math notranslate nohighlight">\(s_js_k\)</span>, at which point Eq. (8.94) became a linear function of
 the inputs and the whole apparatus of Chapter 3 applied.  The
 products were the physics.  The regression only had to find which of them
 mattered.</p>
@@ -3557,9 +3769,9 @@ and it depends entirely on how much data there is.</p>
 <p>Before asking what the network gains, we should know what it is being
 compared against, and the answer is unusually clean.</p>
 <div class="important admonition">
-<p class="admonition-title">Proposition 8.8 (The energy is uncorrelated with every spin)</p>
+<p class="admonition-title">Proposition 8.9 (The energy is uncorrelated with every spin)</p>
 <p>Let the spins <span class="math notranslate nohighlight">\(s_1,\dots,s_L\)</span> be independent and uniform on <span class="math notranslate nohighlight">\(\{-1,+1\}\)</span> and
-let <span class="math notranslate nohighlight">\(H\)</span> be given by Eq. (8.87).  Then
+let <span class="math notranslate nohighlight">\(H\)</span> be given by Eq. (8.94).  Then
 <span class="math notranslate nohighlight">\(\mathbb{E}\left[H\,s_j\right]=0\)</span> for every <span class="math notranslate nohighlight">\(j\)</span>, and the best linear
 predictor of <span class="math notranslate nohighlight">\(H\)</span> from <span class="math notranslate nohighlight">\((s_1,\dots,s_L)\)</span> is the constant <span class="math notranslate nohighlight">\(\mathbb{E}[H]=0\)</span>.</p>
 </div>
@@ -3574,14 +3786,14 @@ write <span class="math notranslate nohighlight">\(H=A+B\)</span> where <span cl
 <div class="math notranslate nohighlight">
 \[
 \mathbb{E}\left[Hs_j\right]
-  = \mathbb{E}\left[As_j\right] + \mathbb{E}\left[Bs_j\right].\tag{8.88}
+  = \mathbb{E}\left[As_j\right] + \mathbb{E}\left[Bs_j\right].\tag{8.95}
 \]</div>
 <p>In the first term <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(s_j\)</span> are independent and <span class="math notranslate nohighlight">\(\mathbb{E}[s_j]=0\)</span>, so it
 vanishes.  In the second, <span class="math notranslate nohighlight">\(Bs_j=-J(s_{j-1}+s_{j+1})\)</span> after using
 <span class="math notranslate nohighlight">\(s_j^{2}=1\)</span>, and <span class="math notranslate nohighlight">\(\mathbb{E}[s_{j\pm1}]=0\)</span>, so it vanishes too.  Since the
 covariance matrix of the spins is the identity, the least-squares coefficient
 vector is <span class="math notranslate nohighlight">\(\mathbb{E}[H\bm{s}]=\bm{0}\)</span>.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>A linear model on raw spins is therefore not merely a weak model; it is
 provably equivalent to predicting the mean, and the same is true of Ridge and
@@ -3610,17 +3822,17 @@ Theorem 8.2 quantified the width needed for a given accuracy.
 On this problem we can do better than approximate.  The construction is short
 enough to write down.</p>
 <div class="important admonition">
-<p class="admonition-title">Proposition 8.9 (An exact ReLU representation of the Ising energy)</p>
+<p class="admonition-title">Proposition 8.10 (An exact ReLU representation of the Ising energy)</p>
 <p>For every <span class="math notranslate nohighlight">\(L\)</span> and every <span class="math notranslate nohighlight">\(J\)</span> there is a one-hidden-layer ReLU network with
 <span class="math notranslate nohighlight">\(2L\)</span> hidden units, all first-layer weights in <span class="math notranslate nohighlight">\(\{-1,0,+1\}\)</span> and all
-first-layer biases zero, that equals <span class="math notranslate nohighlight">\(H(\bm{s})\)</span> of Eq. (8.87)
+first-layer biases zero, that equals <span class="math notranslate nohighlight">\(H(\bm{s})\)</span> of Eq. (8.94)
 at every one of the <span class="math notranslate nohighlight">\(2^{L}\)</span> spin configurations.  Explicitly,</p>
 <div class="math notranslate nohighlight">
 \[
 H(\bm{s}) \;=\; JL \;-\; J\sum_{j=1}^{L}
     \Big[\,\sigma\!\left(s_j+s_{j+1}\right)
         + \sigma\!\left(-s_j-s_{j+1}\right)\Big],
-  \qquad \sigma(z)=\max(0,z).\tag{8.89}
+  \qquad \sigma(z)=\max(0,z).\tag{8.96}
 \]</div>
 </div>
 <div class="note admonition">
@@ -3631,26 +3843,26 @@ second, which is exactly <span class="math notranslate nohighlight">\(st\)</span
 <div class="math notranslate nohighlight">
 \[
 H(\bm{s}) = -J\sum_{j=1}^{L}\left(\left|s_j+s_{j+1}\right|-1\right)
-            = JL - J\sum_{j=1}^{L}\left|s_j+s_{j+1}\right| .\tag{8.90}
+            = JL - J\sum_{j=1}^{L}\left|s_j+s_{j+1}\right| .\tag{8.97}
 \]</div>
 <p>Finally <span class="math notranslate nohighlight">\(|z|=\sigma(z)+\sigma(-z)\)</span>, which turns each absolute value into two
-ReLU units, giving Eq. (8.89) with <span class="math notranslate nohighlight">\(2L\)</span> of them.  The
+ReLU units, giving Eq. (8.96) with <span class="math notranslate nohighlight">\(2L\)</span> of them.  The
 first-layer weight matrix has entries <span class="math notranslate nohighlight">\(\pm1\)</span> in two positions of each column
 and zero elsewhere; the output weights are all <span class="math notranslate nohighlight">\(-J\)</span> and the output bias is
 <span class="math notranslate nohighlight">\(JL\)</span>.
-\qed</p>
+<span class="math notranslate nohighlight">\(\square\)</span></p>
 </div>
 <p>This is worth comparing with Section <em>The universal approximation theorem</em> in three ways.  The
 representation is exact rather than approximate, because the input set is
 finite – the network need only agree with <span class="math notranslate nohighlight">\(H\)</span> on the corners of the
-hypercube, and Eq. (8.90) happens to be a piecewise-linear
+hypercube, and Eq. (8.97) happens to be a piecewise-linear
 function that agrees everywhere in between as well.  The width <span class="math notranslate nohighlight">\(2L\)</span> grows
 linearly in the input dimension rather than exponentially, because the target
 is a sum of terms each involving two coordinates; this is the same reason the
 Barron class of Theorem 8.3 escapes the curse of dimensionality,
 and <span class="math notranslate nohighlight">\(H\)</span> is a textbook member of it.  And the ridge directions <span class="math notranslate nohighlight">\(\pm(e_j+e_{j+1})\)</span>
 are precisely the interactions we are trying to discover: reading the
-first-layer weights of Eq. (8.89) recovers the topology of the
+first-layer weights of Eq. (8.96) recovers the topology of the
 chain.  Evaluating the hand-built network on all ten thousand configurations:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    <span class="n">hidden</span> <span class="n">units</span>                                <span class="p">:</span> <span class="mi">80</span>
     <span class="n">distinct</span> <span class="n">first</span><span class="o">-</span><span class="n">layer</span> <span class="n">weights</span>                <span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
@@ -3678,7 +3890,7 @@ chain.  Evaluating the hand-built network on all ten thousand configurations:</p
 </section>
 <section id="representable-is-not-learnable">
 <h3><span class="section-number">8.17.3. </span>Representable is not learnable<a class="headerlink" href="#representable-is-not-learnable" title="Link to this heading">#</a></h3>
-<p>The network of Proposition 8.9 exists.  Gradient descent
+<p>The network of Proposition 8.10 exists.  Gradient descent
 has to find it, from the same <span class="math notranslate nohighlight">\(400\)</span> configurations Chapter 3
 used, with no knowledge that the interaction is nearest-neighbour or even
 pairwise.  One hidden layer, ReLU, mean squared error, Adam:</p>
@@ -3730,7 +3942,7 @@ the single-bond cost as its unit. Small changes in numerical arithmetic
 can change the final digits of a long training run.</p>
 <p>Figure 8.18 collects the three studies.</p>
 <p><img alt="Learning the Ising energy with a one-hidden-layer network.  a Test R2 " src="_images/ising_network.png" /></p>
-<p><em>Figure 8.18: Learning the Ising energy with a one-hidden-layer network.  (a) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against epoch for the <span class="math notranslate nohighlight">\(L=40\)</span> raw spins and for the <span class="math notranslate nohighlight">\(L^{2}=1600\)</span> products of Section <em>A second example: the one-dimensional Ising model</em>, both from <span class="math notranslate nohighlight">\(400\)</span> training configurations. (b) Width study on the raw spins; the dashed line marks the <span class="math notranslate nohighlight">\(2L\)</span> units that suffice for the exact representation of Proposition 8.9.  (c) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against the number of training configurations: the limitation is data, not capacity.</em></p>
+<p><em>Figure 8.18: Learning the Ising energy with a one-hidden-layer network.  (a) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against epoch for the <span class="math notranslate nohighlight">\(L=40\)</span> raw spins and for the <span class="math notranslate nohighlight">\(L^{2}=1600\)</span> products of Section <em>A second example: the one-dimensional Ising model</em>, both from <span class="math notranslate nohighlight">\(400\)</span> training configurations. (b) Width study on the raw spins; the dashed line marks the <span class="math notranslate nohighlight">\(2L\)</span> units that suffice for the exact representation of Proposition 8.10.  (c) Test <span class="math notranslate nohighlight">\(R^{2}\)</span> against the number of training configurations: the limitation is data, not capacity.</em></p>
 <p>The gap between <span class="math notranslate nohighlight">\(R^{2}=1\)</span>, which a network of <span class="math notranslate nohighlight">\(80\)</span> units achieves with the
 right weights, and <span class="math notranslate nohighlight">\(R^{2}=0.28\)</span>, which a network of <span class="math notranslate nohighlight">\(200\)</span> units achieves after
 being trained on <span class="math notranslate nohighlight">\(400\)</span> examples, is the whole distance between approximation
@@ -3766,7 +3978,7 @@ Figure 8.19 shows the same numbers, together with the
 network’s score once it is given <span class="math notranslate nohighlight">\(8000\)</span> configurations instead of <span class="math notranslate nohighlight">\(400\)</span>,
 which is where the ordering starts to reverse.</p>
 <p><img alt="Every model of Section A second example the one-dimensional Ising mode" src="_images/ising_comparison.png" /></p>
-<p><em>Figure 8.19: Every model of Section <em>A second example: the one-dimensional Ising model</em> and this section on the same problem.  Blue: linear models.  Orange: trained networks.  Green: the exact network of Proposition 8.9.  All bars use <span class="math notranslate nohighlight">\(400\)</span> training configurations and the same <span class="math notranslate nohighlight">\(9600\)</span> test configurations except the hatched one, which uses <span class="math notranslate nohighlight">\(8000\)</span> training configurations and a separate held-out set of <span class="math notranslate nohighlight">\(2000\)</span>.  Negative scores are drawn as zero and labelled.</em></p>
+<p><em>Figure 8.19: Every model of Section <em>A second example: the one-dimensional Ising model</em> and this section on the same problem.  Blue: linear models.  Orange: trained networks.  Green: the exact network of Proposition 8.10.  All bars use <span class="math notranslate nohighlight">\(400\)</span> training configurations and the same <span class="math notranslate nohighlight">\(9600\)</span> test configurations except the hatched one, which uses <span class="math notranslate nohighlight">\(8000\)</span> training configurations and a separate held-out set of <span class="math notranslate nohighlight">\(2000\)</span>.  Negative scores are drawn as zero and labelled.</em></p>
 <p>The same experiment in PyTorch, with an independent initialisation and an
 independent shuffle, agrees:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>   <span class="n">framework</span>      <span class="n">R</span><span class="o">^</span><span class="mi">2</span> <span class="n">train</span>    <span class="n">R</span><span class="o">^</span><span class="mi">2</span> <span class="n">test</span>
@@ -3818,7 +4030,7 @@ the last decimal.</p>
 <p><strong>From spins to interatomic potentials.</strong>
 A learned energy model can replace an expensive calculation only if it
 generalises to new configurations. Two design choices in
-Proposition 8.9 help. Each hidden unit reads a local
+Proposition 8.10 help. Each hidden unit reads a local
 pair of spins. Sharing the same two filters across bonds then fixes the
 number of independent coefficients as <span class="math notranslate nohighlight">\(L\)</span> grows, even though evaluating
 all <span class="math notranslate nohighlight">\(2L\)</span> units still requires work proportional to <span class="math notranslate nohighlight">\(L\)</span>. Summing their
@@ -3964,7 +4176,7 @@ liquid-drop design from the module of Section <em>A third example: nuclear bindi
 To choose its width and penalty we compare two validation sets drawn
 from the training nuclei. One is a random fifth. The other holds out
 the outer training isotopes of each eligible chain.</p>
-<p><strong>Where does the baseline enter validation?.</strong>
+<p><strong>Where does the baseline enter validation?</strong>
 For each split, fit the five liquid-drop coefficients on the inner
 fitting nuclei alone. Compute residuals on both parts with those same
 coefficients. Fit all feature and target scales on the inner fitting
@@ -4226,14 +4438,18 @@ depth. Equation (8.71) shows how the weight matrices
 and activation derivatives jointly determine how much signal reaches
 each layer. Section <em>A neural network from scratch</em> checks weight and bias gradients
 against finite differences for both output heads.</p>
-<p>Section <em>Why does it work?  The mathematics of deep learning</em> bounds excess risk using approximation,
+<p>Section <em>Why does it work? The mathematics of deep learning</em> bounds excess risk using approximation,
 optimisation and generalisation terms. For the random features, the
 median test error peaked at <span class="math notranslate nohighlight">\(2.43\)</span> when width equalled the sample size
 and fell to <span class="math notranslate nohighlight">\(0.020\)</span> at forty times that width. In the interpolating
 linear model, gradient descent with a suitable step size selects the
 interpolant nearest its starting point. In a separate experiment the
 tangent kernel of a network of width <span class="math notranslate nohighlight">\(10^4\)</span> changed by only <span class="math notranslate nohighlight">\(0.18\%\)</span>,
-and the linearised model closely tracked the trained predictor.</p>
+and the linearised model closely tracked the trained predictor.
+Section <em>From the tangent kernel to the natural gradient</em> relates the kernel to the Gauss–Newton
+matrix and, under a Gaussian observation model, to Fisher information.
+The distinction between a small singular value and a zero one becomes
+important when we train networks to solve differential equations.</p>
 <p>The chapter closed with two extended examples.  The Ising chain had an
 exact network and showed that a representable function need not be a
 learnable one.  The nuclear masses of Section <em>A second extended example: nuclear binding energies</em> had no
@@ -4255,17 +4471,22 @@ Files 12–14 compare the digits classifiers.</p></li>
 comparison and the single nuclear network.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">universal.py</span></code> tests the interpolation and depth bounds.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">math_deep_learning.py</span></code> – the four experiments of
-Section <em>Why does it work?  The mathematics of deep learning</em>: the double descent of the
+Section <em>Why does it work? The mathematics of deep learning</em>: the double descent of the
 random-feature network, the implicit bias of
 Proposition 8.7, the tangent kernel of wide
 networks against the frozen-kernel prediction, and the spectral
 bias.  It needs NumPy only and runs in about a minute; the two
 figures are produced by the script
 <code class="docutils literal notranslate"><span class="pre">ch08_mathdl_figures.py</span></code> in <code class="docutils literal notranslate"><span class="pre">BookFigures</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ntk_geometry.py</span></code> and <code class="docutils literal notranslate"><span class="pre">ntk_geometry.ipynb</span></code>
+reproduce the three-point calculation of
+Section <em>From the tangent kernel to the natural gradient</em>.  They check the loss Hessian,
+the Gaussian Fisher information and the accuracy of the
+linearisation for a single hidden neuron using NumPy.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ising_network.py</span></code> – the Ising study of
 Section <em>An extended example: learning the Ising energy</em>: the vanishing spin-energy correlation of
-Proposition 8.8, the exact <span class="math notranslate nohighlight">\(2L\)</span>-unit network
-of Proposition 8.9, width and sample-size
+Proposition 8.9, the exact <span class="math notranslate nohighlight">\(2L\)</span>-unit network
+of Proposition 8.10, width and sample-size
 studies, the comparison against the three estimators of
 Section <em>A second example: the one-dimensional Ising model</em>, and a <code class="docutils literal notranslate"><span class="pre">PyTorch</span></code> cross-check.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">nuclear_network.py</span></code> – the mass study of
@@ -4399,6 +4620,15 @@ agreement.
 it is positive definite exactly when the <span class="math notranslate nohighlight">\(n\)</span> gradients
 <span class="math notranslate nohighlight">\(\nabla_{\bm{\Theta}}f(x_i)\)</span> are linearly independent.  Why is that
 easy to achieve when <span class="math notranslate nohighlight">\(3N\gg n\)</span>?</p></li>
+<li><p><strong>Changing the scale of a weight.</strong>
+In the three-point calculation of Section <em>From the tangent kernel to the natural gradient</em>,
+(a) compute the smallest-norm Gauss–Newton step for arbitrary
+<span class="math notranslate nohighlight">\(\epsilon&gt;0\)</span> and take the limit <span class="math notranslate nohighlight">\(\epsilon\to0\)</span>.  What happens if
+you set <span class="math notranslate nohighlight">\(\epsilon=0\)</span> before computing the step?
+(b) Repeat the calculation with fixed <span class="math notranslate nohighlight">\(\mu&gt;0\)</span> and compare the two
+orders of the limits <span class="math notranslate nohighlight">\(\mu\to0\)</span> and <span class="math notranslate nohighlight">\(\epsilon\to0\)</span> for the fitted slope.
+(c) Add <span class="math notranslate nohighlight">\(c(x^2-2/3)\)</span> to the model.  Use <code class="docutils literal notranslate"><span class="pre">ntk_geometry.py</span></code> to
+check which residual directions can now be removed in a single step.</p></li>
 <li><p><strong>The spectral bias (numerical).</strong>
 (a) In <code class="docutils literal notranslate"><span class="pre">spectral_bias</span></code>, vary the standard deviation
 <code class="docutils literal notranslate"><span class="pre">scale</span></code> of the hidden weights between <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(16\)</span> and record
@@ -4557,7 +4787,8 @@ same mistake? Relate the result to Section <em>Three networks, eight initialisat
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-errors">8.15.1. Three errors</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generalisation-beyond-counting-parameters">8.15.2. Generalisation: beyond counting parameters</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optimisation-wide-networks-and-the-neural-tangent-kernel">8.15.3. Optimisation: wide networks and the neural tangent kernel</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depth-dimension-and-what-remains-open">8.15.4. Depth, dimension, and what remains open</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-the-tangent-kernel-to-the-natural-gradient">8.15.4. From the tangent kernel to the natural gradient</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depth-dimension-and-what-remains-open">8.15.5. Depth, dimension, and what remains open</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-and-a-top-down-view">8.16. Limitations, and a top-down view</a></li>

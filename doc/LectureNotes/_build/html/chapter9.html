@@ -460,19 +460,26 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-shows">9.17.7. What the example shows</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation">9.18. Molecular dynamics: a network as the solution, or a network in the equation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">9.18.1. The problem</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted">9.18.2. The classical answer, and how far any answer can be trusted</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-as-the-solution">9.18.3. A network as the solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-wrong-can-it-be">9.18.4. How wrong can it be?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-in-the-equation">9.18.5. A network in the equation</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-teaches">9.18.6. What the example teaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-a-physics-informed-network-learn-about-an-oscillator">9.18. What does a physics-informed network learn about an oscillator?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-trial-function-to-the-kernel-of-its-residual">9.18.1. From a trial function to the kernel of its residual</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-exact-conversion-from-residual-to-displacement">9.18.2. An exact conversion from residual to displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-we-determine-the-spring-between-two-masses">9.18.3. Can we determine the spring between two masses?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">9.19. Summary and the programs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.20. Exercises</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">9.20.1. Warm-up exercises</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-differential-equation-solver">9.20.2. Project-style exercise: a differential-equation solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation">9.19. Molecular dynamics: a network as the solution, or a network in the equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">9.19.1. The problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted">9.19.2. The classical answer, and how far any answer can be trusted</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-as-the-solution">9.19.3. A network as the solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-wrong-can-it-be">9.19.4. How wrong can it be?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-motions-amplify-a-residual">9.19.5. Which motions amplify a residual?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-in-the-equation">9.19.6. A network in the equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-teaches">9.19.7. What the example teaches</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">9.20. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.21. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">9.21.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-differential-equation-solver">9.21.2. Project-style exercise: a differential-equation solver</a></li>
 </ul>
 </li>
 </ul>
@@ -532,9 +539,12 @@ one solution to a probability distribution of solutions.  That section
 is the bridge to the generative models of
 Chapters 16 to 18: a diffusion model turns out to
 be a differential equation of the kind solved in this chapter.
-Two extended examples close the chapter.  In Section <em>An extended example: quantum tunnelling</em>
+Three mechanical examples close the chapter.  In Section <em>An extended example: quantum tunnelling</em>
 the methods and the warnings of the chapter are tried together on a
 quantum-mechanical wave packet at a potential barrier.
+Section <em>What does a physics-informed network learn about an oscillator?</em> uses one oscillator and then two
+to distinguish convergence of an optimiser from accuracy of a trajectory
+and from sensitivity to an unknown parameter.
 Section <em>Molecular dynamics: a network as the solution, or a network in the equation</em> takes Newton’s equations for a small cluster
 of atoms, the molecular-dynamics example of Chapter 14, and
 sets a network which is the solution of the equations against a network
@@ -1127,7 +1137,7 @@ automatic differentiation with respect to one input coordinate at a time.</p>
 </div>
 </div>
 </div>
-<p><strong>Why can we differentiate a whole batch at once?.</strong>
+<p><strong>Why can we differentiate a whole batch at once?</strong>
 The call to <code class="docutils literal notranslate"><span class="pre">elementwise_grad</span></code> differentiates the sum of the outputs.
 For coordinate <span class="math notranslate nohighlight">\(X_{ik}\)</span> it gives <span class="math notranslate nohighlight">\(\sum_j\partial u_j/\partial X_{ik}\)</span>.
 Each row of our network depends only on the corresponding input row,
@@ -1384,7 +1394,7 @@ conditions become <em>soft</em> constraints, satisfied approximately at the
 optimum, in place of the <em>hard</em> constraints of
 Eqs. (9.29) and (9.33), which held identically.</p>
 <p>The material of this section follows a tutorial written for this course by
-Fredrik Nys{\ae}ter, Oskar Fausko and Kristian Liodden, transcribed into the
+Fredrik Nysæter, Oskar Fausko and Kristian Liodden, transcribed into the
 framework built up in this chapter.</p>
 <p><strong>The composite cost function.</strong>
 Take the diffusion problem of Section <em>The diffusion equation</em> again.  We need four
@@ -1662,7 +1672,7 @@ equation, and the reason is instructive: the standing wave
 boundary terms never become negligible and continue to compete with the
 equation residual for the whole of training.  In the diffusion problem the
 solution decays by a factor of <span class="math notranslate nohighlight">\(2\times10^{4}\)</span> and the competition fades.</p>
-<p><strong>So why use soft constraints at all?.</strong>
+<p><strong>So why use soft constraints at all?</strong>
 Because of the last item in Section <em>When is this worth doing?</em>.  Suppose the diffusion
 coefficient <span class="math notranslate nohighlight">\(D\)</span> in</p>
 <div class="math notranslate nohighlight">
@@ -1755,7 +1765,7 @@ recover <span class="math notranslate nohighlight">\(D\)</span> to about three p
 three starting values. Agreement across starting values tests optimisation
 on one data set. To assess sampling uncertainty, repeat the experiment
 with new observations and noise.</p>
-<p><strong>Where should we measure?.</strong>
+<p><strong>Where should we measure?</strong>
 For the exact mode <span class="math notranslate nohighlight">\(u=\exp(-D\pi^2t)\sin(\pi x)\)</span>, the sensitivity is
 <span class="math notranslate nohighlight">\(\partial_D u=-\pi^2t u\)</span>. Measurements at <span class="math notranslate nohighlight">\(t=0\)</span> or at either wall carry
 no direct information about <span class="math notranslate nohighlight">\(D\)</span>. At late times the signal has decayed.
@@ -1782,7 +1792,7 @@ gave a relative error of about <span class="math notranslate nohighlight">\(38\%
 a typical error or separate measurement noise from optimisation effects.
 Repeat over independent noise draws and observation sites, then vary the
 initial weights while keeping the data fixed.</p>
-<p><strong>Soft or hard?.</strong>
+<p><strong>Soft or hard?</strong>
 Which data can we enforce exactly and which should we fit?</p>
 <ul class="simple">
 <li><p>For known conditions, try a hard constraint and verify that
@@ -2331,10 +2341,10 @@ g(x) = \sin2\pi x + \tfrac{1}{10}\sin40\pi x ,\tag{9.56}
 \]</div>
 <p>and the trial solution (9.18), so that the boundary
 conditions are not an issue.  Two facts conspire against the network.  The
-first is the spectral bias: by Eq. (8.85) a network with
-smooth activations learns the component of frequency <span class="math notranslate nohighlight">\(k\)</span> at a rate given by an
-eigenvalue of its tangent kernel that falls steeply with <span class="math notranslate nohighlight">\(k\)</span>, and the wave
-with <span class="math notranslate nohighlight">\(k=20\)</span> is far down that list.  The second is special to differential
+first is spectral bias. Smooth networks can give small kernel weight
+to rapid oscillations. Equation (8.85) gives a single
+exponential rate for a Fourier mode only if it is an eigenfunction of
+the frozen kernel. In general one decomposes it in the kernel eigenbasis.  The second is special to differential
 equations.  The loss is built from the residual, and the residual of an error
 component <span class="math notranslate nohighlight">\(c_k\sin2\pi kx\)</span> is <span class="math notranslate nohighlight">\((2\pi k)^{2}c_k\sin2\pi kx\)</span>, so that</p>
 <div class="math notranslate nohighlight">
@@ -2343,8 +2353,9 @@ component <span class="math notranslate nohighlight">\(c_k\sin2\pi kx\)</span> i
   = \frac12\sum_k (2\pi k)^{4}\,c_k^{2}.\tag{9.57}
 \]</div>
 <p>The loss weighs an error at <span class="math notranslate nohighlight">\(k=20\)</span> by a factor <span class="math notranslate nohighlight">\(20^{4}=160\,000\)</span> more than an
-error of the same size at <span class="math notranslate nohighlight">\(k=1\)</span>.  The optimiser is therefore asked to remove
-first precisely the component it learns last.</p>
+error of the same size at <span class="math notranslate nohighlight">\(k=1\)</span>.  This large weight competes with the small tangent features of the
+rapid oscillation. Section <em>What does a physics-informed network learn about an oscillator?</em> derives the
+resulting residual kernel explicitly.</p>
 <p>The repair proposed in [tancik2020], and analysed for physics-informed
 networks in [wang2022ntk], is to change what the network sees.  Instead
 of <span class="math notranslate nohighlight">\(x\)</span> it is given the <span class="math notranslate nohighlight">\(2m\)</span> features</p>
@@ -2355,8 +2366,8 @@ of <span class="math notranslate nohighlight">\(x\)</span> it is given the <span
   \qquad b_j\sim\mathcal{N}(0,s^{2}),\tag{9.58}
 \]</div>
 <p>with frequencies drawn once and then kept fixed.  The tangent kernel of the
-composite network inherits the frequencies of the features, and its
-eigenvalues no longer fall off before the scales of the problem are reached.
+composite network depends on the sampled frequencies. Choosing these
+on the scales of the solution can increase the corresponding kernel weights.
 The standard deviation <span class="math notranslate nohighlight">\(s\)</span> is a new hyperparameter.  With <span class="math notranslate nohighlight">\(m=32\)</span> features, two
 hidden layers of <span class="math notranslate nohighlight">\(64\)</span> units against three for the plain network, <span class="math notranslate nohighlight">\(512\)</span>
 collocation points and <span class="math notranslate nohighlight">\(20\,000\)</span> Adam steps the program prints</p>
@@ -2515,7 +2526,7 @@ interest and <span class="math notranslate nohighlight">\(\bm Z\)</span> indepen
 the minimiser <span class="math notranslate nohighlight">\(N_*\)</span> of <span class="math notranslate nohighlight">\(\mathbb E[(N(\bm X)-Y)^2]\)</span> satisfies</p>
 <div class="math notranslate nohighlight">
 \[
-N_*(\bm{x})=\mathbb E[Y\mid \bm X=\bm x]=g(\bm x,T)\tag{9.63}
+N_*(\bm{x})=\mathbb E[Y\mid \bm X=\bm{x}]=g(\bm{x},T)\tag{9.63}
 \]</div>
 <p>almost everywhere under the sampling distribution. A finite network
 approximates this conditional mean by regression on fresh
@@ -2539,7 +2550,7 @@ every dimension:</p>
 in Figure 9.8(c). The last column counts cells of side
 <span class="math notranslate nohighlight">\(0.1\)</span> on the unit cube. The column headed <code class="docutils literal notranslate"><span class="pre">one</span> <span class="pre">sample</span></code> gives the
 relative error of one noisy label per test point.</p>
-<p><strong>How well would a constant do?.</strong>
+<p><strong>How well would a constant do?</strong>
 For independent uniform coordinates on <span class="math notranslate nohighlight">\([0,1]\)</span>, <span class="math notranslate nohighlight">\(\mathbb E[X_i^2]=1/3\)</span>
 and <span class="math notranslate nohighlight">\(\mathrm{Var}(X_i^2)=1/5-1/9=4/45\)</span>. At <span class="math notranslate nohighlight">\(T=1\)</span> the solution therefore
 has mean <span class="math notranslate nohighlight">\(\mu=7d/3\)</span> and variance <span class="math notranslate nohighlight">\(4d/45\)</span>. The program uses this mean
@@ -4055,8 +4066,214 @@ residual.</p>
 </div>
 </section>
 </section>
+<section id="what-does-a-physics-informed-network-learn-about-an-oscillator">
+<h2><span class="section-number">9.18. </span>What does a physics-informed network learn about an oscillator?<a class="headerlink" href="#what-does-a-physics-informed-network-learn-about-an-oscillator" title="Link to this heading">#</a></h2>
+<p>The wave packet taught us to propagate the residual to estimate an
+error. We now ask a second question. If a parameter in the equation is
+unknown, does an accurate trajectory allow us to determine it?
+We can separate these questions by choosing how two masses start to move.
+First we need only one mass.</p>
+<section id="from-a-trial-function-to-the-kernel-of-its-residual">
+<h3><span class="section-number">9.18.1. </span>From a trial function to the kernel of its residual<a class="headerlink" href="#from-a-trial-function-to-the-kernel-of-its-residual" title="Link to this heading">#</a></h3>
+<p>A unit mass with displacement <span class="math notranslate nohighlight">\(x\)</span>, viscous damping <span class="math notranslate nohighlight">\(b\geq 0\)</span> and a
+spring of stiffness <span class="math notranslate nohighlight">\(k&gt;0\)</span> obeys</p>
+<div class="math notranslate nohighlight">
+\[
+Lx=f,\qquad L=\partial_t^2+b\partial_t+k,\qquad
+ x(0)=x_0,\quad x'(0)=v_0 .\tag{9.97}
+\]</div>
+<p>The force <span class="math notranslate nohighlight">\(f\)</span> is prescribed. We use the same mass and spring as in
+Chapter 19 and take the zero-force action throughout.
+On <span class="math notranslate nohighlight">\([0,T]\)</span> set <span class="math notranslate nohighlight">\(z=t/T\)</span> and let</p>
+<div class="math notranslate nohighlight">
+\[
+x_{\bm{\theta}}(t)=x_0+v_0t+\tfrac12 a_0t^2+z^3 N_{\bm{\theta}}(z),
+ \qquad a_0=f(0)-bv_0-kx_0 .\tag{9.98}
+\]</div>
+<p>For any smooth network, the trial has the prescribed initial position,
+velocity and acceleration. At a fixed <span class="math notranslate nohighlight">\(k\)</span>, every weight derivative
+<span class="math notranslate nohighlight">\(\phi_j(t)=\partial_{\theta_j}x_{\bm{\theta}}(t)\)</span> therefore has zero value
+and zero first two derivatives at the origin.</p>
+<p>Let <span class="math notranslate nohighlight">\(\rho=Lx_{\bm{\theta}}-f\)</span>. Assuming continuous mixed derivatives up to
+two time derivatives and one weight derivative, we may interchange
+differentiation. For instance, with <span class="math notranslate nohighlight">\(N_z=\partial N/\partial z\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+\partial_t^2(z^3N)=T^{-2}(6zN+6z^2N_z+z^3N_{zz}).
+\]</div>
+<p>The factors of <span class="math notranslate nohighlight">\(T\)</span> matter when comparing intervals. On <span class="math notranslate nohighlight">\(M\)</span> times <span class="math notranslate nohighlight">\(t_m\)</span>,
+let <span class="math notranslate nohighlight">\(A_{mj}=\phi_j(t_m)\)</span> and <span class="math notranslate nohighlight">\(C_{mj}=(L\phi_j)(t_m)\)</span>. Thus <span class="math notranslate nohighlight">\(C\)</span> is the
+Jacobian of the residual. We differentiate the functions before sampling.
+A vector of <span class="math notranslate nohighlight">\(M\)</span> values by itself does not determine its second derivative.</p>
+<div class="important admonition">
+<p class="admonition-title">Proposition 9.4</p>
+<p>For the cost <span class="math notranslate nohighlight">\(\sum_m\rho(t_m)^2/(2M)\)</span>, define the output kernel
+<span class="math notranslate nohighlight">\(\Theta(t,s)=\sum_j\phi_j(t)\phi_j(s)\)</span>.
+The matrix governing ordinary gradient flow of the sampled residual is</p>
+<div class="math notranslate nohighlight">
+\[
+(K_\rho)_{mn}=\frac{1}{M}
+ \left.L_t L_s\Theta(t,s)\right|_{t=t_m,s=t_n}
+ =\frac{1}{M}(CC^{\mathsf T})_{mn}.\tag{9.99}
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(L_s\)</span> differentiates the second argument with the same sign of the
+damping term as <span class="math notranslate nohighlight">\(L_t\)</span>.</p>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Proof</p>
+<p>The product <span class="math notranslate nohighlight">\((L\phi_j)(t)(L\phi_j)(s)\)</span> equals
+<span class="math notranslate nohighlight">\(L_t L_s[\phi_j(t)\phi_j(s)]\)</span>. Sum over <span class="math notranslate nohighlight">\(j\)</span>.
+Writing <span class="math notranslate nohighlight">\(\tau\)</span> for optimisation time so as to leave <span class="math notranslate nohighlight">\(t\)</span> for physical
+time, we obtain
+<span class="math notranslate nohighlight">\(\mathrm{d}\bm{\theta}/\mathrm{d}\tau=-C^{\mathsf T}\bm{\rho}/M\)</span> and hence
+<span class="math notranslate nohighlight">\(\mathrm{d}\bm{\rho}/\mathrm{d}\tau=-K_\rho\bm{\rho}\)</span>.
+This is the chain rule at the current weights.<span class="math notranslate nohighlight">\(\square\)</span></p>
+</div>
+<p>Section <em>From the tangent kernel to the natural gradient</em> now applies with <span class="math notranslate nohighlight">\(J=C\)</span>. A damped
+Gauss–Newton step solves
+<span class="math notranslate nohighlight">\((C^{\mathsf T}C/M+\mu I)\delta\bm{\theta}=-C^{\mathsf T}\bm{\rho}/M\)</span>.
+For a positive kernel eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span>, the corresponding residual
+component changes to first order by the fraction <span class="math notranslate nohighlight">\(-\lambda/(\lambda+\mu)\)</span>.
+A component in <span class="math notranslate nohighlight">\(\ker C^{\mathsf T}\)</span> is unchanged to first order, even
+when <span class="math notranslate nohighlight">\(\mu=0\)</span>. How large a displacement can such a residual produce?</p>
+<p><strong>Why the frequency matters.</strong>
+Suppose for a moment that <span class="math notranslate nohighlight">\(\Theta(t,s)=\vartheta(t-s)\)</span> on the real
+line and its spectral density has a finite fourth moment. In the Fourier
+integral, <span class="math notranslate nohighlight">\(\partial_t\)</span> multiplies by <span class="math notranslate nohighlight">\(i\nu\)</span> and <span class="math notranslate nohighlight">\(\partial_s\)</span> by <span class="math notranslate nohighlight">\(-i\nu\)</span>.
+The spectral density of the residual kernel before sampling is therefore</p>
+<div class="math notranslate nohighlight">
+\[
+[(k-\nu^2)^2+b^2\nu^2]\,\widehat{\vartheta}(\nu).\tag{9.100}
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(b=0\)</span> the multiplier vanishes at <span class="math notranslate nohighlight">\(\nu=\pm\sqrt{k}\)</span> because a
+free oscillation solves the homogeneous equation. For <span class="math notranslate nohighlight">\(b&gt;0\)</span> it is
+positive. The factor <span class="math notranslate nohighlight">\(z^3\)</span> in our finite-interval trial breaks
+stationarity. In particular, homogeneous solutions with zero initial
+position and velocity vanish identically. The actual training rates
+must be computed from Eq. (9.99).</p>
+</section>
+<section id="an-exact-conversion-from-residual-to-displacement">
+<h3><span class="section-number">9.18.2. </span>An exact conversion from residual to displacement<a class="headerlink" href="#an-exact-conversion-from-residual-to-displacement" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(e=x_{\bm{\theta}}-x\)</span>. The equation for the error is <span class="math notranslate nohighlight">\(Le=\rho\)</span> with
+zero initial data. For <span class="math notranslate nohighlight">\(k&gt;b^2/4\)</span> define <span class="math notranslate nohighlight">\(a=b/2\)</span>,
+<span class="math notranslate nohighlight">\(\omega=(k-a^2)^{1/2}\)</span> and
+<span class="math notranslate nohighlight">\(g(u)=e^{-au}\sin(\omega u)/\omega\)</span> for <span class="math notranslate nohighlight">\(u\geq0\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[
+e(t)=\int_0^t g(t-s)\rho(s)\,\mathrm{d}s,\qquad
+ |e(t)|\leq
+ \left(\int_0^t g(u)^2\,\mathrm{d}u\right)^{1/2}
+ \left(\int_0^t \rho(s)^2\,\mathrm{d}s\right)^{1/2}.\tag{9.101}
+\]</div>
+<p>Indeed <span class="math notranslate nohighlight">\(g(0)=0\)</span> and <span class="math notranslate nohighlight">\(g'(0)=1\)</span>. Differentiating the integral twice
+produces the boundary term <span class="math notranslate nohighlight">\(\rho(t)\)</span> and the remaining integrand
+vanishes upon applying <span class="math notranslate nohighlight">\(L\)</span>. Uniqueness proves the formula, and the
+inequality follows from Cauchy–Schwarz. The equality uses the signed
+residual, including cancellation. A training loss at finitely many
+points cannot by itself evaluate either integral.</p>
+<p>Take <span class="math notranslate nohighlight">\(k=1\)</span>, <span class="math notranslate nohighlight">\(b=0.15\)</span>, <span class="math notranslate nohighlight">\(x_0=1\)</span>, <span class="math notranslate nohighlight">\(v_0=0\)</span> and <span class="math notranslate nohighlight">\(f=0\)</span>. We can check the
+result against
+<span class="math notranslate nohighlight">\(x(t)=e^{-at}[\cos(\omega t)+(a/\omega)\sin(\omega t)]\)</span>.
+The program uses <span class="math notranslate nohighlight">\(16\)</span> hyperbolic tangent units, <span class="math notranslate nohighlight">\(80\)</span> training points
+<span class="math notranslate nohighlight">\(t_m=0.1m\)</span> and <span class="math notranslate nohighlight">\(T=8\)</span>. It integrates the defect with a separate
+quadrature for each test time. Compare the two predictions in
+Fig. 9.14. Freezing the kernel predicts a training
+curve. Integrating the actual residual reconstructs a position error.
+Only the second calculation uses the equation for the physical error.</p>
+<p>We can check the calculation in a case where the frozen kernel must
+work. Write <span class="math notranslate nohighlight">\(N(z)=16^{-1/2}\sum_{j=1}^{16}w_j\tanh(a_jz+c_j)\)</span>.
+When only the <span class="math notranslate nohighlight">\(w_j\)</span> are updated, <span class="math notranslate nohighlight">\(x_{\bm{\theta}}\)</span> is affine in the
+adjustable weights. So is its residual, since <span class="math notranslate nohighlight">\(L\)</span> is linear. The
+frozen prediction then agrees with gradient descent to roundoff.
+When all three sets of weights are adjustable, after <span class="math notranslate nohighlight">\(400\)</span> steps
+of length <span class="math notranslate nohighlight">\(1/\lambda_{\max}(K_\rho(0))\)</span> the rms residual in this
+run is <span class="math notranslate nohighlight">\(1.87\)</span> against a frozen prediction of <span class="math notranslate nohighlight">\(0.316\)</span>. The damped
+Gauss–Newton run has rms residual <span class="math notranslate nohighlight">\(1.24\times10^{-5}\)</span>. On <span class="math notranslate nohighlight">\(1001\)</span>
+test times the rms displacement error is <span class="math notranslate nohighlight">\(2.18\times10^{-6}\)</span>.
+Propagating the residual with <span class="math notranslate nohighlight">\(96\)</span> Gauss–Legendre points per
+integral reproduces the error vector to <span class="math notranslate nohighlight">\(7.4\times10^{-10}\)</span> in
+relative norm. This last comparison checks the integral formula.</p>
+<p><img alt="One damped oscillator. The training comparison, the predicted motion a" src="../BookML/BookFigures/chapter09_differential_equations/ntk_oscillator.png" /></p>
+<p><em>Figure 9.14: One damped oscillator. The training comparison, the predicted motion and the error obtained by propagating the residual use the same initial conditions. The independent analytical solution checks the last calculation.</em></p>
+</section>
+<section id="can-we-determine-the-spring-between-two-masses">
+<h3><span class="section-number">9.18.3. </span>Can we determine the spring between two masses?<a class="headerlink" href="#can-we-determine-the-spring-between-two-masses" title="Link to this heading">#</a></h3>
+<p>Give each of two unit masses its own unit spring and join them with a
+spring of stiffness <span class="math notranslate nohighlight">\(\kappa\)</span>. In the absence of forcing their potential
+energy and stiffness matrix are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+V=\tfrac12(x_1^2+x_2^2)+\tfrac{\kappa}{2}(x_1-x_2)^2,\qquad
+ K=\begin{pmatrix}1+\kappa&amp;-\kappa\\-\kappa&amp;1+\kappa\end{pmatrix}.
+\end{split}\]</div>
+<p>Multiplication by <span class="math notranslate nohighlight">\(u_\pm=(1,\pm1)^{\mathsf T}/\sqrt{2}\)</span> gives
+<span class="math notranslate nohighlight">\(Ku_+=u_+\)</span> and <span class="math notranslate nohighlight">\(Ku_-=(1+2\kappa)u_-\)</span>. Projecting
+<span class="math notranslate nohighlight">\(\bm{x}''+b\bm{x}'+K\bm{x}=0\)</span> onto <span class="math notranslate nohighlight">\(q_\pm=u_\pm^{\mathsf T}\bm{x}\)</span> yields</p>
+<div class="math notranslate nohighlight">
+\[
+q_+''+bq_+'+q_+=0,\qquad
+ q_-''+bq_-'+(1+2\kappa)q_-=0 .\tag{9.102}
+\]</div>
+<p>Release the masses from rest, once from <span class="math notranslate nohighlight">\(u_+\)</span> and once from <span class="math notranslate nohighlight">\(u_-\)</span>.
+Before doing any optimisation, which preparation can tell us how stiff
+the connecting spring is?</p>
+<p>Use the vector version of Eq. (9.98) with <span class="math notranslate nohighlight">\(a_0=-K\bm{x}_0\)</span>.
+At common weights the two trials have the same derivative
+<span class="math notranslate nohighlight">\(J_x=z^3\partial_{\bm{\theta}}\bm N_{\bm{\theta}}(z)\)</span>. Applying
+<span class="math notranslate nohighlight">\(\partial_t^2+b\partial_t+K\)</span> shows that their residual Jacobians, hence
+their entire residual kernels, coincide. This conclusion uses a network
+whose only input is scaled time. The residual vectors differ, so training
+the two trials independently can separate the weights.</p>
+<p>Assume that <span class="math notranslate nohighlight">\(\kappa\)</span> alone is unknown. At each time observe
+<span class="math notranslate nohighlight">\(\bm{y}_m=\bm{x}(t_m;\kappa)+\bm{\epsilon}_m\)</span> with independent
+<span class="math notranslate nohighlight">\(\bm{\epsilon}_m\sim\mathcal N(0,\sigma^2 I_2)\)</span>. Differentiating the log
+likelihood gives the score
+<span class="math notranslate nohighlight">\(\sigma^{-2}\sum_m\bm{\epsilon}_m^{\mathsf T}\partial_\kappa\bm{x}(t_m)\)</span>.
+Cross terms in its expected square vanish by independence. With
+<span class="math notranslate nohighlight">\(s=\partial_\kappa q_-\)</span>, Eq. (9.102) therefore gives</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\begin{aligned}
+ s''+bs'+(1+2\kappa)s&amp;=-2q_-,\qquad s(0)=s'(0)=0,\\
+ I_{\kappa\kappa}
+ &amp;=\frac{1}{\sigma^2}\sum_m\|\partial_\kappa\bm{x}(t_m)\|^2
+ =\frac{1}{\sigma^2}\sum_m s(t_m)^2.
+ \end{aligned}\tag{9.103}
+\end{equation*}\]</div>
+<p>In phase, <span class="math notranslate nohighlight">\(q_-=0\)</span> and uniqueness gives <span class="math notranslate nohighlight">\(s=0\)</span>. In opposite motion put
+<span class="math notranslate nohighlight">\(\omega_-=\sqrt{1+2\kappa-a^2}\)</span>. Differentiating the analytical
+solution with <span class="math notranslate nohighlight">\(\partial_\kappa\omega_-=1/\omega_-\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+s(t)=e^{-at}\left[-\frac{t\sin(\omega_-t)}{\omega_-}
+ +\frac{at\cos(\omega_-t)}{\omega_-^2}
+ -\frac{a\sin(\omega_-t)}{\omega_-^3}\right].
+\]</div>
+<p>For <span class="math notranslate nohighlight">\(\kappa=0.5\)</span> and the same damping and observation times as before,
+<span class="math notranslate nohighlight">\(\sigma^2 I_{\kappa\kappa}\)</span> is <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(195.858\)</span> for the two respective
+preparations. A detector recording only <span class="math notranslate nohighlight">\(q_+\)</span> gives zero in both cases.
+The information depends on the excited motion and on the sensor.</p>
+<p><img alt="Preparing the masses in phase or in opposite motion leaves the initial" src="../BookML/BookFigures/chapter09_differential_equations/ntk_coupled.png" /></p>
+<p><em>Figure 9.15: Preparing the masses in phase or in opposite motion leaves the initial residual kernel unchanged at shared weights. The sensitivity to the coupling distinguishes the two experiments.</em></p>
+<p>The exercise in Chapter 20 uses semi-implicit
+Euler. Its discrete update has its own derivative. To see this, write
+<span class="math notranslate nohighlight">\(h\)</span> for the integration step, <span class="math notranslate nohighlight">\(S=\partial_\kappa\bm{x}\)</span>,
+<span class="math notranslate nohighlight">\(U=\partial_\kappa\bm{v}\)</span> and <span class="math notranslate nohighlight">\(K'=2u_-u_-^{\mathsf T}\)</span>. Differentiating
+the velocity update first gives</p>
+<div class="math notranslate nohighlight">
+\[
+U_{n+1}=U_n-h(KS_n+bU_n+K'\bm{x}_n),\qquad
+ S_{n+1}=S_n+hU_{n+1}.
+\]</div>
+<p>The opposite preparation now gives <span class="math notranslate nohighlight">\(203.552\)</span> for <span class="math notranslate nohighlight">\(h=0.1\)</span> and <span class="math notranslate nohighlight">\(195.916\)</span>
+for <span class="math notranslate nohighlight">\(h=0.001\)</span>. Both calculations use the same <span class="math notranslate nohighlight">\(80\)</span> observations.
+Changing the model of time evolution changed the information estimate.
+This is the Fisher information of position measurements. The score of a
+policy in a control problem differentiates action probabilities instead.</p>
+</section>
+</section>
 <section id="molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation">
-<h2><span class="section-number">9.18. </span>Molecular dynamics: a network as the solution, or a network in the equation<a class="headerlink" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">9.19. </span>Molecular dynamics: a network as the solution, or a network in the equation<a class="headerlink" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation" title="Link to this heading">#</a></h2>
 <p>A network can play two different roles in molecular dynamics.  In
 Section <em>Forces, and molecular dynamics</em> of Chapter 14, a graph network
 learns the forces between atoms in a small metallic cluster.  A classical
@@ -4068,7 +4285,7 @@ Chapters 11 and 13 return to this example as
 a sequence to be continued (Sections <em>A cluster of atoms as a sequence</em> and
 <em>Attention over time or over atoms: a cluster in motion</em>).</p>
 <section id="id1">
-<h3><span class="section-number">9.18.1. </span>The problem<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.1. </span>The problem<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>In reduced units, seven identical atoms of unit mass at positions
 <span class="math notranslate nohighlight">\(\bm{r}_1,\dots,\bm{r}_7\)</span> interact through the Gupta energy <span class="math notranslate nohighlight">\(E\)</span> of
 Eq. (14.5).  Newton’s equations are</p>
@@ -4078,7 +4295,7 @@ Eq. (14.5).  Newton’s equations are</p>
   = -\frac{\partial E}{\partial\bm{r}_i},
   \qquad
   \bm{r}_i(0)=\bm{r}_i^{0},\quad
-  \frac{\mathrm{d}\bm{r}_i}{\mathrm{d}t}(0)=\bm{0},\tag{9.97}
+  \frac{\mathrm{d}\bm{r}_i}{\mathrm{d}t}(0)=\bm{0},\tag{9.104}
 \]</div>
 <p>a system of <span class="math notranslate nohighlight">\(21\)</span> coupled non-linear equations of second order, or <span class="math notranslate nohighlight">\(42\)</span> of
 first order in the form of Section <em>Ordinary differential equations</em>.  The starting
@@ -4109,7 +4326,7 @@ it can never lose.  A method can be judged by what it does to this number
 without knowing the solution.</p>
 </section>
 <section id="the-classical-answer-and-how-far-any-answer-can-be-trusted">
-<h3><span class="section-number">9.18.2. </span>The classical answer, and how far any answer can be trusted<a class="headerlink" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.2. </span>The classical answer, and how far any answer can be trusted<a class="headerlink" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted" title="Link to this heading">#</a></h3>
 <p>The standard method is the velocity Verlet scheme of
 Eq. (14.9).  We take a numerical reference with step
 <span class="math notranslate nohighlight">\(h_{\rm ref}=0.00125\)</span>, eight times smaller than in
@@ -4186,7 +4403,7 @@ Eq. (14.5) changes by a factor <span class="math notranslate nohighlight">\(e^{-
 distance increases by just <span class="math notranslate nohighlight">\(0.03\)</span>.</p>
 </section>
 <section id="a-network-as-the-solution">
-<h3><span class="section-number">9.18.3. </span>A network as the solution<a class="headerlink" href="#a-network-as-the-solution" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.3. </span>A network as the solution<a class="headerlink" href="#a-network-as-the-solution" title="Link to this heading">#</a></h3>
 <p>We follow Section <em>Ordinary differential equations</em> and build the initial conditions into
 a trial function.  On a time interval that starts at <span class="math notranslate nohighlight">\(t_k\)</span> with positions
 <span class="math notranslate nohighlight">\(\bm{R}_k\)</span> and velocities <span class="math notranslate nohighlight">\(\bm{V}_k\)</span> we write, with <span class="math notranslate nohighlight">\(s=t-t_k\)</span>,</p>
@@ -4194,7 +4411,7 @@ a trial function.  On a time interval that starts at <span class="math notransla
 \[
 \tilde{\bm{r}}(s) = \bm{R}_k + \bm{V}_k\,s
    + \tfrac12\bm{F}(\bm{R}_k)\,s^{2}
-   + s^{3}\,\bm{N}(s;\bm{\theta}),\tag{9.98}
+   + s^{3}\,\bm{N}(s;\bm{\theta}),\tag{9.105}
 \]</div>
 <p>where <span class="math notranslate nohighlight">\(\bm{N}\)</span> is a network with <span class="math notranslate nohighlight">\(21\)</span> outputs.  The first two terms give
 the correct position and velocity at <span class="math notranslate nohighlight">\(s=0\)</span> for every value of the
@@ -4202,14 +4419,14 @@ parameters.  The third is taken from the equation itself: the
 acceleration at <span class="math notranslate nohighlight">\(s=0\)</span> is known, so the residual vanishes there and the
 network is left with the part of the solution that is of third order in
 <span class="math notranslate nohighlight">\(s\)</span>.  The cost is the mean square of the residual of
-Eq. (9.97),</p>
+Eq. (9.104),</p>
 <div class="math notranslate nohighlight">
 \[
 C(\bm{\theta}) = \frac{1}{M}\sum_{m=1}^{M}
    \big\|\bm{\rho}(s_m)\big\|^{2},
   \qquad
   \bm{\rho}(s) = \frac{\mathrm{d}^{2}\tilde{\bm{r}}}{\mathrm{d}s^{2}}
-   - \bm{F}\big(\tilde{\bm{r}}(s)\big),\tag{9.99}
+   - \bm{F}\big(\tilde{\bm{r}}(s)\big),\tag{9.106}
 \]</div>
 <p>with no data term and no penalty.  There are no measurements in this
 calculation at all; the network is trained on the equation alone.  Both
@@ -4331,7 +4548,7 @@ the program reports the following results at selected interval ends.</p>
 </pre></div>
 </div>
 <p>At <span class="math notranslate nohighlight">\(t=30\)</span> the rms distance to the reference is <span class="math notranslate nohighlight">\(0.0036\)</span>, about a tenth
-of the rms motion of an atom (Figure 9.14(a)).  The energy
+of the rms motion of an atom (Figure 9.16(a)).  The energy
 change at that endpoint is <span class="math notranslate nohighlight">\(0.00053\)</span>.  The loss penalises the equation
 residual without directly constraining this drift.  For Verlet with
 step <span class="math notranslate nohighlight">\(0.01\)</span> the standard deviation of the energy over this run is
@@ -4341,16 +4558,16 @@ It does not conserve the total energy exactly.  We can monitor energy
 without a reference, but even an orbit with the right energy can have
 the wrong phase.</p>
 <p><img alt="Newtons equations for the seven-atom cluster of Section Forces, and mo" src="_images/cluster_newton.png" /></p>
-<p><em>Figure 9.14: Newton’s equations for the seven-atom cluster of Section <em>Forces, and molecular dynamics</em>.  (a) Distance to the reference trajectory for the harmonic approximation, the network solution of Eq. (9.98), velocity Verlet with <span class="math notranslate nohighlight">\(\Delta t=0.01\)</span>, and velocity Verlet with the learned forces of Chapter 14. The reference uses Gupta forces with step <span class="math notranslate nohighlight">\(0.00125\)</span> for the first three curves and <span class="math notranslate nohighlight">\(0.01\)</span> for the learned forces.  The dashed line gives the rms scale for independent frames from the fine reference. (b) Growth of a perturbation of <span class="math notranslate nohighlight">\(10^{-8}\)</span> of the starting positions, for the run of Chapter 14 and for one that starts twice as far from the minimum.  (c) Change of the total energy along the network solution and along velocity Verlet.</em></p>
+<p><em>Figure 9.16: Newton’s equations for the seven-atom cluster of Section <em>Forces, and molecular dynamics</em>.  (a) Distance to the reference trajectory for the harmonic approximation, the network solution of Eq. (9.105), velocity Verlet with <span class="math notranslate nohighlight">\(\Delta t=0.01\)</span>, and velocity Verlet with the learned forces of Chapter 14. The reference uses Gupta forces with step <span class="math notranslate nohighlight">\(0.00125\)</span> for the first three curves and <span class="math notranslate nohighlight">\(0.01\)</span> for the learned forces.  The dashed line gives the rms scale for independent frames from the fine reference. (b) Growth of a perturbation of <span class="math notranslate nohighlight">\(10^{-8}\)</span> of the starting positions, for the run of Chapter 14 and for one that starts twice as far from the minimum.  (c) Change of the total energy along the network solution and along velocity Verlet.</em></p>
 </section>
 <section id="how-wrong-can-it-be">
-<h3><span class="section-number">9.18.4. </span>How wrong can it be?<a class="headerlink" href="#how-wrong-can-it-be" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.4. </span>How wrong can it be?<a class="headerlink" href="#how-wrong-can-it-be" title="Link to this heading">#</a></h3>
 <p>For the Schr”odinger equation, Proposition 9.3
 turned the residual into a bound on the error with stability constant
 one.  The corresponding statement for Newton’s equations has two halves,
 and the distance between them is the lesson of this example.</p>
 <div class="important admonition">
-<p class="admonition-title">Proposition 9.4</p>
+<p class="admonition-title">Proposition 9.5</p>
 <p>Let <span class="math notranslate nohighlight">\(\bm{r}(t)\)</span> solve <span class="math notranslate nohighlight">\(\ddot{\bm{r}}=\bm{F}(\bm{r})\)</span>, and let
 <span class="math notranslate nohighlight">\(\tilde{\bm{r}}(t)\)</span> be continuously differentiable and piecewise
 <span class="math notranslate nohighlight">\(C^2\)</span> with the same position and velocity at <span class="math notranslate nohighlight">\(t=0\)</span> and residual
@@ -4362,7 +4579,7 @@ for some <span class="math notranslate nohighlight">\(\Lambda&gt;0\)</span> on a
 \[
    \big\|\tilde{\bm{r}}(t)-\bm{r}(t)\big\| \le
    \frac{1}{\Lambda}\int_{0}^{t}\sinh\!\big(\Lambda(t-s)\big)\,
-   \|\bm{\rho}(s)\|\,\mathrm{d}s .\tag{9.100}
+   \|\bm{\rho}(s)\|\,\mathrm{d}s .\tag{9.107}
    \]</div>
 </li>
 <li><p>If the force is linear and restoring,
@@ -4371,7 +4588,7 @@ positive definite with smallest eigenvalue <span class="math notranslate nohighl
 <div class="math notranslate nohighlight">
 \[
    \big\|\tilde{\bm{r}}(t)-\bm{r}(t)\big\| \le
-   \frac{1}{\omega_{\min}}\int_{0}^{t}\|\bm{\rho}(s)\|\,\mathrm{d}s .\tag{9.101}
+   \frac{1}{\omega_{\min}}\int_{0}^{t}\|\bm{\rho}(s)\|\,\mathrm{d}s .\tag{9.108}
    \]</div>
 </li>
 </ol>
@@ -4388,7 +4605,7 @@ The kernel <span class="math notranslate nohighlight">\(t-s\)</span> is non-nega
 itself repeatedly; the series this generates is the solution of the
 corresponding equality, that is, of <span class="math notranslate nohighlight">\(\ddot{w}=\Lambda^{2}w+\|\bm{\rho}\|\)</span>
 with <span class="math notranslate nohighlight">\(w(0)=\dot{w}(0)=0\)</span>, which is the right-hand side of
-Eq. (9.100).  For the second part the equation for the error
+Eq. (9.107).  For the second part the equation for the error
 is linear, <span class="math notranslate nohighlight">\(\ddot{\bm{e}}+\bm{H}\bm{e}=\bm{\rho}\)</span>, with solution
 <span class="math notranslate nohighlight">\(\bm{e}(t)=\int_0^t\bm{H}^{-1/2}\sin\!\big(\bm{H}^{1/2}(t-s)\big)\,
 \bm{\rho}(s)\,\mathrm{d}s\)</span>, and the matrix under the integral has norm at
@@ -4397,10 +4614,10 @@ most <span class="math notranslate nohighlight">\(1/\omega_{\min}\)</span>.<span
 <p>The two kernels carry errors forward quite differently.  In a
 neighbourhood of the minimum a Lipschitz constant <span class="math notranslate nohighlight">\(\Lambda^2\)</span> for the
 force must be at least the largest eigenvalue of the Hessian there.
-Even with <span class="math notranslate nohighlight">\(\Lambda=9.64\)</span> the kernel in Eq. (9.100) at
+Even with <span class="math notranslate nohighlight">\(\Lambda=9.64\)</span> the kernel in Eq. (9.107) at
 <span class="math notranslate nohighlight">\(s=0\)</span>, <span class="math notranslate nohighlight">\(t=30\)</span> is of order <span class="math notranslate nohighlight">\(10^{124}\)</span>.  Such a worst-case estimate
 offers little guidance here.</p>
-<p>In the harmonic model, Eq. (9.101) applies on the
+<p>In the harmonic model, Eq. (9.108) applies on the
 vibrational subspace.  If <span class="math notranslate nohighlight">\(P_0\)</span> projects onto the six zero modes, the
 remaining error in that model is</p>
 <div class="math notranslate nohighlight">
@@ -4417,8 +4634,245 @@ harmonic bound nor the measured growth of a single initial perturbation
 bounds the accumulated effect of residuals applied at different times
 and in different directions.</p>
 </section>
+<section id="which-motions-amplify-a-residual">
+<h3><span class="section-number">9.19.5. </span>Which motions amplify a residual?<a class="headerlink" href="#which-motions-amplify-a-residual" title="Link to this heading">#</a></h3>
+<p>The six rigid modes in the harmonic approximation have a special
+status. Do they carry most of the error of a trained network?
+We shall answer this by doing two calculations, one with a prescribed
+residual and one in which we choose the most damaging residual.</p>
+<p><strong>The trajectory enters the kernel.</strong>
+Write <span class="math notranslate nohighlight">\(H(\bm{r})=\nabla^2 E(\bm{r})\)</span> and
+<span class="math notranslate nohighlight">\(A(t)=\partial_{\bm{\theta}}\tilde{\bm{r}}(t)\)</span>.
+Differentiating Eq. (9.106) at fixed force parameters gives</p>
+<div class="math notranslate nohighlight">
+\[
+C(t)=\partial_{\bm{\theta}}\bm{\rho}(t)
+ =\left[\partial_t^2+H(\tilde{\bm{r}}(t))\right] A(t)
+ \equiv \mathcal L_{\tilde{\bm{r}}}A(t).\tag{9.109}
+\]</div>
+<p>The symbol <span class="math notranslate nohighlight">\(C(t)\)</span> here denotes a Jacobian, and we use half the mean
+square cost of Eq. (9.106) to match
+Section <em>From the tangent kernel to the natural gradient</em>. The term <span class="math notranslate nohighlight">\(H\)</span> comes with a plus sign
+because <span class="math notranslate nohighlight">\(\bm F=-\nabla E\)</span>. The block <span class="math notranslate nohighlight">\((m,n)\)</span> of the residual kernel is
+<span class="math notranslate nohighlight">\(C(t_m)C(t_n)^{\mathsf T}/M\)</span>. Even with fixed output features <span class="math notranslate nohighlight">\(A\)</span>, a
+change in the trial trajectory can therefore change the kernel. The
+operator is constant for either oscillator of
+Section <em>What does a physics-informed network learn about an oscillator?</em>. This distinction matters for
+non-linear equations [bonfanti2024nonlinear,deryck2024operator].</p>
+<p>At the minimum let <span class="math notranslate nohighlight">\(H_*u_j=\omega_j^2 u_j\)</span> with orthonormal <span class="math notranslate nohighlight">\(u_j\)</span>.
+Freeze <span class="math notranslate nohighlight">\(H\)</span> at <span class="math notranslate nohighlight">\(H_*\)</span> and put <span class="math notranslate nohighlight">\(a_j(t)=u_j^{\mathsf T} A(t)\)</span>.
+For equally weighted times write <span class="math notranslate nohighlight">\(\langle\cdot\rangle_M\)</span> for the sample
+mean. The trace of the kernel block in mode <span class="math notranslate nohighlight">\(j\)</span> is</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{equation*}
+\begin{aligned}
+ \kappa_j&amp;=\langle\|a_j''+\omega_j^2 a_j\|^2\rangle_M
+       = c_{4,j}+2\omega_j^2c_{2,j}+\omega_j^4c_{0,j},\\
+ c_{4,j}&amp;=\langle\|a_j''\|^2\rangle_M,\quad
+ c_{2,j}=\langle a_j''a_j^{\mathsf T}\rangle_M,\quad
+ c_{0,j}=\langle\|a_j\|^2\rangle_M .
+ \end{aligned}\tag{9.110}
+\end{equation*}\]</div>
+<p>The cross term can have either sign. For <span class="math notranslate nohighlight">\(a_j(t)=T^3 h_j(t/T)\)</span> on a
+fixed scaled grid, <span class="math notranslate nohighlight">\(c_{4,j},c_{2,j},c_{0,j}\)</span> scale as <span class="math notranslate nohighlight">\(T^2,T^4,T^6\)</span>
+at fixed weights. Dividing by <span class="math notranslate nohighlight">\(c_{4,j}&gt;0\)</span> gives a polynomial in
+<span class="math notranslate nohighlight">\((\omega_jT)^2\)</span> with mode-dependent coefficients. Another mode can
+have a different denominator. Off-diagonal blocks can also mix modes.
+In our width-<span class="math notranslate nohighlight">\(32\)</span> calculation at <span class="math notranslate nohighlight">\(T=2\)</span>, the five stiffest vibrations
+carry <span class="math notranslate nohighlight">\(49.75\)</span> per cent of the combined squared weight of the leading
+twenty kernel eigenvectors. The fraction would be <span class="math notranslate nohighlight">\(5/21\)</span> for equal
+weight on all modes. The trace tells us which directions have appreciable
+weight. Predicting how quickly an actual residual decays also requires
+its overlaps with the kernel eigenvectors.</p>
+<p><strong>Propagating a measured residual.</strong>
+Let <span class="math notranslate nohighlight">\(\bm{e}=\tilde{\bm{r}}-\bm{r}\)</span>. Suppose the Hessian of the energy is
+Lipschitz with constant <span class="math notranslate nohighlight">\(L_H\)</span> on a region containing the segments
+joining the two trajectories. Taylor expansion about the <em>trial</em>
+trajectory gives</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal L_{\tilde{\bm{r}}}\bm{e}=\bm{\rho}+\bm{d},\qquad
+ \|\bm{d}(t)\|\leq \tfrac12 L_H\|\bm{e}(t)\|^2.\tag{9.111}
+\]</div>
+<p>Indeed, the difference between <span class="math notranslate nohighlight">\(H(\tilde{\bm{r}})\bm{e}\)</span> and
+<span class="math notranslate nohighlight">\(\nabla E(\tilde{\bm{r}})-\nabla E(\bm{r})\)</span> is the integral from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(1\)</span>
+of <span class="math notranslate nohighlight">\([H(\tilde{\bm{r}})-H(\tilde{\bm{r}}-s\bm{e})]\bm{e}\)</span>.
+The bound follows by integrating <span class="math notranslate nohighlight">\(sL_H\|\bm{e}\|^2\)</span>.</p>
+<p>Solve <span class="math notranslate nohighlight">\(\mathcal L_{\tilde{\bm{r}}}\widehat{\bm{e}}=\bm{\rho}\)</span> with zero
+initial data. If <span class="math notranslate nohighlight">\(B_T\)</span> denotes the norm of the zero-data inverse
+in the supremum norm, then
+<span class="math notranslate nohighlight">\(\|\bm{e}-\widehat{\bm{e}}\|_\infty
+ \leq B_T L_H\|\bm{e}\|_\infty^2/2\)</span>.
+The unknown error still occurs on the right. This is a first-order
+estimator, exact for a quadratic energy. It uses only the trial
+trajectory, its residual and the force law. For a later interval we
+must pass on both <span class="math notranslate nohighlight">\(\widehat{\bm{e}}\)</span> and <span class="math notranslate nohighlight">\(\widehat{\bm{e}}'\)</span> at the
+previous endpoint. Restarting them at zero estimates only the new
+defect on that interval.</p>
+<p><strong>Searching for the largest amplification.</strong>
+For this calculation use
+<span class="math notranslate nohighlight">\(\|y\|_T^2=T^{-1}\int_0^T\|y(t)\|^2\,\mathrm{d}t\)</span>.
+Let <span class="math notranslate nohighlight">\(\mathcal G\)</span> be the inverse of <span class="math notranslate nohighlight">\(\mathcal L_{\tilde{\bm{r}}}\)</span> with
+zero initial data. Each column of <span class="math notranslate nohighlight">\(A\)</span> has zero initial value and slope,
+so uniqueness gives <span class="math notranslate nohighlight">\(A=\mathcal G C\)</span> column by column. Hence</p>
+<div class="math notranslate nohighlight">
+\[
+\sigma_{\rm tan}
+ =\sup_{v:\,\|Cv\|_T&gt;0}\frac{\|Av\|_T}{\|Cv\|_T}
+ \leq \|\mathcal G\|_{T\to T}.\tag{9.112}
+\]</div>
+<p>Equality holds when the range of <span class="math notranslate nohighlight">\(C\)</span> contains a maximising input to
+<span class="math notranslate nohighlight">\(\mathcal G\)</span>. To compute the ratio on a grid, stack the sampled
+Jacobians into <span class="math notranslate nohighlight">\(A_h,C_h\)</span>. The squared ratio is a generalised Rayleigh
+quotient for <span class="math notranslate nohighlight">\((A_h^{\mathsf T}A_h,C_h^{\mathsf T}C_h)\)</span>. It is finite
+on the quotient by the null space if <span class="math notranslate nohighlight">\(\ker C_h\subseteq\ker A_h\)</span>.
+Indeed, in that case <span class="math notranslate nohighlight">\(A_h=A_h C_h^+ C_h\)</span> and the maximum gain is
+<span class="math notranslate nohighlight">\(\|A_h C_h^+\|_2\)</span>. Otherwise a direction invisible to the residual
+can still move the predicted positions. A positive diagonal shift makes
+the numerical problem finite but changes the question. Check the grid
+and the shift separately.</p>
+<p>For example, let <span class="math notranslate nohighlight">\(L=\partial_t^2+1\)</span> and use the tangent function
+<span class="math notranslate nohighlight">\(h(t)=t^3(13-7t)\)</span>. Its first three initial data <span class="math notranslate nohighlight">\(h(0)\)</span>, <span class="math notranslate nohighlight">\(h'(0)\)</span>
+and <span class="math notranslate nohighlight">\(h''(0)\)</span> vanish. With one sample at <span class="math notranslate nohighlight">\(t=1\)</span> we have
+<span class="math notranslate nohighlight">\((Lh)(1)=0\)</span> but <span class="math notranslate nohighlight">\(h(1)=6\)</span>. Sampling the equation at one additional
+point, <span class="math notranslate nohighlight">\(t=1/2\)</span>, detects this perturbation. Thus uniqueness of a
+continuous initial-value problem and uniqueness on a collocation
+grid are separate issues.</p>
+<p><strong>Laboratory motion or internal shape?</strong>
+To remove the rigid motion of a non-collinear configuration, centre the
+positions and form the three constant translations and the three fields
+<span class="math notranslate nohighlight">\(\bm{e}_\alpha\times(\bm{r}_i-\bm{r}_{\rm cm})\)</span>, where
+<span class="math notranslate nohighlight">\(\bm{e}_\alpha\)</span> are unit Cartesian vectors. Orthonormalise the six
+columns to obtain <span class="math notranslate nohighlight">\(Q(t)\)</span>. Least squares gives</p>
+<div class="math notranslate nohighlight">
+\[
+\min_c\|\bm{e}(t)-Q(t)c\|^2
+ =\|P(t)\bm{e}(t)\|^2,\qquad P=I-QQ^{\mathsf T}.
+\]</div>
+<p>This is the first-order change of shape after alignment. To study its
+gain replace <span class="math notranslate nohighlight">\(A\)</span> by <span class="math notranslate nohighlight">\(PA\)</span> in the numerator of
+Eq. (9.112) and keep the residual norm fixed. A rigidly
+rotated force field satisfies
+<span class="math notranslate nohighlight">\(H(\bm{r})\Omega\bm{r}=\Omega\nabla E(\bm{r})\)</span>, by differentiating
+<span class="math notranslate nohighlight">\(\nabla E(e^{s\Omega}\bm{r})=e^{s\Omega}\nabla E(\bm{r})\)</span> at <span class="math notranslate nohighlight">\(s=0\)</span>
+for an infinitesimal rotation <span class="math notranslate nohighlight">\(\Omega\)</span>. Thus the three rotations are
+guaranteed Hessian zero modes at a stationary configuration. Translations
+remain zero modes everywhere.</p>
+<p>We repeat the first interval of Eq. (9.105) with the same
+initial positions, two hidden layers of <span class="math notranslate nohighlight">\(32\)</span> units, <span class="math notranslate nohighlight">\(M=128T\)</span> midpoints
+and damped Gauss–Newton optimisation. Each row of Table 9.4 starts afresh.
+In the archived run at <span class="math notranslate nohighlight">\(T=2\)</span> the rms residuals are <span class="math notranslate nohighlight">\(0.12\)</span> after Adam and L-BFGS
+and <span class="math notranslate nohighlight">\(0.16\)</span> after damped Gauss–Newton. The corresponding rms
+position errors are <span class="math notranslate nohighlight">\(0.0124\)</span> and <span class="math notranslate nohighlight">\(0.0105\)</span>. The ordering reverses.
+Solving the linearised equation gives relative errors in the estimated
+error vectors of <span class="math notranslate nohighlight">\(5.9\)</span> and <span class="math notranslate nohighlight">\(3.8\)</span> per cent, respectively
+(Fig. 9.17). The final L-BFGS errors can vary with
+the numerical libraries.</p>
+<p><img alt="Laboratory displacements of the seven atoms. Singular values of the li" src="../BookML/BookFigures/chapter09_differential_equations/ntk_error.png" /></p>
+<p><em>Figure 9.17: Laboratory displacements of the seven atoms. Singular values of the linearised response, measured and reconstructed position errors, and gains compared with actual error-to-residual ratios. LM denotes Levenberg–Marquardt, the adaptive damped Gauss–Newton method.</em></p>
+<p>Use the norm of the full <span class="math notranslate nohighlight">\(21\)</span>-vector averaged in square over time.
+Project the maximising position change and the actual error separately
+onto the six equilibrium rigid modes. For the last column maximise
+again with <span class="math notranslate nohighlight">\(P(t)\)</span> in the numerator and project that output onto the
+softest equilibrium vibration.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(g_\epsilon\)</span></p></th>
+<th class="head"><p>Rigid, worst</p></th>
+<th class="head"><p>Rigid, actual</p></th>
+<th class="head"><p>Softest, shape</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(0.5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.07063\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9882\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.0950\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9644\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(1.0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.28325\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9980\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.4789\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9501\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(2.0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.13738\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9990\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.4547\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.9301\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Table 9.4: Which motion dominates? The last three columns are fractions
+of squared norms. Only the middle fraction uses the error of the fitted
+trajectory.</em></p>
+<p>The free-particle value shown in Fig. 9.17 follows
+by minimising <span class="math notranslate nohighlight">\(\int_0^T(y'')^2\,\mathrm{d}t/\int_0^T y^2\,\mathrm{d}t\)</span>
+at <span class="math notranslate nohighlight">\(y(0)=y'(0)=0\)</span>. Twice integrating the first variation by parts
+gives <span class="math notranslate nohighlight">\(y''''=\lambda y\)</span> with <span class="math notranslate nohighlight">\(y''(T)=y'''(T)=0\)</span>.
+For <span class="math notranslate nohighlight">\(r=\lambda^{1/4}\)</span>, a basis satisfying the two conditions at zero is
+<span class="math notranslate nohighlight">\(\cosh(rt)-\cos(rt)\)</span> and <span class="math notranslate nohighlight">\(\sinh(rt)-\sin(rt)\)</span>. The remaining two
+conditions have a non-trivial solution if <span class="math notranslate nohighlight">\(\cos(rT)\cosh(rT)=-1\)</span>.
+With <span class="math notranslate nohighlight">\(\beta_1\)</span> the smallest positive root in <span class="math notranslate nohighlight">\(rT\)</span>, the largest
+displacement gain is <span class="math notranslate nohighlight">\(1/\sqrt{\lambda_1}=T^2/\beta_1^2\simeq T^2/3.516\)</span>.</p>
+<p>On <span class="math notranslate nohighlight">\(4M\)</span> midpoints we compute the regularized gain</p>
+<div class="math notranslate nohighlight">
+\[
+g_\epsilon^2=\max_{v\ne0}
+ \frac{\|A_hv\|^2}{\|C_hv\|^2+\epsilon\|C_h\|_2^2\|v\|^2},
+ \qquad \epsilon=10^{-12}.
+\]</div>
+<p>The shift penalizes changes in the weights. We therefore distinguish
+<span class="math notranslate nohighlight">\(g_\epsilon\)</span> in Table 9.4 from the continuum gain in
+Eq. (9.112).
+At <span class="math notranslate nohighlight">\(T=2\)</span> the shape gain is <span class="math notranslate nohighlight">\(0.7154\)</span>. An independent discretisation of
+the variational equation along the reference gives <span class="math notranslate nohighlight">\(0.7366\)</span> and a
+softest-mode fraction of <span class="math notranslate nohighlight">\(0.9316\)</span>. This comparison involves two nearby
+trajectories and two discretisations. It checks a physical prediction
+rather than proving equality of the gains. For this preparation the
+largest displacement per unit residual is nearly rigid. Once we ask for
+a distortion of the cluster, the softest vibration dominates. Neither
+maximisation specifies which residual the optimiser actually leaves.</p>
+<p><strong>How much information can a flexible trajectory absorb?</strong></p>
+<p>Return to the spring in Eq. (9.103). Suppose now that we
+can also adjust the trajectory. Let <span class="math notranslate nohighlight">\(s\)</span> be the column of position
+sensitivities to the stiffness, with each row divided by its noise
+standard deviation. Suppose the trial space can reproduce this change
+while satisfying the linearized equation. After making that adjustment
+for a unit change of stiffness we can still vary the weights by <span class="math notranslate nohighlight">\(v\)</span>.
+The changes in the observations and equation residual are then
+<span class="math notranslate nohighlight">\(s+A_hv\)</span> and <span class="math notranslate nohighlight">\(C_hv\)</span>, with all rows in fixed noise units. We ask how
+small the combined change can be.</p>
+<p>For <span class="math notranslate nohighlight">\(\ker C_h\subseteq\ker A_h\)</span>, write <span class="math notranslate nohighlight">\(R=A_h C_h^+\)</span> and <span class="math notranslate nohighlight">\(y=C_hv\)</span>.
+Since <span class="math notranslate nohighlight">\(R\)</span> annihilates the orthogonal complement of the range of <span class="math notranslate nohighlight">\(C_h\)</span>,
+we can minimize over all <span class="math notranslate nohighlight">\(y\)</span> for any equation weight <span class="math notranslate nohighlight">\(w&gt;0\)</span>. We obtain</p>
+<div class="math notranslate nohighlight">
+\[
+H_w=\min_y\{\|s+Ry\|^2+w\|y\|^2\}
+    =s^{\mathsf T}(I+RR^{\mathsf T}/w)^{-1}s .
+\]</div>
+<p>Indeed, the minimizing <span class="math notranslate nohighlight">\(y\)</span> satisfies
+<span class="math notranslate nohighlight">\((R^{\mathsf T}R+wI)y=-R^{\mathsf T}s\)</span>. Substitute this solution and
+multiply the resulting matrix by <span class="math notranslate nohighlight">\(I+RR^{\mathsf T}/w\)</span> to check the
+inverse. With independent Gaussian equation observations of variance
+<span class="math notranslate nohighlight">\(1/w\)</span> in these units, <span class="math notranslate nohighlight">\(H_w\)</span> is the Fisher information left after fitting
+the trajectory. A deterministic penalty gives the same local
+Gauss–Newton curvature.</p>
+<p>For <span class="math notranslate nohighlight">\(s\ne0\)</span>, the largest eigenvalue of <span class="math notranslate nohighlight">\(RR^{\mathsf T}\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{w}{w+\|R\|_2^2}\leq\frac{H_w}{s^{\mathsf T}s}\leq1 .
+\]</div>
+<p>If <span class="math notranslate nohighlight">\(s\)</span> is perpendicular to the range of <span class="math notranslate nohighlight">\(R\)</span>, the upper bound is exact.
+A large displacement gain matters only to the extent that the
+displacement can mimic the effect of changing the spring. For the
+in-phase preparation <span class="math notranslate nohighlight">\(s=0\)</span> and there was no information to begin with.</p>
+</section>
 <section id="a-network-in-the-equation">
-<h3><span class="section-number">9.18.5. </span>A network in the equation<a class="headerlink" href="#a-network-in-the-equation" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.6. </span>A network in the equation<a class="headerlink" href="#a-network-in-the-equation" title="Link to this heading">#</a></h3>
 <p>We can now place the calculation of Chapter 14 next to this
 one.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="n">method</span>                     <span class="n">t</span><span class="o">=</span><span class="mi">1</span>     <span class="n">t</span><span class="o">=</span><span class="mi">5</span>    <span class="n">t</span><span class="o">=</span><span class="mi">10</span>    <span class="n">t</span><span class="o">=</span><span class="mi">20</span>    <span class="n">t</span><span class="o">=</span><span class="mi">30</span>
@@ -4439,28 +4893,28 @@ within about <span class="math notranslate nohighlight">\(0.0014\)</span> of <sp
 <span class="math notranslate nohighlight">\(\ddot{\bm{q}}=\bm{F}_{\bm{\theta}}(\bm{q})\)</span>, the residual in Newton’s
 equations is precisely
 <span class="math notranslate nohighlight">\(\bm{F}_{\bm{\theta}}(\bm{q})-\bm{F}(\bm{q})\)</span>.
-Proposition 9.4 applies to this solution.  A
+Proposition 9.5 applies to this solution.  A
 numerical integrator introduces an additional discretisation error.</p>
 <p>The graph network was trained on clusters of three to six atoms.  Its
 use on seven atoms tests transfer to a different size.  It can be used
 again with new initial conditions, although its accuracy for unfamiliar
 configurations must be checked.  Such reuse is attractive when each
 force evaluation would otherwise require an expensive calculation.</p>
-<p>The network of Eq. (9.98) gives a differentiable
+<p>The network of Eq. (9.105) gives a differentiable
 approximation for one initial condition.  Changing that condition
 generally requires further training.  With the inexpensive Gupta force
 used here, the full training took minutes, whereas Verlet with step
 <span class="math notranslate nohighlight">\(0.01\)</span> took less than a second and gave a smaller final position error.</p>
 </section>
 <section id="what-the-example-teaches">
-<h3><span class="section-number">9.18.6. </span>What the example teaches<a class="headerlink" href="#what-the-example-teaches" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.19.7. </span>What the example teaches<a class="headerlink" href="#what-the-example-teaches" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><em>Identify what can be reused.</em>  A network for one trajectory
 differs from a force model shared by many trajectories.  The operator
 networks of Section <em>Operator learning</em> instead learn a map
 from input functions to solutions.</p></li>
 <li><p><em>Build in what is known.</em>  The trial function of
-Eq. (9.98) satisfies the initial conditions exactly and
+Eq. (9.105) satisfies the initial conditions exactly and
 takes its acceleration from the equation, in the same way as the walls
 and the carrier wave were built into the wave function of
 Section <em>What gets through</em>.  Long times are reached by marching.</p></li>
@@ -4480,7 +4934,7 @@ can use the same update with a learned force or energy.</p></li>
 </section>
 </section>
 <section id="summary-and-the-programs">
-<h2><span class="section-number">9.19. </span>Summary and the programs<a class="headerlink" href="#summary-and-the-programs" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">9.20. </span>Summary and the programs<a class="headerlink" href="#summary-and-the-programs" title="Link to this heading">#</a></h2>
 <p>A forward problem supplies an equation and initial or boundary data.
 A trial function can enforce those data exactly. A composite loss lets us
 fit uncertain measurements alongside the equation. The two approaches
@@ -4570,15 +5024,24 @@ function is bounded by its initial error plus the time integral of the
 norm of its residual, Proposition 9.3, with a
 stability constant of one; the bound, computed without the reference, was
 <span class="math notranslate nohighlight">\(0.15\)</span> where the true error was <span class="math notranslate nohighlight">\(0.033\)</span>.</p>
+<p>Section <em>What does a physics-informed network learn about an oscillator?</em> used a Green function to recover
+a displacement error from the signed residual. In a pair of oscillators,
+two preparations with identical initial residual kernels gave different
+information about the coupling. The spring must be stretched and its
+motion must be observed.</p>
 <p>Section <em>Molecular dynamics: a network as the solution, or a network in the equation</em> solved Newton’s equations for the seven-atom
 cluster of Chapter 14.  A network trained on the residual over
 sixty intervals gave a final rms position error of about <span class="math notranslate nohighlight">\(0.0036\)</span>, while
 Verlet with step <span class="math notranslate nohighlight">\(0.01\)</span> gave <span class="math notranslate nohighlight">\(0.0014\)</span> at much lower cost.  The graph
 network of Chapter 14 can reuse its learned forces across
-trajectories.  Proposition 9.4 relates the residual
+trajectories.  Proposition 9.5 relates the residual
 to the error through stability.  One small initial perturbation grew by a
 factor of eight in thirty time units and by nearly nine million when the
-cluster started twice as far from the minimum.</p>
+cluster started twice as far from the minimum.
+For short intervals the linearised equation gives an error estimator.
+The largest gain for laboratory positions lies near rigid motion. After
+alignment the softest vibration carries most of the worst-case shape
+change in the example of Section <em>Which motions amplify a residual?</em>.</p>
 <p>The failure recorded in Section <em>Exponential decay</em> deserves to be remembered.
 A network of the wrong width settled into a local minimum at cost <span class="math notranslate nohighlight">\(31.9\)</span> and
 stayed there for ten thousand iterations, returning a solution wrong by
@@ -4645,6 +5108,15 @@ bound of Proposition 9.3.  It needs
 <code class="docutils literal notranslate"><span class="pre">JAX</span></code> and SciPy, takes about forty minutes on two cores
 (<code class="docutils literal notranslate"><span class="pre">--quick</span></code> gives a rehearsal in two minutes), and keeps its
 output in <code class="docutils literal notranslate"><span class="pre">tunnelling.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">tunnelling.npz</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ntk_oscillator.py</span></code> and <code class="docutils literal notranslate"><span class="pre">ntk_coupled.py</span></code>
+accompany Section <em>What does a physics-informed network learn about an oscillator?</em>. They compare
+frozen and evolving kernels, test the Green function, and
+differentiate both the continuous and discrete two-mass problem.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ntk_cluster.py</span></code> repeats the controlled single-interval
+calculations of Section <em>Which motions amplify a residual?</em>. The final part
+explores the four interaction parameters. These three programs have
+matching Jupyter notebooks. The cluster requires JAX in double
+precision. Begin with the two shorter oscillator notebooks.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">cluster_newton.py</span></code> – Section <em>Molecular dynamics: a network as the solution, or a network in the equation</em>: the
 convergence of velocity Verlet, the growth of a perturbation, the
 harmonic approximation, the network solution on sixty time
@@ -4667,9 +5139,9 @@ its starting positions from <code class="docutils literal notranslate"><span cla
 <code class="docutils literal notranslate"><span class="pre">doc/BookML/BookFigures</span></code>; none is drawn by hand.</p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">9.20. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">9.21. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <section id="warm-up-exercises">
-<h3><span class="section-number">9.20.1. </span>Warm-up exercises<a class="headerlink" href="#warm-up-exercises" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.21.1. </span>Warm-up exercises<a class="headerlink" href="#warm-up-exercises" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Trial solutions.</strong>
 Construct a trial solution of the form (9.2) for each of the
@@ -4878,10 +5350,32 @@ one for <span class="math notranslate nohighlight">\(L=1.05\)</span>?  What does
 (c) The explicit Euler step for <span class="math notranslate nohighlight">\(\mathrm{d}x/\mathrm{d}t=-x\)</span> is the map
 <span class="math notranslate nohighlight">\(x\mapsto(1-\Delta t)\,x\)</span>.  What are <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(\varepsilon\)</span>, and what
 does the bound say about the global error?  Compare with what you
-know about the method.</p>
+know about the method.
+25. <strong>One residual, two estimates.</strong>
+For Eq. (9.97) take <span class="math notranslate nohighlight">\(b=0\)</span>, <span class="math notranslate nohighlight">\(k=1\)</span> and the defect
+<span class="math notranslate nohighlight">\(\rho(t)=\varepsilon\sin t\)</span> with exact initial data.
+Use Eq. (9.101) to show that
+<span class="math notranslate nohighlight">\(e(t)=\varepsilon(\sin t-t\cos t)/2\)</span>. Compare the exact value at
+<span class="math notranslate nohighlight">\(t=2\pi\)</span> with the Cauchy–Schwarz estimate. Repeat for
+<span class="math notranslate nohighlight">\(\rho(t)=\varepsilon\sin(2t)\)</span>. Why can two defects of the same rms
+size have such different effects?
+26. <strong>Which experiment would you choose?</strong>
+Start the two masses from <span class="math notranslate nohighlight">\(\bm{x}_0=\cos\alpha\,u_++\sin\alpha\,u_-\)</span>
+at rest. Show that the information in Eq. (9.103)
+scales as <span class="math notranslate nohighlight">\(\sin^2\alpha\)</span>. Compare measurements of both positions
+with those of only the first, at the same noise variance per sensor.
+In <code class="docutils literal notranslate"><span class="pre">ntk_coupled.ipynb</span></code>, keep the observation times fixed and
+test convergence of the discrete sensitivities as <span class="math notranslate nohighlight">\(h\)</span> decreases.
+27. <strong>Shape and motion.</strong>
+In <code class="docutils literal notranslate"><span class="pre">ntk_cluster.ipynb</span></code> compare laboratory positions with
+aligned positions. Predict the effect of a pure translation on each
+observable. Double the quadrature resolution and vary the diagonal
+shift. Which conclusions survive both changes? Explain why the
+worst-case column of Table 9.4 cannot predict the
+fraction in the next column.</p>
 </section>
 <section id="project-style-exercise-a-differential-equation-solver">
-<h3><span class="section-number">9.20.2. </span>Project-style exercise: a differential-equation solver<a class="headerlink" href="#project-style-exercise-a-differential-equation-solver" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.21.2. </span>Project-style exercise: a differential-equation solver<a class="headerlink" href="#project-style-exercise-a-differential-equation-solver" title="Link to this heading">#</a></h3>
 <p><strong>Part a: the machinery.</strong>
 Implement the input-derivative recursions of
 Section <em>Differentiating the network with respect to its input</em> on top of your Chapter 8 network,
@@ -5010,10 +5504,10 @@ which could you have computed without the reference?
 (b) Measure the growth of a perturbation of <span class="math notranslate nohighlight">\(10^{-8}\)</span> for both
 amplitudes, as in Section <em>The classical answer, and how far any answer can be trusted</em>.  Compare the accumulated
 residual and the trajectory error.  Which assumptions of
-Proposition 9.4 hold in this example?
+Proposition 9.5 hold in this example?
 (c) Add the term <span class="math notranslate nohighlight">\(\lambda\,[\tfrac12\|\dot{\tilde{\bm{r}}}\|^{2}
 +E(\tilde{\bm{r}})-E_0]^{2}\)</span> to the cost of
-Eq. (9.99), with <span class="math notranslate nohighlight">\(E_0\)</span> the energy at <span class="math notranslate nohighlight">\(t=0\)</span>.  Does the
+Eq. (9.106), with <span class="math notranslate nohighlight">\(E_0\)</span> the energy at <span class="math notranslate nohighlight">\(t=0\)</span>.  Does the
 energy drift less?  Does the trajectory improve?
 (d) For the hotter cluster, propose two observables that might remain
 predictable after trajectories separate.  Test their convergence as
@@ -5149,19 +5643,26 @@ the Verlet step is reduced.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-shows">9.17.7. What the example shows</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation">9.18. Molecular dynamics: a network as the solution, or a network in the equation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">9.18.1. The problem</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted">9.18.2. The classical answer, and how far any answer can be trusted</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-as-the-solution">9.18.3. A network as the solution</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-wrong-can-it-be">9.18.4. How wrong can it be?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-in-the-equation">9.18.5. A network in the equation</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-teaches">9.18.6. What the example teaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-a-physics-informed-network-learn-about-an-oscillator">9.18. What does a physics-informed network learn about an oscillator?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-trial-function-to-the-kernel-of-its-residual">9.18.1. From a trial function to the kernel of its residual</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-exact-conversion-from-residual-to-displacement">9.18.2. An exact conversion from residual to displacement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-we-determine-the-spring-between-two-masses">9.18.3. Can we determine the spring between two masses?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">9.19. Summary and the programs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.20. Exercises</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">9.20.1. Warm-up exercises</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-differential-equation-solver">9.20.2. Project-style exercise: a differential-equation solver</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-dynamics-a-network-as-the-solution-or-a-network-in-the-equation">9.19. Molecular dynamics: a network as the solution, or a network in the equation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">9.19.1. The problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-classical-answer-and-how-far-any-answer-can-be-trusted">9.19.2. The classical answer, and how far any answer can be trusted</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-as-the-solution">9.19.3. A network as the solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-wrong-can-it-be">9.19.4. How wrong can it be?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-motions-amplify-a-residual">9.19.5. Which motions amplify a residual?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-network-in-the-equation">9.19.6. A network in the equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-example-teaches">9.19.7. What the example teaches</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-and-the-programs">9.20. Summary and the programs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">9.21. Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#warm-up-exercises">9.21.1. Warm-up exercises</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#project-style-exercise-a-differential-equation-solver">9.21.2. Project-style exercise: a differential-equation solver</a></li>
 </ul>
 </li>
 </ul>
